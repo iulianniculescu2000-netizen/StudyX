@@ -1,0 +1,335 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-nefro-gn-acuta-rp-poststrep",
+ "theme": "GN acută, rapid progresivă și post-streptococică",
+ "book": "Kumar",
+ "chapter": "Nefrologie",
+ "source": "Kumar, cap. 36 · p. 1360–1361",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Glomerulonefrita: generalități și nefrita acută",
+   "sub": "Kumar, cap. 36 · carte p. 1360",
+   "pages": "1360",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Proteinuria izolată: finalul secțiunii",
+     "page": "1360",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Proteinuria ușoară sau tranzitorie poate însoți stările febrile, insuficiența cardiacă congestivă sau bolile infecțioase, dar fără semnificație clinică renală. (Începutul paginii continuă de la nefropatia diabetică.)"
+      }
+     ]
+    },
+    {
+     "title": "Glomerulonefrita (GN): ce este",
+     "page": "1360",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "GN este **mediată imunologic**: imunitate celulară (limfocite T, macrofage/celule dendritice), imunitate umorală (anticorpi, complexe imune, complement) și alți mediatori inflamatori (citokine, chemokine, cascada coagulării)",
+        "Răspunsul imun poate viza antigene țintă cunoscute, mai ales când GN complică infecții, cancere sau medicamente. De cele mai multe ori antigenul e necunoscut",
+        "GN primară poate apărea la indivizi cu susceptibilitate genetică (gene MHC: **HLA-A1, B8, DR2, DR3**), pe fondul factorilor de mediu",
+        "Boala e caracterizată de autoanticorpi circulanți și/sau tulburări ale complementului seric și de depunerea glomerulară a anticorpilor, complexelor imune, complementului și fibrinei"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "GN se poate prezenta ca **afecțiuni urinare asimptomatice**, **nefrită acută (sindrom nefritic)** sau **GN rapid progresivă**. Aceeași histologie de bază poate fi prezentă în oricare dintre ele: se privesc ca sindroame clinice pe un spectru comun, nu boli distincte."
+      }
+     ]
+    },
+    {
+     "title": "Afecțiunile urinare asimptomatice",
+     "page": "1360",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Hematurie cu sau fără proteinurie sub-nefrotică la un pacient asimptomatic poate duce la descoperirea precoce a unei boli glomerulare potențial grave: **LES, purpura Henoch-Schönlein, GN postinfecțioasă** sau hipercalciurie idiopatică la copii",
+        "Hematuria asimptomatică e și manifestarea principală a unor boli glomerulare specifice (discutate mai jos)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Nefrita acută (sindromul nefritic)",
+     "page": "1360",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Hematurie** (macro- sau microscopică), cu **cilindri eritrocitari** la microscopia urinară",
+        "Proteinurie",
+        "Hipertensiune",
+        "Edem (periorbital, de picior sau sacral)",
+        "Oligurie temporară și uremie"
+       ],
+       "title": "Se prezintă clasic cu",
+       "ordered": true
+      },
+      {
+       "t": "list",
+       "items": [
+        "Poate fi asimptomatică, descoperită întâmplător",
+        "Se diferențiază de GNRP prin **lipsa necrozei celulare** (și a semilunelor) în glomeruli la biopsie și prin modul de evoluție a declinului funcției renale",
+        "Sindroamele se privesc ca un continuum"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Nefrita acută = hematurie macro- sau microscopică cu cilindri eritrocitari. Distractori: proteinurie > 3,5 g/zi, hipoalbuminemie, dislipidemie (nefrotic) și proteinurie posturală.",
+       "title": "Grila 2021"
+      }
+     ],
+     "tag": "picat 2021"
+    }
+   ],
+   "recap": [
+    {
+     "t": "GN",
+     "md": "mediată imunologic · HLA-A1, B8, DR2, DR3"
+    },
+    {
+     "t": "Nefrita acută",
+     "md": "hematurie + cilindri eritrocitari · HTA · edem · oligurie"
+    },
+    {
+     "t": "vs GNRP",
+     "md": "fără necroză și semilune"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Glomerulonefrita rapid progresivă (GNRP)",
+   "sub": "Kumar, cap. 36 · carte p. 1360",
+   "pages": "1360",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "GNRP: definiție",
+     "page": "1360",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Sindrom cu **hematurie glomerulară** (cilindri hematici sau hematii dismorfe)",
+        "Dezvoltarea rapidă a **insuficienței renale acute**, în săptămâni până la luni",
+        "Necroză glomerulară focală (Fig. 36.17), cu sau fără **semilune** glomerulare la biopsie",
+        "„Semiluna” = agregat de **macrofage și celule epiteliale în spațiul Bowman**",
+        "GNRP se poate dezvolta cu depozite imune (anti-MBG sau tip complexe imune, ex. LES) sau fără depozite imune (**pauci-imun**, ex. vasculite cu anti-PR3 și/sau anti-MPO ANCA pozitive)",
+        "Poate fi o boală glomerulară primară idiopatică sau suprapusă bolilor secundare (nefropatia IgA, GN membranoasă, GN postinfecțioasă)",
+        "Se clasifică după modelul de depunere a complexelor imune la imunofluorescență: liniar, granular, negativ"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Primare**: GN mezangiocapilară (tip II > tip I) · nefropatia IgA · glomerulopatia membranoasă",
+        "**Secundare**: GN postinfecțioase · lupus eritematos sistemic · sindromul Henoch-Schönlein · crioglobulinemia"
+       ],
+       "title": "GNRP asociată cu"
+      },
+      {
+       "t": "trap",
+       "md": "GNRP = sindrom cu dezvoltare rapidă a insuficienței renale acute. Fals: fuziunea proceselor podocitare la ME (NLM), „Goodpasture dă model granular” (e liniar), autosomal dominantă, hematurie glomerulară absentă.",
+       "title": "Grila 2022 (D)"
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Fig. 36.17",
+     "page": "1360",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "Fig. 36.17 Glomerulonefrita rapid progresivă (GNRP). Săgețile arată „semilunele” cu agregate de macrofage și celule epiteliale în spațiul lui Bowman. (A) Glomerulonefrita necrotizantă focală. (B) Glomerulonefrita cu semilune. (Fotografii histologice, descrise doar prin legendă.)"
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 36.13 · Tipuri de GNRP, după imunofluorescență",
+     "page": "1360",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Model IF",
+        "Tip de GNRP"
+       ],
+       "rows": [
+        [
+         "**LINIAR** (Fig. 36.20A)",
+         "GNRP mediat de anticorpi idiopatic **anti-MBG** · **sindromul Goodpasture**"
+        ],
+        [
+         "**GRANULAR** (imun, mediat de complexe, Fig. 36.20B)",
+         "GNRP idiopatic mediat de **complex imun**"
+        ],
+        [
+         "**NEGATIV** (GNRP pauci-imun)",
+         "vasculite sistemice asociate **ANCA**"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "ANCA = anti-neutrophil cytoplasmic antibody · GBM = membrana bazală glomerulară · IgA = imunoglobulina A."
+      },
+      {
+       "t": "why",
+       "md": "Liniar ➜ anticorpul e pe membrana bazală (anti-MBG, Goodpasture). Granular ➜ complexe imune depuse (lupus, postinfecțios, IgA). Negativ ➜ ANCA, fără depozite.",
+       "title": "Cum o ții minte"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "GNRP",
+     "md": "IRA în săptămâni · semilune"
+    },
+    {
+     "t": "Liniar",
+     "md": "anti-MBG · Goodpasture"
+    },
+    {
+     "t": "Granular",
+     "md": "complexe imune"
+    },
+    {
+     "t": "Negativ",
+     "md": "pauci-imun · ANCA"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "GN post-streptococică și alte GN postinfecțioase",
+   "sub": "Kumar, cap. 36 · carte p. 1360–1361",
+   "pages": "1360–1361",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Glomerulonefrita post-streptococică (GNPS)",
+     "page": "1360",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Apare în **copilărie**",
+        "O nefrită acută urmează la **1-3 săptămâni** după o infecție streptococică: angina streptococică, otita medie sau celulita",
+        "Germenul: **streptococ β-hemolitic de grup A Lancefield**, de tip nefritogenic",
+        "Intervalul latent = timpul în care complexul imun se formează și se depune + timpul în care injuria glomerulară se produce",
+        "GNPS e acum rară în țările dezvoltate"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "Inflamație acută, difuză, activă în glomerul, **fără necroză** (ocazional cu semilune celulare), cu **neutrofile** și depunere de IgG și complement (Fig. 36.18)",
+        "Rezultate similare pot apărea în GN postinfecțioasă nestreptococică (Cadranul 36.14)"
+       ],
+       "title": "Biopsia renală"
+      },
+      {
+       "t": "note",
+       "md": "Fig. 36.18 (A) Agregate mari de material imun („semilune”) în zona extracapilară. Creștere a matricei și celulelor mezangiale, cu ocluzia lumenului capilar prin citoplasma celulelor endoteliale, leucocite și celulelor mezangiale (schemă). (B) Microscopie optică: inflamație acută a glomerulului cu neutrofile. (După Marsh FP, 1985.)"
+      }
+     ],
+     "tag": "picat 2023"
+    },
+    {
+     "title": "Cadranul 36.14 · Boli asociate frecvent sindromului nefritic acut",
+     "page": "1361",
+     "blocks": [
+      {
+       "t": "cols",
+       "cols": [
+        {
+         "title": "Infecții și alte cauze",
+         "items": [
+          "**GN post-streptococică**",
+          "**GN postinfecțioasă nestreptococică**: stafilococ, pneumococ, Legionella, sifilis, oreion, varicelă, hepatita B și C, echovirus, Epstein-Barr, toxoplasmoză, malarie, schistosomiază, trichinoză",
+          "Endocardită infecțioasă",
+          "Nefrita de șunt",
+          "Abces visceral"
+         ]
+        },
+        {
+         "title": "Alte asocieri",
+         "items": [
+          "LES (vezi p. 457)",
+          "Sindromul Henoch-Schönlein (vezi p. 1367)",
+          "Crioglobulinemie (vezi p. 1368)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Tratamentul GNPS",
+     "page": "1361",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Control bun al TA, **diuretice** și restricție de sare pentru edeme, dializă dacă e necesar",
+        "Dacă recuperarea e lentă, corticosteroizii pot ajuta",
+        "Prognosticul e de obicei **bun la copii**. Un număr mic de adulți dezvoltă HTA și/sau BCR mai târziu ➜ la adult: monitorizare anuală a TA și a creatininei serice",
+        "Lipsesc dovezile pentru profilaxia cu penicilină pe termen lung după GN",
+        "În GN postinfecțioase nestreptococice, prognosticul e la fel de bun dacă infecția subiacentă e eradicată"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "GN în endocardită, șunturi infectate și abcese",
+     "page": "1361",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Situația",
+        "Ce trebuie să știi"
+       ],
+       "rows": [
+        [
+         "**Endocardită infecțioasă** sau **șunturi ventriculoperitoneale infectate** (nefrita de șunt)",
+         "GN apare rar. Histologie ca în GN postinfecțioase, dar leziunile sunt de obicei focale și segmentare. GN cu semilune și injurie renală acută descrise, mai ales cu Staphylococcus aureus. Antibiotic adecvat sau eradicarea chirurgicală a infecției ➜ de obicei recuperarea funcției renale"
+        ],
+        [
+         "**Abcese viscerale** (în principal pulmonare)",
+         "GN nu se distinge de GN postinfecțioase. Complementul e normal și depozitele imune sunt absente la biopsie. Antibiotice + drenaj chirurgical ➜ recuperare completă în ≈ 50% din cazuri"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "GNPS",
+     "md": "streptococ · 1-3 săptămâni · copii"
+    },
+    {
+     "t": "Biopsie",
+     "md": "inflamație difuză · neutrofile · IgG + complement"
+    },
+    {
+     "t": "Tratament",
+     "md": "suport · prognostic bun la copii"
+    }
+   ]
+  }
+ ]
+}

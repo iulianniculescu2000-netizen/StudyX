@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+    </style>
+
+
+    <!-- Ecranul de pornire: sigla StudyX (144 dp, centrată) pe fundalul aplicației, ca în index.html.
+         Urmează tema sistemului; după ce aplicația a ales o temă, SystemThemePlugin fixează una dintre variantele de mai jos (Android 13+). -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/sx_splash_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+    <style name="AppTheme.SplashLight" parent="AppTheme.NoActionBarLaunch">
+        <item name="windowSplashScreenBackground">@color/sx_bg_light</item>
+    </style>
+    <style name="AppTheme.SplashDark" parent="AppTheme.NoActionBarLaunch">
+        <item name="windowSplashScreenBackground">@color/sx_bg_dark</item>
+    </style>
+</resources>

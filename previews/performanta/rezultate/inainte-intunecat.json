@@ -1,0 +1,350 @@
+{
+  "label": "inainte-intunecat",
+  "date": "2026-11-22T20:15:56.392Z",
+  "theme": "dark",
+  "width": 1920,
+  "height": 1080,
+  "windowMs": 5000,
+  "throttles": [
+    1,
+    4
+  ],
+  "results": [
+    {
+      "screen": "panou",
+      "throttle": 1,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 187.8,
+        "scriptMsPerS": 14,
+        "styleMsPerS": 33.7,
+        "layoutMsPerS": 11.8,
+        "rendererCpuMsPerS": 326.9,
+        "gpuCpuMsPerS": 382.4,
+        "fps": 56.3,
+        "longFrames": 0,
+        "p95FrameMs": 18.3
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 361.2,
+        "scriptMsPerS": 94.4,
+        "styleMsPerS": 96.5,
+        "layoutMsPerS": 14.2,
+        "rendererCpuMsPerS": 483,
+        "gpuCpuMsPerS": 632.2,
+        "fps": 96.8,
+        "longFrames": 24,
+        "p95FrameMs": 18.4
+      }
+    },
+    {
+      "screen": "grile",
+      "throttle": 1,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 171.2,
+        "scriptMsPerS": 10.3,
+        "styleMsPerS": 29.3,
+        "layoutMsPerS": 11.9,
+        "rendererCpuMsPerS": 295.3,
+        "gpuCpuMsPerS": 380,
+        "fps": 56.7,
+        "longFrames": 0,
+        "p95FrameMs": 18.3
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 433.6,
+        "scriptMsPerS": 58,
+        "styleMsPerS": 159.7,
+        "layoutMsPerS": 15.8,
+        "rendererCpuMsPerS": 600.3,
+        "gpuCpuMsPerS": 629.1,
+        "fps": 108.2,
+        "longFrames": 6,
+        "p95FrameMs": 18.3
+      }
+    },
+    {
+      "screen": "sesiune",
+      "throttle": 1,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 181.9,
+        "scriptMsPerS": 24.3,
+        "styleMsPerS": 36.2,
+        "layoutMsPerS": 12.7,
+        "rendererCpuMsPerS": 279.5,
+        "gpuCpuMsPerS": 346.4,
+        "fps": 56.5,
+        "longFrames": 0,
+        "p95FrameMs": 18.3
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 244.1,
+        "scriptMsPerS": 30,
+        "styleMsPerS": 51.2,
+        "layoutMsPerS": 13.5,
+        "rendererCpuMsPerS": 379.9,
+        "gpuCpuMsPerS": 405.9,
+        "fps": 112,
+        "longFrames": 4,
+        "p95FrameMs": 18.3
+      }
+    },
+    {
+      "screen": "flashcarduri",
+      "throttle": 1,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 161.7,
+        "scriptMsPerS": 10.4,
+        "styleMsPerS": 29.7,
+        "layoutMsPerS": 11.7,
+        "rendererCpuMsPerS": 246.9,
+        "gpuCpuMsPerS": 252.8,
+        "fps": 56.1,
+        "longFrames": 0,
+        "p95FrameMs": 18.4
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 240.8,
+        "scriptMsPerS": 23.3,
+        "styleMsPerS": 48.3,
+        "layoutMsPerS": 13.1,
+        "rendererCpuMsPerS": 372.2,
+        "gpuCpuMsPerS": 333.1,
+        "fps": 113.2,
+        "longFrames": 0,
+        "p95FrameMs": 18.3
+      }
+    },
+    {
+      "screen": "chat",
+      "throttle": 1,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 160.6,
+        "scriptMsPerS": 9.3,
+        "styleMsPerS": 28.3,
+        "layoutMsPerS": 10.5,
+        "rendererCpuMsPerS": 269,
+        "gpuCpuMsPerS": 443,
+        "fps": 56.3,
+        "longFrames": 0,
+        "p95FrameMs": 18.3
+      },
+      "active": {
+        "seconds": 5,
+        "mainThreadMsPerS": 197,
+        "scriptMsPerS": 12.1,
+        "styleMsPerS": 36.7,
+        "layoutMsPerS": 11.6,
+        "rendererCpuMsPerS": 308.8,
+        "gpuCpuMsPerS": 464.9,
+        "fps": 113.6,
+        "longFrames": 0,
+        "p95FrameMs": 18.2
+      }
+    },
+    {
+      "screen": "statistici",
+      "throttle": 1,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 211.4,
+        "scriptMsPerS": 13.4,
+        "styleMsPerS": 31.4,
+        "layoutMsPerS": 12.4,
+        "rendererCpuMsPerS": 319.6,
+        "gpuCpuMsPerS": 465.9,
+        "fps": 55.9,
+        "longFrames": 0,
+        "p95FrameMs": 18.3
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 410.4,
+        "scriptMsPerS": 89.2,
+        "styleMsPerS": 85.3,
+        "layoutMsPerS": 17,
+        "rendererCpuMsPerS": 560.8,
+        "gpuCpuMsPerS": 460.6,
+        "fps": 55.8,
+        "longFrames": 3,
+        "p95FrameMs": 18.3
+      }
+    },
+    {
+      "screen": "panou",
+      "throttle": 4,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 957.7,
+        "scriptMsPerS": 173.8,
+        "styleMsPerS": 308.5,
+        "layoutMsPerS": 41.3,
+        "rendererCpuMsPerS": 1366.2,
+        "gpuCpuMsPerS": 348,
+        "fps": 30.1,
+        "longFrames": 20,
+        "p95FrameMs": 36.4
+      },
+      "active": {
+        "seconds": 5,
+        "mainThreadMsPerS": 960.5,
+        "scriptMsPerS": 360.3,
+        "styleMsPerS": 221.5,
+        "layoutMsPerS": 27.8,
+        "rendererCpuMsPerS": 1318.8,
+        "gpuCpuMsPerS": 385.8,
+        "fps": 18.8,
+        "longFrames": 59,
+        "p95FrameMs": 234.7
+      }
+    },
+    {
+      "screen": "grile",
+      "throttle": 4,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 876.8,
+        "scriptMsPerS": 36.6,
+        "styleMsPerS": 149,
+        "layoutMsPerS": 61.5,
+        "rendererCpuMsPerS": 1290.6,
+        "gpuCpuMsPerS": 344.7,
+        "fps": 55,
+        "longFrames": 1,
+        "p95FrameMs": 18.3
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 961.4,
+        "scriptMsPerS": 208.9,
+        "styleMsPerS": 285.8,
+        "layoutMsPerS": 32.5,
+        "rendererCpuMsPerS": 1345,
+        "gpuCpuMsPerS": 381.5,
+        "fps": 21.7,
+        "longFrames": 82,
+        "p95FrameMs": 107.2
+      }
+    },
+    {
+      "screen": "sesiune",
+      "throttle": 4,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 923.2,
+        "scriptMsPerS": 109.7,
+        "styleMsPerS": 188.9,
+        "layoutMsPerS": 63.9,
+        "rendererCpuMsPerS": 1305.4,
+        "gpuCpuMsPerS": 310.9,
+        "fps": 50.9,
+        "longFrames": 12,
+        "p95FrameMs": 18.8
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 905.4,
+        "scriptMsPerS": 132.8,
+        "styleMsPerS": 168.4,
+        "layoutMsPerS": 49.1,
+        "rendererCpuMsPerS": 1300.9,
+        "gpuCpuMsPerS": 325.4,
+        "fps": 37.9,
+        "longFrames": 73,
+        "p95FrameMs": 36.9
+      }
+    },
+    {
+      "screen": "flashcarduri",
+      "throttle": 4,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 800.8,
+        "scriptMsPerS": 37.4,
+        "styleMsPerS": 153.4,
+        "layoutMsPerS": 61,
+        "rendererCpuMsPerS": 1264.7,
+        "gpuCpuMsPerS": 220.2,
+        "fps": 55.2,
+        "longFrames": 0,
+        "p95FrameMs": 18.4
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 910.2,
+        "scriptMsPerS": 63.8,
+        "styleMsPerS": 191.4,
+        "layoutMsPerS": 52.4,
+        "rendererCpuMsPerS": 1295.8,
+        "gpuCpuMsPerS": 251.5,
+        "fps": 45.2,
+        "longFrames": 49,
+        "p95FrameMs": 36.4
+      }
+    },
+    {
+      "screen": "chat",
+      "throttle": 4,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 818.1,
+        "scriptMsPerS": 37.1,
+        "styleMsPerS": 129.1,
+        "layoutMsPerS": 60,
+        "rendererCpuMsPerS": 1291.2,
+        "gpuCpuMsPerS": 362.3,
+        "fps": 55.3,
+        "longFrames": 0,
+        "p95FrameMs": 18.3
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 907.2,
+        "scriptMsPerS": 53.1,
+        "styleMsPerS": 170.1,
+        "layoutMsPerS": 58.4,
+        "rendererCpuMsPerS": 1311.4,
+        "gpuCpuMsPerS": 370.6,
+        "fps": 52.3,
+        "longFrames": 8,
+        "p95FrameMs": 18.3
+      }
+    },
+    {
+      "screen": "statistici",
+      "throttle": 4,
+      "idle": {
+        "seconds": 5,
+        "mainThreadMsPerS": 956.6,
+        "scriptMsPerS": 141,
+        "styleMsPerS": 132.4,
+        "layoutMsPerS": 51.8,
+        "rendererCpuMsPerS": 1349.9,
+        "gpuCpuMsPerS": 352.2,
+        "fps": 46.7,
+        "longFrames": 30,
+        "p95FrameMs": 36.4
+      },
+      "active": {
+        "seconds": 5.1,
+        "mainThreadMsPerS": 943,
+        "scriptMsPerS": 233,
+        "styleMsPerS": 239.1,
+        "layoutMsPerS": 33.4,
+        "rendererCpuMsPerS": 1302,
+        "gpuCpuMsPerS": 331.6,
+        "fps": 23.3,
+        "longFrames": 77,
+        "p95FrameMs": 108.4
+      }
+    }
+  ]
+}

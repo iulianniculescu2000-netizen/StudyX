@@ -1,0 +1,236 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-cardio-cardiomiopatia-dilatativa",
+ "theme": "Cardiomiopatia dilatativă",
+ "book": "Kumar",
+ "chapter": "Cardiologie",
+ "source": "Kumar, Cardiologie · p. 1122-1123",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Cardiomiopatia dilatativă: definiție, genetică, cauze, clinică",
+   "sub": "Kumar, Cardiologie · carte p. 1122 · Fig. 30.113 și 30.114",
+   "pages": "1122",
+   "color": "#2E8B57",
+   "dark": "#1F6640",
+   "sections": [
+    {
+     "title": "Ce este",
+     "page": "1122",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Prevalență **7-12 la 100.000** de locuitori",
+        "Caracterizată prin **dilatarea cavităților ventriculare** și **disfuncție sistolică**, cu **grosime parietală prezervată**"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Mușchiul e slab și „întins”, nu îngroșat. Pompează prost (sistolă alterată), deci tabloul final e **insuficiența cardiacă**."
+      }
+     ]
+    },
+    {
+     "title": "CMD familială",
+     "page": "1122",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Predominant **autosomal dominantă**, peste **20 de loci și gene** anormale (Fig. 30.113)",
+        {
+         "md": "Multe gene codifică proteine **citoscheletale** ale miocitului sau asociate lor (Fig. 30.114):",
+         "sub": [
+          "**distrofina** ➜ cardiomiopatia **X-linkată**",
+          "**actina, desmina, troponina T, lanțul greu al β-miozinei, sarcoglicanii, vinculina, lamina A/C** ➜ CMD autosomal dominantă"
+         ]
+        },
+        "Multe mutații se asociă cu **miopatie scheletală** sau **boală a sistemului de conducere** (diferă de majoritatea CMD)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "CMD sporadică: cauze",
+     "page": "1122",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Miocardită**: Coxsackie, adenovirusuri, eritrovirusuri, HIV, bacterii, fungi, micobacterii, paraziți (**boala Chagas**)",
+        "**Substanțe toxice**: **alcool, chimioterapie**, metale (cobalt, plumb, mercur, arsen)",
+        "**Boli autoimune**",
+        "**Boli endocrine**",
+        "**Boli neuromusculare**"
+       ]
+      }
+     ],
+     "tag": "picat 2021"
+    },
+    {
+     "title": "Fig. 30.113 și 30.114 (descrise)",
+     "page": "1122",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Fig. 30.113** arbore genealogic al unei familii cu CMD: simbolurile albastre sunt membrii afectați, săgeata = **cazul index**",
+        "**Fig. 30.114** proteine miocitare în CMD: **complexul de glicoproteină asociat distrofinei** (sarcoglican-α, metavinculină), **distrofina, desmina, actina citoscheletală, sarcomerul, banda Z, lamina A/C** la membrana nucleară"
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Arborele genealogic și schema proteinelor din carte nu se redesenează.",
+       "title": "Imagini"
+      }
+     ]
+    },
+    {
+     "title": "Tabloul clinic",
+     "page": "1122",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Se poate manifesta prin **insuficiență cardiacă, aritmii, tulburări de conducere, evenimente embolice sau moarte subită**",
+        "**Evaluarea rudelor** permite depistarea bolii în stadii **precoce, asimptomatice**. Se face istoric familial și arbore genealogic"
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Ce E",
+     "md": "**VS dilatat + disfuncție sistolică**, perete normal"
+    },
+    {
+     "t": "Familială",
+     "md": "**AD**, > 20 gene"
+    },
+    {
+     "t": "Cauze",
+     "md": "**miocardită, alcool, chimioterapie**"
+    },
+    {
+     "t": "Clinic",
+     "md": "**IC, aritmii, emboli, moarte subită**"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "CMD: investigații (fig. 30.115-30.116), tratament, recapitulare și grile",
+   "sub": "Kumar, Cardiologie · carte p. 1122-1123",
+   "pages": "1122-1123",
+   "color": "#2E5C8A",
+   "dark": "#1F4266",
+   "sections": [
+    {
+     "title": "Investigații",
+     "page": "1123",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Explorare",
+        "Ce găsești"
+       ],
+       "rows": [
+        [
+         "**ECG**",
+         "Modificări difuze nespecifice de ST și T · **tahicardie sinusală**, anomalii de conducere, aritmii (FiA, extrasistole ventriculare, TV)"
+        ],
+        [
+         "**Ecocardiografie**",
+         "**Dilatarea VS și/sau VD**, funcție contractilă globală redusă (Fig. 30.115)"
+        ],
+        [
+         "**IRM cardiac**",
+         "Poate arăta **alte etiologii** (ex. infarct vechi) sau **fibroză miocardică** (Fig. 30.116)"
+        ],
+        [
+         "**Coronarografie sau angio-CT**",
+         "Pentru **excluderea bolii coronariene** la toți cei la risc (în general > 40 de ani, sau mai tineri cu factori de risc sau simptomatici)"
+        ],
+        [
+         "**Biopsie**",
+         "**NU e indicată de rutină**, doar la indicații medicale specifice"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "CMD e un diagnostic de **excludere**: întâi scoți ischemia (coronarografie), apoi cauzele tratabile. De aceea biopsia nu se face de rutină."
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Figuri (descrise)",
+     "page": "1123",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Fig. 30.115** (A) eco 2D apical 4 camere: cord „**globulos**” cu toate cele 4 camere dilatate · (B) eco mod M: funcție VS foarte alterată (fracția de scurtare se compară cu Fig. 30.23)",
+        "**Fig. 30.116** IRM recuperare inversă cu gadoliniu: **hipercaptare septală medio-miocardică** = fibroză"
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Nu se redesenează.",
+       "title": "Imagini"
+      }
+     ]
+    },
+    {
+     "title": "Tratament",
+     "page": "1123",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Tratamentul **general al insuficienței cardiace**",
+        "**Resincronizare cardiacă (CRT) și ICD** la pacienții în **NYHA III și IV**",
+        "**Transplant cardiac** la unii pacienți"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Grilele reale legate de CMD",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "An",
+        "Ce se cere",
+        "Corect (de ce)"
+       ],
+       "rows": [
+        [
+         "2022",
+         "Afirmații despre cardiomiopatii (CM)",
+         "**A, B, E**. Fals: **în CMD biopsia miocardică e indicată de rutină** (nu, doar la indicații specifice)"
+        ],
+        [
+         "2021",
+         "Cauzele principale de IC (CM)",
+         "**A, B, D** boala ischemică, cardiomiopatia (dilatativă), hipertensiunea. Fals: bolile pericardice"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Nu există alte grile reale dedicate CMD. Cheia completă pentru grila 2022 e în planșele CMH."
+      }
+     ]
+    }
+   ],
+   "recap": []
+  }
+ ]
+}

@@ -1,0 +1,460 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-nefro-gsfs",
+ "theme": "Glomeruloscleroza focală și segmentară",
+ "book": "Kumar",
+ "chapter": "Nefrologie",
+ "source": "Kumar, cap. 36 · p. 1355–1356",
+ "plates": [
+  {
+   "n": 1,
+   "title": "GSFS: ce este, forma primară și etiologia",
+   "sub": "Kumar, cap. 36 · carte p. 1355",
+   "pages": "1355",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Ce este GSFS",
+     "page": "1355",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Glomeruloscleroza focală și segmentară (GSFS)** = o leziune glomerulară sclerotică care afectează unii dintre (dar nu toți) glomerulii și unele (dar nu toate) segmente ale fiecărui ghem capilar."
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Focal**: doar unii glomeruli",
+        "**Segmental**: doar o parte din glomerul"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "GSFS **primară** = formă neobișnuită a sindromului nefrotic primar",
+        "GSFS **secundară** arată similar la microscopia optică. Proteinuria poate fi importantă, dar hipoalbuminemia e neobișnuită (planșa 4)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "GSFS primară",
+     "page": "1355",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Boală de etiologie necunoscută",
+        "Se prezintă de obicei cu **proteinurie masivă** (de obicei **neselectivă**), **hematurie**, **hipertensiune** și **insuficiență renală**",
+        "Sindromul nefrotic asociat e adesea **rezistent la corticosteroizi**",
+        "Toate grupele de vârstă pot fi afectate",
+        "De obicei **recidivează pe rinichiul transplantat**, uneori la câteva zile după transplant, în special la cei cu afectare renală primară agresivă"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Corecte pentru GSFS primară: proteinurie masivă neselectivă, rezistent la steroizi, recidivează pe grefă. Fals: „pierderea nefrinei dă proteinurie la scurt timp după naștere” (e congenitalul) și „predominant la adulți bărbați” (cartea: toate grupele de vârstă).",
+       "title": "Grila 2023 primăvară (A, C, D)"
+      }
+     ],
+     "tag": "picat 2023"
+    },
+    {
+     "title": "Etiologia GSFS primare",
+     "page": "1355",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Un **factor circulant de permeabilitate** provoacă proteinuria: plasma pacienților crește permeabilitatea membranei filtrante în glomeruli izolați",
+        "Rinichii transplantați în modele murine de GSFS dezvoltă leziunea, iar rinichii de la șoareci predispuși, transplantați la o tulpină normală, sunt protejați",
+        "Eliminarea factorului prin **plasmafereză** ➜ ameliorare tranzitorie a proteinuriei",
+        "Identitatea factorului rămâne necunoscută. **Citokina 1 cardiotrophin-like** = candidat probabil",
+        "**SuPAR** (receptorul solubil al activatorului plasminogenului de tip urokinază) a fost considerat inițial, dar dovezile recente arată că e puțin probabil să fie factorul cauzal"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Logica: de ce recidivează pe grefă și de ce plasmafereza ajută",
+     "page": "1355",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Factorul nu stă în rinichi, ci în sânge. De aceea noul rinichi (grefa) e atacat la fel, uneori în zile, iar scoaterea factorului din plasmă (plasmafereza) ajută, dar doar până reapare."
+      },
+      {
+       "t": "list",
+       "items": [
+        "factor circulant în sânge",
+        "atacă filtrul oricărui rinichi",
+        "proteinurie + recidivă pe grefă",
+        "plasmafereză ➜ ameliorare tranzitorie"
+       ],
+       "ordered": true
+      },
+      {
+       "t": "note",
+       "md": "Raționament din textul p. 1355."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "GSFS primară",
+     "md": "factor circulant · neselectivă · rezistentă la steroizi · recidivă pe grefă"
+    },
+    {
+     "t": "Plasmafereză",
+     "md": "ameliorare tranzitorie a proteinuriei"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "GSFS: morfopatologie și cele 5 variante",
+   "sub": "Kumar, cap. 36 · carte p. 1355–1356",
+   "pages": "1355–1356",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Morfopatologie",
+     "page": "1355",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Scleroză glomerulară segmentară, care ulterior progresează spre **scleroză globală**",
+        "Glomerulii de la **joncțiunea corticomedulară** sunt primii afectați: pot fi ratați la biopsia transcutanată ➜ diagnostic greșit de NLM (vezi p. 1354)",
+        "Între NLM și GSFS poate exista o legătură patogenică: o parte din cazurile clasificate ca NLM dezvoltă BCR progresivă, ceea ce e neobișnuit"
+       ],
+       "title": "Microscopia optică"
+      },
+      {
+       "t": "list",
+       "items": [
+        "În primul rând **fuziunea pedicelelor podocitare**, uneori cu distribuție parcelară",
+        "Gradul fuziunii ajută la diferențierea primară vs secundară"
+       ],
+       "title": "Microscopia electronică"
+      }
+     ]
+    },
+    {
+     "title": "Primară sau secundară? (ME)",
+     "page": "1355",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Fuziunea pedicelelor",
+        "Interpretare"
+       ],
+       "rows": [
+        [
+         "Masivă, atât în glomerulii sclerozați, cât și în cei normali",
+         "**GSFS primară** (cel mai probabil)"
+        ],
+        [
+         "Evidentă izolat doar în glomerulii sclerozați",
+         "primară improbabilă ➜ **secundară**"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "În forma primară, factorul circulant lovește toți podocitele (și în glomerulii încă normali). În cea secundară, doar zona deja sclerozată arată leziunea."
+      }
+     ]
+    },
+    {
+     "title": "Cele 5 variante histologice · Fig. 36.13",
+     "page": "1355–1356",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Variantă",
+        "Fig.",
+        "Caracteristică"
+       ],
+       "rows": [
+        [
+         "**Clasică**",
+         "36.13A",
+         "glomerulii implicați au segmente sclerotice dispuse în tot glomerulul"
+        ],
+        [
+         "**Leziunea vârfului glomerular** („tip lesion”)",
+         "36.13B",
+         "într-un stadiu incipient: scleroză segmentară la polul tubular al tuturor glomerulilor afectați. **Răspuns favorabil la corticosteroizi**, evoluție mai benignă"
+        ],
+        [
+         "**Colabantă**",
+         "36.13C",
+         "podocite de obicei tumefiate, crescute în dimensiune, grosier vacuolate, pereți capilari colabați și plicaturați. Frecventă la tineri de culoare cu **infecție HIV = HIVAN**"
+        ],
+        [
+         "**Perihilară**",
+         "36.13D",
+         "scleroză perihilară și hialinoză a > 50% din glomerulii sclerotici. **Frecventă în GSFS secundară**"
+        ],
+        [
+         "**Celulară**",
+         "36.13E",
+         "**hipercelularitate segmentară** (proliferare), cu ocluzia lumenului capilar în cel puțin un glomerul"
+        ]
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "„Varianta cu hipercelularitate segmentară” = celulară. Celelalte (clasică, perihilară, vârf, colabantă) sunt distractori.",
+       "title": "Grila 2025"
+      },
+      {
+       "t": "why",
+       "md": "colabantă ➜ HIV · perihilară ➜ secundară · vârf ➜ răspunde la steroizi · celulară ➜ proliferare.",
+       "title": "Perechi de tocit"
+      },
+      {
+       "t": "note",
+       "md": "Fig. 36.13 A-E sunt fotografii histologice (săgețile arată segmentele sclerotice). Legenda din carte: A clasică, B vârf, C colabantă, D perihilară, E celulară."
+      }
+     ],
+     "tag": "picat 2025"
+    }
+   ],
+   "recap": [
+    {
+     "t": "Clasică",
+     "md": "segmente sclerotice în tot glomerulul"
+    },
+    {
+     "t": "Vârf",
+     "md": "polul tubular · răspunde la steroizi"
+    },
+    {
+     "t": "Colabantă",
+     "md": "HIV · HIVAN"
+    },
+    {
+     "t": "Perihilară",
+     "md": "> 50% hialinoză · secundară"
+    },
+    {
+     "t": "Celulară",
+     "md": "hipercelularitate segmentară"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Tratamentul și prognosticul GSFS",
+   "sub": "Kumar, cap. 36 · carte p. 1356",
+   "pages": "1356",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Tratament",
+     "page": "1356",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Opțiune",
+        "Detalii"
+       ],
+       "rows": [
+        [
+         "**Prednisolon**",
+         "0,5-2 mg/kg/zi la majoritatea pacienților, continuat **6 luni** înainte ca pacientul să fie considerat rezistent (frecvent)"
+        ],
+        [
+         "**Ciclosporină sau tacrolimus**",
+         "pot reduce sau opri excreția urinară de proteine. Recidiva după reducere sau oprire e foarte frecventă ➜ utilizare pe termen lung"
+        ],
+        [
+         "**Ciclofosfamidă, clorambucil sau azatioprină**",
+         "linia a doua la adulți. La GSFS cu hipercelularitate mezangială și leziunea vârfului glomerular: ciclofosfamidă 1-1,5 mg/kg/zi + prednisolon 60 mg timp de 3-6 luni, apoi prednisolon + azatioprină ca terapie de întreținere"
+        ]
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "NLM: steroizi eficienți, copii, benign. GSFS: steroizi adesea ineficienți, evoluție spre BRT.",
+       "title": "Atenție la comparația cu NLM"
+      },
+      {
+       "t": "why",
+       "md": "Dacă steroidul nu rezolvă (rezistență), treci la imunosupresoare (calcineurină, ciclofosfamidă). Când boala se întoarce pe grefă, ținta e factorul circulant (plasmafereză) sau CD80 de pe podocit."
+      }
+     ]
+    },
+    {
+     "title": "Prognostic",
+     "page": "1356",
+     "blocks": [
+      {
+       "t": "stats",
+       "items": [
+        {
+         "v": "≈ 50%",
+         "l": "BCR terminală în 10 ani, în special cei rezistenți la terapie"
+        },
+        {
+         "v": "foarte mare",
+         "l": "rata de reapariție după transplant renal"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Recidiva post-transplant: ce s-a încercat",
+     "page": "1356",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Plasmafereza** sau **imunoabsorbția** = principalul tratament al recidivei post-transplant, dar cu rezultate modeste",
+        "Anticorpii **anti-CD80** (**abatacept**), folosiți în reumatologie, au fost utilizați cu un anumit succes la pacienții cu hiperexpresie podocitară a CD80",
+        "**Gel cu ACTH** (hormon adrenocorticotrof) aplicat topic a fost folosit cu succes în cazurile refractare de GSFS post-transplant"
+       ],
+       "ordered": true
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Prednisolon",
+     "md": "0,5-2 mg/kg/zi · 6 luni"
+    },
+    {
+     "t": "Calcineurină",
+     "md": "recidivă frecventă la oprire ➜ pe termen lung"
+    },
+    {
+     "t": "Linia a doua",
+     "md": "ciclofosfamidă, clorambucil, azatioprină"
+    },
+    {
+     "t": "Prognostic",
+     "md": "≈ 50% BCR în 10 ani · recidivă pe grefă foarte frecventă"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "GSFS secundară și nefropatia asociată HIV",
+   "sub": "Kumar, cap. 36 · carte p. 1356",
+   "pages": "1356",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "GSFS secundară: mecanismul",
+     "page": "1356",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "GSFS cu modificări glomerulare similare e fenomen secundar când numărul nefronilor funcționali e redus, din orice cauză",
+        "GSFS = **leziunea glomerulară finală**, ca răspuns la suprasolicitarea hemodinamică glomerulară",
+        "Descrisă și ca nefropatie reziduală (vezi p. 1393)"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "nefroni pierduți",
+        "flux ↑ prin cei rămași",
+        "hipertrofie + hiperfiltrare + hiperpresiune",
+        "modificări secundare GSFS"
+       ],
+       "ordered": true
+      },
+      {
+       "t": "why",
+       "md": "Nefronii rămași muncesc „pentru doi”: filtrează mai mult, la presiune mai mare. Se supraîncarcă, se sclerozează, iar cercul se strânge. De aceea IECA/ARA II (scad presiunea intraglomerulară) ajută."
+      }
+     ]
+    },
+    {
+     "title": "Asocierile frecvente ale GSFS secundare",
+     "page": "1356",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Grup",
+        "Exemple"
+       ],
+       "rows": [
+        [
+         "**Număr redus de nefroni**",
+         "nefrectomie · hipertensiune arterială · obezitate importantă · ischemie · nefropatia asociată siclemiei · nefropatia de reflux · nefropatia cronică de alogrefă · nefropatia IgA · leziuni sclerotice după pusee de vasculită renală"
+        ],
+        [
+         "**Mutații**",
+         "gene specifice podocitelor"
+        ],
+        [
+         "**Virusuri**",
+         "HIV tip 1, parvovirus B19, citomegalovirus, virusul Epstein-Barr, virusul simian 40"
+        ],
+        [
+         "**Medicamente / droguri**",
+         "heroina, toate tipurile de interferoni, steroizi anabolizanți, litiu, sirolimus, pamidronat, inhibitori de calcineurină (ciclosporina poate provoca GSFS)"
+        ],
+        [
+         "**Gena APOL1**",
+         "mutațiile APOL1 de pe cromozomul 22, varianta G1/G2, la pacienții cu ascendență africană (dobândită pentru protecție contra tripanosomiazei africane) ➜ susceptibilitate la GSFS ca răspuns la HTA, LES, HIV"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Nefropatia asociată HIV (HIVAN)",
+     "page": "1356",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Microscopia optică: glomerulii prezintă **colaps** (vezi Fig. 36.13C)",
+        "Podocitele sunt mărite în volum, hiperplazice, grosier vacuolate, cu picături de absorbție a proteinelor. Capilarele adiacente: grade diferite de colaps și plicaturare a pereților",
+        "Infecția directă a podocitelor cu HIV-1 ➜ pierderea markerilor specifici: **factorul tumoral Wilms (WT1)** și **sinaptopodina**",
+        "Se prezintă cu proteinurie de rang nefrotic, edeme și BCR, care poate fi cu progresie rapidă",
+        "**Terapia antiretrovirală** poate determina reversibilitatea leziunilor: funcția renală se recuperează dacă tratamentul e inițiat precoce"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "HIVAN = GSFS colabantă, la tineri de culoare. Tratamentul e antiretroviral, nu imunosupresor.",
+       "title": "Capcană"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "GSFS secundară",
+     "md": "nefroni pierduți ➜ hiperfiltrare ➜ sclerozare"
+    },
+    {
+     "t": "HIVAN",
+     "md": "GSFS colabantă · tineri de culoare · antiretroviral"
+    },
+    {
+     "t": "APOL1",
+     "md": "cromozom 22 · ascendență africană"
+    }
+   ]
+  }
+ ]
+}

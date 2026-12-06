@@ -1,0 +1,247 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-cardio-boala-vasculara-periferica",
+ "theme": "Boala vasculară periferică",
+ "book": "Kumar",
+ "chapter": "Cardiologie",
+ "source": "Kumar, Cardiologie · p. 1128",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Boala arterială periferică: factori de risc, clasificarea fontaine, clinic",
+   "sub": "Kumar, Cardiologie · carte p. 1128",
+   "pages": "1128",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Ce este și cine O face",
+     "page": "1128",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Boala vasculară periferică (BVP) e cauzată de obicei de **ateroscleroză**, afectează arterele **aorto-iliace** și **infra-inghinale**",
+        "Ischemia membrelor se clasifică în **acută** și **cronică**",
+        "**Factori de risc** ai ischemiei cronice: **fumat, diabet, hipercolesterolemie, hipertensiune**",
+        "Ateroscleroza **prematură** (< 45 ani) poate fi asociată cu **trombofilie** și **hiperhomocisteinemie**"
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Prezentă la **7%** dintre bărbații de vârstă medie și **4,5%** dintre femei. Mortalitatea cardiovasculară și cerebrovasculară coexistentă face ca doar o parte să ajungă la amputație.",
+       "title": "Fără de tocit"
+      }
+     ]
+    },
+    {
+     "title": "Clasificarea fontaine",
+     "page": "1128",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Stadiul",
+        "Ce înseamnă",
+        "Cum arată"
+       ],
+       "rows": [
+        [
+         "**I**",
+         "**asimptomatic**",
+         "–"
+        ],
+        [
+         "**II**",
+         "**claudicație intermitentă**",
+         "disconfort la efort, cel mai des în gambă, **calmat de repaus**. Aorto-iliacă: dureri în fese, șold, coapsă + **disfuncție erectilă**. „Perimetrul de mers” poate fi reproductibil"
+        ],
+        [
+         "**III**",
+         "**durere de repaus / nocturnă**",
+         "durere severă care **trezește din somn**, parțial calmată de **atârnarea piciorului** peste marginea patului sau statul pe podea rece"
+        ],
+        [
+         "**IV**",
+         "**necroză / gangrenă**",
+         "**ulcerație sau necroză** a țesuturilor (BVP severă, ischemie critică)"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Pe măsură ce artera se îngustează: întâi tace (I), apoi nu ajunge sângele **la efort** (II), apoi nu ajunge nici **în repaus** (III), apoi țesutul moare (IV). Atârnatul piciorului ajută pentru că gravitația aduce sânge."
+      }
+     ]
+    },
+    {
+     "title": "Semne",
+     "page": "1128",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Membre inferioare **reci**, piele **uscată**, **absența pilozității**",
+        "**Pulsuri** diminuate sau absente",
+        "Ulcerație cu colorare închisă a degetelor sau **gangrenă**",
+        "Se examinează abdomenul pentru un posibil **anevrism de aortă**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Diagnostic diferențial",
+     "page": "1128",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Claudicația de canal spinal**: toate pulsurile prezente",
+        "**Osteoartrita** de șold/genunchi (durere frecvent și în repaus)",
+        "**Neuropatia periferică**: amorțeală și furnicături",
+        "**Compresia arterei poplitee**: tineri, pulsuri normale",
+        "**Claudicația venoasă**: durere „de tensiune” la mers, TVP în antecedente",
+        "**Displazia fibromusculară**",
+        "**Boala Buerger**: bărbați tineri, mari fumători"
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 2,
+   "title": "BVP: indicele gleznă-braț, imagistică, tratament și inventar",
+   "sub": "Kumar, Cardiologie · carte p. 1128 · Fig. 30.122 (doar menționată)",
+   "pages": "1128",
+   "color": "#2E5C8A",
+   "dark": "#1F4266",
+   "sections": [
+    {
+     "title": "Indicele gleznă/braț (IGB)",
+     "page": "1128",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Sediul bolii se estimează prin **examinarea pulsurilor**. **Severitatea** o arată **IGB**",
+        "IGB = presiunea de manșetă la care fluxul e detectabil Doppler în **artera tibială** (posterioară sau anterioară) ÷ presiunea din **artera brahială**"
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "IGB",
+        "Ce înseamnă"
+       ],
+       "rows": [
+        [
+         "**0,5 - 0,9**",
+         "**claudicație intermitentă**"
+        ],
+        [
+         "**< 0,5**",
+         "**ischemie critică** de membru"
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "Sensibilitatea crește dacă urmărești **scăderea IGB după efort**",
+        "Artere intens **calcificate și necompresibile** (boală renală sau diabet) ➜ IGB **fals crescut**. La acești pacienți e mai sensibilă **presiunea la nivelul degetelor**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Imagistica",
+     "page": "1128",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Metodă",
+        "Ce trebuie să știi"
+       ],
+       "rows": [
+        [
+         "**Duplex (mod B + Doppler color)**",
+         "**Prima linie**. Hartă anatomică a arterelor, sensibilitate **87%**, specificitate **95%** față de angiografie"
+        ],
+        [
+         "**Angio-IRM cu contrast**",
+         "Imagine excelentă a ambelor membre dintr-o injecție, **fără radiații**, folosită pentru extinderea bolii înainte de intervenție"
+        ],
+        [
+         "**Angio-CT**",
+         "Alternativă când IRM e contraindicată. Calcificările extinse pot masca stenozele. Cere **radiații + contrast iodat**"
+        ],
+        [
+         "**Angiografie cu substracție digitală (ASD)**",
+         "Hartă arterială (Fig. 30.122), dar cere **canulare arterială** și contrast iodat. **Doar imediat înainte de intervenție**"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Tratament",
+     "page": "1128",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Medical**: tratament **agresiv al factorilor de risc** (BVP crește riscul de cardiopatie ischemică și boală cerebrovasculară). Control glicemic atent la diabetici",
+        "**Program supervizat de exerciții** la fiecare pacient cu claudicație: aerobice până la apariția **durerii maxime**, **cel puțin 2 ore pe săptămână**",
+        "**Oxalat de naftidrofuril**: vasodilatator, inhibă receptorii **5-HT2** vasculari și trombocitari. **100-200 mg x3/zi**, probă de **3-6 luni**, la cei reticenți la intervenție și la care exercițiile nu ajung",
+        "**Intervențional**: la claudicație nu se recomandă în general, **doar dacă simptomele sunt severe sau invalidante**. **Angioplastia transluminală percutanată** = prima opțiune, prin cateter în artera femurală"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Inventar și note",
+     "page": "1128",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Pagina",
+        "Element din carte",
+        "Planșa",
+        "Acoperit"
+       ],
+       "rows": [
+        [
+         "p. 1128",
+         "Definiție, frecvență, factori de risc",
+         "1",
+         "**✓**"
+        ],
+        [
+         "p. 1128",
+         "Fontaine, simptome, semne, diagnostic diferențial",
+         "1",
+         "**✓**"
+        ],
+        [
+         "p. 1128",
+         "IGB, imagistică, tratament medical, angioplastie",
+         "2",
+         "**✓**"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "**Lipsește** din PDF: pagina 1129 și următoarele. Textul se oprește la „angioplastia ... prin cateter inserat în artera femurală”, deci **nu am** restul tratamentului intervențional, **ischemia acută a membrelor** și alte boli vasculare. Fig. 30.122 nu e în PDF. Nu există grile reale pe această secțiune. Cartea scrie „control regulat la un pediatru”, probabil o greșeală de traducere."
+      }
+     ]
+    }
+   ],
+   "recap": []
+  }
+ ]
+}

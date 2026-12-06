@@ -1,0 +1,17 @@
+{
+	"appId": "com.studyx.mobile",
+	"appName": "StudyX",
+	"webDir": "dist",
+	"android": {
+		"path": "Android"
+	},
+	"plugins": {
+		"SystemBars": {
+			"insetsHandling": "disable"
+		},
+		"LocalNotifications": {
+			"smallIcon": "ic_stat_studyx",
+			"iconColor": "#5b5cf0"
+		}
+	}
+}

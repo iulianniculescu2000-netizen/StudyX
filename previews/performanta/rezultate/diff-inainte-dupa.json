@@ -1,0 +1,290 @@
+[
+  {
+    "file": "logo-dark-t0.png",
+    "w": 240,
+    "h": 56,
+    "max": 15,
+    "mean": 0.002,
+    "over2": 3,
+    "over8": 2
+  },
+  {
+    "file": "logo-dark-t1100.png",
+    "w": 240,
+    "h": 56,
+    "max": 59,
+    "mean": 0.016,
+    "over2": 10,
+    "over8": 5
+  },
+  {
+    "file": "logo-dark-t1700.png",
+    "w": 240,
+    "h": 56,
+    "max": 54,
+    "mean": 0.015,
+    "over2": 7,
+    "over8": 5
+  },
+  {
+    "file": "logo-dark-t4370.png",
+    "w": 240,
+    "h": 56,
+    "max": 41,
+    "mean": 0.013,
+    "over2": 9,
+    "over8": 6
+  },
+  {
+    "file": "logo-dark-t850.png",
+    "w": 240,
+    "h": 56,
+    "max": 54,
+    "mean": 0.016,
+    "over2": 9,
+    "over8": 7
+  },
+  {
+    "file": "logo-light-t0.png",
+    "w": 240,
+    "h": 56,
+    "max": 15,
+    "mean": 0.002,
+    "over2": 3,
+    "over8": 2
+  },
+  {
+    "file": "logo-light-t1100.png",
+    "w": 240,
+    "h": 56,
+    "max": 59,
+    "mean": 0.016,
+    "over2": 10,
+    "over8": 5
+  },
+  {
+    "file": "logo-light-t1700.png",
+    "w": 240,
+    "h": 56,
+    "max": 54,
+    "mean": 0.015,
+    "over2": 7,
+    "over8": 5
+  },
+  {
+    "file": "logo-light-t4370.png",
+    "w": 240,
+    "h": 56,
+    "max": 41,
+    "mean": 0.013,
+    "over2": 9,
+    "over8": 6
+  },
+  {
+    "file": "logo-light-t850.png",
+    "w": 240,
+    "h": 56,
+    "max": 54,
+    "mean": 0.016,
+    "over2": 9,
+    "over8": 7
+  },
+  {
+    "file": "mascota-dark-t0.png",
+    "w": 160,
+    "h": 150,
+    "max": 79,
+    "mean": 0.756,
+    "over2": 951,
+    "over8": 713
+  },
+  {
+    "file": "mascota-dark-t1100.png",
+    "w": 160,
+    "h": 150,
+    "max": 62,
+    "mean": 0.586,
+    "over2": 933,
+    "over8": 606
+  },
+  {
+    "file": "mascota-dark-t1700.png",
+    "w": 160,
+    "h": 150,
+    "max": 75,
+    "mean": 0.671,
+    "over2": 1004,
+    "over8": 682
+  },
+  {
+    "file": "mascota-dark-t4370.png",
+    "w": 160,
+    "h": 150,
+    "max": 79,
+    "mean": 0.531,
+    "over2": 818,
+    "over8": 551
+  },
+  {
+    "file": "mascota-dark-t850.png",
+    "w": 160,
+    "h": 150,
+    "max": 78,
+    "mean": 0.696,
+    "over2": 1018,
+    "over8": 685
+  },
+  {
+    "file": "mascota-light-t0.png",
+    "w": 160,
+    "h": 150,
+    "max": 79,
+    "mean": 0.819,
+    "over2": 961,
+    "over8": 731
+  },
+  {
+    "file": "mascota-light-t1100.png",
+    "w": 160,
+    "h": 150,
+    "max": 62,
+    "mean": 0.642,
+    "over2": 944,
+    "over8": 620
+  },
+  {
+    "file": "mascota-light-t1700.png",
+    "w": 160,
+    "h": 150,
+    "max": 75,
+    "mean": 0.734,
+    "over2": 1014,
+    "over8": 688
+  },
+  {
+    "file": "mascota-light-t4370.png",
+    "w": 160,
+    "h": 150,
+    "max": 79,
+    "mean": 0.583,
+    "over2": 836,
+    "over8": 580
+  },
+  {
+    "file": "mascota-light-t850.png",
+    "w": 160,
+    "h": 150,
+    "max": 78,
+    "mean": 0.765,
+    "over2": 1028,
+    "over8": 704
+  },
+  {
+    "file": "panou-dark-t0.png",
+    "w": 1680,
+    "h": 1080,
+    "max": 79,
+    "mean": 0.01,
+    "over2": 951,
+    "over8": 713
+  },
+  {
+    "file": "panou-light-t0.png",
+    "w": 1680,
+    "h": 1080,
+    "max": 79,
+    "mean": 0.011,
+    "over2": 961,
+    "over8": 731
+  },
+  {
+    "file": "serie-dark-t0.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  },
+  {
+    "file": "serie-dark-t1100.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  },
+  {
+    "file": "serie-dark-t1700.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  },
+  {
+    "file": "serie-dark-t4370.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  },
+  {
+    "file": "serie-dark-t850.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  },
+  {
+    "file": "serie-light-t0.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  },
+  {
+    "file": "serie-light-t1100.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  },
+  {
+    "file": "serie-light-t1700.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  },
+  {
+    "file": "serie-light-t4370.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  },
+  {
+    "file": "serie-light-t850.png",
+    "w": 240,
+    "h": 64,
+    "max": 0,
+    "mean": 0,
+    "over2": 0,
+    "over8": 0
+  }
+]

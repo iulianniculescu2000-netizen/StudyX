@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+.venv-tools/
+
+# Build output
+dist/
+release/
+
+# Electron builder cache
+.cache/
+
+# Local secrets — nu se commit niciodată
+.env
+.env.local
+.update-config.json
+.update-hashes.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# TypeScript incremental
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Large setup files
+*.exe
+release/
+
+
+# Security: Local config
+.claude/
+
+
+# Dump vechi de pagini din cărțile de rezidențiat (duplică src/data/rezidentiat/library/; scriptul care îl genera a fost șters)
+src/data/rezidentiat/knowledge_db.jsonl
+src/data/rezidentiat/capitole_db.json
+
+# Rapoarte de teste (regenerabile)
+playwright-report/
+test-results/
+.qa-results/
+.qa-results-edge/
+.qa-results-brave/
+.qa-results-visual/
+.qa-results-*/
+e2e-brave.log
+e2e-edge.log
+*-local.log
+*-final.log
+
+# Repo-ul de update are propriul repo (studyx-releases); copia locală nu se urcă aici
+studyx-releases/
+studyx-releases-temp/
+studyx-updates/
+studyx-updates-temp/
+
+# Materiale personale și de lucru, care nu fac parte din aplicație
+sesiune_mea.json
+Captur*ecran*.png
+Chestii utile/
+Grile/
+Und/
+Probleme.txt
+index.docx
+README.md.docx
+docs/PREDARE-*.md
+docs/LOCAL-AI-*.md
+docs/PLAN-tutoriale-*.md
+
+# Artefacte de dezvoltare (în afara public/, deci nu intră în build)
+dev-artifacts/
+
+# PDF-urile cărților incluse în installer (139 MB): copiate local din folderul cu materiale, nu în git
+build/books/

@@ -1,0 +1,108 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-pneumo-mezoteliomul-si-tumorile-secundare",
+ "theme": "Mezoteliomul și tumorile secundare",
+ "book": "Kumar",
+ "chapter": "Pneumologie",
+ "source": "Kumar, Pneumologie · p. 980-981",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Mezoteliomul și tumorile secundare (metastaze pulmonare)",
+   "sub": "Kumar, Pneumologie · carte p. 980-981 · 3 afirmații din grila 2022",
+   "pages": "980-981",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Mezoteliomul",
+     "page": "980-981",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Tumoră malignă din **celulele mezoteliale** ale pleurei parietale sau viscerale. Aproape întotdeauna legată de **expunerea la azbest** (vezi p. 996), se dezvoltă de obicei din **plăci pleurale** preexistente",
+        "Numărul cazurilor crește din anii 1980. UK are cea mai mare rată de deces pe cap de locuitor (≈ 2.500 decese pe an)",
+        "**Cea mai frecventă manifestare = revărsatul pleural**, de obicei cu **durere persistentă a peretelui toracic**. Durerea ridică suspiciunea chiar dacă lichidul sau biopsia inițială nu confirmă",
+        "Diagnostic: **CT / biopsie ghidată eco / biopsie pleurală VATS** (adesea e nevoie de țesut suficient)",
+        "Chimioterapia (uneori cu chirurgie) în trialuri, dar perspectivele rămân **foarte limitate** pentru majoritate"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "**!Cea mai frecventă manifestare NU e tusea dispneizantă, ci revărsatul pleural (grilă 2022)**"
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Tumorile secundare (metastaze pulmonare)",
+     "page": "981",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Foarte frecvente. De obicei descoperite pe **Rx sau CT** la pacienți deja diagnosticați cu cancer, dar pot fi găsite și la prima prezentare",
+        "Tumora primară tipică: **rinichi, prostată, sân, oase, tract gastrointestinal, col uterin, ovar**",
+        "**Limfangita carcinomatoasă**: carcinoame, mai ales de **stomac, pancreas, sân**, ajung la ganglionii mediastinali și diseminează limfatic în **ambii plămâni**. Clinic: **dispnee progresivă și severă**. Rx: **limfadenopatie bilaterală** și opacități liniare bazale care se extind la ambele arii",
+        "**Metastazele pulmonare unice pot fi îndepărtate chirurgical**. Înainte: investigații imagistice amănunțite, inclusiv **PET-CT**, pentru că CT vede metastaze mici nedetectate pe Rx"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "La cancerul bronșic limfangita e de obicei unilaterală. Când e bilaterală, cauți un primar în alt organ (sân, stomac, colon), ca în Cadranul 28.51.",
+       "title": "De ce bilateral"
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Grila reală 2022 (parte din ea), cu cheia",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Afirmația",
+        "Valoare"
+       ],
+       "rows": [
+        [
+         "Carcinoamele gastrice pot determina limfangită carcinomatoasă în ambii plămâni",
+         "**adevărat**"
+        ],
+        [
+         "Metastazele pulmonare unice pot fi îndepărtate chirurgical",
+         "**adevărat**"
+        ],
+        [
+         "Cea mai frecventă manifestare a mezoteliomului este tusea dispneizantă",
+         "**fals** (revărsat pleural)"
+        ]
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Grila 2022 (CM) are cheia A, D, E. Celelalte două afirmații (noduli infracentimetrici, nodul solitar < 3 cm) sunt la planșa Nodulul pulmonar solitar.",
+       "title": "Cheia completă"
+      }
+     ]
+    },
+    {
+     "title": "Inventar",
+     "page": "",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Acoperit: mezoteliom (p. 980-981), tumori secundare și limfangită carcinomatoasă (p. 981), metastaze unice, grila reală 2022.",
+        "Nu lipsește nicio pagină. Fig. 28.33 e bronhoscopie de carcinom bronșic, la cancerul bronhopulmonar."
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  }
+ ]
+}

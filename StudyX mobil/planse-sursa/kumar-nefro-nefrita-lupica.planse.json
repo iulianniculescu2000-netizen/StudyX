@@ -1,0 +1,328 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-nefro-nefrita-lupica",
+ "theme": "Nefrita lupică",
+ "book": "Kumar",
+ "chapter": "Nefrologie",
+ "source": "Kumar, cap. 36 · p. 1366–1367",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Nefrita lupică: clasificarea ISN/RPS (Cadranul 36.16)",
+   "sub": "Kumar, cap. 36 · carte p. 1366",
+   "pages": "1366",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Cât de frecventă e și cum evoluează",
+     "page": "1366",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Cel puțin **o treime** din pacienții cu LES dezvoltă boală renală manifestă",
+        "Dintre aceștia, **25%** progresează spre BCR terminală în 10 ani (vezi și p. 458)",
+        "Modificări histopatologice la majoritatea pacienților. Cadranul 36.16 arată progresia histologiei și tabloul clinic din clasele I-VI",
+        "Biopsii seriale: la aproximativ **25%** dintre pacienți aspectul histologic se schimbă de la o clasă la alta între biopsii",
+        "Aspect caracteristic LES: **depozite imune glomerulare și mezangiale** și **structuri tubuloreticulare** în celulele endoteliale glomerulare",
+        "Imunofluorescență pozitivă pentru IgG, IgM, IgA și pentru C3, C1q, C4"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 36.16 · Clasificarea nefritei lupice",
+     "page": "1366",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Clasa",
+        "Nume",
+        "Histologie și clinic"
+       ],
+       "rows": [
+        [
+         "**I**",
+         "mezangială minimă",
+         "depozite imune, dar MO normală. Asimptomatic"
+        ],
+        [
+         "**II**",
+         "proliferativ mezangială",
+         "hipercelularitate mezangială + expansiunea matricei. Clinic: boală renală ușoară"
+        ],
+        [
+         "**III**",
+         "focală (< 50% din glomeruli)",
+         "subdiviziuni pentru leziuni active sau cronice. Depozite subepiteliale. Hematurie și proteinurie. 10-20% din total NL"
+        ],
+        [
+         "**IV**",
+         "difuză (> 50% din glomeruli, Fig. 36.24)",
+         "clasificată după leziuni segmentare/globale și active/cronice. Depozite subendoteliale. Progresie spre sindrom nefrotic, HTA, insuficiență renală. **Cea mai frecventă și mai severă formă**"
+        ],
+        [
+         "**V**",
+         "membranoasă",
+         "afectează 10-20% din pacienți. Poate apărea în combinație cu III sau IV. **Prognostic bun**"
+        ],
+        [
+         "**VI**",
+         "sclerozantă avansată",
+         "≥ 90% glomeruli sclerozați global, fără activitate reziduală. Terapia imunosupresoare puțin probabil să ajute, NL e „inactivă”. BCR progresiv"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Modificat după International Society of Nephrology/Renal Pathological Society 2004."
+      },
+      {
+       "t": "trap",
+       "md": "Clasa II = boală renală ușoară + hipercelularitate mezangială și expansiune de matrice. Fals: > 90% sclerozați (= VI), cea mai frecventă și severă (= IV), „mezangială minimă” (= I).",
+       "title": "Grila 2026 (B, E corecte) · clasa II"
+      }
+     ],
+     "tag": "picat 2026"
+    },
+    {
+     "title": "Cum o ții minte",
+     "page": "1366",
+     "blocks": [
+      {
+       "t": "why",
+       "md": "Clasa ➜ depozit ➜ severitate. I-II = mezangial (ușor). III-IV = proliferativ, III < 50% și IV > 50% (IV e mai rău). V = membranoasă (ca la GN membranoasă, prognostic bun). VI = sclerozat (tardiv, nu se mai tratează).",
+       "title": "Cheia"
+      }
+     ]
+    },
+    {
+     "title": "Fig. 36.24 · Histologie, imunofluorescență",
+     "page": "1366",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "Redată doar prin legendă. Nefropatie lupică clasa IV. Nefrită proliferativă difuză. Proliferarea celulelor endoteliale și mezangiale."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "I-II",
+     "md": "mezangial · ușor"
+    },
+    {
+     "t": "III",
+     "md": "focală < 50%"
+    },
+    {
+     "t": "IV",
+     "md": "difuză > 50% · cea mai severă"
+    },
+    {
+     "t": "V",
+     "md": "membranoasă · prognostic bun"
+    },
+    {
+     "t": "VI",
+     "md": "≥ 90% scleroză · inactivă"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Nefrita lupică: fiziopatologie și manifestări extraglomerulare",
+   "sub": "Kumar, cap. 36 · carte p. 1366–1367",
+   "pages": "1366–1367",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Fiziopatologia, pas cu pas",
+     "page": "1366–1367",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "LES = afecțiune autoimună multifactorială, determinată de autoantigene, dependentă de celulele T și mediată de celulele B."
+      },
+      {
+       "t": "list",
+       "items": [
+        "Autoanticorpi circulanți împotriva antigenilor celulari, în special **anti-ADNdc** și **anti-Ro**, plus activarea complementului ➜ scad **C3, C4** și (în particular) **C1q**",
+        "**C1q** = prima componentă a căii clasice (vezi p. 44), implicată în activarea complementului și în eliminarea autoantigenelor din apoptoză",
+        "ADN-ul propriu era considerat autoantigenul principal, dar **nucleozomii** (ADN + histone, din apoptoză) sunt mai susceptibili să prezinte antigene tardive",
+        "Se generează celule T nucleozom-specifice, anticorpi anti-nucleozomici și complexe imune nefritogene",
+        "Th2, bazofilele și factorii de supraviețuire ai celulelor B (**BLyS**) determină diferențierea și supraviețuirea celulelor B, iar stimularea receptorilor de legare ai acidului nucleic promovează producerea de autoanticorpi",
+        "Histonele încărcate pozitiv ale nucleozomilor se leagă de **heparan-sulfatul** încărcat negativ din MBG ➜ reacție inflamatorie renală",
+        "Inflamația ➜ activarea complementului, proliferarea celulelor mezangiale, expansiunea matricei, recrutarea leucocitelor"
+       ],
+       "ordered": true
+      },
+      {
+       "t": "why",
+       "md": "apoptoză ➜ nucleozomi ➜ anticorpi anti-nucleozom + T specifice ➜ histone (+) se leagă de MBG (−) ➜ inflamație renală (complement, proliferare, matrice).",
+       "title": "Schema"
+      }
+     ]
+    },
+    {
+     "title": "Manifestări renale extraglomerulare",
+     "page": "1367",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Nefrită tubulointerstițială** în 75% din pacienți",
+        "Tromboză venoasă renală și stenoză de arteră renală",
+        "Manifestările trombotice se asociază cu **anticorpi antifosfolipidici** (anticardiolipină sau anticoagulant lupic, vezi p. 459). Pot apărea ca infarct glomerular segmentar, microangiopatie trombotică sau vasculită"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Ce ții minte",
+     "page": "1367",
+     "blocks": [
+      {
+       "t": "why",
+       "md": "C3, C4, C1q scăzute în lupus activ. C1q scade în mod particular. Nu confunda cu nefropatia C1q (planșa „Alte glomerulopatii”): acolo C1q e depus în mezangiu, nu consumat."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Anticorpi",
+     "md": "anti-ADNdc · anti-Ro · anti-nucleozom"
+    },
+    {
+     "t": "Complement",
+     "md": "C3, C4, C1q scăzute"
+    },
+    {
+     "t": "Extraglomerular",
+     "md": "NTI 75% · tromboză · antifosfolipidici"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Nefrita lupică: tratament și prognostic",
+   "sub": "Kumar, cap. 36 · carte p. 1367",
+   "pages": "1367",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Principii",
+     "page": "1367",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Tratamentul inițial depinde de tabloul clinic, dar **HTA și edemele** se tratează întotdeauna",
+        "Terapia e ghidată de activitatea bolii, biopsia și histologia renală și de manifestările extrarenale ale LES"
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "Clasa",
+        "Ce faci"
+       ],
+       "rows": [
+        [
+         "**I**",
+         "nu necesită tratament specific"
+        ],
+        [
+         "**II**",
+         "de obicei curs benign. Doar o parte necesită **hidroxiclorochină** și/sau steroizi"
+        ],
+        [
+         "**III, IV, V**",
+         "imunosupresie. Rezultatele depind de etnie, caracteristicile clinice, leziunile renale ireversibile (la biopsie), răspunsul inițial și frecvența episoadelor"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Inducție",
+     "page": "1367",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Inducție: **steroizi + ciclofosfamidă i.v. în doze mari** sau **micofenolat mofetil (MMF)**",
+        "La populația albă, ciclofosfamida în doze mici = alternativă bună (eficacitate similară, toxicitate mai redusă)",
+        "În inducție, MMF are eficacitate și siguranță similare cu ciclofosfamida i.v. în doze mari",
+        "Ciclofosfamida poate fi inferioară MMF la populațiile afro-americană și hispanică, posibil din cauza toleranței slabe",
+        "Majoritatea pacienților răspund la inducție"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Menținere, rituximab",
+     "page": "1367",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Menținere: **MMF** (superior azatioprinei) sau **azatioprină**, care are eficacitate similară cu ciclosporina în reducerea riscului de recidivă",
+        "**Rituximab** (anti-CD20, depleție de celule B): rezultate favorabile pe termen scurt la unii pacienți, dar trialurile randomizate nu au arătat consecvență. Poate fi util în nefritele lupice refractare severe"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Prognostic",
+     "page": "1367",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Normalizarea proteinuriei, a HTA și a disfuncției renale sub tratament = prognostic bun",
+        "Prognostic mai bun la tipurile **I, II și V**",
+        "Glomeruloscleroza (**tip VI**) prezice de obicei progresia spre BCR terminală"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Rezumat vizual",
+     "page": "1367",
+     "blocks": [
+      {
+       "t": "why",
+       "md": "I = nimic. II = benign (hidroxiclorochină/steroizi la unii). III-IV-V = inducție cu steroizi + ciclofosfamidă sau MMF, apoi menținere cu MMF/azatioprină. VI = nu mai răspunde la imunosupresie.",
+       "title": "Pe scurt"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Inducție",
+     "md": "steroizi + ciclofosfamidă sau MMF"
+    },
+    {
+     "t": "Menținere",
+     "md": "MMF sau azatioprină"
+    },
+    {
+     "t": "Prognostic bun",
+     "md": "tip I, II, V"
+    },
+    {
+     "t": "Tip VI",
+     "md": "BCR terminală"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pictograma mică (albă) din bara de notificări: cartea deschisă din sigla StudyX. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M3,5.6C3,4.9 3.6,4.4 4.3,4.5L11,5.1V19.4L4.3,19.9C3.6,20 3,19.5 3,18.8Z"/>
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M13,5.1L19.7,4.5C20.4,4.4 21,4.9 21,5.6V18.8C21,19.5 20.4,20 19.7,19.9L13,19.4Z"/>
+</vector>

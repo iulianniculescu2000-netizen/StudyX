@@ -1,0 +1,954 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-pneumo-cancerul-bronhopulmonar",
+ "theme": "Cancerul bronhopulmonar",
+ "book": "Kumar",
+ "chapter": "Pneumologie",
+ "source": "Kumar, Pneumologie · p. 975-981",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Cancerul bronhopulmonar: etiologie, histologie și Cadranul 28.50",
+   "sub": "Kumar, Pneumologie · carte p. 975-976 · Cadranul 28.50",
+   "pages": "975-976",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Epidemiologie și etiologie",
+     "page": "975",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Cea mai frecventă tumoră malignă la nivel mondial (≈ 1,76 milioane de decese pe an). În UK e acum **cea mai frecventă cauză de deces prin cancer** la ambele sexe",
+        "**Fumatul** (și pasiv) = **80% din cazuri la bărbați și 90% la femei**. Incidență mai mare în **mediul urban**, chiar ținând cont de fumat"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Mediu**: **radon, azbest, hidrocarburi aromatice policiclice, radiații ionizante**. Profesional: arsen, crom, nichel, produse petroliere, uleiuri",
+        "**Gazdă**: boli pulmonare preexistente (**fibroza pulmonară**), **HIV**, factori genetici"
+       ],
+       "title": "Alți factori etiologici"
+      },
+      {
+       "t": "skip",
+       "md": "În multe țări s-a interzis fumatul în spațiile publice pentru a reduce bolile cauzate de fumat.",
+       "title": "Nu memora"
+      }
+     ]
+    },
+    {
+     "title": "Fiziopatologie: cum se împarte",
+     "page": "975",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**Cancer pulmonar**"
+      },
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **Cu celule mici (SCLC)** · **Non-microcelular (NSCLC)** · adenocarcinom · scuamos · celule mari · Distincția **microcelular / non-microcelular** dă informații de **prognostic și tratament**"
+      },
+      {
+       "t": "list",
+       "items": [
+        "NSCLC se împarte în **adenocarcinom, carcinom scuamos, carcinom cu celule mari**",
+        "Caracteristici moleculare ➜ **terapie țintită**: mutații activatoare **EGFR** (mai ales nefumători, femei, origine asiatică) și fuziunea **ALK** (nefumători sau foști fumători, tineri)"
+       ]
+      }
+     ],
+     "tag": "picat 2021, 2024, 2025"
+    },
+    {
+     "title": "Cadranul 28.50 · tipuri de celule",
+     "page": "976",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Tip",
+        "UK %",
+        "Caracteristici"
+       ],
+       "rows": [
+        [
+         "**Scuamos**",
+         "35",
+         "**cel mai comun tip din Europa**. Celule epiteliale cu producție de **keratină**. Uneori **cavități cu necroză centrală**. Leziuni obstructive bronșice cu **infecție post-obstrucție**. Diseminare locală, metastazează relativ tardiv"
+        ],
+        [
+         "**Adenocarcinom**",
+         "27-30",
+         "va deveni probabil cel mai comun în UK (deja în SUA). Creștere din 2005 (conținut scăzut de gudron în țigări). **Celule glandulare secretoare de mucus**. **Cel mai comun la nefumători**. Adesea **leziuni periferice** pe Rx/CT. Subtip: **carcinomul bronhoalveolar** (secreție abundentă de mucus, boală multifocală). Metastaze: pleură, ganglioni, creier, oase, suprarenale"
+        ],
+        [
+         "**Celule mari**",
+         "10-15",
+         "de obicei **slab diferențiate**, metastaze relativ precoce"
+        ],
+        [
+         "**Celule mici**",
+         "20",
+         "originea în **celulele neuroendocrine (APUD)**. Adesea secretă **hormoni polipeptidici**. Se dezvoltă **central**, metastazează **precoce**"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Scuamos = keratină + cavitare + central. Adenocarcinom = mucus + periferic + nefumători. Cu celule mici = neuroendocrin + precoce + hormoni ectopici.",
+       "title": "Cum le ții minte"
+      }
+     ],
+     "tag": "picat 2021, 2024, 2025"
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 2,
+   "title": "Cancerul bronhopulmonar: tabloul clinic și metastazele",
+   "sub": "Kumar, Pneumologie · carte p. 975-976",
+   "pages": "975-976",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Efecte locale ale tumorii",
+     "page": "975-976",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Manifestare",
+        "Mecanism și detalii"
+       ],
+       "rows": [
+        [
+         "**Tuse**",
+         "**simptomul cel mai frecvent**, neglijat de pacienți și medici. Campaniile din UK: **„tusea de 3 săptămâni”** ➜ radiografie"
+        ],
+        [
+         "**Dispnee**",
+         "tumori **centrale** obstruează căile mari ➜ colaps pulmonar, dispnee de efort. Mulți au și BPOC. Pleurezie prin invazia pleurei"
+        ],
+        [
+         "**Hemoptizie**",
+         "sânge proaspăt sau vechi din tumora din căile respiratorii"
+        ],
+        [
+         "**Durere toracică**",
+         "tumori **periferice** invadează peretele toracic sau pleura ➜ durere intensă **pleuritică**. Adenopatiile mediastinale mari ➜ durere centrală surdă"
+        ],
+        [
+         "**Wheezing**",
+         "**monofonic**, din obstrucția parțială a unei căi aeriene"
+        ],
+        [
+         "**Disfonie**",
+         "compresia **nervului laringeu recurent stâng** (ganglioni mediastinali sau invazie directă)"
+        ],
+        [
+         "**Compresie nervoasă**",
+         "**Tumora Pancoast** (apex) invadează plexul brahial: **paralizie C8/T1**, atrofie musculară la mână, slăbiciune, durere pe braț. **Sindrom Horner** (nervi simpatici): **mioză, ptoză palpebrală, anhidroză**"
+        ],
+        [
+         "**Infecții recurente**",
+         "obstrucție parțială ➜ **pneumonie post-obstructivă**"
+        ],
+        [
+         "**Nerv frenic**",
+         "invazie directă ➜ **paralizia hemidiafragmului ipsilateral**"
+        ],
+        [
+         "**Esofag, pericard**",
+         "disfagie progresivă. Pericard ➜ revărsat pericardic și aritmii maligne"
+        ],
+        [
+         "**Vena cavă superioară**",
+         "obstrucție (vezi p. 117 din carte)"
+        ],
+        [
+         "**Tumori traheale**",
+         "dispnee progresivă și **stridor**. Curba flux-volum: scădere dramatică a fluxului inspirator (Fig. 28.6C)"
+        ]
+       ]
+      }
+     ],
+     "tag": "picat 2021, 2023"
+    },
+    {
+     "title": "Metastaze la distanță",
+     "page": "976",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Locul",
+        "Ce faci și ce vezi"
+       ],
+       "rows": [
+        [
+         "**Ganglioni**",
+         "mediastinali, cervicali, chiar axilari sau intraabdominali"
+        ],
+        [
+         "**Ficat**",
+         "anorexie, greață, scădere ponderală. Durere în **hipocondrul drept** cu iradiere = invazia capsulei hepatice"
+        ],
+        [
+         "**Oase**",
+         "durere osoasă, **fracturi patologice**. Coloana ➜ risc de **compresie medulară (urgență)**, vezi p. 878"
+        ],
+        [
+         "**Suprarenale**",
+         "de obicei **asimptomatice**, nu dau insuficiență suprarenală"
+        ],
+        [
+         "**Creier**",
+         "leziuni **înlocuitoare de spațiu**, efect de masă, presiune intracraniană crescută. Rar **meningită carcinomatoasă** (nervi cranieni, cefalee, confuzie)"
+        ],
+        [
+         "**Pleură**",
+         "pleurezie malignă: dispnee, durere pleuritică"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 3,
+   "title": "Cancerul bronhopulmonar: manifestări extrapulmonare și imagistică",
+   "sub": "Kumar, Pneumologie · carte p. 976-978 · Cadranele 28.51 și 28.52",
+   "pages": "976-978",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Cadranul 28.52 · manifestări extrapulmonare non-metastatice",
+     "page": "978",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Grup",
+        "Ce intră"
+       ],
+       "rows": [
+        [
+         "**Metabolice** (comune)",
+         "scădere ponderală, fatigabilitate, anorexie"
+        ],
+        [
+         "**Endocrine** (10%, de obicei **celule mici**)",
+         "**secreție ectopică de ACTH**, **SIADH**, **hipercalcemie** (de obicei carcinom **scuamos**). Mai rar: hipoglicemie, tireotoxicoză, ginecomastie"
+        ],
+        [
+         "**Neurologice** (2-16%)",
+         "encefalopatii (degenerescență cerebeloasă subacută), mielopatii (boală neuronală motorie), neuropatii (periferică senzitivo-motorie), afecțiuni musculare: polimiopatie, **sindrom miastenic Lambert-Eaton**"
+        ],
+        [
+         "**Vasculare și hematologice** (rar)",
+         "tromboflebite migratorii, endocardită trombotică non-bacteriană, anemie microcitară și normocitară, CID, PTT, anemie hemolitică"
+        ],
+        [
+         "**Osoase**",
+         "**hipocratism 30%**, **osteoartropatie hipertrofică (± ginecomastie) 3%**"
+        ],
+        [
+         "**Cutanate** (rar)",
+         "dermatomiozită, acanthosis nigricans, herpes zoster"
+        ]
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Anemia normocitară și trombocitoza sunt destul de frecvente. ≈ 10% din tumorile cu celule mici produc hormoni ectopici ➜ sindroame paraneoplazice (Cadranul 6.9). Procentele din tabel sunt din toate cazurile.",
+       "title": "Din text"
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 28.51 · cum arată pe radiografie",
+     "page": "977",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Aspect",
+        "Ce înseamnă"
+       ],
+       "rows": [
+        [
+         "**Formațiuni tumorale**",
+         "vizibile dacă sunt **> 1 cm**. Spiculate, cavitare sau cu margini netede. Adesea descoperire accidentală, asimptomatice dacă sunt mici"
+        ],
+        [
+         "**Pleurezie**",
+         "de obicei **unilaterală**. Poate masca o formațiune. În diagnostic diferențial: **mezoteliom** și metastaze din alte tumori"
+        ],
+        [
+         "**Lărgire mediastinală / adenopatii hilare**",
+         "deformarea carinei, lărgirea hilului, opacitate paratraheală"
+        ],
+        [
+         "**Consolidare persistentă**",
+         "tumora obstruează parțial bronhia ➜ secreții, bacterii, infecție (ex. lob superior drept)"
+        ],
+        [
+         "**Colaps**",
+         "tumoră endoluminală ➜ colaps complet al plămânului, deplasare mediastinală, sau colaps de lob/segment: **pierdere de volum**, ascensiunea hemidiafragmului, devierea traheei"
+        ],
+        [
+         "**Opacitate reticulară**",
+         "**limfangită carcinomatoasă** prin canale limfatice. În cancerul bronșic de obicei **unilaterală**, cu dispnee frapantă. Bilaterală ➜ caută **alt primar** (sân, stomac, colon)"
+        ],
+        [
+         "**Normal**",
+         "**O radiografie normală NU exclude o tumoră**. Mai ales la fumători > 40 de ani cu hemoptizie se continuă investigațiile"
+        ]
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Cadranul 28.51 conține radiografi ilustrative, nu se redesenează.",
+       "title": "Imagini"
+      }
+     ],
+     "tag": "picat 2025"
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 4,
+   "title": "Cancerul bronhopulmonar: investigații, imagistică și probe histologice",
+   "sub": "Kumar, Pneumologie · carte p. 976-978, 980-981 · Cadranul 28.54 · Fig. 28.33",
+   "pages": "976-978",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Ce urmărim cu investigațiile",
+     "page": "976",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Stadializarea** extensiei bolii",
+        "**Diagnostic histologic**: cu celule mici vs non-microcelular, plus caracteristici moleculare (agenți țintiți, imunoterapie)",
+        "**Evaluarea stării generale**: poate fi supus tratamentului?"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Imagistica",
+     "page": "976-978",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Rx toracic**: poate arăta cancerul clar, modificări nespecifice sau **normal** (leziune mică sau boală limitată la structurile centrale)",
+        "**CT toracic** arată extinderea. Trebuie să includă **ficatul și suprarenalele** (locuri frecvente de metastaze)",
+        "**Ganglioni < 1 cm** nu sunt „măriți” la CT, dar pot conține celule maligne. Cu cât cresc, cu atât crește valoarea predictivă pozitivă, dar tot nu se poate spune sigur ➜ **prelevare directă** din ganglion + **PET-CT** pentru extensia la distanță",
+        "**CT cerebral** la suspiciune de metastaze cerebrale",
+        "**RMN NU** e util pentru diagnosticul tumorilor primare. Se folosește pentru **tumori Pancoast cu invazie nervoasă**,"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "**implicarea peretelui toracic** înainte de operație, **coloana** la suspiciune de compresie medulară, **creier** pentru metastaze"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Oase**: CT arată adesea metastaze. Dacă durerea e în afara câmpului CT ➜ **scintigrafie osoasă**. Radioterapia locală ajută durerea"
+       ]
+      }
+     ],
+     "tag": "picat 2023, 2026"
+    },
+    {
+     "title": "Cadranul 28.54 · probe histologice",
+     "page": "980",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Fibrobronhoscopia** (Fig. 28.33: tumoră care obstruează o bronhie mare)",
+        "**Ecografia endobronșică** (EBUS, Fig. 28.34)",
+        "**Puncție-biopsie transtoracică** CT sau eco a leziunilor pulmonare",
+        "Puncție-biopsie eco-ghidată din **ganglioni, metastaze hepatice, leziuni cutanate**",
+        "**Toracocenteză** eco-ghidată",
+        "**Toracoscopie** medicală sau video-asistată",
+        "**Mediastinoscopie**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Alte analize",
+     "page": "978",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Hemoleucogramă** (anemie)",
+        "**Biochimie**: ficat, **hipercalcemie**, **hiponatremie**",
+        "Investigații pentru manifestările extrapulmonare (Cadranul 28.52)"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Sunt semnele sindroamelor paraneoplazice: hipercalcemia (mai ales scuamos), hiponatremia prin SIADH (celule mici).",
+       "title": "De ce hipercalcemie și hiponatremie"
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 5,
+   "title": "Cancerul bronhopulmonar: ECOG, stațiile ganglionare și supraviețuirea",
+   "sub": "Kumar, Pneumologie · carte p. 978, 980-981 · Cadranele 28.55 și 28.56 · Fig. 28.34",
+   "pages": "978",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Cadranul 28.55 · statusul de performanță ECOG",
+     "page": "980",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Grad",
+        "Descriere"
+       ],
+       "rows": [
+        [
+         "**0**",
+         "complet activ, face tot ce făcea înainte de boală"
+        ],
+        [
+         "**1**",
+         "restricții la efort fizic solicitant, dar mobil, poate face munci ușoare sau sedentare (birou)"
+        ],
+        [
+         "**2**",
+         "mobil, se îngrijește singur, dar **nu poate munci**. Treaz și activ > 50% din timp"
+        ],
+        [
+         "**3**",
+         "parțial capabil să se îngrijească, **în scaun sau pat > 50%** din timp"
+        ],
+        [
+         "**4**",
+         "complet imobilizat la pat sau scaun, nu se poate îngriji deloc"
+        ],
+        [
+         "**5**",
+         "decedat"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "ECOG se face la **toți** cei cu suspiciune de malignitate. Înainte de tratament radical: evaluare completă, **funcție pulmonară cu factor de transfer gazos**. Dacă e afectare cardiovasculară: test de efort cardio-pulmonar, eco de stres sau angiografie preoperatorie.",
+       "title": "Cum se folosește"
+      }
+     ],
+     "tag": "picat 2024"
+    },
+    {
+     "title": "Fig. 28.34 · stațiile ganglionare din stadializare",
+     "page": "981",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Zona",
+        "Stațiile"
+       ],
+       "rows": [
+        [
+         "**Supraclaviculară**",
+         "1: cervicali inferiori, supraclaviculari, la nivelul furculiței sternale"
+        ],
+        [
+         "**Mediastin superior**",
+         "2 paratraheal superior · 3a prevascular · 3b retrotraheal · 4 paratraheal inferior"
+        ],
+        [
+         "**Aortică** (nu se văd la Rx)",
+         "5 subaortic · 6 para-aortic"
+        ],
+        [
+         "**Subcarinală**",
+         "7 subcarinal"
+        ],
+        [
+         "**Mediastin inferior**",
+         "8 paraesofagian (sub carină) · 9 ligamentul pulmonar"
+        ],
+        [
+         "**N1**",
+         "10 hilar · 11 interlobar · 12 lobar · 13 segmentar · 14 subsegmentar"
+        ]
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Fig. 28.34 este o schemă anatomică colorată a stațiilor. Aici e redată ca tabel. Probe se prelevă din aceste stații la stadializare.",
+       "title": "Imagine"
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 28.56 · supraviețuirea la 5 ani, după stadiu",
+     "page": "980",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Stadiu",
+        "5 ani",
+        "Stadiu",
+        "5 ani",
+        "Stadiu",
+        "5 ani"
+       ],
+       "rows": [
+        [
+         "**IA1**",
+         "92%",
+         "**IIA**",
+         "60%",
+         "**IIIC**",
+         "13%"
+        ],
+        [
+         "**IA2**",
+         "83%",
+         "**IIB**",
+         "53%",
+         "**IVA**",
+         "10%"
+        ],
+        [
+         "**IA3**",
+         "77%",
+         "**IIIA**",
+         "36%",
+         "**IVB**",
+         "0%"
+        ],
+        [
+         "**IB**",
+         "68%",
+         "**IIIB**",
+         "26%",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Supraviețuirea scade cu stadiul, de la 92% (IA1) la 0% (IVB). Pe ansamblu, în NSCLC doar **25-30% supraviețuiesc la 1 an** și **6-8% la 5 ani** de la diagnostic, pentru că ≈ 75% se prezintă în formă avansată.",
+       "title": "Ce reții"
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 6,
+   "title": "Cancerul bronhopulmonar: stadializarea TNM",
+   "sub": "Kumar, Pneumologie · carte p. 979 · Cadranul 28.53",
+   "pages": "979",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Cum se stadializează",
+     "page": "978",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**NSCLC** se stadializează **TNM** (IASLC, pe baza CT): **T** dimensiunea tumorii, **N** invazia ganglionară, **M** metastazele",
+        "**Cancerul cu celule mici** se stadializează ca **boală limitată sau extinsă**. Tratamentul și prognosticul diferă de NSCLC"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 28.53 · T, N, M",
+     "page": "979",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Cod",
+        "Descriere"
+       ],
+       "rows": [
+        [
+         "**TX**",
+         "tumora nu poate fi evaluată sau e dovedită doar prin celule maligne în spută sau lavaj, fără imagistică sau bronhoscopie"
+        ],
+        [
+         "**T0 / Tis**",
+         "fără dovezi de tumoră primară / carcinom **in situ** (include adenocarcinom și scuamos in situ)"
+        ],
+        [
+         "**T1**",
+         "**≤ 3 cm**, înconjurată de plămân sau pleură viscerală, fără invazie proximală de bronșia lobară (nu în principală). Subtipuri T1mi, a, b, c după dimensiune"
+        ],
+        [
+         "**T2**",
+         "**> 3 cm și ≤ 5 cm**, sau: implică **bronhia principală** fără carină, **invadează pleura viscerală**, atelectazie/pneumonie obstructivă spre hil. **T2a** > 3 și ≤ 4 cm, **T2b** > 4 și ≤ 5 cm"
+        ],
+        [
+         "**T3**",
+         "**> 5 și ≤ 7 cm**, sau invadează direct **pleura parietală, peretele toracic (inclusiv Pancoast-Tobias), nervul frenic, pericardul parietal**, sau noduli în **același lob**"
+        ],
+        [
+         "**T4**",
+         "**> 7 cm**, sau invadează **diafragm, mediastin, cord, vase mari, trahee, nerv laringeu recurent, esofag, corp vertebral, carină**, sau noduli în **alt lob ipsilateral**"
+        ],
+        [
+         "**N0**",
+         "fără metastaze ganglionare regionale (NX = nu pot fi evaluați)"
+        ],
+        [
+         "**N1**",
+         "ganglioni **peribronșici** și/sau **hilari ipsilaterali** și intrapulmonari"
+        ],
+        [
+         "**N2**",
+         "ganglioni **mediastinali ipsilaterali** și/sau **subcarinari**"
+        ],
+        [
+         "**N3**",
+         "mediastinali **controlaterali**, hilari controlaterali, **scaleni** sau **supraclaviculari**"
+        ],
+        [
+         "**M0 / M1**",
+         "fără / cu metastaze la distanță"
+        ],
+        [
+         "**M1a**",
+         "noduli în **plămânul contralateral**, noduli pleurali sau **revărsat pleural/pericardic malign**"
+        ],
+        [
+         "**M1b**",
+         "**o singură** metastază extratoracică într-un singur organ"
+        ],
+        [
+         "**M1c**",
+         "**multiple** metastaze extratoracice"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Gruparea pe stadii",
+     "page": "979",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Stadiu",
+        "Combinații"
+       ],
+       "rows": [
+        [
+         "**Ocult** / **0**",
+         "TX N0 M0 / Tis N0 M0"
+        ],
+        [
+         "**IA** / **IB**",
+         "T1 N0 M0 / T2a N0 M0"
+        ],
+        [
+         "**IIA** / **IIB**",
+         "T2b N0 M0 / T1-T2a-b N1 M0 sau T3 N0 M0"
+        ],
+        [
+         "**IIIA**",
+         "T1-T2a-b N2 · T3 N1 · T4 N0 sau N1"
+        ],
+        [
+         "**IIIB**",
+         "T1-T2a-b N3 · T3 sau T4 N2"
+        ],
+        [
+         "**IIIC**",
+         "T3 sau T4 N3"
+        ],
+        [
+         "**IV**",
+         "orice T, orice N, **M1**. **IVA** = M1a sau M1b, **IVB** = M1c"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Stadiul crește cu dimensiunea (T), cu distanța ganglionilor față de tumoră (N1 lângă tumoră, N2 mediastin același parte, N3 partea opusă sau scaleni) și apare metastaza (M). IA se împarte în 1, 2, 3 după dimensiune.",
+       "title": "Logica"
+      },
+      {
+       "t": "skip",
+       "md": "Revărsatul pleural/pericardic care nu e legat de tumoră (examene multiple negative, lichid non-hemoragic, nu e exudat) se exclude din stadializare.",
+       "title": "Nu memora"
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 7,
+   "title": "Cancerul bronhopulmonar: tratament și îngrijire paliativă",
+   "sub": "Kumar, Pneumologie · carte p. 978-980",
+   "pages": "978-980",
+   "color": "#C97A12",
+   "dark": "#C97A12",
+   "sections": [
+    {
+     "title": "Tratament cu intenție curativă (NSCLC), echipă multidisciplinară",
+     "page": "978",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Metodă",
+        "Când și ce trebuie știut"
+       ],
+       "rows": [
+        [
+         "**Chirurgie**",
+         "în **NSCLC incipient: stadiile I, II și cazuri selectate IIIA**. Mulți din stadiul III primesc întâi **radio-chimioterapie** pentru micșorare, ca să se poată rezeca. Dacă stadializarea chirurgicală arată invazie ganglionară ➜ **chimioterapie adjuvantă**"
+        ],
+        [
+         "**Radioterapie curativă**",
+         "NSCLC incipient la cei cu funcție pulmonară adecvată: doze mari sau **CHART** (hiperfracționată, continuă, accelerată). Alternativă bună la chirurgie, tratament de elecție dacă operația nu se poate din cauza comorbidităților. **Pneumonita post-RT** 10-15% (infiltrat acut limitat la zona iradiată, la 3 luni). **Fibroza postiradiere** după ≥ 1 an, nu se limitează la zona iradiată, apare în toate cazurile într-o măsură"
+        ],
+        [
+         "**SABR** (radioterapie stereotactică de ablație)",
+         "pacienți cu comorbidități cardiovasculare sau respiratorii semnificative în **stadiul I**"
+        ],
+        [
+         "**Ablație prin radiofrecvență**",
+         "același grup, tumori periferice mici, ghidată imagistic, folosește **căldura**. Date pe termen lung încă lipsă"
+        ]
+       ]
+      },
+      {
+       "t": "imp",
+       "md": "**!În UK ≈ 75% se prezintă avansat, deci tratamentul radical nu e o opțiune la ei. Chirurgia la NSCLC în stadiile IVA și IVB NU se face (grilă 2024)**"
+      }
+     ],
+     "tag": "picat 2023, 2024"
+    },
+    {
+     "title": "Radioterapia paliativă",
+     "page": "980",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Ameliorează simptomele: **durere osoasă și de perete toracic** (metastaze sau invazie), **hemoptizie**, **obstrucție bronșică**, **obstrucție de venă cavă superioară**. Răspund bine la iradiere pe termen scurt",
+        "Se administrează și la sfârșitul chimioterapiei în **cancerul cu celule mici**, pentru consolidare"
+       ]
+      }
+     ],
+     "tag": "picat 2024"
+    },
+    {
+     "title": "Chimioterapie, terapie țintită, imunoterapie",
+     "page": "980",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Detalii la p. 119-120 din carte. **Chimioterapia + radioterapia adjuvantă** cresc rata de răspuns și prelungesc supraviețuirea medie în NSCLC",
+        "**Agenți țintiți** împotriva **EGFR, tirozin kinazelor și ALK** în NSCLC (mai ales **adenocarcinom**): rezultate mai bune la pacienți selectați, și când chimioterapia i.v. e prea toxică sau ca linia a doua",
+        "**Imunoterapia**: inhibitori de puncte de control (checkpoint) și **inhibitori PD-L1**, alternativă pentru grupe specifice. Domeniu în dezvoltare"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Laser, crioterapie, stenturi traheobronșice",
+     "page": "980",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Folosite **paliativ** în cancer inoperabil cu îngustare traheobronșică (tumoră intraluminală sau compresie externă) ➜ dispnee invalidantă, tuse, infecții, hemoptizie, insuficiență respiratorie",
+        "**Laser Nd-Yag** pe fibrobronhoscop: vaporizează carcinomul intraluminal pe segmente scurte de trahee sau bronhie principală. Poate trata și **tumori benigne, stricturi și leziuni vasculare**, cu ameliorare imediată",
+        "**Crioterapia**: criosondă prin bronhoscop, îngheață și dezgheață repetat tumora, permite excizia părților, **fără sângerare**. Țesutul poate fi trimis la histologie",
+        "**Stenturi** din silicon sau metal expandabil în stricturi cauzate de tumoră, compresie externă sau colaps al peretelui"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Îngrijirea paliativă",
+     "page": "980",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Pentru cei aflați pe moarte: perioada rămasă cât mai **activă și fără simptome**",
+        "Sprijin **psihologic și emoțional** pentru pacient și rude, de către echipa de pneumologie, oncologie, medicină primară, asistenți medicali și sociali, preoți din spital"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "**!ECOG 0 = complet activ ➜ NU e candidat la îngrijire paliativă (grilă 2024)**"
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 8,
+   "title": "Recapitulare cancer bronhopulmonar și grilele reale 2021-2026",
+   "sub": "Kumar, Pneumologie · carte p. 975-981 · 11 grile reale",
+   "pages": "975-981",
+   "color": "#6B4C9A",
+   "dark": "#4E3474",
+   "sections": [
+    {
+     "title": "Cancerul pe O pagină",
+     "page": "975-981",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Tema",
+        "Ce ții minte"
+       ],
+       "rows": [
+        [
+         "**Cauze**",
+         "**fumat 80% (bărbați) și 90% (femei)**, radon, azbest, HAP, radiații, HIV, fibroză"
+        ],
+        [
+         "**Tipuri**",
+         "scuamos 35% (cel mai comun în Europa, keratină, central, cavitar) · adenocarcinom (mucus, nefumători, periferic, bronhoalveolar) · celule mari · celule mici (neuroendocrin, precoce, hormoni)"
+        ],
+        [
+         "**Local**",
+         "tuse (cel mai frecvent), wheezing monofonic, disfonie (recurent stâng), Pancoast C8/T1 + Horner, frenic, stridor în tumori traheale"
+        ],
+        [
+         "**Paraneoplazic**",
+         "celule mici: ACTH, SIADH, Lambert-Eaton · scuamos: hipercalcemie · hipocratism 30%"
+        ],
+        [
+         "**Imagistică**",
+         "Rx normală nu exclude · CT cu ficat și suprarenale · PET-CT la extensie · **RMN doar Pancoast, perete toracic, coloană, creier**"
+        ],
+        [
+         "**Stadializare**",
+         "TNM: T1 ≤ 3, T2 ≤ 5, T3 ≤ 7, T4 > 7 cm · N1 hilar, N2 mediastin ipsilateral, N3 contralateral/scaleni · M1a/b/c"
+        ],
+        [
+         "**Tratament**",
+         "chirurgie I, II, IIIA select · RT curativă, SABR · stadiul IV fără chirurgie · EGFR, ALK, PD-L1 · paliativ: laser, crio, stent, RT"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Grilele reale pe cancer, cu cheia",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "An",
+        "Ce se cere",
+        "Corect · distractori"
+       ],
+       "rows": [
+        [
+         "2021",
+         "Carcinom bronhoalveolar (CM)",
+         "**A, B, E** mucus abundent, subtip de adenocarcinom, boală multifocală. Fals: celule neuroendocrine (celule mici), cavități cu necroză (scuamos)"
+        ],
+        [
+         "2021",
+         "Compresie/invazie nervoasă (CM)",
+         "**B, C, E** disfonie, mioză + ptoză (Horner), C8/T1. Fals: stridor (trahee), wheezing monofonic (obstrucție parțială)"
+        ],
+        [
+         "2023 primăvară",
+         "Efecte directe ale tumorii (CM)",
+         "**A, B, D** wheezing, frenic, C8/T1. Fals: compresia măduvei (metastază), cefalee și confuzie (metastază cerebrală)"
+        ],
+        [
+         "2023 primăvară",
+         "RMN în cancer (CM)",
+         "**C, D, E** Pancoast, metastaze cerebrale, perete toracic. Fals: screening, dimensiunea tumorii"
+        ],
+        [
+         "2023 toamnă",
+         "Tumoră periferică 4 cm, invadează pleura viscerală, N1 (CM)",
+         "**A, B, D, E** chirurgie curativă, CT/RMN cerebral, funcție pulmonară completă, confirmare histologică. Fals: SABR nu e primă intenție aici"
+        ],
+        [
+         "2023 toamnă",
+         "Tumoră traheală (CS)",
+         "**C** stridor. Fals: disfonie, frenic, durere, C8/T1"
+        ],
+        [
+         "2024",
+         "Tipul din celule glandulare secretoare de mucus (CS)",
+         "**C** adenocarcinom"
+        ],
+        [
+         "2024",
+         "Tratament (CM)",
+         "**A, C, D** metastaze pulmonare unice, RT paliativă, RT curativă în NSCLC incipient. Fals: paliativ la ECOG 0, chirurgie în IVA/IVB"
+        ],
+        [
+         "2025",
+         "Cel mai comun tip în Europa (CS)",
+         "**A** scuamos"
+        ],
+        [
+         "2025",
+         "Aspecte pe Rx (CM)",
+         "**A, D, E** lărgire mediastinală, pleurezie, aspect normal. Fals: hiperinflație cu hemidiafragme aplatizate, condensări parcelare cu cavitate (aspecte din TB)"
+        ],
+        [
+         "2026",
+         "RMN în tumori (CM)",
+         "**A, C, D** Pancoast, metastaze cerebrale, perete toracic. Fals: diagnostic primar, ganglioni mediastinali"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  }
+ ]
+}

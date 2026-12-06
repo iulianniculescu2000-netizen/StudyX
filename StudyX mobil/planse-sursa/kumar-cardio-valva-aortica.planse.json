@@ -1,0 +1,1061 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-cardio-valva-aortica",
+ "theme": "Valva aortică",
+ "book": "Kumar",
+ "chapter": "Cardiologie",
+ "source": "Kumar, cap. 30 · p. 1097-1100",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Stenoza aortică: ce este și cauzele ei",
+   "sub": "Kumar, Cardiologie · carte p. 1097 · Fig. 30.81, 30.82",
+   "pages": "1097",
+   "color": "#6B4C9A",
+   "dark": "#4E3474",
+   "sections": [
+    {
+     "title": "Definiție și cele 3 tipuri de stenoză valvulară",
+     "page": "1097",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Boală **cronică progresivă** care **limitează golirea ventriculului stâng în aortă**, cu simptome: **durere toracică, dispnee, sincopă, presincopă, fatigabilitate**",
+        "Stenoza valvulară aortică cuprinde: **1. valvă tricuspidă calcificată**, **2. valvă bicuspidă congenital**, **3. stenoza aortică reumatismală**"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Valva aortică se deschide în **sistolă**. Dacă se îngustează, VS împinge sângele printr-o „fantă” mică ➜ presiune mare în VS, debit mic. De aceea totul în stenoza aortică se învârte în jurul **efortului VS**."
+      }
+     ]
+    },
+    {
+     "title": "Boala aortică cu valve calcificate (BAVC)",
+     "page": "1097",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Cea mai **frecventă cauză** de stenoză aortică, cu precădere la **vârstnici**",
+        "Proces **inflamator** cu **macrofage** și **limfocite T**: îngroșare subendotelială, fibroză adiacentă",
+        {
+         "md": "Leziunile conțin **lipoproteine** care **se calcifică** ➜ cuspe mai rigide",
+         "sub": [
+          "deschidere sistolică redusă"
+         ]
+        },
+        "Afectează valve **tricuspide și bicuspide**"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**vârsta avansată**, **sexul masculin**",
+        "**Lp(a) crescută** și **LDL colesterol crescut**",
+        "**hipertensiune arterială, diabet zaharat, fumat**"
+       ],
+       "title": "Factori de risc"
+      }
+     ]
+    },
+    {
+     "title": "Bicuspidia aortică (fig. 30.81)",
+     "page": "1097",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Cea mai frecventă anomalie congenitală**, la **1-2%** din nou-născuți",
+        "La aproximativ **9%** din cazuri are **transmitere familială**. În forma familială, pacienții **se prezintă la medic de la o vârstă mai tânără**",
+        "Se asociază cu **coarctația de aortă**, **dilatarea rădăcinii aortei** și uneori **disecția de aortă**. Indicație de **evaluare ecocardiografică periodică**"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Corect: **poate asocia coarctație de aortă**, **cea mai frecventă anomalie congenitală valvulară**, **forma familială se prezintă mai devreme**. Fals: „proces inflamator” (e BAVC), „sindrom Williams” și „dificultăți de învățare” (stenoza **supravalvulară**), „afectarea valvei mitrale” (reumatism), „transmitere familială în majoritatea cazurilor” (doar ~9%), „produce obstrucția tractului de ejecție” (fals în cheia 2025).",
+       "title": "Capcană de grilă (2022 CS, 2025 CM)"
+      }
+     ],
+     "tag": "picat 2022, 2025"
+    },
+    {
+     "title": "Stenoza reumatismală și alte cauze",
+     "page": "1097",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "RAA ➜ **fuziune, îngroșare, calcificare** progresivă a valvei aortice",
+        "Se întâlnește la **30-40%** din pacienții cu boală cardiacă reumatismală, de obicei **asociată cu afectarea valvei mitrale**"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**boala renală cronică**",
+        "**boala Paget**",
+        "**expunerea la radiații** în antecedente",
+        "**lupusul eritematos sistemic**"
+       ],
+       "title": "Alte cauze"
+      }
+     ]
+    },
+    {
+     "title": "Fig. 30.82 · alte obstrucții de ejecție ale VS",
+     "page": "1097",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **supravalvulară** · **AORTĂ** · **valvulară (stenoză sau atrezie)** · **subvalvulară (diafragm/pintene)** · cardiomiopatie hipertrofică (sept)"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Supravalvulară**: diafragm fibros congenital deasupra valvei, cu dificultăți de învățare și **hipercalcemie (sindrom Williams)**",
+        "**Subvalvulară**: diafragm sau pintene fibros imediat sub valvă",
+        "**Cardiomiopatia hipertrofică**: hipertrofie septală care obstrucționează tractul de ejecție"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Schemă proprie după Fig. 30.82 (poziții orientative)."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Cea mai frecventă",
+     "md": "**BAVC** (valve calcificate, vârstnici)"
+    },
+    {
+     "t": "Bicuspidia",
+     "md": "**1-2%**, coarctație, aortă dilatată"
+    },
+    {
+     "t": "Factori de risc BAVC",
+     "md": "**Lp(a), LDL**, HTA, DZ, fumat"
+    },
+    {
+     "t": "Supravalvulară",
+     "md": "**Williams** + hipercalcemie"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Stenoza aortică: fiziopatologie, simptome și semne clinice",
+   "sub": "Kumar, Cardiologie · carte p. 1097-1098 · pulsul din p. 1030, dedublarea din p. 1032",
+   "pages": "1097-1098",
+   "color": "#2E5C8A",
+   "dark": "#1F4266",
+   "sections": [
+    {
+     "title": "Fiziopatologie: de ce apar angina, sincopa și dispneea",
+     "page": "1097-1098",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Obstrucție la golirea VS** (orificiu aortic îngust) ➜ ↑ presiuni intraventriculare (hipertrofie VS compensatorie) ➜ **ischemie miocardică relativă** (masă mare, irigare insuficientă) ➜ **angină, aritmii, insuficiență VS**",
+        "**LA EFORT: debitul nu mai poate crește**: scade tensiunea arterială ➜ ↑ ischemia în teritoriul coronarian, insuficiență ventriculară ➜ ↑ riscul de aritmii"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Semnificația funcțională** a obstrucției este **mai mare la efort**: în mod normal efortul crește de câteva ori debitul cardiac, dar cu orificiul sever îngustat creșterea e limitată",
+        "**Funcția sistolică a VS este de obicei prezervată**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Simptome",
+     "page": "1098",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Apar când stenoza devine **moderat-severă**: orificiul scade la **o treime** din dimensiunea normală",
+        "**Sincopa indusă de efort**, **angina** și **dispneea**",
+        "Din momentul apariției simptomelor **prognosticul este rezervat**: deces în medie la **2-3 ani**, fără corecția valvulopatiei"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "2023 (SA, CM): corecte **sincopă de efort**, **angină**, **suflu sistolic de ejecție, ton jos, iradiere pe carotide**. Fals: **suflu protodiastolic ton înalt** și **puls amplu, săltăreț** (sunt din regurgitarea aortică).",
+       "title": "Capcană de grilă"
+      }
+     ],
+     "tag": "picat 2023, 2026"
+    },
+    {
+     "title": "Puls și palparea precordială",
+     "page": "1098",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Pulsul carotidian**: **amplitudine mică, creștere lentă, aspect de platou** (vezi p. 1030)",
+        "**Șocul apexian nu este deplasat** (hipertrofia, spre deosebire de dilatare, nu dă cardiomegalie), dar este **susținut și amplu**",
+        "Uneori **dublu impuls apical**, datorat contracției atriale (zgomot 4)",
+        "În focarul aortic: **freamăt sistolic**"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Sângele iese lent prin fanta îngustă ➜ **puls mic și lent**. VS se îngroașă, nu se lărgește ➜ șoc **susținut, dar la locul lui**."
+      }
+     ],
+     "tag": "picat 2021, 2026"
+    },
+    {
+     "title": "Auscultația stenozei aortice",
+     "page": "1098",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Cel mai specific semn: **suflu sistolic de ejecție crescendo- descrescendo** („diamond-shaped”). **Durata crește cu severitatea** (timp de ejecție mai lung)",
+        "**Aspru**, cel mai bine în **focarul aortic**, **iradiază pe carotide** și în aria precordială"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**NU există corelație bună** între intensitatea suflului și severitatea leziunii. Suflul scade la **debit cardiac scăzut**, iar în stenozele foarte severe poate fi **inaudibil**"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Schemă proprie după Fig. 30.83. CE = clic de ejecție. Intensitatea suflului nu urmărește severitatea."
+      },
+      {
+       "t": "list",
+       "items": [
+        "**clic ejecțional**, **cu excepția valvelor imobile, calcificate**",
+        "**zgomot 2 diminuat sau inaudibil** când valva devine imobilă",
+        "**dedublare paradoxală a zgomotului 2** (dedublare în expir) (vezi p. 1032)",
+        "**zgomot 4 intens**, prin contracție atrială viguroasă, audibil **doar în absența stenozei mitrale**"
+       ],
+       "title": "Alte semne"
+      },
+      {
+       "t": "trap",
+       "md": "2021 ➜ corect: **creșterea lentă a pulsului**. Fals: șoc deplasat, corelație bună suflu-severitate, clic „în valve imobile”, dedublarea paradoxală a zgomotului **1** (e a **2**). 2026 ➜ simptom = **sincopa de efort** (platoul, șocul amplu, freamătul sunt **semne**).",
+       "title": "Capcane de grilă 2021 și 2026 (CS)"
+      }
+     ],
+     "tag": "picat 2021, 2026"
+    }
+   ],
+   "recap": [
+    {
+     "t": "Simptome",
+     "md": "**sincopă de efort, angină, dispnee**"
+    },
+    {
+     "t": "Prognostic",
+     "md": "**2-3 ani** de la simptome"
+    },
+    {
+     "t": "Puls",
+     "md": "**mic, lent, platou**"
+    },
+    {
+     "t": "Suflu",
+     "md": "**crescendo-descrescendo**, carotide"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Fig. 30.83 și investigațiile din stenoza aortică",
+   "sub": "Kumar, Cardiologie · carte p. 1098-1099 · Fig. 30.83",
+   "pages": "1098-1099",
+   "color": "#34495E",
+   "dark": "#22313F",
+   "sections": [
+    {
+     "title": "Fig. 30.83 · stenoză aortică VS regurgitare aortică, față în față",
+     "page": "1098",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Stenoza aortică (SA)",
+        "Regurgitarea aortică (RA)"
+       ],
+       "rows": [
+        [
+         "**Puls**",
+         "ritm sinusal, **amplitudine mică, creștere lentă**",
+         "ritm sinusal, **volum crescut, colaps rapid**"
+        ],
+        [
+         "**Tensiune arterială**",
+         "–",
+         "**presiunea pulsului crescută**"
+        ],
+        [
+         "**Focar aortic**",
+         "**freamăt sistolic**",
+         "–"
+        ],
+        [
+         "**Șoc apexian**",
+         "**nedeplasat, susținut**",
+         "**deplasat, difuz, puternic**"
+        ],
+        [
+         "**Zgomote**",
+         "**clic de ejecție, A2, S4 diminuate** (așa scrie figura, vezi nota)",
+         "–"
+        ],
+        [
+         "**Sufluri**",
+         "**sistolic de ejecție, ton jos, iradiere pe carotide**",
+         "**(1) ton înalt, protodiastolic**, parasternal stâng **(2)** sistolic de ejecție la baza cordului, iradiere pe carotide (flux crescut) **(3) uruitură mezodiastolică la apex (suflu Austin-Flint)**"
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "Suflurile se aud cel mai bine cu pacientul **înclinat în față, în timpul expirului**.",
+        "Legendă: CE clic de ejecție · SPD suflu protodiastolic · PSS parasternal stâng · SSE suflu sistolic de ejecție · A2 componenta aortică a zgomotului 2 · Z1 zgomotul 1 · Z4 zgomotul 4."
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Figura grupează „clic de ejecție, A2, S4 diminuate”, dar **textul p. 1098** spune **zgomot 4 intens** (contracție atrială viguroasă) și **clic ejecțional prezent, mai puțin în valvele imobile**. Pentru **A2** figura și textul se potrivesc: **diminuat** când valva e imobilă. La examen urmează **textul**.",
+       "title": "Capcană: figura contrazice textul"
+      }
+     ]
+    },
+    {
+     "title": "Radiografia toracică",
+     "page": "1098",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "De regulă **cord cu dimensiuni relativ scăzute** (normale)",
+        "**Aortă ascendentă proeminentă, dilatată**: „**dilatare poststenotică**” prin fluxul turbulent",
+        "Pot fi vizibile **calcificări ale valvei aortice**",
+        "**Indicele cardiotoracic** crește când apare insuficiența cardiacă"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "ECG",
+     "page": "1098",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Hipertrofie ventriculară stângă** și **anomalie atrială stângă**",
+        "**Aspect de „strain” de VS**: **subdenivelare de ST** și **inversarea undelor T** în derivațiile ventriculului stâng (**D1, aVL, V5, V6**), din suprasolicitare de presiune. Frecvent în SA severă",
+        "Ritm în general **sinusal**, dar pot apărea **aritmii ventriculare**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cateterism cardiac",
+     "page": "1098",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Rareori indicat**: ecocardiografia și IRM oferă toate informațiile",
+        "**Coronarografia** e recomandată **preoperator**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "IRM și CT cardiac",
+     "page": "1099",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Pentru **aorta toracică**: **anevrisme, disecții, coarctații**",
+        "**Rareori necesare**"
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Rx",
+     "md": "**dilatare poststenotică** a aortei ascendente"
+    },
+    {
+     "t": "ECG",
+     "md": "**HVS + „strain”** D1, aVL, V5-V6"
+    },
+    {
+     "t": "Cateterism",
+     "md": "rar, **coronarografie preoperator**"
+    },
+    {
+     "t": "S4 în SA",
+     "md": "**intens** (textul bate figura)"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Stenoza aortică: ecografie (cadranul 30.43) și tratament",
+   "sub": "Kumar, Cardiologie · carte p. 1098-1099 · Cadranul 30.43 · Fig. 30.84",
+   "pages": "1098-1099",
+   "color": "#2E8B57",
+   "dark": "#2E8B57",
+   "sections": [
+    {
+     "title": "Cadranul 30.43 · severitatea stenozei aortice",
+     "page": "1099",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "Ecografia în SA (P. 1098-1099): Arată **cuspe îngroșate, calcificate, imobile** și **hipertrofie VS** și evaluează severitatea (Cadranul 30.43, Fig. 30.84). **ETE** rareori indicată."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Parametru",
+        "Normal",
+        "Ușoară",
+        "Moderată",
+        "Severă"
+       ],
+       "rows": [
+        [
+         "**Velocitate maximă (m/s)**",
+         "< 1,7",
+         "1,7-2,9",
+         "3,0-4,0",
+         "**> 4,0**"
+        ],
+        [
+         "**Gradient maxim (mmHg)**",
+         "–",
+         "< 36",
+         "36-64",
+         "**> 64**"
+        ],
+        [
+         "**Gradient mediu (mmHg)**",
+         "–",
+         "< 25",
+         "25-40",
+         "**> 40**"
+        ],
+        [
+         "**Arie valvulară (cm²)**",
+         "> 2,0",
+         "1,5-2,0",
+         "1,0-1,4",
+         "**< 1,0**"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Sursa din carte: Societatea Britanică de Ecocardiografie. La stenoza **mitrală** aria scade și gradientul crește, la fel aici: **aria ↓, viteza și gradientul ↑**. Pragul de severitate pentru arie e **< 1,0 cm²** la ambele valve."
+      },
+      {
+       "t": "why",
+       "md": "Cu cât fanta e mai îngustă, cu atât sângele trece mai repede (**viteza ↑**) și cu atât diferența de presiune VS-aortă (**gradientul ↑**) e mai mare. Truc de memorare (nu e din carte): valorile „severe” se leagă ușor, **4 · 40 · 1** (m/s, mmHg, cm²)."
+      }
+     ]
+    },
+    {
+     "title": "Fig. 30.84 · eco reală în SA pe valve calcificate",
+     "page": "1099",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**(A) 2D, parasternală ax lung**: **ecogenitate crescută a valvei** (calcificări) și **hipertrofie VS**",
+        "**(B) Doppler continuu (CW), apical 3 camere**: **măsurarea velocității maxime transvalvulare**, sugestivă pentru **SA severă**",
+        "Abrevieri: VA valva aortică · SIV septul interventricular · AS atriul stâng · VS ventriculul stâng · VM valva mitrală · PP peretele posterior"
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Ecografia din carte e descrisă, nu redesenată.",
+       "title": "Imagine"
+      }
+     ]
+    },
+    {
+     "title": "Tratamentul stenozei aortice",
+     "page": "1099",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Simptomele** sunt un indicator bun al severității. **Toți pacienții simptomatici** trebuie să beneficieze de **înlocuire valvulară aortică**",
+        "Chirurgia, de luat în considerare și la **bicuspidie aortică** cu **aortă ascendentă > 50 mm** sau cu **creșterea diametrului aortei > 5 mm/an**",
+        "**Asimptomatici**: monitorizare periodică (simptome, eco)"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**apar simptome** sau **scade tensiunea arterială la testul de efort**",
+        "**FEVS < 50%**",
+        "au indicație de **IBCG**, de chirurgie a **aortei ascendente** sau a altei valvulopatii cu SA moderată sau severă. În carte, sub acest punct apar și: **velocitate maximă transaortică > 5,5 m/s** · **presiune sistolică în artera pulmonară > 60 mmHg** · **creșterea velocității maxime > 0,3 m/s/an**"
+       ],
+       "title": "Chirurgie la pacienții asimptomatici cu SA severă, când"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Valvulotomie** (chirurgicală sau cu balon sub ghidaj radiologic) pentru **SA critică la copii și adolescenți**, dacă valva nu e sever modificată sau calcificată. E o **soluție temporară**, înlocuirea devine necesară după câțiva ani",
+        "**Valvuloplastia cu balon la adulți** (vârstnici): rezultate slabe, rezervată pacienților **neoperabili** sau ca **punte** până la chirurgie",
+        "**TAVI** (implantare transcateter a valvei aortice, valvă expandabilă pe balon) la cei neoperabili: succes **86%**, mortalitate periprocedurală **2%**, la 30 de zile **12%**. Alternativă a chirurgiei clasice",
+        "Profilaxia antibiotică a endocarditei: **p. 1106** (subcapitolul 19)"
+       ],
+       "title": "Alte metode"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "SA severă",
+     "md": "**> 4 m/s · > 40 mmHg · < 1 cm²**"
+    },
+    {
+     "t": "Simptomatic",
+     "md": "**înlocuire valvulară**"
+    },
+    {
+     "t": "Asimptomatic",
+     "md": "**FEVS < 50%** sau TA ↓ la efort"
+    },
+    {
+     "t": "TAVI",
+     "md": "succes **86%**, mortalitate 30 zile **12%**"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Regurgitarea aortică: cauze (cadranul 30.44), fiziopatologie, simptome",
+   "sub": "Kumar, Cardiologie · carte p. 1099-1100 · Cadranul 30.44",
+   "pages": "1099-1100",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Ce este regurgitarea aortică",
+     "page": "1099",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Poate apărea în boli care afectează **valva aortică** (ex. **endocardita infecțioasă**) și în boli ale **rădăcinii aortei** (ex. **sindromul Marfan**)",
+        "**Refluxul sângelui din aortă în VS prin valva aortică, în diastolă**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 30.44 · cauze și asocieri ale regurgitării aortice",
+     "page": "1100",
+     "blocks": [
+      {
+       "t": "cols",
+       "cols": [
+        {
+         "title": "Regurgitare aortică ACUTĂ",
+         "items": [
+          "**reumatismul articular acut**",
+          "**endocardita infecțioasă**",
+          "**disecția de aortă**",
+          "**anevrismul de sinus Valsalva rupt**",
+          "**proteza valvulară disfuncțională**"
+         ]
+        },
+        {
+         "title": "Regurgitare aortică CRONICĂ",
+         "items": [
+          "afectare **reumatismală**",
+          "**sifilis**",
+          "**artrite**: artrita reactivă, spondilita anchilopoietică, artrita reumatoidă",
+          "**hipertensiune arterială (severă)**",
+          "**bicuspidie aortică**",
+          "**endocardită de valvă aortică**",
+          "**sindrom Marfan**",
+          "**osteogenesis imperfecta**"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Cauzele **acute** sunt cele care rup sau distrug brusc valva sau rădăcina (disecție, endocardită, ruptură, proteză). Cele **cronice** sunt boli lente care dilată rădăcina sau deformează valva."
+      },
+      {
+       "t": "trap",
+       "md": "Acute sunt: **proteza valvulară disfuncțională**, **disecția de aortă**, **endocardita infecțioasă**, **anevrismul de sinus Valsalva rupt** (2023 toamnă, 2024, 2026). Fals la „acută”: **spondilita anchilopoietică**, **bicuspidia aortică**, **sindromul Marfan**, **sifilisul** (toate sunt **cronice**).",
+       "title": "Capcane de grilă: RA ACUTĂ (3 grile reale)"
+      }
+     ]
+    },
+    {
+     "title": "Fiziopatologie: lanțul cauză ➜ efect",
+     "page": "1099",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Reflux aortă ➜ VS**, în diastolă ➜ volumul total ejectat în aortă trebuie să crească ➜ **dilatare secundară a VS** ➜ VS dilatat = mai puțin eficient mecanic ➜ **necesar de O₂ ↑**",
+        "Refluxul în diastolă scade **tensiunea diastolică ↓** ➜ **perfuzia coronariană ↓**",
+        "**ISCHEMIE MIOCARDICĂ**: aport ↓ (perfuzie) + necesar ↑ (O₂)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Simptomele regurgitării aortice",
+     "page": "1099",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Simptomele semnificative apar **târziu**, odată cu **insuficiența ventriculară stângă**",
+        "**Angina pectorală** poate fi unul dintre simptome",
+        "**Dispneea** în grade variate, după severitatea dilatării și a disfuncției VS",
+        "**Aritmiile** sunt **relativ rare**"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Corecte: **semnul Musset**, **uruitura Austin Flint**, **angina pectorală**. Fals: **apariția frecventă a aritmiilor** (sunt relativ rare) și **suflul protodiastolic cel mai bine audibil în decubit dorsal** (cel mai bine cu pacientul **aplecat în față**, în apnee postexpiratorie).",
+       "title": "Capcană de grilă 2021 (RA, CM)"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "RA ACUTĂ",
+     "md": "**RAA, endocardită, disecție, ruptură sinus, proteză**"
+    },
+    {
+     "t": "RA CRONICĂ",
+     "md": "**sifilis, Marfan, bicuspidie, HTA, artrite**"
+    },
+    {
+     "t": "Fiziopatologie",
+     "md": "**TA diastolică ↓** + VS dilatat ➜ ischemie"
+    },
+    {
+     "t": "Simptome",
+     "md": "**târzii**, aritmii rare"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Regurgitarea aortică: semne clinice și investigații",
+   "sub": "Kumar, Cardiologie · carte p. 1099-1100 · Fig. 30.83, 30.85 · pulsul din p. 1030",
+   "pages": "1099-1100",
+   "color": "#3D6F6B",
+   "dark": "#2A4F4C",
+   "sections": [
+    {
+     "title": "Semnele periferice ale circulației hiperdinamice",
+     "page": "1099-1100",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Semnele se datorează **circulației hiperdinamice**, **refluxului în VS** și **dilatării secundare** a acestuia (Fig. 30.83)",
+        "**Pulsul** este **amplu, săltăreț și rapid depresibil** (vezi p. 1030)"
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "Semn",
+        "Ce este"
+       ],
+       "rows": [
+        [
+         "**Quincke**",
+         "**pulsații ale capilarelor** la nivelul patului unghial"
+        ],
+        [
+         "**Musset**",
+         "**mișcarea capului** cu fiecare bătaie cardiacă"
+        ],
+        [
+         "**Duroziez**",
+         "suflu continuu de tip **„du-te vino”** la auscultația arterelor **femurale** comprimate distal (**semn de RA severă**)"
+        ],
+        [
+         "**Artere femurale „în foc de armă”**",
+         "**zgomot intens** la fiecare bătaie cardiacă, la auscultația arterelor femurale"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Volumul-bătaie e mare, iar în diastolă sângele **fuge înapoi** ➜ presiunea scade brusc ➜ pulsul **se ridică repede și cade repede** și toate arterele „bat” vizibil. Semnele de mai sus sunt **aceeași idee** văzută în locuri diferite (unghie, cap, femurală)."
+      }
+     ],
+     "tag": "picat 2021"
+    },
+    {
+     "title": "Șocul apexian și auscultația cardiacă",
+     "page": "1100",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Șoc apexian hiperdinamic**, **deplasat inferior și lateral**",
+        "**Suflu protodiastolic** de **intensitate înaltă**, cel mai bine la **marginea sternală stângă, spațiul IV intercostal**, cu pacientul în **apnee postexpiratorie** și **aplecat în față**",
+        "Prin supraîncărcare de volum se poate auzi și un **suflu sistolic ejecțional**",
+        "Jetul regurgitant poate **împiedica deschiderea valvei mitrale anterioare** ➜ **suflu mezodiastolic = uruitura Austin Flint**"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Schemă proprie după Fig. 30.83 (partea RA). SSE = suflu sistolic de ejecție, SPD = suflu protodiastolic."
+      },
+      {
+       "t": "trap",
+       "md": "**Suflul protodiastolic** se aude cel mai bine **aplecat în față**, în apnee postexpiratorie, NU în decubit dorsal.",
+       "title": "Capcană de grilă 2021"
+      }
+     ],
+     "tag": "picat 2021"
+    },
+    {
+     "title": "Radiografie și ECG",
+     "page": "1100",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Rx**: dilatarea **VS** și eventual a **aortei ascendente**. Peretele aortei poate fi **calcificat în sifilis**, iar valva poate fi calcificată în RA prin afectare valvulară",
+        "**ECG**: **HVS prin supraîncărcare de volum**: **unde R înalte**, **unde T negative adânci în derivațiile precordiale stângi** și **unde S adânci în precordialele drepte**. De obicei **ritm sinusal**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Ecografie (fig. 30.85), cateterism, IRM și CT",
+     "page": "1100",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "VS **dilatat, cu contractilitate crescută**, rădăcină aortică posibil dilatată. **Mișcarea vibratorie diastolică** a foițelor mitrale sau a septului în RA severă (Austin Flint)",
+        "Severitate: **Doppler color** (mărimea jetului, grosimea la **vena contracta**) + **Doppler spectral** (reflux diastolic în aorta descendentă toracică, **timpul de înjumătățire a presiunii**). ETE pentru valvă și rădăcină. **Fig. 30.85** (descrisă): jet retrograd (verde) de la aortă spre VS",
+        "**Cateterism**: la cei care necesită intervenție valvulară (la tineri, angio-CT alternativă). **IRM/CT**: aorta (dilatare, disecție), IRM cuantifică volumul regurgitant"
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Puls",
+     "md": "**amplu, săltăreț**, rapid depresibil"
+    },
+    {
+     "t": "Semne",
+     "md": "**Quincke, Musset, Duroziez, foc de armă**"
+    },
+    {
+     "t": "Auscultație",
+     "md": "**suflu protodiastolic** + Austin Flint"
+    },
+    {
+     "t": "ECG / rx",
+     "md": "**HVS**, VS dilatat"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Regurgitarea aortică: tratament și indicațiile de chirurgie",
+   "sub": "Kumar, Cardiologie · carte p. 1100 · Valva tricuspidă de pe p. 1100 e la subcapitolul 18",
+   "pages": "1100",
+   "color": "#2E8B57",
+   "dark": "#1F6640",
+   "sections": [
+    {
+     "title": "Tratamentul medical și când operăm",
+     "page": "1100",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Tratează cauza de bază**: ex. aortita sifilitică, endocardita",
+        "**RA acută**: vasodilatatoare + inotrop pozitive",
+        "**Disfuncție VS**: IECA. Marfan: beta-blocante (încetinesc dilatarea aortei)",
+        "**Înlocuirea valvei se poate face ÎNAINTE de simptome semnificative**: simptomele apar târziu, la insuficiența VS, iar miocardul nu se reface complet după chirurgie"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Dacă aștepți simptomele, VS e deja slăbit, iar după operație **nu mai revine complet**. De aceea la RA se operează **mai devreme** decât ai crede, după FEVS și dimensiunile VS."
+      }
+     ]
+    },
+    {
+     "title": "Chirurgia aortică este indicată în",
+     "page": "1100",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "#",
+        "Situația"
+       ],
+       "rows": [
+        [
+         "1",
+         "**RA severă acută**, ex. **endocardită acută infecțioasă**"
+        ],
+        [
+         "2",
+         "**RA severă cronică la pacienți simptomatici** (**dispnee, clasă NYHA II-IV, angină**)"
+        ],
+        [
+         "3",
+         "**Asimptomatici** cu **FEVS ≤ 50%**"
+        ],
+        [
+         "4",
+         "**Asimptomatici** cu **FEVS > 50%** în prezența dilatării VS: **diametru telediastolic > 70 mm** sau **telesistolic > 50 mm**"
+        ],
+        [
+         "5",
+         "Pacienți care necesită **by-pass aorto-coronarian**, **chirurgia aortei ascendente** sau a **altor valve** cardiace"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "În carte criteriul de la punctul 3 apare ca „FEVS :550%”, citit din imagine ca **FEVS ≤ 50%**."
+      }
+     ]
+    },
+    {
+     "title": "Ce proteză punem",
+     "page": "1100",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Biologică**: vârstnici, fără anticoagulant",
+        "**Mecanică**: tineri, durabilă, cere anticoagulant"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "Se pot folosi **proteze mecanice** și **valve biologice**",
+        "**Valvele biologice** sunt **preferate la vârstnici** și când **trebuie evitate anticoagulantele**",
+        "Valvele biologice sunt **contraindicate la copii și adulți tineri**, din cauza **calcificării și degenerării rapide**",
+        "**Profilaxia antibiotică a endocarditei NU este recomandată** (vezi p. 1106)"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Schemă proprie. „Mecanică la tineri” e logica opusă biologicelor (contraindicate la tineri)."
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 8,
+   "title": "Recapitulare: stenoză VS regurgitare aortică și grilele reale 2021-2026",
+   "sub": "Kumar, Cardiologie · carte p. 1097-1100 · 9 grile reale pe valva aortică",
+   "pages": "1097-1100",
+   "color": "#34495E",
+   "dark": "#22313F",
+   "sections": [
+    {
+     "title": "Stenoza aortică VS regurgitarea aortică: tot ce se opune",
+     "page": "1097-1100",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Stenoza aortică (SA)",
+        "Regurgitarea aortică (RA)"
+       ],
+       "rows": [
+        [
+         "**Ce se întâmplă**",
+         "obstrucție la golirea VS (sistolă)",
+         "reflux aortă ➜ VS (diastolă)"
+        ],
+        [
+         "**Cauze**",
+         "**BAVC**, bicuspidie, reumatism",
+         "acută: endocardită, disecție. Cronică: Marfan, sifilis, bicuspidie"
+        ],
+        [
+         "**VS**",
+         "**hipertrofie**, funcție sistolică prezervată",
+         "**dilatare**"
+        ],
+        [
+         "**Simptome**",
+         "**sincopă de efort, angină, dispnee**",
+         "tardive: angină, dispnee. **Aritmii rare**"
+        ],
+        [
+         "**Puls**",
+         "**mic, lent, platou**",
+         "**amplu, săltăreț, rapid depresibil**"
+        ],
+        [
+         "**Șoc apexian**",
+         "**nedeplasat**, susținut",
+         "**deplasat** inferior și lateral, hiperdinamic"
+        ],
+        [
+         "**Suflu**",
+         "**sistolic de ejecție** crescendo-descrescendo, **carotide**",
+         "**protodiastolic** ton înalt + **Austin Flint**"
+        ],
+        [
+         "**Semne speciale**",
+         "freamăt sistolic, S2 ↓, dedublare paradoxală a S2, S4",
+         "**Quincke, Musset, Duroziez**, foc de armă"
+        ],
+        [
+         "**Rx**",
+         "cord normal, **dilatare poststenotică** a aortei",
+         "VS dilatat, ± aortă ascendentă dilatată"
+        ],
+        [
+         "**ECG**",
+         "**HVS + „strain”** (ST ↓, T negativ D1 aVL V5 V6)",
+         "HVS de volum: R înalte, T negative"
+        ],
+        [
+         "**Eco**",
+         "**viteza, gradientul, aria** (Cadranul 30.43)",
+         "Doppler color: jet, **vena contracta**, timp înjumătățire presiune"
+        ],
+        [
+         "**Chirurgie**",
+         "**toți simptomaticii**, TAVI la neoperabili",
+         "acută, simptomatici, **FEVS ≤ 50%**, DTD > 70 / DTS > 50 mm"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cele 9 grile reale ale valvei aortice, cu cheia",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "An",
+        "Ce se cere",
+        "Corect (de ce) · distractori"
+       ],
+       "rows": [
+        [
+         "2021",
+         "Tabloul SA (CS)",
+         "**D** creșterea lentă a pulsului. Fals: șoc deplasat, corelație bună suflu-severitate, clic în valve imobile, dedublare paradoxală a Z1"
+        ],
+        [
+         "2021",
+         "Tabloul RA (CM)",
+         "**A, B, C** Musset, Austin Flint, angină. Fals: aritmii frecvente, suflu în decubit dorsal"
+        ],
+        [
+         "2022",
+         "Bicuspidia aortică (CS)",
+         "**C** poate asocia coarctație. Fals: proces inflamator, Williams, afectarea valvei mitrale, familială în majoritatea cazurilor"
+        ],
+        [
+         "2023 toamnă",
+         "Tabloul SA (CM)",
+         "**A, D, E** sincopă de efort, suflu sistolic ton jos cu iradiere carotide, angină. Fals: suflu protodiastolic, puls săltăreț"
+        ],
+        [
+         "2025",
+         "Bicuspidia aortică (CM)",
+         "**A, B, E** coarctație, cea mai frecventă anomalie congenitală, forma familială mai devreme. Fals: obstrucția TEVS, Williams"
+        ],
+        [
+         "2026",
+         "Simptom în SA (CS)",
+         "**A** sincopa de efort. Fals: puls platou, șoc amplu, freamăt, suflu (sunt semne)"
+        ],
+        [
+         "2023 toamnă",
+         "Cauze de RA acută (CM)",
+         "**B, D, E** disecție, endocardită, anevrism de sinus Valsalva rupt. Fals: spondilită anchilopoietică, bicuspidie (cronice)"
+        ],
+        [
+         "2024",
+         "Cauză de RA acută (CS)",
+         "**A** proteză valvulară disfuncțională. Fals: sifilis, bicuspidie, Marfan, spondilită (cronice)"
+        ],
+        [
+         "2026",
+         "Cauze de RA acută (CM)",
+         "**C, D, E** proteză disfuncțională, disecție, anevrism de sinus Valsalva rupt. Fals: bicuspidie, Marfan"
+        ]
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Cele 3 grile pe prolapsul de valvă mitrală (2021, 2023 toamnă, 2024) sunt din **p. 1097, partea de sus**, deci din valva mitrală (planșele 9 și 10 de la valva mitrală).",
+       "title": "Grile din tabelul automat, dar care țin de prolapsul mitral"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "SA",
+     "md": "**puls mic · suflu romb · sincopă de efort**"
+    },
+    {
+     "t": "RA",
+     "md": "**puls amplu · suflu protodiastolic · Austin Flint**"
+    },
+    {
+     "t": "Eco SA severă",
+     "md": "**> 4 m/s · > 40 mmHg · < 1 cm²**"
+    },
+    {
+     "t": "Chirurgie RA",
+     "md": "**FEVS ≤ 50%**, DTD > 70"
+    }
+   ]
+  }
+ ]
+}

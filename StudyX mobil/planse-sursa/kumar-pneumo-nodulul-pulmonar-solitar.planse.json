@@ -1,0 +1,121 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-pneumo-nodulul-pulmonar-solitar",
+ "theme": "Nodulul pulmonar solitar",
+ "book": "Kumar",
+ "chapter": "Pneumologie",
+ "source": "Kumar, Pneumologie · p. 981-982",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Nodulul pulmonar solitar și screeningul cancerului pulmonar",
+   "sub": "Kumar, Pneumologie · carte p. 981-982 · 2 afirmații din grila 2022",
+   "pages": "981-982",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Definiție și diagnostic diferențial",
+     "page": "981",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Nodulul pulmonar solitar** = **opacitate discretă, cu diametrul < 3 cm**"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "carcinom bronșic **primar**",
+        "**metastaze** pulmonare",
+        "leziuni **inflamatorii** (pneumonie, abces)",
+        "**granulom**",
+        "tumoră benignă (ex. **hamartom**)",
+        "**noduli reumatoizi**",
+        "**chist hidatic**"
+       ],
+       "title": "Diagnostic diferențial"
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Noduli mici descoperiți întâmplător",
+     "page": "981",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Cu cât se folosește mai mult CT, cu atât se găsesc mai des noduli **asimptomatici, infracentimetrici**",
+        "**Majoritatea sunt BENIGNI** (nu maligni, capcană de grilă 2022)",
+        "Urmărire radiologică la **intervale stabilite după ghiduri**, în funcție de **dimensiunea în mm** și **riscul de malignizare**",
+        "Instrument de risc: **scorul Brock** (caracteristicile și dimensiunea nodulului)"
+       ]
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Screeningul cancerului pulmonar",
+     "page": "981-982",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Studiu mare în SUA: **CT elicoidal cu doze mici** la **fumători și foști fumători cu risc ridicat, 55-74 de ani** ➜ **beneficiu 20%** în mortalitate",
+        "Studii similare în **Olanda (NELSON)** și UK. Posibil în viitor screening cu CT cu doză redusă pentru depistare precoce, cu tratament curativ"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Radiografia are zone oarbe și vede leziuni abia de > 1 cm. CT cu doză mică prinde tumora într-un stadiu în care mai poate fi operată.",
+       "title": "De ce CT și nu rx"
+      }
+     ]
+    },
+    {
+     "title": "Grila reală 2022 (parte din ea)",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Afirmația",
+        "Valoare"
+       ],
+       "rows": [
+        [
+         "Nodulul pulmonar solitar este o opacitate discretă cu diametrul sub 3 cm",
+         "**adevărat**"
+        ],
+        [
+         "Majoritatea nodulilor asimptomatici infracentimetrici sunt maligni",
+         "**fals** (majoritatea benigni)"
+        ]
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Grila 2022 (CM): A, D, E. Celelalte afirmații sunt la planșa Mezoteliomul și tumorile secundare.",
+       "title": "Cheia completă"
+      }
+     ]
+    },
+    {
+     "title": "Inventar",
+     "page": "",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Acoperit: definiție, diagnostic diferențial, noduli mici, scor Brock, screening (p. 981-982). Fig. 28.34 (stații ganglionare) e la planșa cancerului bronhopulmonar. Nu lipsește nicio pagină."
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  }
+ ]
+}

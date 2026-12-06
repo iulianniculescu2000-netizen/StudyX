@@ -1,0 +1,381 @@
+"""
+Convertește banca de grile de Rezidențiat (PDF-urile generate de Iulian, format ReportLab regulat).
+Folderul sursă nu se modifică.
+
+Două ieșiri (decizia lui Iulian, varianta A):
+- app/data/banca-rez.json, inclusă în APK-ul public: FĂRĂ citatele exacte «…» din carte
+  („A · adevărat”, explicația proprie la variantele false, „Sursa: Kumar, p. X”);
+- Banca-Rezidentiat-completa.json pe Desktop, cu citatele, în formatul backup-ului (versiunea 1), pentru
+  import pe telefon (Backup și export → importă → Unește). Nu se urcă nicăieri și nu intră în repo.
+Aceleași ID-uri în ambele: importul variantei complete înlocuiește doar explicațiile, statisticile rămân.
+
+Format sursă, per grilă:
+  Grila N / "CS|CM · ..." / enunț / " A" text ... " E" text / "Răspuns corect: A, B" /
+  "A · adevărat|fals explicație" ... / "Sursa: ..."
+ID-uri stabile: hash din disciplină + set + enunț + variante (rulările repetate dau aceleași ID-uri).
+
+Rulare: python scripts/banca-rez.py "<folderul Banca de grile>"
+"""
+import hashlib
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+from pypdf import PdfReader
+
+SRC = Path(sys.argv[1] if len(sys.argv) > 1 else str(Path.home() / "Desktop" / "Banca de grile"))
+OUT = Path(__file__).resolve().parent.parent / "app" / "data" / "banca-rez.json"
+FULL = Path.home() / "Desktop" / "Banca-Rezidentiat-completa.json"
+LET = "ABCDE"
+QUOTE = re.compile(r"«[^»]*»")
+TERM = re.compile(r"«([^»]*)»")
+# numele folderelor de pe disc sunt fără diacritice; în aplicație le arătăm corect (ID-urile rămân după numele de pe disc)
+NICE = {
+    # Discipline
+    "Boala venoasa tromboembolica": "Boala venoasă tromboembolică",
+    "Echilibru hidro-electrolitic": "Echilibru hidro-electrolitic",
+    "Hipertensiune arteriala": "Hipertensiune arterială",
+    "ITS si HIV": "ITS și HIV",
+    "Terapie intensiva": "Terapie intensivă",
+    # Boala venoasă tromboembolică
+    "Complicatiile TEV (riscul de recurenta, sindrom post-trombotic)": "Complicațiile TEV (riscul de recurență, sindrom post-trombotic)",
+    "Introducere si patogeneza trombozei": "Introducere și patogeneza trombozei",
+    "Medicatia anticoagulanta": "Medicația anticoagulantă",
+    "Tratamentul bolii tromboembolice venoase": "Tratamentul bolii tromboembolice venoase",
+    "Trombofiliile si sindromul antifosfolipidic": "Trombofiliile și sindromul antifosfolipidic",
+    "TVP si EP - aspecte clinice si diagnostic": "TVP și EP - aspecte clinice și diagnostic",
+    # Cardiologie
+    "Insuficienta cardiaca": "Insuficiență cardiacă",
+    # Endocrinologie
+    "Axul hipotalamo-hipofizo-gonadic": "Axul hipotalamo-hipofizo-gonadic",
+    "Axul hipotalamo-hipofizo-tiroidian": "Axul hipotalamo-hipofizo-tiroidian",
+    "Carcinomul tiroidian": "Carcinomul tiroidian",
+    "Gusa eutiroidiana si nodulul toxic": "Gușa eutiroidiană și nodulul toxic",
+    "Hipertiroidismul (boala Graves)": "Hipertiroidismul (boala Graves)",
+    "Hipotiroidismul": "Hipotiroidismul",
+    # Hematologie
+    "Anemia - introducere": "Anemia - introducere",
+    "Anemia aplastica": "Anemia aplastică",
+    "Anemia hemolitica congenitala (extra programa)": "Anemia hemolitică congenitală (extra programă)",
+    "Anemia hemolitica dobandita (AHAI)": "Anemia hemolitică dobândită (AHAI)",
+    "Anemia hemolitica non-imuna (mecanica, MAHA)": "Anemia hemolitică non-imună (mecanică, MAHA)",
+    "Anemia macrocitara (megaloblastica, B12, folat)": "Anemia macrocitară (megaloblastică, B12, folat)",
+    "Anemia microcitara (deficit de fier)": "Anemia microcitară (deficit de fier)",
+    "Anemia normocitara (boli cronice, sideroblastica)": "Anemia normocitară (boli cronice, sideroblastică)",
+    "Boala hemolitica a nou-nascutului": "Boala hemolitică a nou-născutului",
+    "Hemoglobinuria paroxistica nocturna": "Hemoglobinuria paroxistică nocturnă",
+    "Policitemia": "Policitemia",
+    # Nefrologie
+    "Alte glomerulopatii (IgM, C1q, gammopatii monoclonale, fibrilare)": "Alte glomerulopatii (IgM, C1q, gammopatii monoclonale, fibrilare)",
+    "Amiloidoza renala": "Amiloidoza renală",
+    "Boala cronica de rinichi": "Boala cronică de rinichi",
+    "Dializa": "Dializa",
+    "Extra programa": "Extra programă",
+    "Glomerulonefrita acuta, rapid progresiva si post-streptococica": "Glomerulonefrita acută, rapid progresivă și post-streptococică",
+    "Glomerulonefrita anti-MBG": "Glomerulonefrita anti-MBG",
+    "Glomerulonefrita membranoasa": "Glomerulonefrita membranoasă",
+    "Glomeruloscleroza focala si segmentara": "Glomeruloscleroza focală și segmentară",
+    "Glomerulul si bolile glomerulare - generalitati": "Glomerulul și bolile glomerulare - generalități",
+    "Implicarea rinichiului in alte afectiuni (PAN, sclerodermie, SHU)": "Implicarea rinichiului în alte afecțiuni (PAN, sclerodermie, SHU)",
+    "Insuficienta renala acuta": "Insuficiența renală acută",
+    "Nefrita lupica": "Nefrita lupică",
+    "Nefritele tubulointerstitiale": "Nefritele tubulointerstițiale",
+    "Nefropatia cu IgA": "Nefropatia cu IgA",
+    "Nefropatia cu leziuni minime": "Nefropatia cu leziuni minime",
+    "Sindromul Alport si boala membranei bazale subtiri": "Sindromul Alport și boala membranei bazale subțiri",
+    "Sindromul nefrotic": "Sindromul nefrotic",
+    "Transplantul renal": "Transplantul renal",
+    "Vasculita IgA (Henoch-Schonlein) si alte afectari renale": "Vasculita IgA (Henoch-Schönlein) și alte afectări renale",
+    # Pneumologie
+    "Astm": "Astm",
+    # Sepsis
+    "Abilitati clinice in infectii si sepsis": "Abilități clinice în infecții și sepsis",
+    "Administrarea tratamentului antimicrobian": "Administrarea tratamentului antimicrobian",
+    "Introducerea si recunoasterea sepsisului": "Introducerea și recunoașterea sepsisului",
+    "Organisme multirezistente": "Organisme multirezistente",
+    "Terapiile antibiotice": "Terapiile antibiotice",
+    "Tratamentul sepsisului": "Tratamentul sepsisului",
+    # Terapie intensivă
+    "Hemodinamica si transportul de oxigen": "Hemodinamica și transportul de oxigen",
+    "Insuficienta respiratorie": "Insuficiența respiratorie",
+    "Oxigenoterapia si suportul respirator (ventilatia mecanica)": "Oxigenoterapia și suportul respirator (ventilația mecanică)",
+    "Sindromul de detresa respiratorie acuta (ARDS)": "Sindromul de detresă respiratorie acută (ARDS)",
+}
+DISC_META = {
+    "Boala venoasa tromboembolica": ("🩸", "red"),
+    "Boli hepatice": ("🍽️", "orange"),
+    "Cardiologie": ("❤️", "red"),
+    "Diabet": ("🧬", "green"),
+    "Echilibru hidro-electrolitic": ("💧", "teal"),
+    "Endocrinologie": ("🧬", "green"),
+    "Gastroenterologie": ("🍽️", "orange"),
+    "Hematologie": ("🩸", "red"),
+    "Hipertensiune arteriala": ("❤️", "red"),
+    "ITS si HIV": ("🦠", "green"),
+    "Nefrologie": ("🫘", "blue"),
+    "Neurologie": ("🧠", "purple"),
+    "Pneumologie": ("🫁", "teal"),
+    "Reumatologie": ("🦴", "blue"),
+    "Sepsis": ("🦠", "orange"),
+    "Terapie intensiva": ("🚑", "red"),
+}
+
+
+def hid(*parts: str, n: int = 12) -> str:
+    return hashlib.sha1("␟".join(parts).encode("utf-8")).hexdigest()[:n]
+
+
+def strip_quotes(t: str) -> str:
+    return re.sub(r"\s{2,}", " ", QUOTE.sub("", t)).strip(" :;,")
+
+
+def clean_fals_quotes(t: str) -> str:
+    t = TERM.sub(lambda m: f"„{m.group(1)}”" if len(m.group(1)) <= 75 else "", t)
+    return re.sub(r"\s{2,}", " ", t).strip(" :;,")
+
+
+def clean_lines(text: str, title: str) -> list:
+    out, lines, i = [], text.split("\n"), 0
+    while i < len(lines):
+        ln = lines[i].rstrip()
+        # antetul de pagină: titlul setului urmat de „pagina N”
+        if ln.strip() == title and i + 1 < len(lines) and re.fullmatch(r"pagina \d+", lines[i + 1].strip()):
+            i += 2
+            continue
+        out.append(ln)
+        i += 1
+    return out
+
+
+def parse_set(pdf: Path):
+    r = PdfReader(str(pdf))
+    title = (r.metadata or {}).get("/Title") or f"{pdf.parent.name} · {pdf.stem}"
+    lines = clean_lines("\n".join(p.extract_text() or "" for p in r.pages), title)
+    head = re.search(r"(\d+) grile", "\n".join(lines[:4]))
+    declared = int(head.group(1)) if head else None
+    blocks, cur = [], None
+    for ln in lines:
+        m = re.fullmatch(r"Grila (\d+)", ln.strip())
+        if m:
+            if cur:
+                blocks.append(cur)
+            cur = {"n": int(m.group(1)), "lines": []}
+        elif cur is not None:
+            cur["lines"].append(ln)
+    if cur:
+        blocks.append(cur)
+
+    qs, problems = [], []
+    for b in blocks:
+        L = b["lines"]
+        try:
+            kind, body = L[0].strip(), L[1:]
+            k = next(i for i, x in enumerate(body) if x.strip() == "A")
+            stem = " ".join(x.strip() for x in body[:k]).strip()
+            opts, j, cur_l = {}, k, None
+            while j < len(body) and not body[j].startswith("Răspuns corect:"):
+                s = body[j].strip()
+                if len(s) == 1 and s in LET:
+                    cur_l = s
+                    opts[cur_l] = []
+                elif cur_l:
+                    opts[cur_l].append(s)
+                j += 1
+            ans = [a.strip() for a in body[j].split(":", 1)[1].split(",")]
+            expl, src, last = {}, "", None
+            for x in body[j + 1:]:
+                s = x.strip()
+                me = re.match(r"^([A-E]) · (adevărat|fals)\s*(.*)$", s)
+                if me:
+                    last = me.group(1)
+                    expl[last] = [me.group(2), me.group(3)]
+                elif s.startswith("Sursa:"):
+                    src, last = s[len("Sursa:"):].strip(), None
+                elif last and s:
+                    expl[last][1] += " " + s
+            options = [" ".join(opts[l]).strip() for l in LET if l in opts]
+            if len(options) != 5 or not stem or not ans or any(a not in LET[: len(options)] for a in ans):
+                raise ValueError("structură incompletă")
+
+            def render(fn):
+                out = []
+                for l in LET:
+                    if l in expl:
+                        body_t = fn(expl[l][0], expl[l][1].strip())
+                        out.append(f"{l} · {expl[l][0]}" + (f": {body_t}" if body_t else ""))
+                return "\n".join(out) + (f"\nSursa: {src}" if src else "")
+
+            qid = "rzb-" + hid(pdf.parent.name, pdf.stem, stem, *options)
+            # ghilimelele de termen din enunț/variante devin „…” (ID-ul rămâne calculat din textul original)
+            stem = TERM.sub(lambda m: "„" + m.group(1) + "”", stem)
+            options = [TERM.sub(lambda m: "„" + m.group(1) + "”", o) for o in options]
+            qs.append({
+                "id": qid,
+                "text": stem,
+                "options": [{"id": f"{qid}-{LET[i].lower()}", "text": o, "isCorrect": LET[i] in ans} for i, o in enumerate(options)],
+                "explanation": render(lambda kind_l, t: strip_quotes(t) if kind_l == "adevărat" else clean_fals_quotes(t)),
+                "_full": render(lambda _kind_l, t: t),
+                "multipleCorrect": kind.startswith("CM") or len(ans) > 1,
+                "tags": ["rezidentiat"],
+            })
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"{pdf} grila {b['n']}: {e}")
+    return title, declared, qs, problems
+
+
+def parse_json_set(jp: Path):
+    data = json.load(open(jp, encoding="utf-8"))
+    title = f"{jp.parent.name} · {jp.stem}"
+    qs, problems = [], []
+    for idx, it in enumerate(data, 1):
+        try:
+            stem = (it.get("enunt") or "").strip()
+            opt_map = it.get("optiuni") or {}
+            options = [str(opt_map[l]).strip() for l in LET if l in opt_map]
+            ans = [a.strip().upper() for a in str(it.get("raspuns") or "").split(",") if a.strip()]
+            if len(options) != 5 or not stem or not ans or any(a not in LET[: len(options)] for a in ans):
+                raise ValueError("structură incompletă")
+
+            surse = it.get("surse") or {}
+            expl = {}
+            for l in LET:
+                s = surse.get(l) or {}
+                if l in ans:
+                    citat = (s.get("citat") or "").strip()
+                    expl[l] = ["adevărat", f"«{citat}»" if citat else ""]
+                else:
+                    expl[l] = ["fals", (s.get("motiv") or "").strip()]
+
+            carte = it.get("carte") or ""
+            pg = it.get("pdf_page")
+            if not (carte and pg):
+                for s in surse.values():
+                    if isinstance(s, dict) and s.get("carte") and s.get("pdf_page"):
+                        carte, pg = s["carte"], s["pdf_page"]
+                        break
+            src = f"{carte}, p. {pg}" if carte and pg else ""
+
+            def render(fn):
+                out = []
+                for l in LET:
+                    if l in expl:
+                        body_t = fn(expl[l][0], expl[l][1].strip())
+                        out.append(f"{l} · {expl[l][0]}" + (f": {body_t}" if body_t else ""))
+                return "\n".join(out) + (f"\nSursa: {src}" if src else "")
+
+            qid = "rzb-" + hid(jp.parent.name, jp.stem, stem, *options)
+            stem = TERM.sub(lambda m: "„" + m.group(1) + "”", stem)
+            options = [TERM.sub(lambda m: "„" + m.group(1) + "”", o) for o in options]
+            kind = str(it.get("tip") or "").upper()
+            qs.append({
+                "id": qid,
+                "text": stem,
+                "options": [{"id": f"{qid}-{LET[i].lower()}", "text": o, "isCorrect": LET[i] in ans} for i, o in enumerate(options)],
+                "explanation": render(lambda kind_l, t: strip_quotes(t) if kind_l == "adevărat" else clean_fals_quotes(t)),
+                "_full": render(lambda _kind_l, t: t),
+                "multipleCorrect": kind.startswith("CM") or len(ans) > 1,
+                "tags": ["rezidentiat"],
+            })
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"{jp} grila {it.get('nr', idx)}: {e}")
+    return title, len(data), qs, problems
+
+
+def load_dir_sets(folder: Path):
+    stems = sorted({p.with_suffix("") for p in folder.glob("*.pdf")} | {p.with_suffix("") for p in folder.glob("*.json")})
+    out = []
+    for st in stems:
+        jp, pdf = st.with_suffix(".json"), st.with_suffix(".pdf")
+        if jp.exists():
+            _title, declared, qs, pr = parse_json_set(jp)
+            out.append((jp, declared, qs, pr))
+        else:
+            _title, declared, qs, pr = parse_set(pdf)
+            out.append((pdf, declared, qs, pr))
+    return out
+
+
+def main():
+    sets, folders, problems, total = [], [], [], 0
+    book_kumar = "rzbf-book-kumar"
+    book_lawrence = "rzbf-book-lawrence"
+    folders.append({"id": book_kumar, "name": "Kumar și Clark", "emoji": "📘", "color": "blue", "parentId": "rzbf-root"})
+    folders.append({"id": book_lawrence, "name": "Lawrence", "emoji": "🩺", "color": "red", "parentId": "rzbf-root"})
+
+    for disc in sorted(p for p in SRC.iterdir() if p.is_dir()):
+        fid = "rzbf-" + hid(disc.name, n=10)
+        emoji, color = DISC_META.get(disc.name, ("📚", "blue"))
+        disc_name = NICE.get(disc.name, disc.name)
+        folders.append({"id": fid, "name": disc_name, "emoji": emoji, "color": color, "parentId": book_kumar})
+
+        # Seturi directe în disciplină (dacă există)
+        for src_f, declared, qs, pr in load_dir_sets(disc):
+            problems += pr
+            if declared is not None and declared != len(qs):
+                problems.append(f"{src_f}: declarate {declared}, citite {len(qs)}")
+            total += len(qs)
+            sets.append({"id": "rzbs-" + hid(disc.name, src_f.stem, n=10), "folderId": fid, "title": src_f.stem, "questions": qs})
+            print(f"{disc.name} / {src_f.name}: {len(qs)} grile (declarate {declared})")
+
+        # Subfoldere de teme cu JSON/PDF-uri
+        for theme_dir in sorted(p for p in disc.iterdir() if p.is_dir()):
+            dir_sets = load_dir_sets(theme_dir)
+            if not dir_sets:
+                continue
+            tfid = "rzbf-" + hid(disc.name, theme_dir.name, n=10)
+            folders.append({"id": tfid, "name": NICE.get(theme_dir.name, theme_dir.name), "emoji": emoji, "color": color, "parentId": fid})
+            for src_f, declared, qs, pr in dir_sets:
+                problems += pr
+                if declared is not None and declared != len(qs):
+                    problems.append(f"{src_f}: declarate {declared}, citite {len(qs)}")
+                total += len(qs)
+                sets.append({"id": "rzbs-" + hid(disc.name, theme_dir.name, src_f.stem, n=10), "folderId": tfid, "title": src_f.stem, "questions": qs})
+                print(f"{disc.name} / {theme_dir.name} / {src_f.name}: {len(qs)} grile (declarate {declared})")
+
+    built = int(time.time() * 1000)
+    folder_names = {f["id"]: f["name"] for f in folders}
+    folder_colors = {f["id"]: f.get("color", "blue") for f in folders}
+    full_quizzes = []
+    for st in sets:
+        fq = []
+        for q in st["questions"]:
+            full = {k: v for k, v in q.items() if k != "_full"}
+            full["explanation"] = q.pop("_full")
+            fq.append(full)
+        full_quizzes.append({
+            "id": st["id"], "title": st["title"], "description": "Banca de grile de Rezidențiat (cu citatele din carte)",
+            "emoji": "🩺", "category": folder_names.get(st["folderId"], "Rezidențiat"), "kind": "quiz",
+            "folderId": st["folderId"], "questions": fq, "createdAt": built, "updatedAt": built + 1,
+            "color": folder_colors.get(st["folderId"], "blue"), "tags": ["rezidentiat", "banca"], "penaltyMode": True,
+        })
+
+    bundle = {"version": 2, "builtAt": built, "source": "Banca de grile (Iulian)", "folders": folders, "sets": sets}
+    txt = json.dumps(bundle, ensure_ascii=False, separators=(",", ":"))
+    assert "«" not in txt and "»" not in txt, "au rămas citate «…» în banca din APK"
+    OUT.write_text(txt, encoding="utf-8")
+    # folderele: „Rezidențiat” + cărțile + disciplinele + temele, cu aceleași ID-uri ca în APK
+    root = {"id": "rzbf-root", "name": "Rezidențiat", "emoji": "🩺", "color": "blue", "createdAt": built, "parentId": None}
+    bfolders = [root] + [
+        {
+            "id": f["id"],
+            "name": f["name"],
+            "emoji": f.get("emoji", "📚"),
+            "color": f.get("color", "blue"),
+            "createdAt": built,
+            "parentId": f.get("parentId", "rzbf-root"),
+        }
+        for f in folders
+    ]
+    backup = {"version": 1, "exportedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "quizzes": full_quizzes, "sessions": [], "folders": bfolders}
+    FULL.write_text(json.dumps(backup, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"TOTAL {total} grile în {len(sets)} seturi, {len(folders)} foldere")
+    print(f"APK (fără citate): {OUT} ({OUT.stat().st_size // 1024} KB)")
+    print(f"Completă (cu citate), doar local: {FULL} ({FULL.stat().st_size // 1024} KB)")
+    for p in problems:
+        print("PROBLEMĂ:", p)
+
+
+if __name__ == "__main__":
+    main()

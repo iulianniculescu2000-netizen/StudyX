@@ -1,0 +1,119 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-nefro-alport",
+ "theme": "Sindromul Alport și boala membranei bazale subțiri",
+ "book": "Kumar",
+ "chapter": "Nefrologie",
+ "source": "Kumar, cap. 36 · p. 1362",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Sindromul Alport și boala membranei bazale subțiri",
+   "sub": "Kumar, cap. 36 · carte p. 1362",
+   "pages": "1362",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Sindromul Alport: ce este",
+     "page": "1362",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Nefrită ereditară rară, cu patru elemente: **hematurie**, **proteinurie** (< 1-2 g/zi), **boală renală progresivă** și **surditate neurologică**",
+        "Aproximativ **15%** din cazuri au anomalii oculare: **lenticonus anterior bilateral** și pete retiniene maculare și perimaculare",
+        "La aproximativ **85%** există o mutație moștenită, **legată de cromozomul X**, în gena **COL4A5**, care codifică lanțul de colagen COL4a5, o componentă critică a MBG",
+        "La purtătoarele de sex feminin, penetranța e variabilă și depinde de tipul de mutație sau de gradul de mozaicism după hibridizarea cromozomului X"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mecanismul: de la mutație la rinichiul bolnav",
+     "page": "1362",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Mutațiile se văd ca defecte post-translaționale în lanțurile **α3, α4 și α5** ale colagenului IV",
+        "Monomerii se asamblează sau se pliază greșit, iar monomerii defecți se degradează rapid",
+        "În timp, MBG suferă procese proteolitice selective",
+        "Membranele glomerulare se îngroașă inegal, se despart și se deteriorează în final",
+        "Boala e progresivă și reprezintă aproximativ 5% din cazurile cu progresie spre BRT în copilărie sau adolescență"
+       ],
+       "ordered": true
+      },
+      {
+       "t": "p",
+       "md": "De ce proteinuria e ușoară: MBG e anormală, dar funcția podocitară și fanta de filtrare nu sunt afectate. Proteinuria apare prin scleroză glomerulară, nu prin pierdere primară de pori."
+      },
+      {
+       "t": "why",
+       "md": "Colagenul IV α3-α4-α5 e „cărămida” MBG. Fără el, membrana se strică, dar filtrul podocitar rămâne întreg ➜ hematurie înainte de proteinurie mare.",
+       "title": "Logica"
+      },
+      {
+       "t": "trap",
+       "md": "Anti-MBG nu apare la Alport, doar după transplant (aloanticorpi). „Dedublarea MBG” e imaginea Alport, nu anti-MBG. Grila 2022 despre NTI cronică: Alport = cauză.",
+       "title": "Grila 2025 (anti-MBG, C, E)"
+      },
+      {
+       "t": "why",
+       "md": "La unii pacienți cu Alport și la purtători, singura anomalie histologică e o membrană bazală subțire, ca în hematuria familială benignă. Granița dintre cele două a devenit tot mai vagă.",
+       "title": "Graniță vagă"
+      }
+     ],
+     "tag": "picat 2022, 2025"
+    },
+    {
+     "title": "Tratamentul sindromului Alport",
+     "page": "1362",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Pacienții cu BCR ușoară: **inhibitori ai ECA**, pentru a atenua proteinuria",
+        "Dovezi experimentale: celulele stem mezenchimale se pot diferenția în podocite, pot repara anomaliile MBG și pot încetini progresia"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Boala membranei bazale glomerulare subțiri",
+     "page": "1362",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Transmitere **autosomal dominantă**",
+        "Prezentare: **hematurie glomerulară microscopică persistentă** (cilindri hematici sau hematii dismorfe)",
+        "Diagnostic: biopsie renală, cu **subțierea MBG la microscopia electronică**",
+        "Subdiagnosticată, mult mai frecventă decât se credea",
+        "Prognostic al funcției renale de obicei foarte bun, dar unii pacienți dezvoltă insuficiență renală în decurs de decenii. Niciun tratament nu are beneficiu cunoscut"
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Alport",
+     "md": "X-linked COL4A5 · hematurie + surditate + ochi"
+    },
+    {
+     "t": "Colagen IV",
+     "md": "α3-α4-α5"
+    },
+    {
+     "t": "Tratament",
+     "md": "IECA"
+    },
+    {
+     "t": "MBG subțire",
+     "md": "AD · hematurie · prognostic bun"
+    }
+   ]
+  }
+ ]
+}

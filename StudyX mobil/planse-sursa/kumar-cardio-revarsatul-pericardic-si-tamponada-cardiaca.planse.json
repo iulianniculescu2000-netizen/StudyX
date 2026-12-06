@@ -1,0 +1,249 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-cardio-revarsatul-pericardic-si-tamponada-cardiaca",
+ "theme": "Revărsatul pericardic și tamponada cardiacă",
+ "book": "Kumar",
+ "chapter": "Cardiologie",
+ "source": "Kumar, Cardiologie · p. 1126-1127",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Revărsatul pericardic și tamponada: clinic, investigații, fig. 30.120-30.121",
+   "sub": "Kumar, Cardiologie · carte p. 1126-1127 · Fig. 30.120 și 30.121",
+   "pages": "1126-1127",
+   "color": "#3D6F6B",
+   "dark": "#2A4F4C",
+   "sections": [
+    {
+     "title": "Ce este și cum duce la TAMPONADĂ",
+     "page": "1126",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Revărsatul pericardic** = colecție lichidiană în **spațiul virtual** al sacului pericardic seros. Însoțește frecvent un episod de pericardită acută",
+        "Când se acumulează un volum important"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **umplerea ventriculară e compromisă** ➜ perturbarea circulației = **tamponadă cardiacă** · **lichid în pericard** · **umplere ventriculară ↓** · **debit ↓ = TAMPONADĂ CARDIACĂ** · Schemă proprie."
+      }
+     ]
+    },
+    {
+     "title": "Tablou clinic",
+     "page": "1126-1127",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Simptomele reflectă de obicei **pericardita de fond**",
+        "**Zgomote cardiace diminuate și îndepărtate**",
+        "**Șoc apexian** mascat",
+        "**Frecătură pericardică** în stadiile inițiale, dispare pe măsură ce lichidul se acumulează",
+        "Rar: compresia bazei plămânului stâng ➜ matitate sub unghiul scapulei stângi = **semnul Ewart**"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**PVJ crescută**, cu ascuțirea pantei descendente **X**",
+        "**Semnul Kussmaul** (PVJ crește în inspir)",
+        "**Puls paradoxal**: scădere a TA sistolice **≥ 10 mmHg în inspir**",
+        "**Scăderea debitului cardiac**"
+       ],
+       "title": "Semnele tamponadei"
+      },
+      {
+       "t": "trap",
+       "md": "Semnele **clinice** ale tamponadei: **Kussmaul, puls paradoxal, PVJ ↑, debit cardiac ↓**. Fals: **„creșterea” presiunii sistolice cu > 10 mmHg în inspir** (e SCĂDERE), **colaps în protodiastolă al VENTRICULULUI STÂNG** (e VD), iar **radiografia în formă de pară** și **inversarea fluxului în venele hepatice** sunt **investigații**, nu semne clinice.",
+       "title": "Capcană de grilă 2021 și 2024"
+      }
+     ],
+     "tag": "picat 2021, 2024"
+    },
+    {
+     "title": "Investigații",
+     "page": "1127",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**ECG**: **QRS microvoltate** (< 0,5 mV în derivațiile membrelor) + tahicardie sinusală, **alternanță electrică** (QRS alternează ca amplitudine sau ax)",
+        "**Radiografie** (Fig. 30.120A): cord mărit, **globulos sau „în formă de pară”**, margini bine conturate. Venele pulmonare tipic nedilatate",
+        {
+         "md": "**Ecocardiografie** (Fig. 30.121) = cea mai utilă. Semnele tamponadei:",
+         "sub": [
+          "**colaps al AD în telediastolă**",
+          "**colaps al VD în protodiastolă**",
+          "septul se deplasează spre VS în inspir",
+          "inversarea fluxului diastolic în **venele hepatice în expir**",
+          "VCI dilatată cu **colaps < 50%** în inspir"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "TAMPONADĂ",
+     "md": "**Kussmaul, puls paradoxal, PVJ ↑**"
+    },
+    {
+     "t": "ECG",
+     "md": "**QRS mic + alternanță electrică**"
+    },
+    {
+     "t": "Eco",
+     "md": "**colaps AD telediastolă, VD protodiastolă**"
+    },
+    {
+     "t": "Rx",
+     "md": "**cord în formă de pară**"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Revărsat și TAMPONADĂ: figuri, tratament, grile reale și inventar",
+   "sub": "Kumar, Cardiologie · carte p. 1126-1127 · 3 grile reale",
+   "pages": "1126-1127",
+   "color": "#34495E",
+   "dark": "#34495E",
+   "sections": [
+    {
+     "title": "Figurile (descrise)",
+     "page": "1126",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Fig. 30.120** (A) Rx: aspect **globulos** al siluetei cardiace · (B) CT: **revărsat circumferențial** (săgeată), **fără calcificări pericardice** (acestea sunt specifice bolii cronice)",
+        "**Fig. 30.121** eco 2D apical 4 camere, revărsat mare în TBC pulmonar: exudat între foița parietală și viscerală, poate da **falsa impresie de cardiomegalie** la Rx. **Benzi fibroase multiple** în revărsat = se consolidează și va evolua probabil spre **constricție**. Notații: AS, VS, RP (revărsat pericardic), AD, VD"
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Nu se redesenează.",
+       "title": "Imagini"
+      }
+     ]
+    },
+    {
+     "title": "Alte investigații și tratament",
+     "page": "1127",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**CT sau IRM**: utile în revărsate **închistate** (post-chirurgie cardiacă)",
+        "**Pericardiocenteza** (aseptic, sub ghidaj eco, Fig. 30.36) = indicată când se suspectează etiologie **tuberculoasă, malignă sau purulentă**, și în **tamponadă** (se poate lăsa un dren temporar)",
+        "**Biopsia pericardică**: dacă se suspectează TBC și puncția nu e diagnostică",
+        "Alte teste pentru cauze: **hemoculturi, autoanticorpi**",
+        "Se caută și se tratează **cauza**. **Cele mai multe revărsate se remit spontan**",
+        "Revărsatul se poate reface, cea mai frecventă cauză fi nd **neoplaziile** (în Marea Britanie) ➜ **fenestrare pericardică** (fereastră în pericard, percutan sub anestezie locală sau chirurgical)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Grilele reale pe revărsat și TAMPONADĂ",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "An",
+        "Ce se cere",
+        "Corect (de ce) · distractori"
+       ],
+       "rows": [
+        [
+         "2021",
+         "Manifestări clinice ale tamponadei (CM)",
+         "**B, C, D, E** Kussmaul, puls paradoxal, debit ↓, PVJ ↑. Fals: „creșterea” presiunii sistolice cu > 10 mmHg în inspir"
+        ],
+        [
+         "2024",
+         "Semne clinice ale tamponadei (CM)",
+         "**B, C** Kussmaul, puls paradoxal. Fals: colaps al VS, Rx în pară, inversarea fluxului hepatic (investigații)"
+        ],
+        [
+         "2026",
+         "RCP: cauze reversibile (CM)",
+         "**B, C, D, E** hipo-/hiperpotasemie, tromboembolism, **tamponada cardiacă**, toxine. Fals: hipervolemie (e hipovolemia)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Inventar și note",
+     "page": "1126-1127",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Pagina",
+        "Element din carte",
+        "Planșa",
+        "Acoperit"
+       ],
+       "rows": [
+        [
+         "p. 1126",
+         "Definiție, tamponadă · Fig. 30.120 · Fig. 30.121",
+         "1, 2",
+         "**✓**"
+        ],
+        [
+         "p. 1126-1127",
+         "Tablou clinic, semnul Ewart, semnele tamponadei",
+         "1",
+         "**✓**"
+        ],
+        [
+         "p. 1127",
+         "ECG, Rx, eco, CT/IRM, pericardiocenteză, biopsie",
+         "1, 2",
+         "**✓**"
+        ],
+        [
+         "p. 1127",
+         "Tratament, fenestrare pericardică",
+         "2",
+         "**✓**"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Textul a fost citit din PDF. Cartea trimite la Fig. 30.36 (pericardiocenteză), nu e în aceste planșe. Grila RCP din 2026 e despre resuscitare, tamponada e doar una din cauzele reversibile."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Pericardiocenteză",
+     "md": "**tamponadă, TBC, malign, purulent**"
+    },
+    {
+     "t": "Revărsat recidivant",
+     "md": "**fenestrare pericardică**"
+    },
+    {
+     "t": "Puls paradoxal",
+     "md": "**TA sist. ↓ ≥ 10 mmHg în inspir**"
+    },
+    {
+     "t": "Ewart",
+     "md": "matitate sub scapula stângă"
+    }
+   ]
+  }
+ ]
+}

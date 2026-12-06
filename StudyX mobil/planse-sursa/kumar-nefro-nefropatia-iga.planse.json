@@ -1,0 +1,277 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-nefro-nefropatia-iga",
+ "theme": "Nefropatia cu IgA",
+ "book": "Kumar",
+ "chapter": "Nefrologie",
+ "source": "Kumar, cap. 36 · p. 1361–1362",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Nefropatia cu IgA: ce este, histologie, patogeneză",
+   "sub": "Kumar, cap. 36 · carte p. 1361–1362",
+   "pages": "1361–1362",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Ce este",
+     "page": "1361",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Nefropatia cu IgA (Fig. 36.19) = **cea mai frecventă formă de GN la nivel mondial**, a înlocuit GNPS în această privință",
+        "Genetică: studiile demografice și familiale susțin o contribuție genetică, dar studiile de asociere pe gene candidate sunt inconsistente. Un studiu pe genom la europeni: asociere puternică pe cromozomul 6p, în regiunea locusurilor CMH/DQ și HLA-B"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "NA = cea mai frecventă GN la nivel mondial, la copii și bărbați tineri, cu hematurie macroscopică recurentă = semn de prognostic bun, până la 50% cu IgA seric crescut. Fals: „îngroșare uniformă a membranelor bazale” (e membranoasa târzie), „angină streptococică, otită, celulită” (e GNPS) și „abcese viscerale” (e GN din abcese).",
+       "title": "Grilele 2022 și 2023"
+      }
+     ],
+     "tag": "picat 2022, 2023"
+    },
+    {
+     "title": "Histologie",
+     "page": "1361",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "GN proliferativă focală și segmentară cu **depozite mezangiale de IgA1** polimerice",
+        "În unele cazuri, IgG, IgM și C3 sunt obiectivate în mezangiu",
+        "**Semilunele** concomitente sunt frecvente, mai ales după hematuria macroscopică asociată cu infecții respiratorii superioare",
+        "Clasificarea histologică **Oxford** (Cadranul 36.15, planșa 2): caracteristicile histologice au semnificație prognostică și se iau în considerare independent de tabloul clinic, la prezentare și în urmărire"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Patogeneză: mecanismul",
+     "page": "1361–1362",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Boala poate rezulta din mai multe evenimente:"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Răspuns imun exagerat al măduvei osoase și al amigdalelor la antigeni virali sau de altă natură, cu producție crescută de **IgA1**",
+        "Anomalie în **galactozilarea O-linkată** în regiunea balama a moleculei IgA1",
+        "Anomalii funcționale ale doi receptori IgA: **CD89** (pe celulele mieloide din sânge) și receptorul de transfer **CD71** (pe celulele mezangiale)",
+        "Complexe imune circulante din IgG glican-specific + anticorp IgA1 cu deficit de galactoză",
+        "Complexele imune bogate în IgA depuse în mezangiu induc activarea și proliferarea celulelor mezangiale, plus sinteza și depunerea de matrice"
+       ],
+       "ordered": true
+      },
+      {
+       "t": "p",
+       "md": "Îndepărtarea complexelor de proteaze bacteriene atenuează leziunile. Se crede că anticorpii anti-glican au rol în patogeneză mai mare decât IgA1."
+      },
+      {
+       "t": "why",
+       "md": "IgA1 e anticorpul mucoaselor (amigdale, intestin). Când mucoasele sunt stimulate (infecție respiratorie, gastro-intestinală), produci IgA1 „deficitar” care formează complexe ➜ de aceea hematuria apare la 1-2 zile după infecție (spre deosebire de GNPS, 1-3 săptămâni).",
+       "title": "Logica"
+      }
+     ]
+    },
+    {
+     "title": "IgA seric și boli asociate cu depozite de IgA",
+     "page": "1362",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Până la **50%** din pacienți au IgA seric crescut (policlonal)",
+        "Boli asociate cu depozite de IgA: **purpura Henoch-Schönlein**, boli hepatice cronice, tumori maligne (în special carcinoame bronșice), spondiloartrită seronegativă, boala celiacă, mycosis fungoides, psoriazis"
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "NA",
+     "md": "cea mai frecventă GN · IgA1 în mezangiu"
+    },
+    {
+     "t": "Mecanism",
+     "md": "IgA1 cu deficit de galactoză + anticorp anti-glican"
+    },
+    {
+     "t": "IgA seric",
+     "md": "crescut în până la 50%"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Nefropatia cu IgA: clinic, prognostic, Oxford, tratament",
+   "sub": "Kumar, cap. 36 · carte p. 1362",
+   "pages": "1362",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Tablou clinic",
+     "page": "1362",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Mai frecvent la **copii și bărbați tineri**",
+        "Se manifestă prin **hematurie microscopică asimptomatică** sau **hematurie macroscopică recurentă**, după o infecție respiratorie superioară sau gastro-intestinală de etiologie virală",
+        "O altă manifestare e proteinuria: 5% din cazuri pot avea proteinurie nefrotică"
+       ]
+      }
+     ],
+     "tag": "picat 2022, 2023"
+    },
+    {
+     "title": "Prognostic: cine ajunge la BRT",
+     "page": "1362",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Tensiune arterială normală",
+        "Funcție renală normală",
+        "Absența proteinuriei la prezentare"
+       ],
+       "title": "Prognostic de obicei bun, mai ales la"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Proteinurie > 1 g/zi",
+        "Creatinină serică crescută",
+        "Hipertensiune arterială",
+        "Polimorfism al genei ECA (izoforma DD)",
+        "Fibroză tubulointerstițială la biopsie"
+       ],
+       "title": "Riscul de BCR terminală ≈ 25% la cei cu"
+      },
+      {
+       "t": "why",
+       "md": "Hematuria macroscopică recurentă = semn de prognostic BUN, pentru că pacienții cu hematurie evidentă vin la medic într-o etapă precoce a bolii.",
+       "title": "Surpriză"
+      }
+     ],
+     "tag": "picat 2024"
+    },
+    {
+     "title": "Cadranul 36.15 · Clasificarea histologică Oxford",
+     "page": "1362",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Variabila histologică",
+        "Descriere",
+        "Clasă"
+       ],
+       "rows": [
+        [
+         "**Hipercelularitate mezangială**",
+         "mezangială medie > 0,5",
+         "M1"
+        ],
+        [
+         "",
+         "mezangială medie < 0,5",
+         "M0"
+        ],
+        [
+         "**Glomeruloscleroză segmentală**",
+         "o parte din ghemul glomerular prezintă scleroză",
+         "S1"
+        ],
+        [
+         "",
+         "fără scleroză segmentală",
+         "S0"
+        ],
+        [
+         "**Hipercelularitate endocapilară**",
+         "hipercelularitate care produce îngustarea lumenului capilar",
+         "E1"
+        ],
+        [
+         "",
+         "fără hipercelularitate",
+         "E0"
+        ],
+        [
+         "**Atrofie tubulară / fibroză interstițială** (% din aria corticală)",
+         "> 50",
+         "T2"
+        ],
+        [
+         "",
+         "26-50",
+         "T1"
+        ],
+        [
+         "",
+         "0-25",
+         "T0"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Nota cărții: hipercelularitatea mezangială primește scor 0 pentru glomerulii cu < 4 celule mezangiale pe arie mezangială, 1 pentru 4-5 celule, 2 pentru 6-7 celule, 3 pentru ≥ 8 celule. Apoi se face media scorurilor tuturor glomerulilor."
+      },
+      {
+       "t": "why",
+       "md": "M-S-E-T: Mezangial, Segmental, Endocapilar, Tubular. Scor mai mare = prognostic mai prost.",
+       "title": "Mnemonic"
+      }
+     ]
+    },
+    {
+     "title": "Tratament",
+     "page": "1362",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Toți pacienții, cu sau fără HTA și proteinurie: **IECA sau ARA II**, pentru a reduce proteinuria și a prezerva funcția renală",
+        "Proteinurie > 1-3 g/zi, modificări glomerulare ușoare, funcție renală normală: **steroizi**, pentru a reduce proteinuria și a stabiliza funcția",
+        "Boală progresivă cu risc crescut (proteinurie > 750 mg/zi și eGFR < 60 mL/min): prednisolon singur sau cu ciclofosfamidă 3 luni, apoi întreținere cu prednisolon ➜ nu a demonstrat beneficiu",
+        "**Amigdalectomia** poate reduce proteinuria și hematuria la cei cu amigdalită recurentă"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Tratament NA: IECA/ARA II la toți + amigdalectomie la amigdalite recurente. Fals: rituximab, prednisolon 6 luni la toți (e din GSFS), micofenolat ca inducție.",
+       "title": "Grila 2023 toamnă (A, D)"
+      }
+     ],
+     "tag": "picat 2023"
+    }
+   ],
+   "recap": [
+    {
+     "t": "Hematurie",
+     "md": "recurentă macroscopică = prognostic bun"
+    },
+    {
+     "t": "Risc BRT",
+     "md": "HTA · proteinurie > 1 g/zi · fibroză TI · ECA DD"
+    },
+    {
+     "t": "Oxford",
+     "md": "M-S-E-T"
+    },
+    {
+     "t": "Tratament",
+     "md": "IECA/ARA II · amigdalectomie"
+    }
+   ]
+  }
+ ]
+}

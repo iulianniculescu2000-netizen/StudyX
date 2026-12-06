@@ -1,0 +1,1230 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-cardio-valva-mitrala",
+ "theme": "Valvulopatii - valva mitrală",
+ "book": "Kumar",
+ "chapter": "Cardiologie",
+ "source": "Kumar, cap. 30 · p. 1091-1097",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Valva mitrală: aparatul valvular și stenoza mitrală (cauze, fiziopatologie)",
+   "sub": "Kumar, Cardiologie · carte p. 1091-1092 · Fig. 30.73",
+   "pages": "1091-1092",
+   "color": "#2E5C8A",
+   "dark": "#1F4266",
+   "sections": [
+    {
+     "title": "Aparatul valvular mitral",
+     "page": "1091-1092",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "Schema arată: **atriul stâng**, **inelul**, **cuspa anterioară**, **cuspa posterioară**, **cordajele**, **mușchii papilari** și **ventriculul stâng**. Schemă proprie după Fig. 30.73 (secțiune parasternală ax lung): C = cuspe, P = mușchi papilari, T = cordaje tendinoase."
+      },
+      {
+       "t": "list",
+       "items": [
+        "**4 componente**: **inel fibros**, **2 cuspe** (anterioară și posterioară), **cordaje tendinoase**, **mușchi papilari**"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Valva e un mic „parașut”: inelul = cercul, cuspele = pânza, cordajele = sforile, papilarii = cel care ține sforile. Dacă orice piesă cedează, valva pierde (**regurgitare**). Dacă pânza se lipește, valva nu se mai deschide (**stenoză**)."
+      }
+     ]
+    },
+    {
+     "title": "Stenoza mitrală: cauze",
+     "page": "1092",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Cea mai frecventă cauză: **boala cardiacă reumatismală**, consecință a **reumatismului articular acut (RAA)**, produs de **Streptococ β-hemolitic de grup A**",
+        "Afectează **mai frecvent femeile** decât bărbații",
+        "Inflamația ➜ **fuziunea comisurilor** ➜ aria orificiului scade ➜ la ecografie **aspect de „deschidere în dom”**",
+        "Pe ani: **îngroșarea valvelor**, **fuzionarea cuspelor**, **depozite de calciu** ➜ cuspe imobile ➜ stenoză severă"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**stenoza mitrală congenitală**",
+        "**sindromul Lutembacher** = stenoză mitrală dobândită + **defect septal atrial**",
+        "**calcificarea inelului mitral**: rar produce stenoză, mai frecvent la vârstnici și în boala renală avansată",
+        "**tumori carcinoide** cu metastazare pulmonară sau carcinoid primar bronșic"
+       ],
+       "title": "Alte etiologii"
+      },
+      {
+       "t": "skip",
+       "md": "În țările cu venituri mici-medii RAA afectează aproximativ 20 de milioane de oameni.",
+       "title": "Nu tocești (epidemiologie)"
+      }
+     ]
+    },
+    {
+     "title": "Fiziopatologia stenozei mitrale: lanțul cauză ➜ efect",
+     "page": "1092",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Aria mitrală 4-6 cm² ➜ < 1 cm²**",
+        "**↑ presiunea în AS**: AS hipertrofiat și dilatat ➜ **remodelare AS** ➜ fibrilație atrială",
+        "**↑ presiunea în venele și capilarele pulmonare** ➜ **congestie, edem pulmonar acut**, mai ales la debutul FiA rapide",
+        "**HTP reactivă** (îngroșare capilare + vasoconstricție) ➜ **VD hipertrofiat, dilatat, disfuncție** + regurgitare tricuspidiană secundară"
+       ],
+       "ordered": true
+      },
+      {
+       "t": "note",
+       "md": "AS = atriul stâng · HTP = hipertensiune pulmonară · VD = ventricul drept · FiA = fibrilație atrială"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Orificiul mitral normal are **4-6 cm²**, iar stenoza **severă** înseamnă reducerea sub **1 cm²**",
+        "**Prețul menținerii unui debit cardiac adecvat** este creșterea presiunii în atriul stâng, cu hipertrofia și dilatarea lui",
+        "Creșterea presiunii din capilarul pulmonar duce la **edem pulmonar acut**, mai ales când apare **FiA cu alură ventriculară rapidă** (se pierde contracția atrială stângă). Apărarea parțială: **îngroșarea pereților capilarelor** și **vasoconstricția arteriolară pulmonară** (HTP reactivă)"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Sângele nu poate trece ușor din atriul stâng în ventricul. Se acumulează **înapoi**: întâi în atriul stâng, apoi în plămân, apoi în inima dreaptă. Ventricul stâng e **protejat** (primește puțin sânge), de aceea nu se dilată în stenoza mitrală pură."
+      }
+     ],
+     "tag": "picat 2023"
+    }
+   ],
+   "recap": [
+    {
+     "t": "Cauza",
+     "md": "**RAA** (strepto β-hemolitic A)"
+    },
+    {
+     "t": "Aspect eco",
+     "md": "**deschidere în dom**, comisuri fuzionate"
+    },
+    {
+     "t": "Severă",
+     "md": "**< 1 cm²** (normal 4-6)"
+    },
+    {
+     "t": "Lutembacher",
+     "md": "**SM + DSA**"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Stenoza mitrală: simptome și semne clinice",
+   "sub": "Kumar, Cardiologie · carte p. 1092 · auscultația stenozei mitrale",
+   "pages": "1092",
+   "color": "#6B4C9A",
+   "dark": "#4E3474",
+   "sections": [
+    {
+     "title": "Simptome",
+     "page": "1092",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Pacienții sunt **asimptomatici până când aria devine moderat stenotică (< 2 cm²)**",
+        "În **Europa**: la câteva decenii de la primul episod de RAA. În țările **sub- și mediu-dezvoltate**: stenoza severă poate apărea de la **10-20 de ani**",
+        "**Dispnee** importantă: crește presiunea în AS ➜ congestie pulmonară și edem interstițial",
+        "**Tuse productivă, spumoasă**, cu striuri sanguinolente până la **hemoptizie** franc",
+        "**HTP** ➜ insuficiență cardiacă dreaptă: slăbiciune, fatigabilitate, **edeme** ale membrelor inferioare și abdomenului",
+        "Remodelarea AS ➜ **fibrilație atrială** ➜ **palpitații**",
+        "FiA ➜ **embolii sistemice**, cel mai frecvent **cerebrale** (sechele neurologice), dar și în arterele **mezenterice, renale, periferice**"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Fiecare simptom este un **stadiu** al lanțului din planșa 1: presiune ↑ în AS ➜ plămân (dispnee, hemoptizie) ➜ inima dreaptă (edeme) ➜ ritm (FiA, emboli). Dacă îl înveți ca lanț, nu mai tocești liste."
+      }
+     ],
+     "tag": "picat 2023"
+    },
+    {
+     "title": "Semne: de la față la inimă",
+     "page": "1092",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**„facies mitral”** sau **flush malar**: pete roșiatice sau cianotice pe pomeți, bilateral (stază vasculară și anastomoze arterio-venoase), în SM severă cu HTP"
+       ],
+       "title": "Facies"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**amplitudine redusă**. Regulat în ritm sinusal, **complet neregulat** când apare FiA (agravare clinică)"
+       ],
+       "title": "Puls"
+      },
+      {
+       "t": "list",
+       "items": [
+        "turgescență la apariția IC dreapte. Jugulograma: **undă „a” proeminentă** (HTP sau stenoză tricuspidiană), **doar cât timp nu e FiA**"
+       ],
+       "title": "Vene jugulare"
+      },
+      {
+       "t": "list",
+       "items": [
+        "pulsație **amplă parasternală stângă** (zgomot 1, VS împins posterior de un VD dilatat) și pulsație **parasternală susținută** (hipertrofie VD)"
+       ],
+       "title": "Palpare"
+      }
+     ]
+    },
+    {
+     "title": "Auscultația stenozei mitrale, sunet cu sunet",
+     "page": "1092",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **S1 intens** · **S1** · A2 **P2 intens** · **PSA** · **OS** · **uruitură mezodiastolică** · Schemă proprie după Fig. 30.74. OS = clacment de deschidere, PSA = accentuare presistolică · (doar în ritm sinusal)."
+      },
+      {
+       "t": "list",
+       "items": [
+        "**S1 întărit** dacă valvele sunt **mobile**. **NU** se întărește în stenoza **calcificată**",
+        "**Clacment de deschidere**: valva se deschide brusc la presiune atrială stângă mare",
+        "Urmat de **uruitură diastolică**, **tonalitate joasă**",
+        "Cel mai bine cu **pâlnia** stetoscopului la **apex**, **decubit lateral stâng**, în **expir**",
+        "În **ritm sinusal**: suflul se **accentuează telediastolic** (contracție atrială stângă) = **accentuare presistolică**",
+        "În **HTP**: suflu diastolic în focarul pulmonar (regurgitare pulmonară) = **suflu Graham-Steell**"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "2021 (uruitura) ➜ **tonalitate joasă** e adevărat. False: „se termină cu clacmentul” (clacmentul o **precede**), „în inspir” (în **expir**), „accentuare presistolică la pacienți cu FiA” (în **ritm sinusal**), „Graham-Steell” (e suflul din HTP, nu uruitura). 2022 ➜ corecte: puls cu amplitudine redusă, Graham-Steell, undă „a” proeminentă. Fals: „suflu de tonalitate înaltă”. 2023 și 2026 ➜ S1 întărit doar dacă valvele sunt **mobile**, nu calcificate. 2026 ➜ „clic mezosistolic” e al **prolapsului**, nu al stenozei.",
+       "title": "Capcane de grilă (4 grile reale)"
+      },
+      {
+       "t": "why",
+       "md": "Presiune mare în AS ➜ valva se **deschide brusc** (OS) ➜ sângele curge greu printr-un orificiu mic ➜ **uruitură joasă**. Imediat înainte de sistolă atriul se contractă și împinge ultima porție ➜ suflul crește (PSA), de aceea dispare dacă nu mai există contracție atrială (FiA).",
+       "title": "Logica sunetelor"
+      }
+     ],
+     "tag": "picat 2021, 2022, 2023, 2026"
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 3,
+   "title": "Fig. 30.74 și investigațiile din stenoza mitrală: radiografie, ECG",
+   "sub": "Kumar, Cardiologie · carte p. 1092-1093 · Fig. 30.74, 30.75, 30.76",
+   "pages": "1092-1093",
+   "color": "#34495E",
+   "dark": "#22313F",
+   "sections": [
+    {
+     "title": "Fig. 30.74 · regurgitare VS stenoză mitrală, față în față",
+     "page": "1093",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Regurgitarea mitrală (RM)",
+        "Stenoza mitrală (SM)"
+       ],
+       "rows": [
+        [
+         "**Facies**",
+         "–",
+         "**facies mitral**"
+        ],
+        [
+         "**Puls**",
+         "ritm sinusal sau **fibrilație atrială**",
+         "**fibrilație atrială**"
+        ],
+        [
+         "**VD**",
+         "–",
+         "**puternic, susținut**"
+        ],
+        [
+         "**Șoc apexian**",
+         "**puternic, deplasat, freamăt sistolic**",
+         "**localizat**"
+        ],
+        [
+         "**Zgomote**",
+         "**S1, S3 diminuate** (așa scrie figura, vezi nota de jos)",
+         "**S1 intens, P2 intens** (hipertensiune pulmonară), **clacment de deschidere**"
+        ],
+        [
+         "**Suflu**",
+         "**holosistolic** (PSM)",
+         "**uruitură mezodiastolică la apex** (MDM) + accentuare presistolică (PSA)"
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "Suflurile se aud cel mai bine când pacientul este **înclinat pe partea stângă** (indicația din figură).",
+        "Abrevieri din legendă: A2 și P2 = componenta aortică și pulmonară a S2, MDM = suflu mezodiastolic, OS = clacment de deschidere, PSA = accentuare presistolică, PSM = suflu holosistolic, RV = ventricul drept, S1 S2 S3 = zgomotele cardiace."
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Fig. 30.74 scrie la RM „**S1, S3 diminuate**”. Dar **textul de la p. 1095** spune **S3 accentuat** (umplere rapidă a unui ventricul dilatat) și grilele (2023, 2024, 2026) urmează **textul**: „zgomot 3 redus” = **FALS**, „zgomot 3 accentuat” = **ADEVĂRAT**. Pentru S1 în RM, figura și textul se potrivesc: **diminuat**.",
+       "title": "Capcană: figura contrazice textul"
+      }
+     ],
+     "tag": "picat 2023, 2024, 2026"
+    },
+    {
+     "title": "Radiografia toracică în SM",
+     "page": "1092",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Dilatarea atriului stâng**: **contur rectiliniu al marginii stângi a siluetei cardiace** și **dublu contur al arcului inferior drept** (vezi Fig. 30.14)",
+        "Stadii avansate: **valvă mitrală calcificată** (radiografie cu penetranță crescută sau de profil)",
+        "Afectare severă: **semne de congestie pulmonară** și **dilatarea arterelor pulmonare principale**"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Schemă proprie, orientativă (nu e din carte)."
+      }
+     ]
+    },
+    {
+     "title": "ECG în stenoza mitrală",
+     "page": "1093",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "În **ritm sinusal**: **undă P „bifidă” = P mitral** (activare întârziată a atriului stâng)",
+        "**Fibrilația atrială** este frecvent întâlnită",
+        "Boală avansată: **hipertrofie ventriculară dreaptă** = **deviație axială dreaptă** + **undă R înaltă în V1**"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Fig. 30.75 redesenată schematic: P normală, P mitral = anomalie de atriu stâng, P pulmonar = anomalie de atriu drept, P retrogradă."
+      },
+      {
+       "t": "why",
+       "md": "Pacient cu SM severă: **ax QRS +120°** (deviație axială dreaptă), **anomalie de atriu stâng** (componenta terminală negativă largă în V1), **hipertrofie VD** (undă R în V1 și axă dreaptă).",
+       "title": "Fig. 30.76 (ECG real, descris)"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Rx",
+     "md": "**contur stâng rectiliniu**, dublu contur drept"
+    },
+    {
+     "t": "ECG ritm sinusal",
+     "md": "**P bifid (P mitral)**"
+    },
+    {
+     "t": "ECG avansat",
+     "md": "**HVD**: axă dreaptă, R înalt în V1"
+    },
+    {
+     "t": "S3 în RM",
+     "md": "**accentuat** (textul bate figura)"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Stenoza mitrală: ecografie (cadranul 30.42), ETE, cateterism",
+   "sub": "Kumar, Cardiologie · carte p. 1093-1094 · Cadranul 30.42 · Fig. 30.77",
+   "pages": "1093-1094",
+   "color": "#2E8B57",
+   "dark": "#1F6640",
+   "sections": [
+    {
+     "title": "Ecografia cardiacă în stenoza mitrală",
+     "page": "1093-1094",
+     "blocks": [
+      {
+       "t": "why",
+       "md": "Cu cât orificiul e mai mic, cu atât **gradientul AS ➜ VS se egalizează mai încet**. De aceea PHT **crește** când stenoza se agravează: 40-70 ms normal, peste 219 ms sever."
+      },
+      {
+       "t": "list",
+       "items": [
+        "**ETT** evaluează: dimensiunea **AS**, **îngroșarea**, **gradul de calcificare** și **mobilitatea** cuspelor, **fuziunea comisurală**",
+        "**2D**: aria anatomică a orificiului prin **metoda planimetrică**",
+        "**Doppler continuu (CW)**: aria valvulară mitrală (AVM) din **timpul**"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "**de înjumătățire a presiunii (PHT)** = timpul în care gradientul"
+      },
+      {
+       "t": "p",
+       "md": "transmitral maxim inițial scade la **jumătate**, plus **gradientul**"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**CW Doppler** estimează și **presiunea din artera pulmonară** din viteza maximă a jetului de regurgitare tricuspidiană"
+       ],
+       "title": "presional transvalvular mediu"
+      },
+      {
+       "t": "trap",
+       "md": "PHT, aria valvulară și gradientul mitral mediu sunt parametri de **stenoză**. La grila despre severitatea **regurgitării** mitrale ele sunt distractori (corecte: aria orificiului de regurgitare, vena contracta, funcția VS).",
+       "title": "Capcană de grilă 2022"
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Cadranul 30.42 · severitatea stenozei mitrale",
+     "page": "1094",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Parametru",
+        "Normal",
+        "Ușoară",
+        "Moderată",
+        "Severă"
+       ],
+       "rows": [
+        [
+         "**Timpul de înjumătățire a presiunii (PHT, ms)**",
+         "40-70",
+         "71-139",
+         "140-219",
+         "**> 219**"
+        ],
+        [
+         "**Gradient mediu (mmHg)**",
+         "–",
+         "< 5,0",
+         "5-10",
+         "**> 10**"
+        ],
+        [
+         "**Aria valvulară (cm²)**",
+         "4,0-6,0",
+         "1,5-2,0",
+         "1,0-1,5",
+         "**< 1,0**"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Sursa din carte: Societatea Britanică de Ecocardiografie. Pragurile se țin cu **aria** ca fir roșu: normal 4-6, ușoară 1,5-2, moderată 1-1,5, severă < 1 cm²."
+      },
+      {
+       "t": "why",
+       "md": "Trei parametri spun același lucru: **aria ↓, gradientul ↑, PHT ↑**. Dacă ții minte direcția (aria scade, ceilalți cresc), poți reface tabelul. Atenție la „ușoară” pentru gradient: în carte e doar < 5, iar rândul normal e gol."
+      }
+     ]
+    },
+    {
+     "title": "Fig. 30.77 · eco reală în SM reumatismală",
+     "page": "1094",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**(A) 2D, parasternală ax lung**: **AS dilatat** și **deschidere în dom** a cuspelor (fuziune comisurală)",
+        "**(B) ax scurt, mărit**: orificiul mitral văzut din AS, aria **planimetrică 1,5 cm²** = stenoză **moderat-severă**",
+        "**(C) Doppler continuu**: **rată lentă de scădere a velocității** a fluxului AS ➜ VS în diastolă, din care se calculează aria prin PHT",
+        "Abrevieri: VMA cuspa mitrală anterioară, VMP posterioară, AS atriul stâng, VS ventriculul stâng"
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Ecografia din carte nu se redesenează, e descrisă în text.",
+       "title": "Imagine"
+      }
+     ]
+    },
+    {
+     "title": "ETE, scorul Wilkins, cateterism",
+     "page": "1094",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**ETE**: caută **tromb atrial stâng** (vezi p. 1040) și evaluează **morfologia valvei** înaintea chirurgiei sau a **comisurotomiei percutane**",
+        "**Scorul Wilkins** (eco): **mobilitatea, îngroșarea, calcificarea cuspelor** și **îngroșarea aparatului subvalvular** ➜ decide **fezabilitatea valvuloplastiei mitrale percutane**",
+        "**Cateterism cardiac drept și stâng**: pot fi necesare la pacienții cu **indicație de corecție** a stenozei"
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 5,
+   "title": "Stenoza mitrală: tratamentul și cele 4 metode de CORECȚIE",
+   "sub": "Kumar, Cardiologie · carte p. 1094-1095",
+   "pages": "1094-1095",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Tratamentul medical și când corectăm valva",
+     "page": "1094",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Simptome timpurii** (dispnee ușoară) ➜ **diuretice în doză mică**",
+        "**Apare fibrilația atrială** (tromb atrial, embolii) ➜ **beta-blocante sau cardioversie + anticoagulant**",
+        "**Indicație de CORECȚIE a valvei**: SM severă simptomatică sau apariția hipertensiunii pulmonare",
+        "Anticoagularea previne **trombii intraatriali** și **embolizarea sistemică**",
+        "Pacienții **simptomatici cu SM severă** sau cei care dezvoltă **hipertensiune pulmonară** au indicație de corecție. Există **4 metode**."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cele 4 metode de CORECȚIE, comparate",
+     "page": "1094-1095",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Metoda",
+        "Cum se face",
+        "Când e bună",
+        "Capcane"
+       ],
+       "rows": [
+        [
+         "**1. Valvulotomie cu balon, puncție transseptală**",
+         "Cateter prin **vena femurală** (anestezie locală) ➜ atriu drept ➜ **puncția septului interatrial** ➜ AS ➜ valva mitrală. Balonul se umflă la nivelul valvei și **fracturează comisurile fuzionate**.",
+         "**Valve suple**, afectare minimă a aparatului subvalvular, **RM minimă**",
+         "Poate rezulta **RM semnificativă** care cere proteză. **Contraindicații**: **calcificări valvulare importante**, **RM mai mult decât ușoară**, **tromboză AS**. **ETE** înainte exclude tromboza AS."
+        ],
+        [
+         "**2. Valvulotomie pe cord închis**",
+         "Cuspele fuzionate se separă cu un **dilatator introdus prin apexul VS**, ghidat de **degetul chirurgului introdus prin urechiușa atrială stângă**. **Fără by-pass** cardiopulmonar.",
+         "**Valve mobile, fără calcificări**, fără RM",
+         "Rezultat bun **cel puțin 10 ani**. Cuspele pot **refuziona** ➜ nouă intervenție."
+        ],
+        [
+         "**3. Valvulotomie pe cord deschis**",
+         "Cuspele se separă sub **vizualizare directă**. **Necesită by-pass cardiopulmonar**.",
+         "Adesea **preferată** celei pe cord închis",
+         "**Scade riscul de RM traumatică**"
+        ],
+        [
+         "**4. Protezare mitrală**",
+         "Înlocuirea valvei (**vezi p. 1102**).",
+         "Vezi lista de mai jos",
+         "Proteza mecanică cere **anticoagulare**."
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Valvulotomia **desface lipitura** dintre cuspe, deci merge doar dacă valva e **suplă**. Dacă e calcificată sau deja are regurgitare, desfacerea ar produce RM mare ➜ se pune **proteză**. De aceea contraindicațiile balonului = calcificări, RM > ușoară, tromb în AS."
+      }
+     ]
+    },
+    {
+     "title": "Protezarea mitrală: când",
+     "page": "1094-1095",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**coexistenței regurgitării mitrale**",
+        "**afectării valvulare severe sau calcificării importante** care împiedică corecția leziunii stenozante fără RM semnificativă",
+        "**SM severă cu tromboză AS** coexistentă, **în ciuda anticoagulării**"
+       ],
+       "title": "Înlocuirea valvei este necesară în cazul"
+      }
+     ]
+    },
+    {
+     "title": "Protezele și anticoagularea",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Protezele valvulare pot avea durabilitate de **peste 20 de ani**",
+        "**Anticoagulant necesar la protezele mecanice**, pentru a preveni **tromboza protezei** (risc de **obstrucție** sau **embolizare**)"
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Fia în SM",
+     "md": "beta-blocant sau cardioversie + **anticoagulant**"
+    },
+    {
+     "t": "Balon",
+     "md": "valve **suple**, fără calcificări, RM, tromb AS"
+    },
+    {
+     "t": "Cord închis",
+     "md": "**fără by-pass**, bun ≥ 10 ani"
+    },
+    {
+     "t": "Proteză",
+     "md": "RM asociată, calcificare, tromb AS"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Regurgitarea mitrală: cauze, fiziopatologie, clasificarea Carpentier",
+   "sub": "Kumar, Cardiologie · carte p. 1095 · Fig. 30.78",
+   "pages": "1095",
+   "color": "#3D6F6B",
+   "dark": "#2A4F4C",
+   "sections": [
+    {
+     "title": "Cauzele regurgitării mitrale",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "RM apare prin afectarea **cuspelor**, a **inelului**, a **cordajelor tendinoase**, a **mușchilor papilari** sau a **ventriculului stâng** (aceleași 4 piese + VS din planșa 1)"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**boli ale miocardului**: cardiomiopatia dilatativă și hipertrofică",
+        "**boli autoimune**: lupus eritematos sistemic",
+        "**boli de colagen**: sindroamele Marfan și Ehlers-Danlos",
+        "**medicamente**: inhibitori centrali ai apetitului (fenfluramină), agoniști dopaminergici (cabergolină)"
+       ],
+       "title": "RM mai apare și în"
+      },
+      {
+       "t": "imp",
+       "md": "**Cele 4 cauze frecvente 1. degenerativă (mixomatoasă) 2. boală cardiacă ischemică 3. afectare reumatismală 4. endocardită infecțioasă**"
+      }
+     ]
+    },
+    {
+     "title": "Fiziopatologie: ACUTĂ VS cronică",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "RM cronică",
+        "RM acută"
+       ],
+       "rows": [
+        [
+         "**Atriul stâng**",
+         "se **dilată** progresiv, complianță ↑",
+         "normal, **complianță mică**, nu se poate dilata"
+        ],
+        [
+         "**Presiunea în AS**",
+         "**creștere minimă**",
+         "**creștere importantă**"
+        ],
+        [
+         "**Unda „v” a AS**",
+         "–",
+         "**semnificativ crescută**"
+        ],
+        [
+         "**Consecință**",
+         "dilatare VS (volum- bătaie ↑)",
+         "**presiune ↑ în venele pulmonare ➜ edem pulmonar acut**"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Un atriu **vechi** are timp să se lărgească și „înghite” volumul fără să crească presiunea. Un atriu **normal** lovit brusc (ruptură de papilar, endocardită) nu are loc ➜ presiunea sare în plămân ➜ **edem acut**."
+      }
+     ]
+    },
+    {
+     "title": "Ce se întâmplă cu volumele",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**o parte din volumul-bătaie curge înapoi în AS**",
+        "AS dilatat (RM cronică: presiune ↑ doar puțin)",
+        "pentru debit eficient, volumul-bătaie crește",
+        "**dilatarea ventriculului stâng**"
+       ],
+       "ordered": true
+      }
+     ]
+    },
+    {
+     "title": "Clasificarea Carpentier (fig. 30.78)",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "Schemă: **A. mobilitate normală** (cuspele se întâlnesc) · **B. mobilitate crescută = prolaps** (cuspa depășește planul inelului) · **C. mobilitate restricționată** (cuspele rămân trase în jos)"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Clasifică RM după **mobilitatea cuspelor** (mecanismul regurgitării)",
+        "**A** mobilitate normală · **B** mobilitate **crescută** (prolaps) · **C** mobilitate **restricționată**",
+        "Utilă pentru **evaluarea pacientului în vederea intervenției chirurgicale**"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Schemă proprie, simplificată (figura din carte e o ilustrație chirurgicală, reprodusă din Tuladhar, Punjabi, Heart 2006)."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Cauze",
+     "md": "**mixomatoasă, ischemică, reumatismală, endocardită**"
+    },
+    {
+     "t": "RM ACUTĂ",
+     "md": "**unda v ↑** ➜ edem pulmonar acut"
+    },
+    {
+     "t": "RM cronică",
+     "md": "AS dilatat, presiune ↑ **minim**"
+    },
+    {
+     "t": "Carpentier",
+     "md": "după **mobilitatea cuspelor**"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Regurgitarea mitrală: simptome și semne clinice",
+   "sub": "Kumar, Cardiologie · carte p. 1095 · Fig. 30.74",
+   "pages": "1095",
+   "color": "#2E5C8A",
+   "dark": "#1F4266",
+   "sections": [
+    {
+     "title": "Simptome",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "RM poate fi **asimptomatică mulți ani**, dar în acest timp se produce **dilatarea cavităților cardiace**",
+        "**Dispnee și ortopnee**: presiune ↑ în venele pulmonare, direct din RM sau secundar disfuncției VS",
+        "**Fatigabilitate**: consecința scăderii debitului cardiac",
+        "Stadii avansate: simptome de **disfuncție ventriculară dreaptă** și tablou de **insuficiență cardiacă congestivă**",
+        "**Cașexia** poate fi prezentă",
+        "**Tromboembolia** mai rară decât în SM, în schimb **endocardita infecțioasă subacută** este mai frecventă"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Fatigabilitatea vine din **debitul efectiv scăzut** (o parte din sânge se întoarce în AS). Tromboembolia e rară pentru că FiA apare mai târziu și are efect clinic mai mic decât în SM."
+      }
+     ]
+    },
+    {
+     "title": "Fia, HTP și IC în RM",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Semnele datorate **fibrilației atriale**, **hipertensiunii pulmonare** și **insuficienței cardiace stângi și drepte** apar în **stadiile avansate**",
+        "**Debutul FiA** are un **răsunet clinic mai puțin dramatic** decât în stenoza mitrală"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "**SM**: FiA ➜ decompensare bruscă, edem pulmonar, emboli. **RM**: FiA ➜ efect clinic mai discret.",
+       "title": "Capcană de comparație"
+      }
+     ]
+    },
+    {
+     "title": "Semnele RM necomplicate, sunet cu sunet",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Șoc apexian difuz (puternic), deplasat lateral**, cu **freamăt sistolic** în RM severă",
+        "**S1 diminuat**: apoziție incompletă a cuspelor, închidere parțială la începutul sistolei",
+        "**Suflu holosistolic** pe toată sistola, maxim la **apex**, cu **iradiere în aria precordială și în axilă**",
+        "**Clic mezosistolic** în valvele **mixomatoase**: prolabarea bruscă a valvei și tensionarea cordajelor. Poate fi urmat de un **suflu telesistolic**",
+        "**S3 accentuat**: umplere rapidă protodiastolică a unui VS dilatat (uneori urmat de un **suflu mezodiastolic scurt**)"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii]  · **S3 accentuat** · S2 · **S1 slab** · **suflu holosistolic (toată sistola)** · **S1 slab** · Schemă proprie după Fig. 30.74 (regurgitare mitrală)."
+      },
+      {
+       "t": "trap",
+       "md": "2023 ➜ corecte: **suflu holosistolic la apex** și **S3 accentuat**. Fals: **S1 accentuat** (e diminuat), **șoc apexian slab** (e puternic) și **clacment de deschidere** (aparține SM). 2024 ➜ corecte: suflu holosistolic, **clic mezosistolic** și **șoc apexian difuz**. Fals: **zgomot 3 redus** și **întărirea S1** (aceea e din SM). 2026 ➜ corecte: suflu holosistolic, clic mezosistolic, S3 accentuat și șoc apexian cu freamăt. Fals: **S1 accentuat** prin apoziție incompletă.",
+       "title": "Capcane de grilă (3 grile reale)"
+      },
+      {
+       "t": "why",
+       "md": "Cuspele nu se mai închid complet ➜ **S1 mic**. Sângele curge înapoi în AS **în timpul întregii sistole** ➜ suflu **holosistolic**. În diastolă, tot acel volum extra se întoarce în VS și îl umple rapid ➜ **S3**. De aceea RM și SM au sunete **opuse**: S1 mic și S3 în RM, S1 mare și OS în SM.",
+       "title": "Logica sunetelor"
+      }
+     ],
+     "tag": "picat 2023, 2024, 2026"
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 8,
+   "title": "Regurgitarea mitrală: radiografie, ECG, ecografie, cateterism",
+   "sub": "Kumar, Cardiologie · carte p. 1095-1096 · Fig. 30.79, 30.80",
+   "pages": "1095-1096",
+   "color": "#2E8B57",
+   "dark": "#1F6640",
+   "sections": [
+    {
+     "title": "Radiografia toracică",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Dilatarea AS** și a **VS**",
+        "**Indice cardiotoracic crescut**",
+        "**Calcificări valvulare** pot fi prezente"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "În RM se dilată **AS și VS** (volum ↑). În SM se dilată **AS** și inima dreaptă, iar VS rămâne mic."
+      }
+     ]
+    },
+    {
+     "title": "Cateterism cardiac",
+     "page": "1095-1096",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Cateterism **drept și stâng** poate fi necesar la pacienții cu **indicație de reparare chirurgicală sau înlocuire valvulară**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "ECG în regurgitarea mitrală",
+     "page": "1095",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Suprasolicitare atrială stângă** = **undă P bifidă**"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Hipertrofie ventriculară stângă**: **unde R înalte în derivațiile laterale stângi** (D1, V6) și **unde S adânci în derivațiile precordiale drepte** (V1, V2)",
+        "Criteriu: **S în V1 + R în V5 sau V6 > 35 mm** = HVS (ex. A: S V1 = 26 mm)",
+        "HVS apare la **50%** dintre pacienții cu RM"
+       ],
+       "title": "Criteriu de voltaj (Fig. 30.79A)"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Fibrilația atrială** poate fi prezentă"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Corecte: **S adânci în V1, V2**, **fibrilație atrială**, **undă P bifidă**. Fals: „HVS în **peste 80%**” (în carte e **50%**) și **undă P retrogradă** (nu e în RM).",
+       "title": "Capcană de grilă 2025"
+      },
+      {
+       "t": "why",
+       "md": "**(A)** ECG 12 derivații cu **HVS**: undă S adâncă în V1 (26 mm), S în V1 + R în V6 > 35 mm. **(B)** HVS la un pacient cu **cardiomiopatie hipertrofică**, cu modificări secundare de repolarizare: **unde T adânci inversate în V3-V6, D1, DII, DIII și AVF**.",
+       "title": "Fig. 30.79 (ECG-uri reale, descrise)"
+      }
+     ],
+     "tag": "picat 2025"
+    },
+    {
+     "title": "Ecocardiografia în RM (fig. 30.80)",
+     "page": "1095-1096",
+     "blocks": [
+      {
+       "t": "trap",
+       "md": "Corecte: **aria orificiului de regurgitare**, **vena contracta**, **funcția VS**. Fals: **PHT** și **gradientul transmitral mediu** (parametrii stenozei din Cadranul 30.42).",
+       "title": "Capcană de grilă 2022"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Dilatarea AS și VS**",
+        "Aspecte pentru **ruptura de cordaje sau de mușchi papilar**",
+        "**Doppler color** evaluează severitatea: **vena contracta** (diametrul celei mai înguste zone a jetului), **aria jetului**, **aria orificiului de**"
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "(A) ETE: **prolaps marcat al cuspei mitrale posterioare** (VMP). (B) Doppler color: **RM severă** în AS. PISA = aria zonei de izovelocitate proximală.",
+       "title": "Fig. 30.80 (imagine, descrisă)"
+      },
+      {
+       "t": "note",
+       "md": "**regurgitare**, **volumul regurgitant**, **fracțiunea regurgitantă**"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Indirect: **funcția VS**",
+        "**ETE**: anomalii structurale preoperator. **ETE intraoperator** apreciază rezultatul reparării valvei"
+       ]
+      }
+     ],
+     "tag": "picat 2022"
+    }
+   ],
+   "recap": [
+    {
+     "t": "Rx",
+     "md": "AS + VS dilatate"
+    },
+    {
+     "t": "ECG",
+     "md": "P bifidă + **HVS (50%)**"
+    },
+    {
+     "t": "HVS",
+     "md": "**S V1 + R V5/V6 > 35 mm**"
+    },
+    {
+     "t": "Eco",
+     "md": "**vena contracta, aria orificiului, funcția VS**"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Regurgitarea mitrală: tratament și prolapsul de valvă mitrală",
+   "sub": "Kumar, Cardiologie · carte p. 1097 (RM și prolaps)",
+   "pages": "1097",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Tratamentul regurgitării mitrale",
+     "page": "1097",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**RM ușoară sau moderată**: tratament conservator + eco periodic",
+        "**RM severă acută** (ruptură de papilar sau cordaje, endocardită): **înlocuire valvulară chirurgicală DE URGENȚĂ**",
+        "**RM severă, nu se poate opera**, sau chirurgie programată: **diuretice + IECA**, uneori anticoagulante",
+        "Reparare percutană (**MitraClip**): opțiune la unii pacienți inoperabili"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Indicațiile de chirurgie (ghidul ESC)",
+     "page": "1097",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Pacient",
+        "Criterii"
+       ],
+       "rows": [
+        [
+         "**Simptomatic, RM severă**",
+         "**FEVS > 30%** și **diametrul telediastolic al VS < 55 mm**"
+        ],
+        [
+         "**Asimptomatic, cu disfuncție VS**",
+         "**diametrul telesistolic > 45 mm** și/sau **FEVS < 60%**"
+        ],
+        [
+         "**Asimptomatic, RM severă, funcție VS prezervată**",
+         "chirurgia **trebuie luată în considerare** dacă există **fibrilație atrială** și/sau **hipertensiune pulmonară**"
+        ],
+        [
+         "**RM severă acută** (ruptură de papilar sau cordaje, endocardită)",
+         "**înlocuire valvulară de urgență**"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Se operează **înainte ca VS să cedeze definitiv**: la simptomatici dacă încă are putere (FEVS > 30%, nu prea dilatat), la asimptomatici când apar primele semne de suferință (S > 45 mm, FEVS < 60%). Avantajele chirurgiei sunt **cu atât mai diminuate cu cât boala e mai avansată**."
+      }
+     ]
+    },
+    {
+     "title": "Prolapsul de valvă mitrală (boala Barlow)",
+     "page": "1097",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "Schemă proprie, orientativă: **atriul stâng**, planul inelului, **cuspe în exces, bombează în AS**."
+      },
+      {
+       "t": "list",
+       "items": [
+        "Se mai numește **boala Barlow**. Profilaxia endocarditei: p. 1106 (subcap. 19)",
+        "Caracteristici: **cuspe cu țesut valvular în exces**, **dilatare de inel**, **cordaje alungite** sau **contracție dezordonată a mușchilor papilari**",
+        "Histologic: **degenerescență mixomatoasă** a cuspelor",
+        "Mai des la **femei tinere** decât la bărbați sau femeile în vârstă. Poate avea **transmitere familială**. Cauza e necunoscută",
+        "Asociere cu boli de țesut conjunctiv: **sindrom Marfan, Ehlers- Danlos, pseudoxanthoma elasticum**"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "**Clic mezosistolic** = valve **mixomatoase**, prolaps (nu clacmentul din SM). 2021 ➜ fals: „mișcarea cuspelor restricționată” (e **crescută**, restricția e tipul C Carpentier). 2023 toamnă ➜ corecte doar **țesut în exces** și **degenerescență mixomatoasă**. Fals: calcificarea inelului, HVS, clacment de deschidere. 2024 ➜ fals: „diafragm fibros deasupra valvei aortice” (e **stenoza supravalvulară**).",
+       "title": "Capcane de grilă (3 grile reale)"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "RM ușoară/moderată",
+     "md": "conservator + **eco periodic**"
+    },
+    {
+     "t": "Chirurgie",
+     "md": "**FEVS > 30%, DTD < 55 mm**"
+    },
+    {
+     "t": "Asimptomatic",
+     "md": "**DTS > 45 mm sau FEVS < 60%**"
+    },
+    {
+     "t": "Prolaps",
+     "md": "**Barlow**, femei tinere, mixomatoasă"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Recapitulare: stenoză VS regurgitare mitrală și grilele reale 2021-2026",
+   "sub": "Kumar, Cardiologie · carte p. 1091-1097 · 12 grile reale pe valva mitrală (9 + 3 pe prolaps)",
+   "pages": "1091-1097",
+   "color": "#34495E",
+   "dark": "#22313F",
+   "sections": [
+    {
+     "title": "Stenoza mitrală VS regurgitarea mitrală: tot ce se opune",
+     "page": "1092-1097",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Stenoza mitrală (SM)",
+        "Regurgitarea mitrală (RM)"
+       ],
+       "rows": [
+        [
+         "**Cauza tipică**",
+         "**RAA** (reumatism)",
+         "degenerativă **(mixomatoasă)**, ischemică, reumatismală, endocardită"
+        ],
+        [
+         "**Mecanism**",
+         "fuziunea comisurilor, **deschidere în dom**",
+         "cuspe, inel, cordaje, papilari sau VS afectate"
+        ],
+        [
+         "**Cavități**",
+         "AS dilatat, VD, VS normal",
+         "AS **și** VS dilatate"
+        ],
+        [
+         "**S1**",
+         "**intens** (valve mobile)",
+         "**diminuat**"
+        ],
+        [
+         "**S3**",
+         "–",
+         "**accentuat**"
+        ],
+        [
+         "**Zgomot special**",
+         "**clacment de deschidere**, P2 intens",
+         "**clic mezosistolic** (mixomatoasă)"
+        ],
+        [
+         "**Suflu**",
+         "**uruitură diastolică**, ton **jos**, accentuare presistolică",
+         "**holosistolic**, apex ➜ axilă"
+        ],
+        [
+         "**Șoc apexian**",
+         "**localizat**",
+         "**difuz, deplasat lateral**, freamăt"
+        ],
+        [
+         "**ECG**",
+         "P bifid, FiA, **HVD** (axă dreaptă, R înalt V1)",
+         "P bifid, **HVS** (50%), FiA"
+        ],
+        [
+         "**Eco**",
+         "**aria, PHT, gradient mediu** (Cadranul 30.42)",
+         "**vena contracta, aria orificiului regurgitant**, funcția VS"
+        ],
+        [
+         "**Emboli / endocardită**",
+         "emboli **frecvenți**",
+         "emboli rari, **endocardită subacută** mai frecventă"
+        ],
+        [
+         "**Tratament**",
+         "corecție: balon, cord închis/deschis, **proteză**",
+         "chirurgie după **FEVS, DTD, DTS**, MitraClip"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cele 12 grile reale ale valvei mitrale, cu cheia",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "An",
+        "Ce se cere",
+        "Corect (de ce) · distractori"
+       ],
+       "rows": [
+        [
+         "2021",
+         "Uruitura diastolică din SM (CS)",
+         "**E** tonalitate joasă. Fals: se termină cu clacmentul, în inspir, accentuare presistolică la FiA, Graham-Steell"
+        ],
+        [
+         "2022",
+         "Semne SM (CM)",
+         "**A, B, E** puls cu amplitudine redusă, Graham-Steell, undă „a” proeminentă. Fals: ton înalt, S1 întărit în stenoza calcificată"
+        ],
+        [
+         "2022",
+         "Severitatea RM la eco (CM)",
+         "**A, C, D** aria orificiului de regurgitare, vena contracta, funcția VS. Fals: PHT, gradient mediu"
+        ],
+        [
+         "2023 primăvară",
+         "Afirmații adevărate în SM (CM)",
+         "**A, B, C** reumatism, asimptomatic până la < 2 cm², S1 întărit dacă valve mobile. Fals: suflu telediastolic diminuat, FiA rară"
+        ],
+        [
+         "2023 primăvară",
+         "Semne RM necomplicate (CM)",
+         "**B, C** suflu holosistolic la apex, S3 accentuat. Fals: S1 accentuat, șoc slab, clacment"
+        ],
+        [
+         "2024",
+         "Semne RM necomplicate (CM)",
+         "**A, C, E** holosistolic, clic mezosistolic, șoc difuz. Fals: S3 redus, S1 întărit"
+        ],
+        [
+         "2025",
+         "ECG în RM (CM)",
+         "**A, B, C** S adânci V1-V2, FiA, P bifidă. Fals: HVS > 80%, P retrogradă"
+        ],
+        [
+         "2026",
+         "Semne RM necomplicate (CM)",
+         "**B, C, D, E**. Fals: S1 accentuat prin apoziție incompletă"
+        ],
+        [
+         "2026",
+         "Auscultația SM (CM)",
+         "**B, C, D** clacment, uruitură cu PSA, apex în decubit lateral stâng în expir. Fals: S1 întărit în stenoza calcificată, clic mezosistolic"
+        ],
+        [
+         "2021",
+         "Caracteristicile prolapsului (CM)",
+         "**A, C, D, E** boli de țesut conjunctiv, clic mezosistolic, familial, cordaje alungite. Fals: mișcarea cuspelor restricționată"
+        ],
+        [
+         "2023 toamnă",
+         "Prolaps adevărat (CM)",
+         "**A, B** țesut în exces, degenerescență mixomatoasă. Fals: calcificare inel, HVS, clacment"
+        ],
+        [
+         "2024",
+         "Prolaps (CM)",
+         "**A, B, D, E** inel dilatat, papilari dezordonați, mixomatoasă, familial. Fals: diafragm supravalvular aortic"
+        ]
+       ]
+      },
+      {
+       "t": "skip",
+       "md": "Bicuspidia aortică (2022, 2025) e din **valva aortică**, p. 1097 (subcapitolul 17). Medicația post-IMA (2023 toamnă) și abciximabul (2021) sunt din **SCA**, p. 1086 și p. 1091 (planșele SCA).",
+       "title": "Alte 4 grile din tabelul automat, dar nu din această valvă"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "SM",
+     "md": "**S1 intens · OS · uruitură · P bifid · HVD**"
+    },
+    {
+     "t": "RM",
+     "md": "**S1 mic · S3 · holosistolic · HVS 50%**"
+    },
+    {
+     "t": "Eco SM",
+     "md": "**aria, PHT, gradient**"
+    },
+    {
+     "t": "Eco RM",
+     "md": "**vena contracta, orificiu, funcție VS**"
+    }
+   ]
+  }
+ ]
+}

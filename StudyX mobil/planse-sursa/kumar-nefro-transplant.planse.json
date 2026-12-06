@@ -1,0 +1,477 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-nefro-transplant",
+ "theme": "Transplantul renal",
+ "book": "Kumar",
+ "chapter": "Nefrologie",
+ "source": "Kumar, cap. 36 · p. 1402",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Transplantul renal: de ce, donatori, compatibilitate",
+   "sub": "Kumar, cap. 36 · carte p. 1402-1403 · tratamentul de elecție în BRT, tipuri de donatori, ABO și HLA · Fig. 36.55",
+   "pages": "1402-1403",
+   "color": "#2E5C8A",
+   "dark": "#1F4266",
+   "sections": [
+    {
+     "title": "De ce transplant",
+     "page": "1402",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Un transplant reușit oferă o **reabilitare aproape completă** la pacienții cu BRT. Este **tratamentul de elecție** pentru orice pacient cu BRT apt de transplantare.",
+        "**Supraviețuire semnificativ mai bună** decât la cei dializați care rămân pe lista de așteptare.",
+        "Libertate față de **restricțiile alimentare și de lichide**, **se corectează anemia și infertilitatea**, **scade nevoia de paratiroidectomie**.",
+        "Problema: donatorii sunt rari (în Marea Britanie 44/milion populație pe an), cererea e mai mare, deci organul trebuie folosit optim.",
+        "**Transplant preemptiv** = făcut **înainte** de a începe dializa. Aduce beneficii și primitorului, și grefei."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Operația",
+     "page": "1402",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Rinichiul donatorului se **anastomozează cu vasele iliace** ale primitorului (de obicei vena iliacă externă). **Ureterul grefei** se anastomozează la **vezica urinară** a primitorului.",
+        "Fig. 36.55 arată artera donorului, vena iliacă externă, artera iliacă internă și vezica urinară. Aici e doar descrisă.",
+        "Imunosupresia e necesară **pe toată durata cât grefa rămâne pe loc**, cu excepția donatorului **geamăn monozigot**."
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Supraviețuirea s-a îmbunătățit prin selecție, compatibilitate, tehnică chirurgicală și imunosupresie. **Nu tocești** statisticile: ≈ 80% din grefe supraviețuiesc 5-10 ani, 50% supraviețuiesc 10-30 de ani, timpul de înjumătățire al alogrefelor e 13-16 ani."
+      }
+     ]
+    },
+    {
+     "title": "Cele 3 cauze ale pierderii tardive A grefei",
+     "page": "1402",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Decesul pacientului cu grefă funcțională**",
+        "**Reapariția bolii renale inițiale** (sau a unei boli noi)",
+        "**Rejetul cronic** de grefă renală"
+       ],
+       "ordered": true
+      },
+      {
+       "t": "trap",
+       "md": "Complicație **tardivă**: **recurența bolii renale**. Fals: NTA, rejetul acut, infecțiile bacteriene precoce, stenoza anastomozei arteriale (toate sunt precoce).",
+       "title": "Grila 2022 (D)"
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Compatibilitatea: ABO și HLA",
+     "page": "1402",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Aspect",
+        "Ce trebuie să știi"
+       ],
+       "rows": [
+        [
+         "**ABO**",
+         "Compatibilitatea ABO e preferată. Transplantul **ABO-incompatibil** e posibil cu imunosupresie țintită: **imunoadsorbție** (scoate anticorpii preformați), **anti-CD20** (elimină limfocitele B), **imunoglobuline i.v.** sau anticorpi anti-idiotipici."
+        ],
+        [
+         "**HLA**",
+         "Incompatibilitățile se minimizează. **Compatibilitatea completă A, B, DR** dă cele mai bune rezultate la rinichi de la donator decedat. Totuși, rinichii complet incompatibili **de la donator viu** au rezultate la fel de bune sau mai bune."
+        ],
+        [
+         "**Anticorpi anti-HLA preexistenți**",
+         "Apar după **transfuzii, transplanturi anterioare, sarcină**. Dau rezultate mai slabe, mai ales dacă sunt **donor-specifici**. Se reduc pre-transplant prin **plasmafereză, IgIV, rituximab** sau endopeptidază care scindează IgG."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Tipuri de donatori",
+     "page": "1402-1403",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Donator",
+        "Ce trebuie să știi"
+       ],
+       "rows": [
+        [
+         "**DBD**",
+         "Moarte cerebrală, **cord bătând**."
+        ],
+        [
+         "**DCD**",
+         "După **moarte cardiacă**. Rezultate comparabile cu DBD."
+        ],
+        [
+         "**ECD**",
+         "Criterii extinse: vârstă > 60 de ani sau 55-59 cu comorbidități (HTA, diabet, IRA, hemoragie intracraniană ca cauză a decesului)."
+        ],
+        [
+         "**Donator viu**",
+         "**Cel mai bun prognostic renal**, înrudit sau nu. Evaluare preoperatorie ample. Risc de BCR/BRT după donare prea mic pentru semnificație clinică. Femeile tinere: risc mai mare de HTA gestațională sau preeclampsie."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 2,
+   "title": "Imunosupresia în transplantul renal",
+   "sub": "Kumar, cap. 36 · carte p. 1403 · Cadranul 36.40: clase, mecanism, exemple, rol, efecte adverse",
+   "pages": "1403",
+   "color": "#6B4C9A",
+   "dark": "#4E3474",
+   "sections": [
+    {
+     "title": "Principiul imunosupresiei",
+     "page": "1403",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Grefa e recunoscută ca **non-self**, deci e nevoie de inhibiție **pe termen lung** a sistemului imun al gazdei (excepție: geamăn monozigot).",
+        "Se dezvoltă un grad de **toleranță imunologică**. Riscul de rejet e **cel mai mare în primele 3 luni**. Episoadele de rejet apar la < 20% dintre primitorii de rinichi de la donator decedat, mai ales reversibile.",
+        "Se folosește o **combinație** de medicamente. Monitorizarea concentrației permite imunosupresie intensă la început și intervale țintă mai joase ulterior.",
+        "Prevenirea **complicațiilor imunosupresiei** e la fel de necesară ca prevenirea rejetului."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 36.40 · imunosupresoarele din transplant",
+     "page": "1403",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Clasa",
+        "Mecanism",
+        "Exemple",
+        "Rol clinic",
+        "Efecte adverse"
+       ],
+       "rows": [
+        [
+         "**Inhibitori de calcineurină**",
+         "Întrerup semnalizarea celulelor T",
+         "**Ciclosporină, tacrolimus**",
+         "Rol principal în majoritatea regimurilor",
+         "**Nefrotoxicitate** (se monitorizează concentrația), **HTA, diabet**, hirsutism, virilizare"
+        ],
+        [
+         "**Inhibitori ai sintezei de purină**",
+         "Inhibă sinteza purinei și proliferarea (mai ales limfocite)",
+         "**Azatioprină, micofenolat mofetil (MMF)**",
+         "Majoritatea regimurilor",
+         "Neutropenie, pancitopenie, afectare hepatică (aza), diaree (MMF). Interacțiune cu **alopurinolul** (aza)"
+        ],
+        [
+         "**Steroizi**",
+         "Inhibă semnalizarea celulelor T mediată de citokine",
+         "Prednisolon, metilprednisolon i.v.",
+         "Majoritatea regimurilor, doze reduse progresiv. Metilprednisolon i.v. în inducție și rejet acut",
+         "Osteoporoză, HTA, diabet, creștere în greutate, vindecare dificilă, dislipidemii"
+        ],
+        [
+         "**Rapamicină (sirolimus)**",
+         "Inhibă proliferarea mediată de citokine",
+         "Sirolimus",
+         "Rol în evaluare, alternativă la inhibitorii de calcineurină",
+         "Afectarea funcției grefei, mielosupresie, vindecare dificilă, trombopenie"
+        ],
+        [
+         "**Anti-CD25**",
+         "Blochează receptorul IL-2",
+         "Daclizumab, basiliximab",
+         "Inducție, risc mediu-înalt de rejet",
+         "Bine tolerate"
+        ],
+        [
+         "**Anti-limfocite T**",
+         "Distrug limfocitele T",
+         "ATG (policlonal), OKT3 (anti-CD3)",
+         "Rejet **cortico-rezistent** (7-10 zile), inducție la risc crescut",
+         "Depleție T (risc de sepsis), risc tardiv de **limfom**"
+        ],
+        [
+         "**Anti-CD52**",
+         "Distrug limfocitele B și T",
+         "Alemtuzumab",
+         "Inducție",
+         "Imunosupresie severă, sepsis, malignități"
+        ],
+        [
+         "**Anti-B7**",
+         "Blochează costimularea (B7- CD28)",
+         "Belatacept",
+         "Alternativă la inhibitorii de calcineurină",
+         "Limfom post-transplant la pacienți **EBV- negativi**"
+        ],
+        [
+         "**Anti-C5a**",
+         "Blochează C5 activat",
+         "Eculizumab",
+         "Rejet acut mediat de anticorpi, SHU atipic post-transplant",
+         "Infecții, mai ales **meningococică** (vaccinare înainte)"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Abrevieri: EBV = Epstein-Barr, SHU = sindrom hemolitic uremic, IL-2 = interleukina 2."
+      }
+     ]
+    },
+    {
+     "title": "Cum le ții minte",
+     "page": "",
+     "blocks": [
+      {
+       "t": "why",
+       "md": "Tot ce stinge celulele T are un risc: **infecții** (sepsis, CMV, PJP) și, pe termen lung, **cancere** (piele, limfom). Inhibitorii de calcineurină sunt **nefrotoxici** chiar în rinichiul transplantat. Steroizii: **os, glicemie, TA**. Eculizumab: **meningococ**.",
+       "title": "Logica"
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 3,
+   "title": "Transplant: complicațiile precoce și rejetul",
+   "sub": "Kumar, cap. 36 · carte p. 1403-1404 · disfuncție tehnică, NTA, rejet acut, infecții · Fig. 36.56",
+   "pages": "1403-1404",
+   "color": "#B03A3A",
+   "dark": "#862626",
+   "sections": [
+    {
+     "title": "Complicații precoce: disfuncție tehnică și NTA",
+     "page": "1403-1404",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Disfuncție tehnică**: **ocluzia sau stenoza anastomozei arteriale**, **ocluzia anastomozei venoase**, **scurgeri urinare** (ureter inferior lezat sau defect al anastomozei ureter-vezică).",
+        "**Necroza tubulară acută (NTA)** cu **funcție întârziată a grefei (DGF)** = cea mai comună cauză de disfuncție la rinichiul de la donator decedat (**40- 50%**), mai ales la DCD și ECD.",
+        "Cauze: hipotensiune sau debit cardiac scăzut, **timp de ischemie rece prelungit** (organ răcit cu gheață în așteptarea implantării), iar **inhibitorii de calcineurină** în concentrații mari lezează tubii.",
+        "Ameliorează DGF: rinichi transportați cu **aparat de perfuzie** și hipotermie controlată la donator."
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Complicații **precoce**: NTA, stenoza anastomozei arteriale, infecțiile bacteriene. Fals: osteoporoza și tulburările limfoproliferative (sunt tardive).",
+       "title": "Grila 2026 (C, D, E)"
+      }
+     ],
+     "tag": "picat 2026"
+    },
+    {
+     "title": "Rejetul acut",
+     "page": "1404",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "La **10-30%** dintre transplantați, de obicei în **primele 3 luni**, ca alterare a funcției renale. **Biopsia** confirmă diagnosticul, tipul și severitatea."
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "Tip",
+        "Diagnostic",
+        "Tratament"
+       ],
+       "rows": [
+        [
+         "**Celular** (celule T, cu sau fără afectare endotelială = „rejet vascular”)",
+         "Fig. 36.56A: infiltrat mononuclear limitat la **intima îngroșată**, săgeata arată inflamația endotelială",
+         "**Doze mari de corticosteroizi i.v.**, creșterea sau înlocuirea inhibitorilor de calcineurină, **ATG** sau **anti-CD52** (Campath)"
+        ],
+        [
+         "**Mediat de anticorpi**",
+         "**Anticorpi anti-HLA donor-specifici** circulanți + activare de complement: **C4d pozitiv** la biopsie (Fig. 36.56B: NTA, inflamație glomerulară, depuneri C4d peritubulare și glomerulare)",
+         "Empiric: **IgIV** + **plasmafereză** + **anti-CD20**, succes variabil"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Prognostic prost pe termen lung: mai mult de un episod în 3 luni, rejet vascular sau mediat de anticorpi, rejet care cere dializă în prima săptămână, creatinina care nu revine la baza (< 130 µmol/L)."
+      }
+     ]
+    },
+    {
+     "title": "Infecțiile",
+     "page": "1404",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Infecția",
+        "Ce trebuie să știi"
+       ],
+       "rows": [
+        [
+         "**Bacteriene**",
+         "Precoce (< 1 lună): **tract urinar, plăgi, torace**."
+        ],
+        [
+         "**Citomegalovirus (CMV)**",
+         "La săptămâni sau luni, la **70%** dintre primitorii seronegativi cu grefă de la donator pozitiv și la cei cu agenți biologici (inducție sau rejet), dacă nu se face profilaxie cu **valganciclovir**."
+        ],
+        [
+         "**Oportuniste** (Pneumocystis jiroveci)",
+         "Profilaxie cu **cotrimoxazol** în primele luni. Legate de dozele mari de imunosupresoare."
+        ],
+        [
+         "**Poliomavirus BK**",
+         "Nefrită tubulointerstițială adesea agresivă, poate duce la **pierderea grefei**. Singura terapie: **reducerea imunosupresiei**."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cronologie",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Ziua 0",
+        "< 1 lună",
+        "1-3 luni",
+        "Ani"
+       ],
+       "rows": [
+        [
+         "tehnic, NTA",
+         "infecții bacteriene",
+         "CMV, rejet acut",
+         "tardive (pagina 4)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 4,
+   "title": "Transplant: complicații tardive, HIV",
+   "sub": "Kumar, cap. 36 · carte p. 1404-1405 · limfoproliferative, cancere, cardiovascular, recurența, rejet cronic",
+   "pages": "1404-1405",
+   "color": "#2E8B57",
+   "dark": "#1F6640",
+   "sections": [
+    {
+     "title": "Complicațiile tardive",
+     "page": "1404",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Complicația",
+        "Ce trebuie să știi"
+       ],
+       "rows": [
+        [
+         "**Tulburări limfoproliferative post- transplant**",
+         "Adesea asociate cu **EBV**, mai frecvente la imunosupresie severă. Se **reduce imunosupresia** și se începe chimioterapie standard, rezultate variabile."
+        ],
+        [
+         "**Tumori cutanate**",
+         "Carcinom **bazocelular și spinocelular**. Alte malignități: **renal, cervical, vaginal**."
+        ],
+        [
+         "**Boli cardiovasculare**",
+         "Cauzează **50% din decese** după transplant. Contribuie HTA, obezitatea, diabetul, rezistența la insulină, dislipidemiile și lungul istoric de BCR."
+        ],
+        [
+         "**Osteoporoza**",
+         "Din utilizarea **corticosteroizilor**."
+        ],
+        [
+         "**Recurența bolii renale**",
+         "Surprinzător de frecventă. **GSFS primară** reapare frecvent și duce la pierderea **precoce** a grefei. Reapar frecvent și **GN mezangiocapilară, nefropatia diabetică, nefropatia cu IgA**."
+        ]
+       ]
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Disfuncția cronică A grefei",
+     "page": "1404",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Cele mai multe grefe devin disfuncționale prin **agresiune imunologică de durată**, **toxicitatea imunosupresoarelor** sau ambele.",
+        "Histologie frecventă: **fibroză interstițială și atrofie tubulară**, numită în trecut **nefropatie cronică de alogrefă**.",
+        "**Rejetul cronic mediat de anticorpi** (anticorpi donor-specifici existenți sau de novo) are rol din ce în ce mai bine elucidat, dar contează și factorii non-imunologici.",
+        "Declinul e **progresiv, ireversibil**, cu **proteinurie ușoară-moderată (< 3 g/zi)**. Intervențiile pentru a-l opri nu s-au dovedit benefice până acum."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Transplantul la pacienții cu HIV",
+     "page": "1404-1405",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Terapia antiretrovirală dă speranță de viață aproape normală, iar tot mai mulți dezvoltă BRT. HIV a fost contraindicație, dar un studiu pe **150 de pacienți** arată că transplantul e **sigur și eficient**, cel puțin pe termen scurt.",
+        "Criterii: **CD4 ≥ 200/mm³**, ARN HIV tip 1 **nedetectabil**, terapie antiretrovirală stabilă **16 săptămâni** înainte.",
+        "Supraviețuire la 1 an **95%** și la 3 ani **88%**, mai mică decât la populația generală transplantată, dar mai bună decât la cei > 65 de ani. Multe episoade de rejet au fost **glucocorticoid-rezistente**."
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Cifrele studiului (1,7 ani urmărire) sunt detalii: **nu tocești**, reții doar ideea că HIV controlat nu mai e contraindicație absolută."
+      }
+     ]
+    },
+    {
+     "title": "Precoce versus tardiv: tabel de grilă",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Precoce",
+        "Tardiv"
+       ],
+       "rows": [
+        [
+         "Stenoza/ocluzia anastomozei arteriale sau venoase, scurgere urinară, **NTA**, **rejet acut**, infecții bacteriene, CMV",
+         "**Recurența bolii**, rejet cronic, **limfoproliferative**, cancere cutanate, **boli CV**, osteoporoză"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  }
+ ]
+}

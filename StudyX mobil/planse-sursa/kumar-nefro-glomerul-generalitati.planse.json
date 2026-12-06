@@ -1,0 +1,773 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-nefro-glomerul-generalitati",
+ "theme": "Glomerulul și bolile glomerulare – generalități",
+ "book": "Kumar",
+ "chapter": "Nefrologie",
+ "source": "Kumar, cap. 36 · p. 1351–1353",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Imagistica renală: pielografie, cistouretrografie, arteriografie, scintigrafie",
+   "sub": "Kumar, cap. 36 · carte p. 1351",
+   "pages": "1351",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Pielografia anterogradă",
+     "page": "1351",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Puncție percutanată a sistemului pielocaliceal și injectarea unei substanțe de contrast",
+        "Vizualizează sistemul pielocaliceal și ureterul până la nivelul **obstrucției**",
+        "În timpul procedurii pot fi amplasate **tuburi de dren** și **stenturi** (deci e și terapeutică)"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Anterogradă = intri de sus (prin piele, direct în bazinet) și contrastul curge în jos până dă de obstacol. Utilă când rinichiul e obstruat și vrei să și drenezi."
+      },
+      {
+       "t": "note",
+       "md": "Fig. 36.9 Pielografie anterogradă via cateter percutanat (săgeata neagră) a unui sistem cu obstrucție. A fost inserat un drenaj percutanat via un cateter (săgeata albă)."
+      }
+     ]
+    },
+    {
+     "title": "Cistouretrografia",
+     "page": "1351",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Cateterizarea vezicii urinare și instilarea contrastului în vezică",
+        "Cateterul se îndepărtează, pacientul e evaluat în timpul golirii vezicii (micțiune)"
+       ],
+       "title": "Ce verifică",
+       "ordered": true
+      },
+      {
+       "t": "list",
+       "items": [
+        "Prezența **refluxului vezico-ureteral**",
+        "Golirea uretrei și a vezicii urinare"
+       ],
+       "title": "Ce verifică"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Copii** cu infecții urinare recurente",
+        "Rar adecvată la adulți: hipertrofia vezicală de la vârsta adultă duce la dispariția refluxului vezico-ureteral"
+       ],
+       "title": "La cine"
+      }
+     ]
+    },
+    {
+     "title": "Aortografia sau arteriografia renală",
+     "page": "1351",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Angiografia convențională sau angiografia cu substracție digitală (**DSA**). Scop diagnostic și terapeutic în suspiciunea de **stenoză de arteră renală**: permite angioplastia cu balon și stentarea."
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Embolia cu cristale de colesterol** (vezi p. 1372)",
+        "Leziunile renale induse de contrast (**nefropatia de contrast**)"
+       ],
+       "title": "Complicații"
+      }
+     ]
+    },
+    {
+     "title": "Scintigrafia renală (studii cu izotopi)",
+     "page": "1351",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Investigarea dinamică sau statică a perfuziei sau excreției renale. După un bolus intravenos de trasor, emisiile din rinichi sunt înregistrate de o cameră gamma."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Trasor (⁹⁹ᵐTc)",
+        "Cum e eliminat",
+        "La ce folosește"
+       ],
+       "rows": [
+        [
+         "**DTPA** (acid dietilentriamin-pentaacetic)",
+         "**filtrare glomerulară**",
+         "evaluarea perfuziei renale (ex. stenoza de arteră renală, vezi p. 1371)"
+        ],
+        [
+         "**DMSA** (acid dimercaptosuccinic)",
+         "filtrat de glomerul, apoi se leagă de celulele tubulare proximale",
+         "evaluare statică: contribuția relativă a fiecărui rinichi la funcția globală (rinichi asimetrici) și arii cu „deficiență de fotoni” ➜ **cicatrici** sau infarct"
+        ],
+        [
+         "**MAG3** (mercapto-acetiltriglicină)",
+         "**secreție tubulară**",
+         "**obstrucția**: rezistența la curgere în pelvis sau ureter prelungește tranzitul parenchimatos și întârzie golirea pelvisului"
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "Pe renograma completă, curba timp-activitate nu scade după vârful inițial sau continuă să crească ➜ confirmă **obstrucția**",
+        "**Furosemidul** crește debitul urinar și subliniază întârzierea golirii, pentru diagnostic"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "DTPA = filtrare. MAG3 = secreție tubulară. DMSA = se fixează în tubul proximal (imagine statică, cicatrici). Nu le inversa.",
+       "title": "Capcană de grilă"
+      },
+      {
+       "t": "note",
+       "md": "Fig. 36.10 Scintigramă dinamică (schematic): curba dreaptă crește progresiv spre platou din cauza obstrucției, cea stângă e normală (vârf, apoi scade)."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Pielografie anterogradă",
+     "md": "puncție percutanată ➜ vezi până la obstrucție + dren"
+    },
+    {
+     "t": "Cistouretrografie",
+     "md": "**reflux vezico-ureteral**, la copii cu ITU recurente"
+    },
+    {
+     "t": "Arteriografie",
+     "md": "stenoza de arteră renală · risc: emboli de colesterol, contrast"
+    },
+    {
+     "t": "Scintigrafie",
+     "md": "**DTPA** filtrare · **DMSA** cicatrici · **MAG3** obstrucție"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Biopsia renală transcutanată",
+   "sub": "Kumar, cap. 36 · carte p. 1351–1352",
+   "pages": "1351–1352",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Ce este și când o faci",
+     "page": "1351",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Se efectuează sub control ecografic, în centre de specialitate, cu interpretare de către un anatomopatolog cu experiență"
+       ],
+       "title": "Ghidaj"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Sindroamele **nefritice și nefrotice**",
+        "Afecțiunile renale acute și cronice",
+        "Hematuria, după investigații urologice",
+        "Disfuncția grefei renale"
+       ],
+       "title": "Indicații (când e utilă)"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Colorare histochimică convențională (**microscopie optică**)",
+        "**Microscopie electronică**",
+        "**Imunoperoxidază sau imunofluorescență**",
+        "Pe scară largă și: hibridizare in situ și PCR"
+       ],
+       "title": "Fragmentul de rinichi nativ se examinează prin"
+      },
+      {
+       "t": "why",
+       "md": "Optica arată forma glomerulului, imunofluorescența arată ce s-a depus (IgA, IgG, C3), electronica arată detaliul fin (podocite, membrană bazală). De exemplu, în nefropatia cu leziuni minime optica e normală și doar electronica arată fuziunea podocitelor.",
+       "title": "De ce 3 tehnici"
+      },
+      {
+       "t": "p",
+       "md": "Bolile glomerulare sunt de obicei descrise după biopsia renală. Termenii frecvenți sunt în Cadranul 36.8 (planșa 4)."
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 36.6 · Biopsia renală pas cu pas",
+     "page": "1352",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Bilanț de coagulare: trebuie să fie **normal**",
+        "Grupați și salvați serul pentru **cross-match**, în eventualitatea unei transfuzii",
+        "Explicație completă a procedurii și consimțământul pacientului"
+       ],
+       "title": "Înainte de biopsie"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Pacientul în **decubit ventral**, cu o pernă tare sub abdomen",
+        "Localizați rinichiul cu ecograful",
+        "Anestezic local de-a lungul căii de biopsie",
+        "Pacientul ține respirația în momentul biopsiei"
+       ],
+       "title": "În timpul biopsiei"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Pansament sub presiune** și repaus la pat **8-24 de ore**",
+        "Maximizați aportul de lichide, ca să preveniți formarea de cheaguri",
+        "Verificați regulat pulsul și tensiunea arterială",
+        "Sfătuiți pacientul să evite ridicarea de greutăți sau grădinăritul **2 săptămâni**"
+       ],
+       "title": "După biopsie"
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 36.7 · Complicațiile biopsiei renale transcutanate",
+     "page": "1352",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Complicația",
+        "Frecvența"
+       ],
+       "rows": [
+        [
+         "**Hematurie macroscopică**",
+         "până la **10%**"
+        ],
+        [
+         "Dureri în flanc, uneori acuzate la vârful umărului",
+         "–"
+        ],
+        [
+         "Hematom perirenal",
+         "–"
+        ],
+        [
+         "**Anevrism arteriovenos** în formare",
+         "≈ **20%**, aproape întotdeauna fără semnificație clinică"
+        ],
+        [
+         "Hematurie abundentă care necesită **transfuzie**",
+         "**1-3%**"
+        ],
+        [
+         "Hematurie abundentă care necesită ocluzia vasului prin angiografie sau nefrectomie",
+         "≈ **1 din 400**"
+        ],
+        [
+         "Infecție",
+         "–"
+        ],
+        [
+         "**Mortalitate**",
+         "≈ **0,1%**"
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "anevrism AV ≈ 20%",
+        "hematurie macro ≤ 10%",
+        "transfuzie 1-3%",
+        "embolizare sau nefrectomie ≈ 0,25% (1/400)",
+        "deces ≈ 0,1%"
+       ],
+       "title": "Frecvența, de la cea mai mare la cea mai mică",
+       "ordered": true
+      },
+      {
+       "t": "trap",
+       "md": "Complicația cea mai frecventă e anevrismul arteriovenos (20%), dar e fără semnificație clinică. Cea mai frecventă cu simptome e hematuria macroscopică (10%).",
+       "title": "Capcană"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Ghidaj",
+     "md": "biopsie sub ecografie, decubit ventral"
+    },
+    {
+     "t": "Înainte",
+     "md": "coagulare normală · cross-match"
+    },
+    {
+     "t": "După",
+     "md": "repaus 8-24 h · lichide · fără efort 2 săpt."
+    },
+    {
+     "t": "Riscuri",
+     "md": "anevrism AV 20% · hematurie 10% · transfuzie 1-3% · deces 0,1%"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Glomerulul și bariera de filtrare",
+   "sub": "Kumar, cap. 36 · carte p. 1351–1352",
+   "pages": "1351–1352",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Cum e construit glomerulul",
+     "page": "1351–1352",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Rețea de capilare așezate în capsula Bowman, în spațiul urinar",
+        "Sângele intră prin **arteriola aferentă** și iese prin **arteriola eferentă**",
+        "Filtratul părăsește spațiul Bowman și trece în tubul proximal",
+        "Ghemul capilar e susținut de **celulele mezangiale** și matricea mezangială"
+       ],
+       "title": "Glomerulul"
+      },
+      {
+       "t": "p",
+       "md": "Filtratul trece din lumenul capilar în spațiul urinar prin filtrul glomerular (vezi p. 1343). **3 elemente** fac sau împiedică filtrarea: **endoteliul, membrana bazală glomerulară (MBG) și podocitele** (Fig. 36.11)."
+      }
+     ]
+    },
+    {
+     "title": "Bariera de filtrare (diafragma cu sită)",
+     "page": "1352",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Endoteliul fenestrat**",
+        "**MBG**",
+        "**Podocitele** = celulele epiteliale viscerale diferențiate"
+       ],
+       "title": "Alcătuită din 3 straturi (vezi Fig. 36.2)",
+       "ordered": true
+      },
+      {
+       "t": "list",
+       "items": [
+        "Podocitele se atașează la MBG prin procesele podocitare, cu molecule de adeziune: **α3β1** și **distroglicani**",
+        "Podocitele adiacente sunt unite latero-lateral prin **pedicele**, care formează o **fantă diafragmatică** (punți de-a lungul fantei de filtrare)"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Nefrina**",
+        "**Podocina**",
+        "**CD2AP** (proteina asociată CD2)",
+        "**TRPC6** (canonical transient receptor potential channel 6)",
+        "**P-cadherina**",
+        "**α- și β-catenina**",
+        "**Zonula occludens-1 (ZO1)**"
+       ],
+       "title": "Proteinele diafragmei cu fante"
+      },
+      {
+       "t": "p",
+       "md": "Funcționează ca o sită moleculară. Pe lângă suportul structural pentru proteinele citoscheletului (actina filamentoasă), au și funcții de semnalizare pentru funcționarea normală a podocitelor. Anomaliile oricăreia dintre aceste proteine întrerup bariera de filtrare ➜ pierdere de macromolecule (**proteinurie**)."
+      },
+      {
+       "t": "why",
+       "md": "Dacă „sita” dintre pedicele se strică, albumina trece în urină. De aceea bolile podocitului dau sindrom nefrotic (planșa 4).",
+       "title": "De ce contează"
+      }
+     ]
+    },
+    {
+     "title": "Fig. 36.11 · Glomerul normal vs proteinuric",
+     "page": "1352",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "O ansă capilară normală (stânga) are un podocit cu **pedicele** (prelungiri podocitare), separate, cu fante intacte",
+        "În glomerulul proteinuric (dreapta) apare **fuziunea proceselor podocitare**, caracteristică multor boli"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "Original: podocit, procese podocitare, MBG, celule endoteliale, mezangiu."
+      }
+     ]
+    },
+    {
+     "title": "Modificări ale podocitelor",
+     "page": "1352",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Structura podocitelor e menținută de **actină** (suport pentru citoschelet, Fig. 36.2)",
+        "Rearanjarea citoscheletului de actină ➜ **ștergerea** proceselor podocitare (aplatizare) ➜ întreruperea fantei de filtrare ➜ albumina trece în urină",
+        "Refacerea arhitecturii citoscheletului face ca proteinuria să revină la normal (**leziune reversibilă**)"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "Leziuni sau anomalii ale proteinelor diafragmei cu fantă",
+        "Modificări ale MBG în sine",
+        "Injurie directă a podocitelor: infecție virală, medicamente, toxine sau activarea locală a sistemului renină-angiotensină",
+        "Anomalii ale proteinelor citoscheletale, ca **α-actinina-4** ➜ **GSFS ereditară**"
+       ],
+       "title": "Citoscheletul poate fi modificat prin",
+       "ordered": true
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Filtrul",
+     "md": "endoteliu fenestrat · MBG · podocite"
+    },
+    {
+     "t": "Diafragma",
+     "md": "nefrină, podocină, CD2AP, TRPC6, cadherine"
+    },
+    {
+     "t": "Leziunea-cheie",
+     "md": "fuziunea proceselor podocitare ➜ proteinurie"
+    },
+    {
+     "t": "α-actinina-4",
+     "md": "anomalie ➜ GSFS ereditară"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Bolile glomerulare: definiție și limbajul biopsiei",
+   "sub": "Kumar, cap. 36 · carte p. 1352–1353",
+   "pages": "1352–1353",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Bolile glomerulare: ce au în comun",
+     "page": "1352",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "A 3-a cauză de **boală renală în stadiu terminal (BRT)**, după diabet și HTA, în Europa și SUA: ≈ **10-15%** din cazuri."
+      },
+      {
+       "t": "list",
+       "items": [
+        "Poate exista o leziune inflamatorie mediată imunologic a glomerulilor sau leziuni structurale ori funcționale fără inflamație",
+        "Afectarea interstițială renală apare în mod obișnuit",
+        "Rinichii sunt implicați simetric",
+        "Pot apărea mecanisme secundare de leziune după insulta imună inițială: depunere de **fibrină** ➜ agregare **plachetară** ➜ infiltrare cu **neutrofile** ➜ injurii prin radicali liberi",
+        "Consecințele hemodinamice ale leziunii primare pot afecta în continuare funcția glomerulară",
+        "Leziunile renale pot face parte dintr-o boală sistemică (ex. LES)",
+        "Nomenclatura e confuză: termenii histologici se suprapun cu sindroamele clinice și cu datele moleculare de patogeneză"
+       ],
+       "title": "Sunt boli în care",
+       "ordered": true
+      },
+      {
+       "t": "why",
+       "md": "Glomerulul e lovit o dată (imun), apoi leziunea se întreține singură (fibrină, plachete, neutrofile, hemodinamică). De aceea bolile glomerulare progresează spre BRT chiar după ce cauza inițială a trecut.",
+       "title": "Logica"
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 36.8 · Termeni des utilizați",
+     "page": "1352",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Termen",
+        "Ce înseamnă"
+       ],
+       "rows": [
+        [
+         "**Focal**",
+         "unii, dar nu toți glomerulii prezintă leziunea"
+        ],
+        [
+         "**Difuz** (global)",
+         "majoritatea glomerulilor (> 75%) conțin leziunea"
+        ],
+        [
+         "**Segmental**",
+         "doar o parte a glomerulului e afectată (majoritatea leziunilor focale sunt și segmentare, ex. glomeruloscleroza focală segmentară)"
+        ],
+        [
+         "**Global**",
+         "tot glomerulul e implicat simetric"
+        ],
+        [
+         "**Proliferativ**",
+         "creșterea numărului de celule prin hiperplazia uneia sau mai multor celule glomerulare rezidente, cu sau fără inflamație"
+        ],
+        [
+         "**Modificări ale membranei**",
+         "îngroșarea peretelui capilar prin depozite imune sau modificări ale membranei bazale"
+        ],
+        [
+         "**Semilune**",
+         "proliferarea celulelor epiteliale cu celule mononucleare și infiltrarea în spațiul Bowman"
+        ]
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "„Proliferativ” = creșterea numărului de celule prin hiperplazie. Distractorii erau chiar celelalte rânduri din cadran (focal, global, membrană, segmental).",
+       "title": "Grila 2021"
+      }
+     ],
+     "tag": "picat 2021"
+    },
+    {
+     "title": "Descrierea bolilor glomerulare: după compartimentul afectat",
+     "page": "1352–1353",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Histologie cu inflamație predominantă ➜ **glomerulonefrită**",
+        "Fără inflamație ➜ termenul corect e **glomerulopatie**",
+        "Cele două se suprapun frecvent și se folosesc alternativ (greșit)",
+        "Mai bine gândești după compartimentul predominant afectat: MBG separă podocitele de celulele mezangiale și endoteliale"
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "Compartiment",
+        "Celule",
+        "Boala"
+       ],
+       "rows": [
+        [
+         "**Urinar**",
+         "**podocite**",
+         "de obicei glomerulopatii, cu **sindrom nefrotic**, unde proteinuria e adesea importantă"
+        ],
+        [
+         "**Endocapilar**",
+         "**endoteliu + mezangiu**",
+         "**nefrită** (glomerulonefrită), cu hematurie, proteinurie și adesea HTA, în egală măsură"
+        ],
+        [
+         "**Toate trei** în mod egal",
+         "podocite + endoteliu + mezangiu",
+         "glomerulonefrită cu proteinurie importantă și sindrom nefrotic"
+        ]
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Podocit lovit ➜ scapă proteine (nefrotic). Endoteliu sau mezangiu lovit ➜ inflamație cu sânge în urină și HTA (nefritic).",
+       "title": "Regula de aur"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Loc în BRT",
+     "md": "a 3-a cauză (după diabet, HTA) · 10-15%"
+    },
+    {
+     "t": "Focal / difuz",
+     "md": "unii glomeruli / > 75% din glomeruli"
+    },
+    {
+     "t": "Segmental / global",
+     "md": "o parte / tot glomerulul"
+    },
+    {
+     "t": "Glomerulonefrită",
+     "md": "cu inflamație · glomerulopatie fără"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Cele 4 sindroame glomerulare și investigarea lor",
+   "sub": "Kumar, cap. 36 · carte p. 1353",
+   "pages": "1353",
+   "color": "#6B4C9A",
+   "dark": "#4E3577",
+   "sections": [
+    {
+     "title": "Clasificarea clinică: 4 sindroame glomerulare majore",
+     "page": "1353",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Nu există o corelație completă între tipurile histopatologice și tabloul clinic, dar clasificarea clinică e folosită des."
+      },
+      {
+       "t": "cols",
+       "cols": [
+        {
+         "title": "Nefrotic = PROTEINE",
+         "items": [
+          "proteinurie masivă **> 3,5 g/zi**",
+          "**hipoalbuminemie**",
+          "edeme",
+          "lipidurie și hiperlipidemie",
+          "cauza cea mai frecventă: malfuncția sau lezarea **podocitelor**"
+         ]
+        },
+        {
+         "title": "Nefritic = SÂNGE",
+         "items": [
+          "**GN acută**: debut brusc al hematuriei glomerulare (cilindri hematici sau hematii dismorfe), proteinurie de rang non-nefrotic, edeme, HTA și afectare renală tranzitorie",
+          "**GN rapid progresivă**: trăsăturile nefritei acute + necroză focală cu sau fără **semilune** + insuficiență renală rapid progresivă în câteva săptămâni"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Prezentări mixte nefritice/nefrotice**: GN face parte dintr-o boală sistemică (nefrita lupică, crioglobulinemia, purpura Henoch-Schönlein) ➜ sindromul nefritic e adesea asociat cu sindromul nefrotic",
+        "**Hematurie asimptomatică, proteinurie sau ambele**"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "2021: nefrita acută = hematurie cu cilindri eritrocitari (proteinuria > 3,5 g, hipoalbuminemia, dislipidemia sunt ale nefroticului). 2023: nefroticul = proteinurie > 3,5 g/zi + hipoalbuminemie (debutul brusc al hematuriei și IRA în săptămâni sunt ale nefritei). 2022: GNRP = dezvoltare rapidă a insuficienței renale.",
+       "title": "Grilele 2021, 2022, 2023"
+      }
+     ],
+     "tag": "picat 2021, 2022, 2023"
+    },
+    {
+     "title": "Cadranul 36.9 · Investigarea bolilor glomerulare",
+     "page": "1353",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Investigație",
+        "Constatări pozitive"
+       ],
+       "rows": [
+        [
+         "Microscopie urinară",
+         "**eritrocite, cilindri eritrocitari**"
+        ],
+        [
+         "Proteine urinare",
+         "proteinurie de rang nefrotic sau sub-nefrotic"
+        ],
+        [
+         "Ureea serică",
+         "poate fi crescută"
+        ],
+        [
+         "Creatinina serică",
+         "poate fi crescută"
+        ],
+        [
+         "Cultură (exudat faringian, secreție din ureche, piele inflamată)",
+         "organismul care cauzează nefrita (nu întotdeauna)"
+        ],
+        [
+         "Titrul **antistreptolizina-O (ASLO)**",
+         "crescut în nefrita **poststreptococică**"
+        ],
+        [
+         "Nivelul **C3 și C4**",
+         "poate fi scăzut"
+        ],
+        [
+         "**Anticorpi antinucleari (ANA)**",
+         "titru semnificativ în **lupusul eritematos sistemic**"
+        ],
+        [
+         "**Anticorpi anticitoplasmă neutrofilă (ANCA)**",
+         "pozitivi în unele **vasculite**"
+        ],
+        [
+         "**Anticorpi anti-MBG**",
+         "pozitivi în **sindromul Goodpasture**"
+        ],
+        [
+         "**Crioglobuline**",
+         "crescute în crioglobulinemie"
+        ],
+        [
+         "Radiografie toracică",
+         "cardiomegalie, edem pulmonar (nu întotdeauna)"
+        ],
+        [
+         "Imagistică renală",
+         "de obicei normală"
+        ],
+        [
+         "**Biopsie renală**",
+         "orice glomerulopatie"
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**E glomerular?** urina: hematii, cilindri, proteine ➜ uree, creatinină",
+        "**Ce l-a declanșat?** infecție: culturi, ASLO ➜ imun: C3/C4, ANA, ANCA, anti-MBG, crioglobuline",
+        "**Ce leziune e?** biopsia (imagistica e de obicei normală)"
+       ],
+       "title": "Cum citești cadranul (3 întrebări)",
+       "ordered": true
+      },
+      {
+       "t": "why",
+       "md": "Perechi de tocit: ASLO ➜ poststreptococică · ANA ➜ LES · ANCA ➜ vasculite · anti-MBG ➜ Goodpasture."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Nefrotic",
+     "md": "> 3,5 g/zi · hipoalbuminemie · edeme · lipide"
+    },
+    {
+     "t": "Nefritic acut",
+     "md": "hematii dismorfe, cilindri hematici · HTA"
+    },
+    {
+     "t": "GNRP",
+     "md": "semilune · insuficiență renală în săptămâni"
+    },
+    {
+     "t": "Mixt",
+     "md": "lupus, crioglobulinemie, Henoch-Schönlein"
+    }
+   ]
+  }
+ ]
+}

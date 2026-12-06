@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#eceaf4" />
+    <title>StudyX</title>
+  </head>
+  <body>
+    <!-- Până pornește aplicația: doar sigla, centrată, cât și unde o pune ecranul de pornire Android (144 dp), pe aceeași culoare de fundal. -->
+    <script>(function(){var t=null;try{t=(JSON.parse(localStorage.getItem('sx-proto2')||'null')||{}).theme}catch(e){}if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';var bg=t==='dark'?'#0c0c15':'#eceaf4';var h=document.documentElement;h.style.background=bg;h.style.setProperty('--boot-bg',bg);h.dataset.boot=t;if(document.body)document.body.style.background=bg;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=bg;setTimeout(function(){var l=document.getElementById('sx-boot-logo');if(l)l.classList.add('slow')},1500)})()</script>
+    <style>#sx-boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--boot-bg,#eceaf4);z-index:1}#sx-boot-logo{width:144px;height:144px;border-radius:32px;overflow:hidden}html[data-boot=dark] #sx-boot-logo{box-shadow:0 0 0 1px rgba(255,255,255,.08)}#sx-boot-logo.slow{animation:sxBootPulse 1.8s ease-in-out infinite}@keyframes sxBootPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(0,113,227,0))}50%{transform:scale(1.03);filter:drop-shadow(0 0 18px rgba(0,113,227,.35))}}@media (prefers-reduced-motion:reduce){#sx-boot-logo.slow{animation:none}}</style>
+    <div class="scr" id="scr"><div id="sx-boot" aria-label="StudyX"><div id="sx-boot-logo"><svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block"><rect width="200" height="200" rx="44" fill="#0F0F12"/><path d="M40,56 Q40,50 46,50 L94,54 L94,150 L46,154 Q40,154 40,148 Z" fill="white"/><path d="M106,54 L154,50 Q160,50 160,56 L160,148 Q160,154 154,154 L106,150 Z" fill="white"/><line x1="100" y1="50" x2="100" y2="154" stroke="#0071E3" stroke-width="1.5" opacity="0.55"/><circle cx="100" cy="47" r="4.5" fill="#0071E3"/><circle cx="100" cy="157" r="4.5" fill="#0071E3"/><line x1="52" y1="82" x2="84" y2="82" stroke="black" stroke-width="2.5" stroke-linecap="round" opacity="0.1"/><line x1="52" y1="93" x2="84" y2="93" stroke="black" stroke-width="2.5" stroke-linecap="round" opacity="0.1"/><line x1="52" y1="104" x2="72" y2="104" stroke="black" stroke-width="2.5" stroke-linecap="round" opacity="0.1"/><rect x="67" y="63" width="12" height="2.5" rx="1.25" fill="#0071E3" opacity="0.5"/><rect x="72" y="58" width="2.5" height="12" rx="1.25" fill="#0071E3" opacity="0.5"/><path d="M112,108 L122,108 L125,95 L128,76 L131,134 L135,108 L152,108" fill="none" stroke="#0071E3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "studyx-mobile",
+  "private": true,
+  "version": "0.3.3",
+  "type": "module",
+  "description": "StudyX mobil (Capacitor, Android Ä‚Â®ntÄ‚Ëi)",
+  "scripts": {
+    "dev": "vite --config vite.mobile.config.ts",
+    "build": "tsc -p tsconfig.json && vite build --config vite.mobile.config.ts",
+    "sync": "npm run build && cap sync android",
+    "open:android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/status-bar": "^8.0.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.6.2",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.8"
+  }
+}

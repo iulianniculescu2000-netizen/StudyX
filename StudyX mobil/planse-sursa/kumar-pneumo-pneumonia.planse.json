@@ -1,0 +1,751 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-pneumo-pneumonia",
+ "theme": "Pneumonia",
+ "book": "Kumar",
+ "chapter": "Pneumologie",
+ "source": "Kumar, Pneumologie · p. 963-967",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Pneumonia: definiție, clasificare, pneumonia comunitară și factorii de risc",
+   "sub": "Kumar, Pneumologie · carte p. 963-964 · Fig. 28.28 · Cadranul 28.33",
+   "pages": "963-964",
+   "color": "#2E5C8A",
+   "dark": "#1F4266",
+   "sections": [
+    {
+     "title": "Definiție și clasificare",
+     "page": "963-964",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Pneumonia** = inflamația **parenchimului pulmonar**. De obicei **bacteriană**, dar și virală sau fungică",
+        "**Clinic**: debut acut cu **tuse, expectorație purulentă, dispnee, febră** + semne fizice și radiologice de **condensare** (Fig. 28.28, pneumonie lobară). La **vârstnici** simptomele pot fi mai discrete",
+        "**Localizată** (unul sau mai mulți lobi = „**pneumonie lobară**”) sau **difuză** (lobuli, infecție centrată pe bronhii/bronhiole = „**bronhopneumonie**”)"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**1. comunitară (PC)**: la persoană fără imunosupresie sau neoplazie",
+        "**2. nosocomială** (în spital, uneori „asociată asistenței medicale”, inclusiv cămine)",
+        "**3. de aspirație**: aspirație de alimente sau conținut gastric, din **alterarea deglutiției**",
+        "**4.** la **imunodeprimat**: defect genetic, medicație, HIV",
+        "**5. asociată ventilației** mecanice în terapie intensivă"
+       ],
+       "title": "Clasificare după contextul dobândirii"
+      },
+      {
+       "t": "skip",
+       "md": "Fig. 28.28 = radiografie toracică cu pneumonie lobară, nu se redesenează.",
+       "title": "Imagine"
+      }
+     ]
+    },
+    {
+     "title": "Pneumonia comunitară (PC)",
+     "page": "964",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "La orice vârstă, mai frecventă la **vârstele extreme**",
+        "**Streptococcus pneumoniae** = cea mai frecventă cauză. În **30-50%** din cazuri **nu se identifică** microorganismul. În ≈ **20%** sunt **mai multe** microorganisme",
+        "Infecția poate fi **localizată** sau **difuză**. Factorii de risc: Cadranul 28.33"
+       ]
+      }
+     ],
+     "tag": "picat 2026"
+    },
+    {
+     "title": "Cadranul 28.33 · factori de risc pentru PC",
+     "page": "964",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Grupa",
+        "Ce intră"
+       ],
+       "rows": [
+        [
+         "**Vârsta**",
+         "**< 16 sau > 65 de ani**"
+        ],
+        [
+         "**Comorbidități**",
+         "**HIV**, **diabet zaharat**, **boală cronică de rinichi**, **malnutriție**, **infecție respiratorie virală recentă**"
+        ],
+        [
+         "**Alte afecțiuni respiratorii**",
+         "fibroză chistică, bronșiectazii, BPOC, **leziuni obstructive** (cancer endobronșic, aspirația de corp străin)"
+        ],
+        [
+         "**Stil de viață**",
+         "**fumat**, **exces de alcool**, **droguri i.v.**"
+        ],
+        [
+         "**Iatrogen**",
+         "**tratament imunosupresor** (inclusiv corticoterapie prelungită)"
+        ],
+        [
+         "**Altele**",
+         "alte comorbidități"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 2,
+   "title": "Tabloul clinic și manifestările extrapulmonare (cadranul 28.34)",
+   "sub": "Kumar, Pneumologie · carte p. 964 · Cadranul 28.34",
+   "pages": "964",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Tablou clinic",
+     "page": "964",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Variază cu **statusul imun** și cu **agentul infecțios**",
+        "**Tuse** uscată sau productivă, uneori cu **hemoptizie**",
+        "**Dispnee**",
+        "**Febră**. Dacă e **oscilantă** poate indica **empiem**",
+        "**Durere toracică** de obicei **pleuritică** (inflamație pleurală), frecătură pleurală în faza inițială",
+        "Manifestări **extrapulmonare** (Cadranul 28.34)",
+        "**La vârstnici**: **stare confuzională** sau simptome nespecifice (**căderi recurente**). PC trebuie luată în calcul **mereu** la un vârstnic suferind, tablou frecvent **atipic**"
+       ]
+      }
+     ],
+     "tag": "picat 2026"
+    },
+    {
+     "title": "Cadranul 28.34 · manifestări extrapulmonare ale PC",
+     "page": "964",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Manifestare",
+        "Ce ții minte"
+       ],
+       "rows": [
+        [
+         "**Mialgii, artralgii, stare alterată**",
+         "frecvente, mai ales la **Legionella** sau **Mycoplasma**"
+        ],
+        [
+         "**Miocardită și pericardită**",
+         "cel mai frecvent în pneumonia cu **Mycoplasma**"
+        ],
+        [
+         "**Cefalee**",
+         "frecventă în pneumonia cu **Legionella**. Meningoencefalita și alte anomalii neurologice sunt mult mai rare"
+        ],
+        [
+         "**Durere abdominală, diaree, vărsături**",
+         "frecvente. **Hepatita** poate fi o manifestare a pneumoniei cu **Legionella**"
+        ],
+        [
+         "**Reactivarea herpesului simplex labial**",
+         "relativ frecventă în pneumonia **pneumococică**"
+        ],
+        [
+         "**Eritem polimorf, eritem nodos**",
+         "în pneumonia cu **Mycoplasma**. **Sindromul Stevens-Johnson** = complicație rară, potențial amenințătoare de viață"
+        ]
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Legionella ➜ **mialgii**, **diaree și vărsături**, **cefalee**. **Pericardita** = Mycoplasma. **Herpes simplex labial** = **pneumococ** (nu Legionella). **Eritemul polimorf și nodos** = **Mycoplasma**, nu pneumococ. În pneumonia pneumococică (grila 2026): corecte **reactivarea herpesului labial** și **durerea pleuritică**, iar leucocitele cresc și hemocultura poate fi pozitivă (cheia le exclude, dar cartea le spune la investigații).",
+       "title": "Capcană de grilă 2021 și 2026 (CM)"
+      }
+     ],
+     "tag": "picat 2021, 2026"
+    }
+   ],
+   "recap": [
+    {
+     "t": "Legionella",
+     "md": "**cefalee, diaree, hepatită, mialgii**"
+    },
+    {
+     "t": "Mycoplasma",
+     "md": "**pericardită, eritem polimorf/nodos**"
+    },
+    {
+     "t": "Pneumococ",
+     "md": "**herpes labial**"
+    },
+    {
+     "t": "Vârstnic",
+     "md": "**confuzie, căderi**"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Evaluarea severității: CURB-65, CRB-65 (cadranul 28.35) și investigațiile",
+   "sub": "Kumar, Pneumologie · carte p. 964-965 · Cadranul 28.35",
+   "pages": "964-965",
+   "color": "#2E8B57",
+   "dark": "#2E8B57",
+   "sections": [
+    {
+     "title": "Cadranul 28.35 · CURB-65 și markerii severi",
+     "page": "964",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Lit.",
+        "Criteriu (1 punct fiecare)"
+       ],
+       "rows": [
+        [
+         "**C**",
+         "**Confuzie** (scor test mental abreviat < 8/10)"
+        ],
+        [
+         "**U**",
+         "**Uree** sanguină > 42 mg/dl (7 mmol/l)"
+        ],
+        [
+         "**R**",
+         "**Frecvență respiratorie** > **30**/min"
+        ],
+        [
+         "**B**",
+         "**TA** sistolică < **90** sau diastolică < 60 mmHg"
+        ],
+        [
+         "**65**",
+         "**Vârsta** > 65 ani"
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Scor 0-1**: tratament în **ambulator**",
+        "**Scor 2**: **internare** în spital",
+        "**Scor ≥ 3**: deseori **terapie intensivă**",
+        "Mortalitatea crește cu scorul"
+       ],
+       "title": "Interpretare"
+      },
+      {
+       "t": "note",
+       "md": "**CRB-65** = fără uree (în ambulatoriu). Doar C, R, B, 65."
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Rx**: afectarea a **mai mult de 1 lob** · **PaO2 < 60 mmHg** (8 kPa) · **albumină < 3,5 g/dl** · **leucocite < 4 x 10³/µL** sau **> 20 x 10³/µL** · **hemoculturi pozitive** · **absența febrei la vârstnici**"
+       ],
+       "title": "Alți markeri de pneumonie severă"
+      },
+      {
+       "t": "trap",
+       "md": "CRB-65: **FR > 30** și **vârsta 65** (nu uree, nu leucocitoză, nu PaO2). Pneumonie severă: **> 1 lob**, **TAS < 90**, **vârsta > 65**, **absența febrei la vârstnici**, **leucopenie < 4000**. Fals: FR > **22** sau > **15** (e > 30), condensare segmentară, CRP > 100 (e la pneumococ), febra la vârstnici (**absența** e semnul).",
+       "title": "Capcană de grilă 2021, 2023, 2025"
+      }
+     ],
+     "tag": "picat 2021, 2022, 2023, 2025"
+    },
+    {
+     "title": "Investigațiile",
+     "page": "965",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Test",
+        "Ce ții minte"
+       ],
+       "rows": [
+        [
+         "**Formele ușoare**",
+         "tratament la domiciliu cu antibiotice orale (**amoxicilină**, sau **claritromicină** la alergie la penicilină). **Fără teste microbiologice**. **Rx nu se face de rutină**, doar dacă nu se ameliorează în 48-72 ore"
+        ],
+        [
+         "**Internați**",
+         "**toți**: Rx toracică, analize de sânge, teste microbiologice"
+        ],
+        [
+         "**Rx toracică**",
+         "anomaliile pot apărea **mai târziu** decât semnele clinice. **Rx normală la prezentare se repetă după 2-3 zile** dacă suspiciunea clinică persistă. **Se repetă după 6 săptămâni** pentru a exclude un **cancer bronșic** subiacent"
+        ],
+        [
+         "**Sânge**",
+         "hemoleucogramă, creatinină, ionogramă, biochimie, **CRP**"
+        ],
+        [
+         "**S. pneumoniae**",
+         "**leucocite > 15 x 10³/µL** (neutrofilie 90%), **VSH > 100**, **PCR > 100 mg/L**"
+        ],
+        [
+         "**Mycoplasma**",
+         "leucocite de obicei **normale**. Dacă e **anemie**, exclude **hemoliza** (**testul Coombs direct**, aglutinine la rece)"
+        ],
+        [
+         "**Legionella**",
+         "**limfopenie** fără leucocitoză marcată, **hiponatremie**, **hipoalbuminemie**, **transaminaze mari**"
+        ],
+        [
+         "**Alte teste**",
+         "**cultura sputei și hemoculturile** la PC moderată/severă, ideal înainte de antibiotice. **Hemocultura pozitivă** la pneumococ = boală mai severă. **Gaze arteriale** dacă SpO2 < 94%. **Test HIV** la toți"
+        ]
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Legionella: **limfopenie** (nu hipernatremie, nu limfocitoză > 90%). Corect 2022: **hemoculturi pozitive = severitate mai mare** la pneumococ. Fals: leucocite normale la pneumococ (sunt > 15.000), Rx normală nu se repetă, ecografie la toți.",
+       "title": "Capcană de grilă 2022 și 2023 toamnă"
+      }
+     ],
+     "tag": "picat 2022, 2023"
+    }
+   ],
+   "recap": [
+    {
+     "t": "CURB-65",
+     "md": "**confuzie, uree > 42, FR > 30, TAS < 90, > 65**"
+    },
+    {
+     "t": "Scor",
+     "md": "**0-1 acasă · 2 spital · ≥ 3 ATI**"
+    },
+    {
+     "t": "Legionella",
+     "md": "**limfopenie, hiponatremie**"
+    },
+    {
+     "t": "Rx normală",
+     "md": "**se repetă în 2-3 zile**"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Tratamentul pneumoniei comunitare: abordare generală și fig. 28.29",
+   "sub": "Kumar, Pneumologie · carte p. 965-966 · Fig. 28.29",
+   "pages": "965-966",
+   "color": "#3D6F6B",
+   "dark": "#2A4F4C",
+   "sections": [
+    {
+     "title": "Abordarea generală",
+     "page": "965",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Evaluarea inițială urmează **recomandările pentru sepsis** (p. 157), mai ales în pneumonia moderată sau severă",
+        "**Oxigen**: SpO2 **94-98%**. La **BPOC** cunoscut (risc de retenție de CO2): **88-92%**",
+        "**Lichide i.v.** la cei hipotensivi cu depleție volemică",
+        "**Antibiotice**: prima doză **în prima oră** după identificarea oricărui criteriu de risc înalt, **fără să aștepți investigațiile**. Trecere pe **oral** după ce temperatura e stabilă **24 ore**. Fără răspuns ➜ consult boli infecțioase și alte diagnostice. Ajustezi după cultură (Fig. 28.29)",
+        "**Tromboprofilaxie**: la internare > 12 ore, **HGMM doză mică** + ciorapi compresivi",
+        "**Fizioterapie** toracică doar dacă retenția sputei e o problemă",
+        "**Suplimentare nutrițională** evaluată de dietetician, mai ales în formele severe",
+        "**Analgezie**: paracetamol sau AINS pentru durerea pleuritică (reduce riscul de retenție de spută, atelectazie, suprainfecție)"
+       ]
+      }
+     ],
+     "tag": "picat 2022"
+    },
+    {
+     "title": "Fig. 28.29 · algoritmul de evaluare și tratament (rescris ca tabel)",
+     "page": "966",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Scor",
+        "Ce faci / teste",
+        "Antibiotice"
+       ],
+       "rows": [
+        [
+         "**CRB-65 = 0** risc mic",
+         "**Tratament la domiciliu**",
+         "vezi CURB-65 = 1"
+        ],
+        [
+         "**CRB-65 = 1-2** risc crescut",
+         "trimitere la spital pentru evaluare (măsori **urea**, calculezi CURB-65)",
+         "–"
+        ],
+        [
+         "**CRB-65 = 3-4** risc înalt",
+         "**trimitere urgentă** la spital și internare",
+         "–"
+        ],
+        [
+         "**CURB-65 = 1** mortalitate < 3%",
+         "domiciliu sau spitalizare scurtă. **Fără teste microbiologice** (excepție: focar, epidemie cu Mycoplasma)",
+         "**amoxicilină 500 mg x3 oral** SAU **claritromicină 500 mg x2** SAU **doxiciclină 100 mg/zi** (încărcare 200 mg). Alergie la penicilină: claritromicină sau doxiciclină"
+        ],
+        [
+         "**CURB-65 = 2** mortalitate 9%",
+         "**Spital**. Hemoculturi, spută (dacă nu a luat antibiotice), antigen pneumococic la suspiciune, serologie/PCR în epidemie",
+         "**amoxicilină 500-1.000 mg x3 + claritromicină 500 mg x2** oral (i.v. dacă nu merge oral). Alergie la penicilină: **doxiciclină 100 mg/zi** SAU **levofloxacină 500 mg x2** SAU **moxifloxacină 400 mg/zi** oral"
+        ],
+        [
+         "**CURB-65 = 3-5** mortalitate 15-40%",
+         "antibiotic **cât mai curând**. Hemoculturi, spută, **antigen pneumococic**, **antigen Legionella**, serologie și PCR virală. **CURB 4-5**: apelezi medic senior și terapie intensivă",
+         "**co-amoxiclav 1,2 g x3 i.v. + claritromicină 500 mg x2 i.v.** (**fluorochinolonă** dacă suspectezi **Legionella**). Alergie la penicilină: **cefalosporină i.v.** (ex. ceftriaxonă 2 g/zi) + claritromicină, sau **benzilpenicilină 1,2 g la 4 ore** + fluorochinolonă (levofloxacină, moxifloxacină)"
+        ]
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Corect: **CURB 1 ➜ amoxicilină sau claritromicină oral** · **CURB 2 ➜ amoxicilină + claritromicină oral** · **CURB ≥ 3 ➜ antibiotic în prima oră fără să aștepți investigațiile** · **CRB-65 = 0 ➜ amoxicilină 500 mg x3** · **CURB 3-5 ➜ co-amoxiclav + claritromicină (fluorochinolonă la Legionella)**. Fals: **rifampicină la alergie** · **monoterapie orală la domiciliu pentru scor ≥ 3** · **„moxifloxacină la CURB 1”** · **claritromicină la pneumonia de aspirație** (e co-amoxiclav) · **„amoxicilină + claritromicină la alergici cu CURB 2”** (alergicii primesc doxiciclină/fluorochinolonă).",
+       "title": "Capcană de grilă 2022 și 2024"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Prima doză",
+     "md": "**în prima oră** la risc înalt"
+    },
+    {
+     "t": "Oxigen",
+     "md": "**94-98%** · BPOC 88-92%"
+    },
+    {
+     "t": "CURB 1-2",
+     "md": "**amoxicilină ± claritromicină**"
+    },
+    {
+     "t": "CURB 3-5",
+     "md": "**co-amoxiclav + claritromicină i.v.**"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Prevenție, pneumonia lent rezolutivă, complicații, pleurezie parapneumonică și empiem",
+   "sub": "Kumar, Pneumologie · carte p. 965-966",
+   "pages": "965-966",
+   "color": "#C97A12",
+   "dark": "#94590B",
+   "sections": [
+    {
+     "title": "Prevenția",
+     "page": "965",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Fumatul** = factor **independent** de risc pentru PC. Oferi sfat și suport pentru sevraj",
+        "**Vaccin antigripal** pentru grupurile la risc",
+        "**Vaccin pneumococic** la toți cei > 65 ani nevaccinați anterior și spitalizați cu PC, **înainte de externare**"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cauzele pneumoniei lent rezolutive",
+     "page": "965",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Tratament antimicrobian incorect/incomplet**: rezistență, doză/durată inadecvată, non-aderență, malabsorbție",
+        "**Complicații**: revărsat pleural parapneumonic (exudat), empiem, abces pulmonar",
+        "**Leziune neoplazică sau altă boală**: leziune obstructivă, carcinom bronhioloalveolar, bronșiectazii, tuberculoză",
+        "**Diagnostice alternative**: tromboembolism pulmonar, pneumonie în organizare criptogenică, pneumonie eozinofilică, hemoragie alveolară"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 28.37 · complicațiile pneumoniei",
+     "page": "965-966",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Tip",
+        "Ce intră"
+       ],
+       "rows": [
+        [
+         "**Generale**",
+         "**insuficiență respiratorie** · **sepsis ➜ insuficiență organică multiplă**"
+        ],
+        [
+         "**Locale**",
+         "**revărsat pleural** · **empiem** · **abces pulmonar** · **pneumonie în organizare**"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Pleurezia parapneumonică și empiemul",
+     "page": "966",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Pleurezia complică **1/3 până la 1/2** din cazurile de PC. Majoritatea sunt **exudate simple**. **Empiem = lichid purulent în spațiul pleural**",
+        "**Indicatori precoce** de empiem: **febră persistentă** și probe inflamatorii **crescute** în pofida antibioticului adecvat",
+        "**Toracenteza diagnostică sub ghidaj ecografic**: Gram, cultură, proteine, glucoză, **LDH** (comparate cu serul). **Criteriile Light** (p. 973) deosebesc **transudatul de exudat**",
+        "**Exudat cu pH < 7,2** = intens sugestiv pentru **empiem**",
+        "Empiemul: **drenaj urgent** (previne pahipleurita și spitalizarea prelungită). Antibioticul se prelungește, ghidat de cultură. **Chirurgia toracică** în cazurile severe. Empiemul crește riscul de deces"
+       ]
+      },
+      {
+       "t": "why",
+       "md": "Pleura infectată e un „abces în sacul pleural”: antibioticul pătrunde greu, deci trebuie **drenat**. pH-ul scăzut și glucoza scăzută arată că bacteriile consumă glucoza și produc acid."
+      }
+     ]
+    }
+   ],
+   "recap": []
+  },
+  {
+   "n": 6,
+   "title": "Abcesul pulmonar, aspirația, imunodeprimații, pneumonia nosocomială",
+   "sub": "Kumar, Pneumologie · carte p. 966-967 · Cadranul 28.38 · Box 28.39",
+   "pages": "966-967",
+   "color": "#2E5C8A",
+   "dark": "#1F4266",
+   "sections": [
+    {
+     "title": "Abcesul pulmonar",
+     "page": "966-967",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Supurație pulmonară localizată severă** cu **cavitate** pe Rx/CT, deseori cu **nivel hidro-aeric**",
+        "**Clinic**: pneumonie persistentă sau agravată, **spută abundentă cu miros fetid** (anaerobi), **febră oscilantă**, alterare generală, scădere ponderală. **Hipocratism digital** în supurația cronică",
+        "**Analize**: **anemie normocitară**, VSH/CRP crescute",
+        "**CT esențial**, bronhoscopie pentru probe sau extragerea corpilor străini",
+        "**Tratament** după culturi, **prelungit 4-6 săptămâni**. Drenaj chirurgical uneori"
+       ]
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Cauze**: pneumonie de aspirație · TBC · **S. aureus** sau **Klebsiella** · **emboli septici** (de obicei stafilococi) · PC tratată inadecvat · diseminare de la **abces hepatic amoebian** · obstrucție bronșică prin cancer · corp străin",
+        "**Germeni**: **Klebsiella pneumoniae, S. aureus, bacili enterici Gram-negativi, M. tuberculosis, Streptococcus milleri, anaerobi (post-aspirație), H. influenzae**"
+       ],
+       "title": "Cadranul 28.38 · Cauze și microorganisme"
+      }
+     ]
+    },
+    {
+     "title": "Pneumonia de aspirație",
+     "page": "967",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Aspirația **acută** de conținut gastric: boală severă, uneori fatală (**acidul gastric**). Poate complica **anestezia generală**, mai ales în sarcină (**sindromul Mendelson**)",
+        "Ajunge cel mai des în **lobul mijlociu drept** și în **segmentele superior și posterobazal ale lobului inferior drept**",
+        "Persistentă ➜ **anaerobi**, poate duce la **abces** și **bronșiectazii**. Se caută problema de fond (recidivează)",
+        "Tratament: ținta culturii, altfel **co-amoxiclav** (acoperă Gram-negative și anaerobi) în formele ușoare/moderate"
+       ]
+      }
+     ],
+     "tag": "picat 2026"
+    },
+    {
+     "title": "Pneumonia nosocomială",
+     "page": "967",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**Debut nou** de tuse + expectorație purulentă + **condensare** la pacienți spitalizați **≥ 2 zile** sau care au fost într-o instituție medicală în **ultimele 3 luni**",
+        "**A doua cea mai frecventă infecție nosocomială** după cele urinare. **Risc semnificativ de deces**, mai ales la vârstnici sau cu comorbidități (AVC)",
+        "**Box 28.39 · Germeni**: **Gram-negativi** (Pseudomonas, E. coli, Klebsiella), anaerobi (Enterobacter), **S. aureus (inclusiv MRSA)**, Acinetobacter"
+       ]
+      },
+      {
+       "t": "trap",
+       "md": "Adevărat: **definiția ≥ 2 zile** și **risc de deces**. Fals: „cea mai frecventă infecție nosocomială” (e a doua), „aspirația acută” (e pneumonia de aspirație), „S. pneumoniae cea mai frecventă” (e Gram-negativ și S. aureus).",
+       "title": "Capcană 2026 (CM)"
+      }
+     ],
+     "tag": "picat 2026"
+    },
+    {
+     "title": "Pneumonia la imunodeprimați și Pneumocystis",
+     "page": "967",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Risc din cauza germenilor obișnuiți și a **oportuniștilor** (Cadranul 37.21). Tablou ca PC sau nespecific, deci **grad înalt de suspiciune**",
+        "**Pneumocystis jirovecii**: infecție oportunistă frecventă la **corticoterapie cronică, anticorpi monoclonali, metotrexat, antirejet** și **HIV** (risc mare la **CD4 < 200/mm³**). Se produce prin **re-infecție**, nu prin reactivare",
+        "**Clinic**: **febră înaltă, dispnee, tuse seacă**, **desaturare rapidă la efort**",
+        "**Rx**: opacități alveolare și interstițiale bilaterale difuze, **perihilare**, extinse spre periferie, aspect „**de fluture**”. Alte: infiltrat localizat, noduli, cavitate, pneumotorax",
+        "**Diagnostic**: **imunofluorescență indirectă** pe spută indusă sau lichid de lavaj bronhoalveolar. Tratament empiric justificat la risc înalt",
+        "**Tratament**: **co-trimoxazol în doză mare** + **corticoterapie adjuvantă** la HIV"
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Abces",
+     "md": "**cavitate + spută fetidă, 4-6 săpt.**"
+    },
+    {
+     "t": "Aspirație",
+     "md": "**lob mijlociu drept** · co- amoxiclav"
+    },
+    {
+     "t": "Nosocomială",
+     "md": "**≥ 2 zile** · Gram-negativi, S. aureus"
+    },
+    {
+     "t": "Pneumocystis",
+     "md": "**CD4 < 200, fluture** · co- trimoxazol"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Recapitulare pneumonie și grilele reale 2021-",
+   "sub": "Kumar, Pneumologie · carte p. 963-967 · 10 grile reale",
+   "pages": "963-967",
+   "color": "#34495E",
+   "dark": "#22313F",
+   "sections": [
+    {
+     "title": "Pneumonia pe O pagină",
+     "page": "963-967",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Tema",
+        "Ce ții minte"
+       ],
+       "rows": [
+        [
+         "**Cauza**",
+         "**S. pneumoniae** · 30-50% fără germen · risc: < 16/> 65, fumat, alcool, droguri i.v., HIV, diabet"
+        ],
+        [
+         "**Extrapulmonar**",
+         "Legionella: cefalee, diaree, hepatită · Mycoplasma: pericardită, eritem polimorf · pneumococ: herpes labial"
+        ],
+        [
+         "**Severitate**",
+         "**CURB-65**: confuzie, uree > 42, FR > 30, TAS < 90, > 65. 0-1 acasă, 2 spital, ≥ 3 ATI. CRB-65 fără uree"
+        ],
+        [
+         "**Markeri severi**",
+         "> 1 lob, PaO2 < 60, albumină < 3,5, leucocite < 4.000 sau > 20.000, hemoculturi +, absența febrei la vârstnici"
+        ],
+        [
+         "**Investigații**",
+         "Rx normală se repetă în 2-3 zile · Rx la 6 săptămâni (cancer) · Legionella: limfopenie, hiponatremie · Mycoplasma: Coombs"
+        ],
+        [
+         "**Tratament**",
+         "antibiotic în **prima oră** la risc înalt · O2 94-98% (BPOC 88-92%) · CURB 1 amoxicilină · 2 + claritromicină · 3-5 co-amoxiclav + claritromicină i.v. (+ fluorochinolonă la Legionella)"
+        ],
+        [
+         "**Complicații**",
+         "empiem (pH < 7,2, drenaj) · abces (4-6 săpt.) · Pneumocystis (co-trimoxazol + corticoizi)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Grilele reale pe pneumonie, cu cheia",
+     "page": "",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "An",
+        "Ce se cere",
+        "Corect · distractori"
+       ],
+       "rows": [
+        [
+         "2021",
+         "CRB-65 (CM)",
+         "**A, C** FR > 30, vârsta 65. Fals: uree, leucocite, PaO2"
+        ],
+        [
+         "2021",
+         "Legionella extrapulmonar (CM)",
+         "**A, C, E** mialgii, diaree/vărsături, cefalee. Fals: pericardită (Mycoplasma), herpes labial (pneumococ)"
+        ],
+        [
+         "2022",
+         "Investigații în PC (CS)",
+         "**E** hemoculturi + = severitate mai mare. Fals: leucocite normale la pneumococ, Rx normală nu se repetă, hipernatremie/limfocitoză la Legionella, ecografie la toți"
+        ],
+        [
+         "2022",
+         "Tratament după CURB-65 (CM)",
+         "**A, B, C**. Fals: rifampicină, monoterapie orală la domiciliu pentru ≥ 3"
+        ],
+        [
+         "2023 primăvară",
+         "Markeri de PC severă (CM)",
+         "**A, B, D** > 65, absența febrei, leucopenie. Fals: condensare segmentară, FR > 15"
+        ],
+        [
+         "2023 toamnă",
+         "Laborator la Legionella (CS)",
+         "**E** limfopenie. Fals: uree, hipernatremie, Coombs, leucocite > 15.000"
+        ],
+        [
+         "2024",
+         "Indicații de tratament (CM)",
+         "**C, E** amoxicilină la CRB-65 = 0, co-amoxiclav + claritromicină la CURB 3-5. Fals: claritromicină în aspirație, scheme la alergici"
+        ],
+        [
+         "2025",
+         "Markeri de PC severă (CM)",
+         "**B, D** > 1 lob, TAS < 90. Fals: FR > 22, febra la vârstnici, CRP > 100"
+        ],
+        [
+         "2026",
+         "Pneumonia pneumococică (CM)",
+         "**B, E** herpes labial, durere pleuritică. Fals în cheie: leucocite ↑, hemocultură +, eritem polimorf/nodos (Mycoplasma)"
+        ],
+        [
+         "2026",
+         "Pneumonia nosocomială (CM)",
+         "**A, D** ≥ 2 zile, risc de deces. Fals: cea mai frecventă infecție nosocomială (a doua), aspirație, S. pneumoniae"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "md": "La grila 2026 despre pneumonia pneumococică cheia oficială exclude creșterea leucocitelor și hemocultura pozitivă, deși cartea le dă la investigațiile pneumococului. Țineți cheia pentru examen."
+      }
+     ]
+    }
+   ],
+   "recap": []
+  }
+ ]
+}
