@@ -37,5 +37,13 @@
     "resources": {
       "../build/books": "books"
     }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/iulianniculescu2000-netizen/studyx-releases/releases/latest/download/latest.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEYxNjUxOUU0MTM1Qjg0MTEKUldRUmhGc1Q1QmxsOFVjUGFacERqVWROdVROazBReWEwdkluSlFGRGVqVTdDMy90SDNPRU9Zb1AK"
+    }
   }
 }
