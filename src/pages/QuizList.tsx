@@ -226,7 +226,7 @@ export default function QuizList() {
               )}
             </motion.div>
           ) : (
-            <motion.div key="grid" layout={!calmMotion} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <motion.div key="grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {paginated.map((quiz, i) => (
                 <QuizCard key={quiz.id} quiz={quiz} index={i} showDelete />
               ))}

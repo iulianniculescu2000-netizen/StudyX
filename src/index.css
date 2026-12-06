@@ -325,7 +325,6 @@
     -webkit-app-region: no-drag;
     user-select: none;
     transition: background-color 0.25s ease-out, color 0.2s ease-out;
-    transform: translateZ(0);
     text-rendering: optimizeLegibility;
   }
   .display {
@@ -408,14 +407,12 @@
       radial-gradient(circle at 86% 14%, color-mix(in srgb, var(--accent2) 4%, transparent), transparent 24%),
       radial-gradient(circle at 56% 100%, rgba(255,255,255,0.42), transparent 34%),
       linear-gradient(180deg, rgba(255,255,255,0.48), transparent 18%);
-    background-attachment: fixed;
   }
   :root[data-theme="dark"] body {
     background-image:
       radial-gradient(circle at 12% 6%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 26%),
       radial-gradient(circle at 88% 10%, color-mix(in srgb, var(--accent2) 4%, transparent), transparent 24%),
       radial-gradient(circle at 50% 112%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 32%);
-    background-attachment: fixed;
   }
   h1, h2, h3, h4, h5, h6, .text-3xl, .text-4xl {
     letter-spacing: -0.03em;
@@ -557,8 +554,6 @@
 /* ── Premium Utilities ── */
 .glass-panel {
   position: relative;
-  backdrop-filter: blur(var(--blur-2)) saturate(148%);
-  -webkit-backdrop-filter: blur(var(--blur-2)) saturate(148%);
   background: var(--glass-panel);
   border: 1px solid var(--glass-border);
   box-shadow: var(--elev-1), var(--edge);
@@ -572,17 +567,6 @@
   pointer-events: none;
   background: linear-gradient(180deg, var(--glass-sheen), transparent 32%);
   opacity: 0.9;
-}
-
-.glass-panel::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: inherit;
-  pointer-events: none;
-  border: 1px solid var(--glass-sheen);
-  mask: linear-gradient(180deg, rgba(255,255,255,0.85), transparent 44%);
-  opacity: 0.42;
 }
 
 .premium-shadow {
@@ -978,20 +962,28 @@ html, body, * {
 }
 
 .skeleton-block {
-  background:
-    linear-gradient(105deg,
-      transparent 0%,
-      transparent 30%,
-      color-mix(in srgb, var(--skeleton) 70%, transparent) 48%,
-      var(--skeleton) 52%,
-      color-mix(in srgb, var(--skeleton) 70%, transparent) 56%,
-      transparent 72%,
-      transparent 100%
-    );
-  background-size: 260% 100%;
+  position: relative;
+  overflow: hidden;
   background-color: var(--fill-subtle);
-  animation: skeleton-shimmer 1.7s linear infinite;
   border: 1px solid color-mix(in srgb, var(--border2) 70%, transparent);
+}
+
+.skeleton-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 30%,
+    color-mix(in srgb, var(--skeleton) 70%, transparent) 48%,
+    var(--skeleton) 52%,
+    color-mix(in srgb, var(--skeleton) 70%, transparent) 56%,
+    transparent 72%,
+    transparent 100%
+  );
+  animation: skeleton-shimmer 1.7s linear infinite;
 }
 
 /*
@@ -1055,8 +1047,6 @@ button.press-feedback:not(:disabled):active {
   background: var(--glass-panel-strong);
   border: 1px solid var(--glass-border);
   box-shadow: var(--elev-4), var(--edge);
-  backdrop-filter: blur(var(--blur-3)) saturate(155%);
-  -webkit-backdrop-filter: blur(var(--blur-3)) saturate(155%);
 }
 
 .apple-titlebar {
@@ -1067,25 +1057,7 @@ button.press-feedback:not(:disabled):active {
   box-shadow: var(--elev-1), inset 0 1px 0 var(--glass-highlight);
 }
 
-/* În tema Luminos implicită sticla cardurilor e 90–96% opacă, deci blur-ul din spate abia se vede
-   (≤4 niveluri de culoare pe suprafețe, măsurat pe 8 pagini), dar costă GPU la fiecare cadru în care aura se mișcă.
-   Se aplică doar cardurilor cu fundalul implicit (fără fundal propriu, translucid, în stil sau clasă). */
-:root[data-theme-id="light"] .glass-panel:not([style*="background"]):not([class*="bg-"]) {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
 /* Lite: blur-ul vine din tokeni (--blur-*), elev-4 coboară la elev-3 (vezi blocul de tokeni); aici doar saturația. */
-:root[data-performance="lite"] .glass-panel {
-  backdrop-filter: blur(var(--blur-2)) saturate(125%);
-  -webkit-backdrop-filter: blur(var(--blur-2)) saturate(125%);
-}
-
-:root[data-performance="lite"] .premium-modal {
-  backdrop-filter: blur(var(--blur-3)) saturate(135%);
-  -webkit-backdrop-filter: blur(var(--blur-3)) saturate(135%);
-}
-
 :root[data-performance="lite"] .premium-shadow {
   box-shadow: var(--elev-1), inset 0 1px 0 var(--glass-highlight);
 }
@@ -1111,14 +1083,15 @@ button.press-feedback:not(:disabled):active {
 
 /* ── Animated Fire for Streak ── */
 @keyframes streak-fire {
-  0%   { transform: scale(1) translateY(0) rotate(-2deg);    filter: drop-shadow(0 0 2px #ff9f0a66); }
-  35%  { transform: scale(1.12) translateY(-2px) rotate(2deg); filter: drop-shadow(0 0 6px #ff6b0a99); }
-  65%  { transform: scale(1.18) translateY(-3px) rotate(-1deg); filter: drop-shadow(0 0 10px #ff453acc); }
-  100% { transform: scale(1) translateY(0) rotate(-2deg);    filter: drop-shadow(0 0 2px #ff9f0a66); }
+  0%   { transform: scale(1) translateY(0) rotate(-2deg); opacity: 0.92; }
+  35%  { transform: scale(1.12) translateY(-2px) rotate(2deg); opacity: 1; }
+  65%  { transform: scale(1.18) translateY(-3px) rotate(-1deg); opacity: 1; }
+  100% { transform: scale(1) translateY(0) rotate(-2deg); opacity: 0.92; }
 }
 
 .animate-streak-fire {
   animation: streak-fire 1.8s infinite ease-in-out;
+  filter: drop-shadow(0 0 5px #ff6b0a88);
   color: #ff9f0a !important;
 }
 
@@ -1158,8 +1131,8 @@ button.press-feedback:not(:disabled):active {
 }
 
 @keyframes skeleton-shimmer {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -60% 0; }
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 .anim-shake { animation: shake var(--dur-slow) var(--ease-standard); }
@@ -1227,10 +1200,11 @@ button.press-feedback:not(:disabled):active {
 
 /* ── Glow pulse — respirație lentă ── */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: var(--glow-1); }
-  50%       { box-shadow: 0 0 0 6px transparent, 0 10px 26px -8px var(--accent-soft); }
+  0%, 100% { opacity: 0.86; transform: scale(1); }
+  50%       { opacity: 1; transform: scale(1.015); }
 }
 .glow-pulse {
+  box-shadow: var(--glow-1);
   animation: glow-pulse 4s ease-in-out infinite;
 }
 

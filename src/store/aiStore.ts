@@ -1284,5 +1284,6 @@ export const useAIStore = create<AIState & AIActions>()(
         },
       },
     ),
+    { enabled: import.meta.env.DEV },
   ),
 );

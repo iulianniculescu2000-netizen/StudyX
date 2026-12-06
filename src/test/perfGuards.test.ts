@@ -28,8 +28,8 @@ describe('gărzi de performanță', () => {
   it('backdrop-filter: buget pentru reguli CSS și stiluri inline (fiecare costă GPU când se mișcă ce e în spate)', () => {
     const cssRules = css.reduce((n, f) => n + count(read(f), /(^|[^-])backdrop-filter\s*:/gm), 0);
     const inline = tsx.reduce((n, f) => n + count(read(f), /backdropFilter|backdrop-blur/g), 0);
-    expect(cssRules, 'reguli backdrop-filter în CSS').toBeLessThanOrEqual(21);
-    expect(inline, 'backdropFilter / backdrop-blur în componente').toBeLessThanOrEqual(49);
+    expect(cssRules, 'reguli backdrop-filter în CSS').toBeLessThanOrEqual(7);
+    expect(inline, 'backdropFilter / backdrop-blur în componente').toBeLessThanOrEqual(48);
   });
 
   it('fără `transition: all` în CSS și fără clase noi `transition-all` (animă și proprietăți scumpe, ca layout-ul)', () => {
@@ -49,7 +49,7 @@ describe('gărzi de performanță', () => {
     const withInfinite = tsx.filter((f) => /repeat:\s*Infinity/.test(read(f))).map(rel).sort();
     const KNOWN = [
       'components/BookTableOfContents.tsx', 'components/DropzoneOverlay.tsx', 'components/MagicImportCard.tsx',
-      'components/QuizImage.tsx', 'components/UpdateModal.tsx', 'components/WhatsNewTour.tsx', 'components/ai-chat/AIOrb.tsx',
+      'components/QuizImage.tsx', 'components/UpdateModal.tsx', 'components/WhatsNewTour.tsx',
       'components/dashboard/DashboardHeroCard.tsx', 'components/organizare/Overview.tsx', 'components/sidebar/UpdateButton.tsx',
       'components/ui/ProcessLoader.tsx', 'pages/ProfileSelect.tsx', 'pages/Welcome.tsx', 'pages/quiz-play/ai-panels.tsx',
     ];
@@ -67,8 +67,7 @@ describe('gărzi de performanță', () => {
   });
 
   it('buclele CSS infinite din Mascot.css și index.css nu animă `filter` nou (nu poate rula pe compozitor)', () => {
-    // streak-fire animă deja filter (drop-shadow); e singurul caz permis până decide proprietarul (vezi previews/performanta/RAPORT.md).
-    const allowed = new Set(['streak-fire']);
+    const allowed = new Set<string>();
     for (const f of css) {
       const text = read(f);
       for (const m of text.matchAll(/@keyframes\s+([\w-]+)\s*\{([\s\S]*?)\n\}/g)) {

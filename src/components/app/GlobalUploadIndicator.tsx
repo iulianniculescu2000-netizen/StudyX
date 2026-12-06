@@ -134,9 +134,9 @@ export default function GlobalUploadIndicator() {
                   >
                     <motion.div
                       className="h-full rounded-full"
-                      style={{ background: color }}
+                      style={{ background: color, width: '100%', transformOrigin: 'left' }}
                       initial={false}
-                      animate={{ width: `${isDone ? 100 : Math.max(5, task.progressPercent)}%` }}
+                      animate={{ scaleX: (isDone ? 100 : Math.max(5, task.progressPercent)) / 100 }}
                       transition={{ duration: 0.3 }}
                     />
                   </div>

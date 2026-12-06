@@ -64,7 +64,6 @@ export default function ExamPlanSessionRow({ folderId, session }: { folderId: st
 
   return (
     <motion.div
-      layout
       className="rounded-[var(--r-md)] p-3.5"
       style={{
         background: theme.surface2,
@@ -118,7 +117,6 @@ export default function ExamPlanSessionRow({ folderId, session }: { folderId: st
           return (
             <motion.div
               key={key}
-              layout
               className="flex flex-wrap items-center justify-between gap-2.5 rounded-[var(--r-sm)] px-3 py-2.5"
               style={{ background: theme.surface }}
             >

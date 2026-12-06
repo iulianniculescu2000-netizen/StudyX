@@ -153,7 +153,6 @@ export default function ThemedSelect({
                   borderRadius: 'var(--r-md)',
                   boxShadow: 'var(--elev-3)',
                   overflow: 'hidden',
-                  backdropFilter: 'blur(var(--blur-2)) saturate(160%)',
                 }}
               >
                 <div

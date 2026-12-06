@@ -38,7 +38,7 @@ interface SourceRowProps {
 }
 
 export default function SourceRow({
-  source, index, performanceLite, folderName, isSearchingTop, menuOpen, menuPos, moving, missingPages,
+  source, index, folderName, isSearchingTop, menuOpen, menuPos, moving, missingPages,
   reindexState, reindexBusy, folderOptions, onOpenReader, onAsk, onOpenStudio, onReindex, onToggleMenu,
   onCloseMenu, onStartMove, onCancelMove, onMove, onRequestDelete, locked = false, onOpenBook,
 }: SourceRowProps) {
@@ -47,7 +47,6 @@ export default function SourceRow({
   const open = locked && onOpenBook ? onOpenBook : onOpenReader;
   return (
     <motion.div
-      layout={!performanceLite}
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
