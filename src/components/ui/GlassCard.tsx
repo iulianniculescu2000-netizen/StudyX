@@ -1,5 +1,5 @@
 import { forwardRef, type CSSProperties } from 'react';
-import { motion, type HTMLMotionProps } from 'framer-motion';
+import { m, type HTMLMotionProps } from 'framer-motion';
 import { useTheme } from '../../theme/ThemeContext';
 import { useAdaptiveMotion } from '../../hooks/useAdaptiveMotion';
 import { heroIn } from '../../theme/motion';
@@ -54,7 +54,7 @@ const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function GlassCard(
   };
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={['glass-panel', className].filter(Boolean).join(' ')}
       style={baseStyle}
@@ -64,7 +64,7 @@ const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function GlassCard(
       {...rest}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 });
 

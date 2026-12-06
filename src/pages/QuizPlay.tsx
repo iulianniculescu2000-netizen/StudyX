@@ -601,9 +601,9 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
                   <AnimatePresence>
                     {revealed && !examMode && cleanQuestionExplanation(question.explanation) && (
                       <motion.div
-                        initial={{ opacity: 0, y: 10, height: 0 }}
-                        animate={{ opacity: 1, y: 0, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 6 }}
                         className="mb-4 p-4 rounded-2xl overflow-hidden"
                         style={{ background: `${theme.accent}0C`, border: `1px solid ${theme.accent}25` }}
                       >

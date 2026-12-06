@@ -242,9 +242,9 @@ export default function SessionHero({
       <AnimatePresence>
         {showKeys && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
             className="relative z-10 mt-4 flex flex-wrap gap-2 overflow-hidden"
           >
             {['1-5 / A-E selectează opțiunea', 'Enter / Space confirmă sau continuă', '← revine la întrebarea anterioară', 'H deschide indiciul'].map((hint) => (

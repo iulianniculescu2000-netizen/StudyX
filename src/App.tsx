@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation as useRouterLocation } from 'react-router-dom';
-import { MotionConfig, motion } from 'framer-motion';
+import { LazyMotion, MotionConfig, domAnimation, m } from 'framer-motion';
 import { ThemeProvider, useTheme } from './theme/ThemeContext';
 import { useUserStore } from './store/userStore';
 import { useFocusModeStore } from './store/focusModeStore';
@@ -267,7 +267,7 @@ function AppContent({ splashVisible }: { splashVisible: boolean }) {
             {/* Suspense persistent (nu e sub `key`): la navigare pagina veche rămâne vizibilă până e gata cea nouă.
                 Intrare fără ieșire: pagina nouă urcă ușor (doar translate, fără fade, ca să nu pară spălată). */}
             <RouteSuspense>
-            <motion.div
+            <m.div
               key={location.pathname}
               initial={calmMotion ? false : { y: 8 }}
               animate={{ y: 0 }}
@@ -302,7 +302,7 @@ function AppContent({ splashVisible }: { splashVisible: boolean }) {
                   <Route path="/analytics" element={<PageRoute><AIPredictiveAnalytics userId={activeProfileId} currentLevel={predictiveLevel} /></PageRoute>} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
-            </motion.div>
+            </m.div>
             </RouteSuspense>
           </AppErrorBoundary>
         </main>
@@ -391,14 +391,16 @@ export default function App() {
     <HashRouter>
       <ThemeProvider>
         {/* Honour the system "reduce motion" setting for every framer-motion animation (entrances, staggers, layout). */}
-        <MotionConfig reducedMotion={calmMotion ? 'always' : 'user'}>
-          <div className="flex h-screen w-screen flex-col overflow-hidden" style={{ background: 'transparent' }}>
-            <WindowControls />
-            <SplashScreen visible={splashVisible} durationMs={splashDurationMs} />
-            <AppContent splashVisible={splashVisible} />
-            <StudyXHandCursor />
-          </div>
-        </MotionConfig>
+        <LazyMotion features={domAnimation}>
+          <MotionConfig reducedMotion={calmMotion ? 'always' : 'user'}>
+            <div className="flex h-screen w-screen flex-col overflow-hidden" style={{ background: 'transparent' }}>
+              <WindowControls />
+              <SplashScreen visible={splashVisible} durationMs={splashDurationMs} />
+              <AppContent splashVisible={splashVisible} />
+              <StudyXHandCursor />
+            </div>
+          </MotionConfig>
+        </LazyMotion>
       </ThemeProvider>
     </HashRouter>
   );

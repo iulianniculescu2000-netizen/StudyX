@@ -240,9 +240,9 @@ function DeckTreeBody({ profileId, decks, folders, theme, query, onQueryChange, 
         <motion.div
           key="body"
           id={id}
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 'auto', opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
           transition={t.modal}
           style={{ overflow: 'hidden' }}
         >

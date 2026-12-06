@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Check } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import Portal from './Portal';
@@ -124,9 +124,9 @@ export default function ThemedSelect({
         }}
       >
         <span className="min-w-0 flex-1 truncate">{selected?.label ?? placeholder}</span>
-        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={t.pop} style={{ color: theme.text3 }}>
+        <m.div animate={{ rotate: open ? 180 : 0 }} transition={t.pop} style={{ color: theme.text3 }}>
           <ChevronDown size={isSm ? 12 : 16} />
-        </motion.div>
+        </m.div>
       </button>
 
       <Portal>
@@ -137,7 +137,7 @@ export default function ThemedSelect({
                 className="fixed inset-0 z-[9998]"
                 onClick={() => { setOpen(false); onRequestClose?.(); }}
               />
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0, transition: t.pop }}
                 exit={{ opacity: 0, y: 4, transition: t.popExit }}
@@ -184,7 +184,7 @@ export default function ThemedSelect({
                     );
                   })}
                 </div>
-              </motion.div>
+              </m.div>
             </>
           )}
         </AnimatePresence>

@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useTheme } from '../../theme/ThemeContext';
 import { useAdaptiveMotion } from '../../hooks/useAdaptiveMotion';
@@ -35,7 +35,7 @@ export default function ModalShell({ open, title, subtitle, onClose, children, f
     <AnimatePresence>
       {open && (
         <>
-          <motion.div
+          <m.div
             key="modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -45,7 +45,7 @@ export default function ModalShell({ open, title, subtitle, onClose, children, f
             style={{ background: 'var(--overlay)', backdropFilter: 'blur(var(--blur-1))' }}
             onClick={onClose}
           />
-          <motion.div
+          <m.div
             key="modal-panel"
             ref={dialogRef}
             role="dialog"
@@ -82,7 +82,7 @@ export default function ModalShell({ open, title, subtitle, onClose, children, f
                 </div>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>,
