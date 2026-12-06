@@ -1,0 +1,32 @@
+[package]
+name = "studyx"
+version = "1.4.2"
+description = "StudyX Desktop"
+authors = ["StudyX"]
+edition = "2021"
+
+[lib]
+name = "studyx_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-single-instance = "2"
+window-vibrancy = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "time", "rt-multi-thread"] }
+walkdir = "2"
+unicode-normalization = "0.1"
+zip = "2"
+quick-xml = "0.37"
+base64 = "0.22"
+dirs = "6"
+chrono = "0.4"

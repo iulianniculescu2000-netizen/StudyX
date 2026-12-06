@@ -1,0 +1,207 @@
+import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
+import { getCurrentWindow } from '@tauri-apps/api/window';
+
+type ElectronAPIBase = NonNullable<Window['electronAPI']>;
+
+interface TauriElectronAPI extends ElectronAPIBase {
+  setTheme: (payload: { mode: string; resolved: string; background: string }) => void;
+  organizareReadPdf: (root: string, relPath: string) => Promise<ArrayBuffer>;
+  organizareListPdfs: (root: string, sub?: string) => Promise<string[]>;
+}
+
+function listenSync<T>(eventName: string, handler: (payload: T) => void): () => void {
+  let disposed = false;
+  let unlisten: (() => void) | undefined;
+  void listen<T>(eventName, (event) => {
+    if (!disposed) handler(event.payload);
+  }).then((fn) => {
+    if (disposed) fn();
+    else unlisten = fn;
+  });
+  return () => {
+    disposed = true;
+    unlisten?.();
+  };
+}
+
+if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window && !window.electronAPI) {
+  document.documentElement.dataset.shell = 'tauri';
+
+  const win = getCurrentWindow();
+  const droppedPathsByName = new Map<string, string>();
+
+  void win.onDragDropEvent((event) => {
+    if (event.payload.type === 'drop' || event.payload.type === 'enter') {
+      for (const fullPath of event.payload.paths) {
+        const name = fullPath.split(/[\\/]/).pop();
+        if (name) droppedPathsByName.set(name, fullPath);
+      }
+    }
+  });
+
+  let currentZoom = (() => {
+    try {
+      const raw = Number(localStorage.getItem('studyx_zoom_factor') || '1');
+      return Number.isFinite(raw) && raw > 0 ? raw : 1;
+    } catch {
+      return 1;
+    }
+  })();
+
+  const api: TauriElectronAPI = {
+    // Window controls
+    minimize: () => {
+      void win.minimize();
+    },
+    maximize: () => {
+      void win.toggleMaximize();
+    },
+    close: () => {
+      void win.close();
+    },
+    destroy: () => {
+      void invoke('destroy_window');
+    },
+    isMaximized: () => win.isMaximized(),
+    onMaximized: (cb) => {
+      let disposed = false;
+      let unlisten: (() => void) | undefined;
+      void win
+        .onResized(() => {
+          if (disposed) return;
+          void win.isMaximized().then((maximized) => {
+            if (!disposed) cb(maximized);
+          });
+        })
+        .then((fn) => {
+          if (disposed) fn();
+          else unlisten = fn;
+        });
+      return () => {
+        disposed = true;
+        unlisten?.();
+      };
+    },
+
+    // Zoom
+    getZoomFactor: () => currentZoom,
+    setZoomFactor: (factor) => {
+      if (typeof factor !== 'number' || !Number.isFinite(factor) || factor <= 0) return;
+      currentZoom = factor;
+      try {
+        localStorage.setItem('studyx_zoom_factor', String(factor));
+      } catch {
+        /* ignore */
+      }
+      void invoke('set_zoom_factor', { factor });
+    },
+
+    // Theme & ready
+    setTheme: (payload) => {
+      void invoke('set_theme', { payload });
+    },
+    appReady: () => {
+      void invoke('app_ready');
+    },
+    isElectron: true,
+
+    // Dialogs & files
+    openJsonFiles: () => invoke('open_json_files'),
+    openImageFile: () => invoke('open_image_file'),
+    readOCRPath: (path) => invoke('read_ocr_path', { path }),
+    openPdfFile: () => invoke('open_pdf_file'),
+    getPathForFile: (file) => droppedPathsByName.get(file.name) ?? '',
+    readPdfPath: (path) => invoke('read_pdf_path', { path }),
+    readPdfBuffer: (buffer) =>
+      invoke('read_pdf_buffer', { buffer: Array.from(new Uint8Array(buffer)) }),
+    openDocxFile: () => invoke('open_docx_file'),
+    readDocxPath: (path) => invoke('read_docx_path', { path }),
+    saveFile: (opts) => invoke('save_file', { opts }),
+    saveCsvFile: (opts) => invoke('save_csv_file', { opts }),
+
+    // Organizare
+    organizarePickRoot: () => invoke('organizare_pick_root'),
+    organizareOpen: (root, relPath) => invoke('organizare_open', { root, relPath }),
+    organizareReadPdf: (root, relPath) =>
+      invoke<ArrayBuffer>('organizare_read_pdf', { root, relPath }),
+    organizareListPdfs: (root, sub) => invoke<string[]>('organizare_list_pdfs', { root, sub }),
+    organizareResolveRoot: (root, expected) =>
+      invoke('organizare_resolve_root', { root, expected }),
+    organizareDetectRoot: (expected) => invoke('organizare_detect_root', { expected }),
+    organizareRootGet: (profileId) => invoke('organizare_root_get', { profileId }),
+    organizareRootSet: (profileId, root) => invoke('organizare_root_set', { profileId, root }),
+
+    // Updater
+    updaterCheck: () => invoke('updater_check'),
+    updaterDownload: (manifest) => invoke('updater_download', { manifest }),
+    updaterRestart: () => {
+      void invoke('updater_restart');
+    },
+    updaterInstallDownloaded: (installerPath) =>
+      invoke('updater_install_downloaded', { installerPath }),
+    updaterGetVersion: () => invoke('updater_get_version'),
+    onUpdateProgress: (cb) =>
+      listenSync<{ percent: number; file: string; received?: number; total?: number }>(
+        'updater:progress',
+        cb,
+      ),
+
+    // Security / Notify / Lifecycle / Storage
+    setContentProtection: (enabled) => invoke('set_content_protection', { enabled }),
+    notify: (opts) => invoke('notify', { opts }),
+    hardReset: () => invoke('hard_reset'),
+    autoBackup: (data, kind) => invoke('auto_backup', { data, kind }),
+    storageSave: (profileId, namespace, serialized) =>
+      invoke('storage_save', { profileId, namespace, serialized }),
+    storageLoad: (profileId, namespace) => invoke('storage_load', { profileId, namespace }),
+    storageDeleteProfile: (profileId) => invoke('storage_delete_profile', { profileId }),
+    onAppClose: (cb) => listenSync<void>('app:request-close', () => cb()),
+
+    // Copilot
+    copilotStatus: (options) => invoke('copilot_status', { options: options ?? {} }),
+    copilotStream: async (payload, onDelta) => {
+      const requestId = typeof payload?.requestId === 'string' ? payload.requestId : '';
+      const hasCallback = Boolean(requestId && typeof onDelta === 'function');
+      let unlisten: (() => void) | undefined;
+      if (hasCallback && onDelta) {
+        unlisten = await listen<{ requestId?: string; type?: string; deltaContent?: string }>(
+          'copilot:stream-event',
+          (event) => {
+            const data = event.payload;
+            if (!data || data.requestId !== requestId) return;
+            if (data.type === 'delta' && typeof data.deltaContent === 'string') {
+              try {
+                onDelta(data.deltaContent);
+              } catch {
+                // ignore callback failure
+              }
+            }
+          },
+        );
+      }
+      try {
+        return await invoke('copilot_stream', { payload });
+      } finally {
+        unlisten?.();
+      }
+    },
+    copilotAbort: (requestId) => invoke('copilot_abort', { requestId }),
+    copilotSwitchAccount: (accountKey) => invoke('copilot_switch_account', { accountKey }),
+    copilotLoginStart: () => invoke('copilot_login_start'),
+    copilotLoginCancel: () => invoke('copilot_login_cancel'),
+    copilotLoginOpenPage: () => invoke('copilot_login_open_page'),
+    copilotOnLoginEvent: (cb) =>
+      listenSync<{ type?: string; error?: string }>('copilot:login-event', (data) => {
+        if (!data || (data.type !== 'done' && data.type !== 'error')) return;
+        try {
+          cb({ type: data.type, ...(typeof data.error === 'string' ? { error: data.error } : {}) });
+        } catch {
+          // ignore callback failure
+        }
+      }),
+    copilotDisconnect: () => invoke('copilot_disconnect'),
+  };
+
+  window.electronAPI = api;
+}

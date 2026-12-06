@@ -178,6 +178,7 @@ export default function TitleBar() {
       } as React.CSSProperties}
     >
       <div
+        data-tauri-drag-region
         style={{
           position: 'absolute',
           top: 0,

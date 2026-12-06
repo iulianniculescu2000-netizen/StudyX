@@ -45,7 +45,9 @@
     "electron:dev:npx": "node scripts/dev-commands.cjs electron:dev",
     "lighthouse:npx": "node scripts/dev-commands.cjs lighthouse",
     "ai:test:npx": "node scripts/dev-commands.cjs ai:test",
-    "install-deps": "node scripts/dev-commands.cjs install-deps"
+    "install-deps": "node scripts/dev-commands.cjs install-deps",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
   },
   "build": {
     "appId": "com.studyx.app",
@@ -157,6 +159,11 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@github/copilot-sdk": "^1.0.34",
     "@tanstack/react-virtual": "^3.14.16",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-notification": "^2.8.1",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "@tauri-apps/plugin-updater": "^2.14.1",
     "@types/canvas-confetti": "^1.9.0",
     "canvas-confetti": "^1.9.4",
     "dompurify": "^3.4.16",
@@ -188,6 +195,7 @@
     "@eslint/js": "^9.39.4",
     "@playwright/test": "^1.59.1",
     "@tailwindcss/vite": "^4.2.2",
+    "@tauri-apps/cli": "^2.13.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^24.12.0",

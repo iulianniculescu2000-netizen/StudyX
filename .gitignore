@@ -78,3 +78,6 @@ dev-artifacts/
 
 # PDF-urile cărților incluse în installer (139 MB): copiate local din folderul cu materiale, nu în git
 build/books/
+
+# Rust / Tauri build artifacts
+src-tauri/target/
