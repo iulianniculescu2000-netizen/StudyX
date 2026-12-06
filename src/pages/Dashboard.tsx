@@ -1,7 +1,7 @@
 import { formatStudyTime } from '../lib/formatStudyTime';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BookOpen, Clock, Flame, Target } from 'lucide-react';
+import { BookOpen, Clock, Flame, Plus, Target } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import { useUserStore } from '../store/userStore';
 import { useQuizStore } from '../store/quizStore';
@@ -13,17 +13,22 @@ import MagicImportCard from '../components/MagicImportCard';
 import QuizCard from '../components/QuizCard';
 import DashboardErrorBoundary from '../components/dashboard/DashboardErrorBoundary';
 import MagneticButton from '../components/dashboard/MagneticButton';
+import { useOrganizareStore } from '../store/organizareStore';
 import DashboardHeroCard from '../components/dashboard/DashboardHeroCard';
 import DashboardCrunchCard from '../components/dashboard/DashboardCrunchCard';
 import DashboardTodayCard from '../components/dashboard/DashboardTodayCard';
 import DashboardFocusCard from '../components/dashboard/DashboardFocusCard';
 import DashboardStatStrip, { type DashboardStat } from '../components/dashboard/DashboardStatStrip';
+import DashboardTipStrip from '../components/dashboard/DashboardTipStrip';
+import StudyConsistencyMap from '../components/dashboard/StudyConsistencyMap';
 import FxPage from '../components/fx/FxPage';
 import PageHeader from '../components/ui/PageHeader';
 import PageSkeleton from '../components/ui/PageSkeleton';
 import SectionLabel from '../components/ui/SectionLabel';
 import EmptyState from '../components/ui/EmptyState';
+import { useScopedSources } from '../lib/ai/sourceScope';
 import { isRezidentiatQuiz } from '../lib/rezidentiatBank';
+import { isFlashcardDeck } from '../lib/deckKind';
 import { countDashboardQuizzes } from '../lib/dashboardCounts';
 import { isChapterDeck } from '../lib/chapterDecks';
 import { buildDailyQueue, minutesOf, planTimeBox } from '../lib/dailyQueue';
@@ -51,10 +56,19 @@ function DashboardActions({ compact }: { compact: boolean }) {
       className={`${calmMotion ? '' : 'fx-rise '}flex flex-wrap items-center ${compact ? 'mb-7 gap-3' : 'mb-9 gap-4'}`}
       style={{ '--i': 4 } as React.CSSProperties}
     >
+      <span data-tutorial="btn-new-quiz" className="inline-flex">
+        <MagneticButton
+          to="/create"
+          className={`press-feedback flex items-center gap-2.5 rounded-[var(--r-lg)] ${compact ? 'px-6 py-3.5' : 'px-8 py-4'} text-[11px] font-black uppercase tracking-wider text-white`}
+          style={{ background: theme.isDark ? '#0062CC' : theme.accentText, boxShadow: 'var(--elev-1)' }}
+        >
+          <Plus size={18} strokeWidth={3} /> Creează grilă
+        </MagneticButton>
+      </span>
       <div data-tutorial="btn-import">
         <ImportQuizButton trigger={{
-          className: `press-feedback focus-ring flex items-center gap-2.5 rounded-[var(--r-lg)] ${compact ? 'px-6 py-3.5' : 'px-8 py-4'} text-[11px] font-black uppercase tracking-wider text-white`,
-          style: { background: theme.isDark ? '#0062CC' : theme.accentText, boxShadow: 'var(--elev-1)' },
+          className: `press-feedback focus-ring glass-panel flex items-center gap-2.5 rounded-[var(--r-lg)] ${compact ? 'px-6 py-3.5' : 'px-8 py-4'} text-xs font-bold uppercase tracking-wider`,
+          style: { color: theme.text },
         }} />
       </div>
       <MagneticButton
@@ -99,7 +113,7 @@ function RecentQuizzesSection({
           title="Nicio grilă recentă aici"
           body="Grilele din Rezidențiat se deschid din pagina lor; aici apar seturile tale proprii."
           primary={{ label: 'Deschide Rezidențiat', to: '/rezidentiat' }}
-          secondary={{ label: 'Toate grilele', to: '/quizzes' }}
+          secondary={{ label: 'Creează o grilă', to: '/create' }}
         />
       ) : (
         <div className="space-y-3">
@@ -108,7 +122,7 @@ function RecentQuizzesSection({
             title="Începe călătoria ta medicală"
             body="Cel mai rapid mod: fă o poză grilelor sau aruncă un PDF/Word — ți le recunosc automat."
             dense
-            primary={{ label: 'Deschide Rezidențiat', to: '/rezidentiat' }}
+            primary={{ label: 'Creează prima grilă', to: '/create' }}
             secondary={{ label: 'Tur rapid', onClick: onStartTutorial }}
           />
           <div className="mx-auto max-w-sm">
@@ -122,9 +136,10 @@ function RecentQuizzesSection({
 
 export default function Dashboard() {
   const theme = useTheme();
-  const { compact } = useViewportProfile();
+  const { compact, mobile } = useViewportProfile();
   const username = useUserStore((s) => s.username);
   const activeProfileId = useUserStore((s) => s.activeProfileId);
+  const studyPlan = useOrganizareStore((state) => (activeProfileId ? state.byProfile[activeProfileId]?.summary ?? null : null));
   // Verifică ora în fiecare minut, ca înainte, dar redesenează Panoul doar când se schimbă ora sau ziua (salut, dată).
   const now = useNow(60000, hourBucket);
   const quizzes = useQuizStore((s) => s.quizzes);
@@ -133,11 +148,13 @@ export default function Dashboard() {
   const streak = useStatsStore((s) => s.streak);
   const totalStudyTime = useStatsStore((s) => s.totalStudyTime);
   const questionStats = useStatsStore((s) => s.questionStats);
+  const knowledgeSources = useScopedSources('general');
   const startTutorial = useTutorialStore((state) => state.startTutorial);
 
-  const { accuracy, hasAnswers } = useMemo(() => {
+  const { accuracy, hasAnswers, hasMistakes } = useMemo(() => {
     let total = 0;
     let correct = 0;
+    let mistakes = false;
     for (const stat of Object.values(questionStats ?? {})) {
       if (!stat || stat.retired) continue;
       const answered = stat.timesCorrect + stat.timesWrong;
@@ -145,10 +162,12 @@ export default function Dashboard() {
         total += answered;
         correct += stat.timesCorrect;
       }
+      if ((stat.timesWrong ?? 0) > 0) mistakes = true;
     }
     return {
       accuracy: total > 0 ? Math.round((correct / total) * 100) : 0,
       hasAnswers: total > 0,
+      hasMistakes: mistakes,
     };
   }, [questionStats]);
 
@@ -158,11 +177,11 @@ export default function Dashboard() {
   // „Grile” = aceeași cifră ca „Toate grilele” din bara laterală (seturile proprii); Rezidențiatul se numără separat și se spune clar.
   const { own: ownQuizCount, residency: residencyQuizCount } = useMemo(() => countDashboardQuizzes(quizzes), [quizzes]);
   const quizOnlyCount = ownQuizCount + residencyQuizCount;
-  const animatedQuizzes = useCountUp(ownQuizCount, 900, true);
+  const animatedQuizzes = useCountUp(ownQuizCount);
   // currentStreak is only recalculated when a session is recorded: after a skipped day it stays stale.
   const liveStreak = useMemo(() => effectiveStreak(streak, localDateStr(now)), [streak, now]);
-  const animatedStreak = useCountUp(liveStreak, 900, true);
-  const animatedAccuracy = useCountUp(accuracy, 900, true);
+  const animatedStreak = useCountUp(liveStreak);
+  const animatedAccuracy = useCountUp(accuracy);
 
   const hour = now.getHours();
 
@@ -199,6 +218,17 @@ export default function Dashboard() {
       setGeneratingTopic(null);
     }
   };
+
+  // What the tip strip is allowed to talk about: no chapter tips without a
+  // library, no mistake tips before anything was answered wrong.
+  const tipContext = useMemo(() => ({
+    hasQuizzes: quizzes.some((quiz) => !isFlashcardDeck(quiz)),
+    hasFlashcards: quizzes.some((quiz) => isFlashcardDeck(quiz)),
+    hasLibrary: knowledgeSources.some((source) => source.indexStatus === 'ready'),
+    hasMistakes,
+    dueCount,
+    mobile,
+  }), [quizzes, knowledgeSources, hasMistakes, dueCount, mobile]);
 
   const recentQuizzes = useMemo(
     // Pachetul-sursă arhivat după împărțirea pe capitole și pachetele de capitol nu inundă lista de recente.
@@ -238,11 +268,13 @@ export default function Dashboard() {
       <FxPage className="px-4 py-6 sm:px-8 sm:py-10">
         <div className="mx-auto max-w-4xl">
           <PageHeader eyebrow="Panou" title={title} subtitle={subtitle} tour={{ id: 'dashboard', label: 'Vezi turul Panoului' }} />
-          <div data-tutorial="dashboard-today" className="empty:hidden"><DashboardTodayCard dueCount={dueCount} daily={daily} /></div>
+          <DashboardTipStrip context={tipContext} />
+          <div data-tutorial="dashboard-today" className="empty:hidden"><DashboardTodayCard dueCount={dueCount} plan={studyPlan} today={now} daily={daily} /></div>
           <div data-tutorial="dashboard-focus" className="empty:hidden"><DashboardFocusCard items={focus} onPractice={practiceTopic} onGenerate={hasAIKey ? generateTopic : undefined} generatingTopic={generatingTopic} /></div>
           <DashboardCrunchCard />
           <div data-tutorial="dashboard-coach"><DashboardHeroCard /></div>
           <div data-tutorial="dashboard-stats"><DashboardStatStrip stats={stats} /></div>
+          <div data-tutorial="dashboard-consistency"><StudyConsistencyMap compact={compact} /></div>
           <DashboardActions compact={compact} />
           <RecentQuizzesSection recentQuizzes={recentQuizzes} onStartTutorial={startTutorial} hasActivity={quizOnlyCount > 0 || hasAnswers} />
         </div>

@@ -4,15 +4,17 @@ import { useTheme } from '../../theme/ThemeContext';
 interface Props {
   deckCount: number;
   startingDeck: boolean;
+  onOrganizare: () => void;
   onFlashcards: () => void;
   onAsk: () => void;
 }
 
-/** Selectorul de sus: „Grile” e pagina curentă; celelalte două duc la flashcarduri și chatul din cărți. */
-export default function ResidencyNav({ deckCount, startingDeck, onFlashcards, onAsk }: Props) {
+/** Selectorul de sus: „Grile” e pagina curentă; celelalte trei duc la Organizare, flashcarduri și chatul din cărți. */
+export default function ResidencyNav({ deckCount, startingDeck, onOrganizare, onFlashcards, onAsk }: Props) {
   const theme = useTheme();
   const items: Array<{ label: string; onClick?: () => void; busy?: boolean; hint?: string }> = [
     { label: 'Grile' },
+    { label: 'Organizare', onClick: onOrganizare },
     { label: 'Flashcarduri', onClick: onFlashcards, busy: startingDeck, hint: deckCount > 0 ? `${deckCount} ${deckCount === 1 ? 'pachet' : 'pachete'}` : undefined },
     { label: 'Întreabă', onClick: onAsk, hint: 'Răspunsuri din cărțile de bază, cu pagina' },
   ];

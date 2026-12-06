@@ -100,6 +100,16 @@ export const HELP_TIPS = {
   },
 
   // Grile
+  'create-penalty': {
+    title: 'Mod Rezidențiat',
+    body: 'Răspuns corect: +1 punct. Fiecare opțiune greșită bifată: −0,25. Scorul net nu coboară sub 0. Îl pornești pentru grilele pe care vrei să le exersezi ca la examen.',
+    tour: 'create',
+  },
+  'create-ai': {
+    title: 'Grile generate cu AI',
+    body: 'Alege textul sau PDF-ul, nivelul și numărul de întrebări. Salvează o cheie pentru furnizorul ales în Setări › AI. Apasă Generează, apoi verifică răspunsurile înainte de salvare.',
+    tour: 'create',
+  },
   'quiz-modes': {
     title: 'Moduri de lucru',
     body: 'Studiu: feedback imediat, cu explicații. Simulare Examen: fără feedback până la final. Cronometrat: timp limitat pe întrebare. „Pornește N” face o sesiune scurtă din setul mare.',
@@ -147,6 +157,13 @@ export const HELP_TIPS = {
     title: 'Aproape de examen',
     body: 'Pentru ultimele săptămâni: combină scadente, greșeli și întrebări nevăzute din seturi cu acoperire redusă. Alegi timpul și pornești sesiunea potrivită.',
     tour: 'crunch',
+  },
+
+  // Organizare
+  'org-rhythm': {
+    title: 'Ritm zilnic',
+    body: 'Notează orele lucrate și grilele rezolvate azi. Ritmul se compară cu planul acestui profil; verifică și data examenului în Organizare.',
+    tour: 'organizare',
   },
 } as const satisfies Record<string, HelpTipEntry>;
 

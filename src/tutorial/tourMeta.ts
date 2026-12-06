@@ -8,12 +8,14 @@ export type TourId =
   | 'whatsNew'
   | 'dashboard'
   | 'quizzes'
+  | 'create'
   | 'settings'
   | 'residency'
   | 'flashcards'
   | 'vault'
   | 'simulation'
   | 'errors'
+  | 'organizare'
   | 'residencyFlashcards'
   | 'chat'
   | 'review'
@@ -52,12 +54,14 @@ export const TOUR_META: Record<TourId, TourMeta> = {
   whatsNew: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: true },
   dashboard: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
   quizzes: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
+  create: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
   settings: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
   residency: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: true },
   flashcards: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: true },
   vault: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: true },
   simulation: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: true },
   errors: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: true },
+  organizare: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: true },
   residencyFlashcards: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: true },
   chat: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: true },
   review: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
@@ -79,11 +83,13 @@ export const GUIDE_LIST: ReadonlyArray<{ id: Exclude<TourId, 'whatsNew' | 'welco
   { id: 'onboarding', title: 'Turul de bun venit', description: 'Prezentarea de ansamblu, de la bara laterală la chat.' },
   { id: 'dashboard', title: 'Panoul', description: 'Ce vezi când deschizi aplicația și ce poți face de acolo.' },
   { id: 'quizzes', title: 'Grilele tale', description: 'Căutare, filtre, import și acțiunile de pe fiecare grilă.' },
-  { id: 'flashcards', title: 'Flashcarduri', description: 'Repetarea de azi și pachetele tale.' },
+  { id: 'create', title: 'Crearea unei grile', description: 'De la informații la întrebări scrise de mână sau generate cu AI.' },
+  { id: 'flashcards', title: 'Flashcarduri', description: 'Repetarea de azi, pachetele tale și crearea lor.' },
   { id: 'vault', title: 'Biblioteca AI', description: 'Documentele din care lucrează AI-ul și AI Studio.' },
   { id: 'chat', title: 'Chatul AI', description: 'Cum ceri grile, carduri și scheme și cum citești răspunsurile.' },
   { id: 'residency', title: 'Rezidențiat', description: 'Disciplinele, folderele tale și resursele.' },
-  { id: 'residencyFlashcards', title: 'Rezidențiat › Flashcarduri', description: 'Cardurile tale din Rezidențiat, pe cărți și capitole.' },
+  { id: 'residencyFlashcards', title: 'Rezidențiat › Flashcarduri', description: 'Cardurile tale din Rezidențiat, cu foldere și AI.' },
+  { id: 'organizare', title: 'Organizare', description: 'Planul de pregătire, săptămânile și ritmul zilnic.' },
   { id: 'simulation', title: 'Simulare de examen', description: 'Un examen de probă, cu ceas și penalizare.' },
   { id: 'errors', title: 'Caiet de erori', description: 'Greșelile tale, explicate și repetate până le fixezi.' },
   { id: 'settings', title: 'Setări', description: 'Aspect, date și backup, AI și ajutor.' },

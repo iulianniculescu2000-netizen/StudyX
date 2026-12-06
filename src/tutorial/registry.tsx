@@ -1,8 +1,10 @@
 import { chatTour } from './tours/chat';
+import { createTour } from './tours/create';
 import { dashboardTour } from './tours/dashboard';
 import { errorsTour } from './tours/errors';
 import { flashcardsTour } from './tours/flashcards';
 import { onboardingTour } from './tours/onboarding';
+import { organizareTour } from './tours/organizare';
 import { quizzesTour } from './tours/quizzes';
 import { residencyFlashcardsTour } from './tours/residencyFlashcards';
 import { residencyTour } from './tours/residency';
@@ -29,12 +31,14 @@ export const TOURS: Record<SpotlightTourId, TourDefinition> = {
   onboarding: onboardingTour,
   dashboard: dashboardTour,
   quizzes: quizzesTour,
+  create: createTour,
   settings: settingsTour,
   residency: residencyTour,
   flashcards: flashcardsTour,
   vault: vaultTour,
   simulation: simulationTour,
   errors: errorsTour,
+  organizare: organizareTour,
   residencyFlashcards: residencyFlashcardsTour,
   chat: chatTour,
   review: reviewTour,

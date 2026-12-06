@@ -51,8 +51,8 @@ export default function ModalShell({ open, title, subtitle, onClose, children, f
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            initial={{ opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1, transition: t.dialog }}
+            initial={{ opacity: 0, y: 10, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: t.modal }}
             exit={{ opacity: 0, y: 10, scale: 0.985, transition: t.modalExit }}
             className={`fixed left-1/2 top-1/2 z-[9991] w-full -translate-x-1/2 -translate-y-1/2 px-4 ${WIDTH[width]}`}
           >
