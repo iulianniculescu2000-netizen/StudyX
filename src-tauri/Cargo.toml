@@ -1,6 +1,6 @@
 [package]
 name = "studyx"
-version = "1.4.2"
+version = "1.5.0"
 description = "StudyX Desktop"
 authors = ["StudyX"]
 edition = "2021"
