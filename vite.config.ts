@@ -53,6 +53,9 @@ function vendorChunk(id: string): string | undefined {
 export default defineConfig({
   plugins: [react(), tailwindcss(), removeStylesheetCrossorigin()],
   base: './',
+  optimizeDeps: {
+    entries: ['index.html'],
+  },
   server: {
     port: Number(process.env.PORT) || 5173,
     strictPort: true,
