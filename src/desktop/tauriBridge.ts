@@ -99,7 +99,8 @@ if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window && !window.
 
     // Theme & ready
     setTheme: (payload) => {
-      void invoke('set_theme', { payload });
+      const isDark = payload?.mode === 'dark';
+      void invoke('set_theme', { isDark });
     },
     appReady: () => {
       void invoke('app_ready');
