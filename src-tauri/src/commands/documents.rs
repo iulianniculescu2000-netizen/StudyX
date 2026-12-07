@@ -159,3 +159,54 @@ pub async fn read_ocr_path(file_path: String) -> Result<Option<String>, String> 
     // OCR runs in the frontend via tesseract.js.
     Ok(None)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::extract_docx_text;
+    use std::fs;
+    use std::io::{Cursor, Write};
+    use zip::write::SimpleFileOptions;
+    use zip::ZipWriter;
+
+    #[test]
+    fn extract_docx_text_reads_paragraphs_from_zip() {
+        let xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p>
+      <w:r><w:t>First </w:t></w:r>
+      <w:r><w:t>paragraph &amp; text</w:t></w:r>
+    </w:p>
+    <w:p>
+      <w:r><w:t>Second</w:t><w:br/><w:t>line</w:t><w:tab/><w:t>tabbed</w:t></w:r>
+    </w:p>
+  </w:body>
+</w:document>"#;
+
+        let mut cursor = Cursor::new(Vec::new());
+        {
+            let mut writer = ZipWriter::new(&mut cursor);
+            writer
+                .start_file("word/document.xml", SimpleFileOptions::default())
+                .expect("start_file should succeed");
+            writer
+                .write_all(xml.as_bytes())
+                .expect("write_all should succeed");
+            writer.finish().expect("finish should succeed");
+        }
+
+        let tmp_path = std::env::temp_dir().join(format!(
+            "studyx_docx_test_{}.docx",
+            std::process::id()
+        ));
+        fs::write(&tmp_path, cursor.into_inner()).expect("write temp docx");
+
+        let extracted = extract_docx_text(&tmp_path);
+        let _ = fs::remove_file(&tmp_path);
+
+        assert_eq!(
+            extracted.as_deref(),
+            Some("First paragraph & text\nSecond\nline\ttabbed")
+        );
+    }
+}

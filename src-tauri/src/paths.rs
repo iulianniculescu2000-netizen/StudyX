@@ -101,3 +101,56 @@ pub fn resolve_readable_file(path_str: &str, allowed_exts: &[&str], max_bytes: u
     }
     Some(path)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn safe_id_accepts_valid_and_sanitizes_safe_chars() {
+        assert_eq!(safe_id("default"), Some("default".to_string()));
+        assert_eq!(safe_id("user_1-2"), Some("user_1-2".to_string()));
+        assert_eq!(safe_id("my profile"), Some("my_profile".to_string()));
+        let max_len = "a".repeat(128);
+        assert_eq!(safe_id(&max_len), Some(max_len));
+    }
+
+    #[test]
+    fn safe_id_rejects_empty_oversized_and_traversal() {
+        assert_eq!(safe_id(""), None);
+        assert_eq!(safe_id(&"a".repeat(129)), None);
+        assert_eq!(safe_id("."), None);
+        assert_eq!(safe_id(".."), None);
+        assert_eq!(safe_id("../secret"), None);
+        assert_eq!(safe_id("..\\secret"), None);
+        assert_eq!(safe_id("a/b"), None);
+        assert_eq!(safe_id("a\\b"), None);
+        assert_eq!(safe_id("foo..bar"), None);
+    }
+
+    #[test]
+    fn is_path_inside_allows_root_and_descendants() {
+        let root = Path::new("C:\\StudyX\\data");
+        assert!(is_path_inside(root, root));
+        assert!(is_path_inside(root, Path::new("C:\\StudyX\\data\\books\\a.pdf")));
+        assert!(is_path_inside(
+            root,
+            Path::new("C:\\StudyX\\data\\sub\\..\\books\\a.pdf")
+        ));
+    }
+
+    #[test]
+    fn is_path_inside_rejects_traversal_and_sibling_prefixes() {
+        let root = Path::new("C:\\StudyX\\data");
+        assert!(!is_path_inside(root, Path::new("C:\\StudyX\\data\\..\\other")));
+        assert!(!is_path_inside(root, Path::new("C:\\StudyX\\data2\\file.txt")));
+        assert!(!is_path_inside(root, Path::new("C:\\StudyX")));
+    }
+
+    #[cfg(target_os = "windows")]
+    #[test]
+    fn is_path_inside_is_case_insensitive_on_windows() {
+        let root = Path::new("C:\\StudyX\\Data");
+        assert!(is_path_inside(root, Path::new("c:\\studyx\\data\\file.json")));
+    }
+}

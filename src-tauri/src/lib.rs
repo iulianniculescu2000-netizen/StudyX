@@ -2,6 +2,7 @@ mod commands;
 mod paths;
 mod state;
 mod vibrancy;
+mod window_state;
 
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -45,29 +46,42 @@ pub fn run() {
         .setup(|app| {
             let user_data_dir = paths::user_data_dir();
             let bundled_books_dir = resolve_bundled_books_dir(app);
-            app.manage(AppState::new(user_data_dir, bundled_books_dir));
+            app.manage(AppState::new(user_data_dir.clone(), bundled_books_dir));
 
             if let Some(window) = app.get_webview_window("main") {
                 vibrancy::apply_theme_vibrancy(&window, true);
+                window_state::restore_window_state(&window, &user_data_dir);
             }
             Ok(())
         })
         .on_window_event(|window, event| {
-            if let WindowEvent::CloseRequested { api, .. } = event {
-                let state = window.state::<AppState>();
-                if !state.is_quitting.load(Ordering::SeqCst) {
-                    api.prevent_close();
-                    let _ = window.emit("app:request-close", ());
-
-                    let win = window.clone();
-                    let is_quitting = state.is_quitting.clone();
-                    tauri::async_runtime::spawn(async move {
-                        tokio::time::sleep(Duration::from_secs(8)).await;
-                        if !is_quitting.swap(true, Ordering::SeqCst) {
-                            let _ = win.destroy();
-                        }
-                    });
+            match event {
+                WindowEvent::Moved(_) | WindowEvent::Resized(_) => {
+                    if window.label() == "main" {
+                        let state = window.state::<AppState>();
+                        window_state::save_window_state(window, &state.user_data_dir);
+                    }
                 }
+                WindowEvent::CloseRequested { api, .. } => {
+                    let state = window.state::<AppState>();
+                    if window.label() == "main" {
+                        window_state::save_window_state(window, &state.user_data_dir);
+                    }
+                    if !state.is_quitting.load(Ordering::SeqCst) {
+                        api.prevent_close();
+                        let _ = window.emit("app:request-close", ());
+
+                        let win = window.clone();
+                        let is_quitting = state.is_quitting.clone();
+                        tauri::async_runtime::spawn(async move {
+                            tokio::time::sleep(Duration::from_secs(8)).await;
+                            if !is_quitting.swap(true, Ordering::SeqCst) {
+                                let _ = win.destroy();
+                            }
+                        });
+                    }
+                }
+                _ => {}
             }
         })
         .invoke_handler(tauri::generate_handler![

@@ -113,16 +113,18 @@ if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window && !window.
     // Dialogs & files
     openJsonFiles: () => invoke('open_json_files'),
     openImageFile: () => invoke('open_image_file'),
-    readOCRPath: (path) => invoke('read_ocr_path', { path }),
+    readOCRPath: (path) => invoke('read_ocr_path', { filePath: path }),
     openPdfFile: () => invoke('open_pdf_file'),
     getPathForFile: (file) => droppedPathsByName.get(file.name) ?? '',
-    readPdfPath: (path) => invoke('read_pdf_path', { path }),
+    readPdfPath: (path) => invoke('read_pdf_path', { filePath: path }),
     readPdfBuffer: (buffer) =>
       invoke('read_pdf_buffer', { buffer: Array.from(new Uint8Array(buffer)) }),
     openDocxFile: () => invoke('open_docx_file'),
-    readDocxPath: (path) => invoke('read_docx_path', { path }),
-    saveFile: (opts) => invoke('save_file', { opts }),
-    saveCsvFile: (opts) => invoke('save_csv_file', { opts }),
+    readDocxPath: (path) => invoke('read_docx_path', { filePath: path }),
+    saveFile: (opts) =>
+      invoke('save_file', { defaultPath: opts?.defaultPath, content: opts?.content }),
+    saveCsvFile: (opts) =>
+      invoke('save_csv_file', { defaultPath: opts?.defaultPath, content: opts?.content }),
 
     // Organizare
     organizarePickRoot: () => invoke('organizare_pick_root'),
@@ -153,7 +155,7 @@ if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window && !window.
 
     // Security / Notify / Lifecycle / Storage
     setContentProtection: (enabled) => invoke('set_content_protection', { enabled }),
-    notify: (opts) => invoke('notify', { opts }),
+    notify: (opts) => invoke('notify_show', { title: opts?.title, body: opts?.body }),
     hardReset: () => invoke('hard_reset'),
     autoBackup: (data, kind) => invoke('auto_backup', { data, kind }),
     storageSave: (profileId, namespace, serialized) =>

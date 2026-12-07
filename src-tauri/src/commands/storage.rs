@@ -1,6 +1,6 @@
 use std::fs;
 use std::io::ErrorKind;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
 use chrono::Utc;
 use serde_json::{json, Value};
@@ -11,6 +11,67 @@ use crate::state::AppState;
 
 const MAX_STORAGE_BYTES: usize = 500 * 1024 * 1024;
 
+pub(crate) fn save_profile_namespace(
+    user_data_dir: &Path,
+    profile_id: &str,
+    namespace: &str,
+    serialized: &str,
+) -> std::io::Result<bool> {
+    if serialized.len() > MAX_STORAGE_BYTES {
+        return Ok(false);
+    }
+    let Some(s_id) = safe_id(profile_id) else {
+        return Ok(false);
+    };
+    let Some(s_ns) = safe_id(namespace) else {
+        return Ok(false);
+    };
+
+    let storage_dir = user_data_dir.join("profiles").join(s_id);
+    let file_path = storage_dir.join(format!("{s_ns}.json"));
+    let tmp_path = storage_dir.join(format!("{s_ns}.json.tmp"));
+
+    fs::create_dir_all(&storage_dir)?;
+    fs::write(&tmp_path, serialized.as_bytes())?;
+    fs::rename(&tmp_path, &file_path)?;
+    Ok(true)
+}
+
+pub(crate) fn load_profile_namespace(
+    user_data_dir: &Path,
+    profile_id: &str,
+    namespace: &str,
+) -> Result<Value, String> {
+    let Some(s_id) = safe_id(profile_id) else {
+        return Ok(Value::Null);
+    };
+    let Some(s_ns) = safe_id(namespace) else {
+        return Ok(Value::Null);
+    };
+
+    let file_path = user_data_dir
+        .join("profiles")
+        .join(s_id)
+        .join(format!("{s_ns}.json"));
+
+    match fs::read_to_string(&file_path) {
+        Ok(content) => match serde_json::from_str::<Value>(&content) {
+            Ok(parsed) => Ok(parsed),
+            Err(_) => {
+                let ts = Utc::now().format("%Y%m%d%H%M%S");
+                let corrupt_path = file_path.with_extension(format!("json.corrupt-{ts}"));
+                let _ = fs::rename(&file_path, corrupt_path);
+                Ok(json!({
+                    "__corrupt": true,
+                    "__namespace": s_ns
+                }))
+            }
+        },
+        Err(err) if err.kind() == ErrorKind::NotFound => Ok(Value::Null),
+        Err(err) => Err(err.to_string()),
+    }
+}
+
 #[tauri::command]
 pub async fn storage_save(
     state: State<'_, AppState>,
@@ -18,30 +79,14 @@ pub async fn storage_save(
     namespace: String,
     serialized: String,
 ) -> Result<bool, String> {
-    if serialized.len() > MAX_STORAGE_BYTES {
-        return Ok(false);
-    }
-    let Some(s_id) = safe_id(&profile_id) else {
-        return Ok(false);
-    };
-    let Some(s_ns) = safe_id(&namespace) else {
-        return Ok(false);
-    };
-
-    let storage_dir = state.user_data_dir.join("profiles").join(s_id);
-    let file_path = storage_dir.join(format!("{s_ns}.json"));
-    let tmp_path = storage_dir.join(format!("{s_ns}.json.tmp"));
-
-    let res = tokio::task::spawn_blocking(move || -> std::io::Result<()> {
-        fs::create_dir_all(&storage_dir)?;
-        fs::write(&tmp_path, serialized.as_bytes())?;
-        fs::rename(&tmp_path, &file_path)?;
-        Ok(())
+    let user_data_dir = state.user_data_dir.clone();
+    let res = tokio::task::spawn_blocking(move || {
+        save_profile_namespace(&user_data_dir, &profile_id, &namespace, &serialized)
     })
     .await
     .map_err(|e| e.to_string())?;
 
-    Ok(res.is_ok())
+    Ok(res.unwrap_or(false))
 }
 
 #[tauri::command]
@@ -50,36 +95,9 @@ pub async fn storage_load(
     profile_id: String,
     namespace: String,
 ) -> Result<Value, String> {
-    let Some(s_id) = safe_id(&profile_id) else {
-        return Ok(Value::Null);
-    };
-    let Some(s_ns) = safe_id(&namespace) else {
-        return Ok(Value::Null);
-    };
-
-    let file_path = state
-        .user_data_dir
-        .join("profiles")
-        .join(s_id)
-        .join(format!("{s_ns}.json"));
-
-    tokio::task::spawn_blocking(move || -> Result<Value, String> {
-        match fs::read_to_string(&file_path) {
-            Ok(content) => match serde_json::from_str::<Value>(&content) {
-                Ok(parsed) => Ok(parsed),
-                Err(_) => {
-                    let ts = Utc::now().format("%Y%m%d%H%M%S");
-                    let corrupt_path = file_path.with_extension(format!("json.corrupt-{ts}"));
-                    let _ = fs::rename(&file_path, corrupt_path);
-                    Ok(json!({
-                        "__corrupt": true,
-                        "__namespace": s_ns
-                    }))
-                }
-            },
-            Err(err) if err.kind() == ErrorKind::NotFound => Ok(Value::Null),
-            Err(err) => Err(err.to_string()),
-        }
+    let user_data_dir = state.user_data_dir.clone();
+    tokio::task::spawn_blocking(move || {
+        load_profile_namespace(&user_data_dir, &profile_id, &namespace)
     })
     .await
     .map_err(|e| e.to_string())?
@@ -194,4 +212,91 @@ pub async fn hard_reset(app: AppHandle, state: State<'_, AppState>) -> Result<bo
 
     state.is_quitting.store(true, Ordering::SeqCst);
     app.restart();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    struct TempDirGuard(PathBuf);
+
+    impl TempDirGuard {
+        fn new(label: &str) -> Self {
+            let nanos = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map(|d| d.as_nanos())
+                .unwrap_or(0);
+            let dir = std::env::temp_dir().join(format!(
+                "studyx-storage-{label}-{}-{nanos}",
+                std::process::id()
+            ));
+            fs::create_dir_all(&dir).expect("create temp dir");
+            Self(dir)
+        }
+    }
+
+    impl Drop for TempDirGuard {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn atomic_save_and_load_round_trip() {
+        let dir = TempDirGuard::new("roundtrip");
+        let payload = r#"{"cards":[{"id":1,"front":"Q"}]}"#;
+
+        let saved = save_profile_namespace(&dir.0, "default", "flashcards", payload)
+            .expect("save should not error");
+        assert!(saved);
+
+        let profile_dir = dir.0.join("profiles").join("default");
+        assert!(profile_dir.join("flashcards.json").exists());
+        assert!(!profile_dir.join("flashcards.json.tmp").exists());
+
+        let loaded = load_profile_namespace(&dir.0, "default", "flashcards")
+            .expect("load should succeed");
+        assert_eq!(loaded, json!({"cards": [{"id": 1, "front": "Q"}]}));
+    }
+
+    #[test]
+    fn load_returns_null_when_missing_or_invalid_id() {
+        let dir = TempDirGuard::new("missing");
+        let missing = load_profile_namespace(&dir.0, "default", "notes")
+            .expect("missing file should return Ok(Null)");
+        assert_eq!(missing, Value::Null);
+
+        let traversal = load_profile_namespace(&dir.0, "../evil", "notes")
+            .expect("invalid id should return Ok(Null)");
+        assert_eq!(traversal, Value::Null);
+    }
+
+    #[test]
+    fn corrupt_json_is_quarantined() {
+        let dir = TempDirGuard::new("corrupt");
+        let profile_dir = dir.0.join("profiles").join("default");
+        fs::create_dir_all(&profile_dir).expect("create profile dir");
+        let target = profile_dir.join("decks.json");
+        fs::write(&target, "{not valid json").expect("write corrupt json");
+
+        let loaded = load_profile_namespace(&dir.0, "default", "decks")
+            .expect("corrupt load should succeed with marker");
+        assert_eq!(
+            loaded,
+            json!({
+                "__corrupt": true,
+                "__namespace": "decks"
+            })
+        );
+        assert!(!target.exists());
+
+        let quarantined: Vec<String> = fs::read_dir(&profile_dir)
+            .expect("read profile dir")
+            .filter_map(|e| e.ok())
+            .filter_map(|e| e.file_name().into_string().ok())
+            .filter(|name| name.starts_with("decks.json.corrupt-"))
+            .collect();
+        assert_eq!(quarantined.len(), 1);
+    }
 }
