@@ -9,9 +9,8 @@ import { useAdaptiveMotion } from '../hooks/useAdaptiveMotion';
  */
 const AnimatedBackground: React.FC = () => {
   const theme = useTheme();
-  const { performanceLite, calmMotion } = useAdaptiveMotion();
+  const { calmMotion } = useAdaptiveMotion();
   const useStaticBackground = calmMotion;
-  const showTexture = !performanceLite;
 
   return (
     <div
@@ -23,15 +22,6 @@ const AnimatedBackground: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      {/* Subtle Grain Texture */}
-      {showTexture && (
-        <div
-          className="absolute inset-0 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          }}
-        />
-      )}
 
       {/* Orbii sunt doar gradiente radiale (fără filter: blur, care costa un strat uriaș rasterizat),
           iar mișcarea e o animație CSS de transform/opacity rulată pe compositor, fără JS pe cadru. */}

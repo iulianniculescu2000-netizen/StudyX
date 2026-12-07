@@ -2081,12 +2081,19 @@ a:focus-visible,
 .logo-tile { stroke: var(--hairline); stroke-width: 3; }
 :root[data-theme="dark"] .logo-tile { fill: #1E1E26; stroke: rgba(255, 255, 255, 0.18); stroke-width: 4; }
 
-/* ── Tauri Desktop Shell (Windows 11 DWM Mica/Acrylic) ── */
-:root[data-shell="tauri"],
-:root[data-shell="tauri"] body {
+/* ── Tauri Desktop Shell (Windows 11 DWM Mica, clean matte canvas) ── */
+:root[data-shell="tauri"] {
   background-color: transparent !important;
 }
 
+:root[data-shell="tauri"] body {
+  background-color: color-mix(in srgb, var(--bg) 94%, transparent) !important;
+}
+
+:root[data-shell="tauri"][data-theme="dark"] body {
+  background-color: color-mix(in srgb, var(--bg) 96%, transparent) !important;
+}
+
 :root[data-shell="tauri"] .apple-titlebar {
-  background: color-mix(in srgb, var(--glass-panel) 68%, transparent);
+  background: color-mix(in srgb, var(--glass-panel) 84%, transparent);
 }
