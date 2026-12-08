@@ -41,10 +41,16 @@ async function fetchContentPack(url: string): Promise<{
 function StatusDot({ color }: { color: string }) {
   const { calmMotion } = useAdaptiveMotion();
   return (
-    <motion.span
-      animate={calmMotion ? undefined : { scale: [1, 1.4, 1], opacity: [1, 0.45, 1] }}
-      transition={{ duration: 1.8, repeat: Infinity }}
-      style={{ width: 8, height: 8, borderRadius: '50%', background: color, display: 'inline-block', flexShrink: 0 }}
+    <span
+      style={{
+        width: 8,
+        height: 8,
+        borderRadius: '50%',
+        background: color,
+        display: 'inline-block',
+        flexShrink: 0,
+        animation: calmMotion ? 'none' : 'um-status-dot 1.8s ease-in-out infinite',
+      }}
     />
   );
 }
@@ -211,13 +217,19 @@ function ContentPackCard({
           <Check size={16} color={theme.success} />
         </div>
       ) : installing ? (
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-          style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+        <div
+          style={{
+            width: 36,
+            height: 36,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            animation: calmMotion ? 'none' : 'um-spin 1s linear infinite',
+          }}
         >
           <RefreshCw size={16} color={theme.accent} />
-        </motion.div>
+        </div>
       ) : (
         <motion.button
           whileHover={calmMotion ? undefined : { scale: 1.03 }}
@@ -340,6 +352,11 @@ export default function UpdateModal() {
 
   return (
     <Portal>
+      <style>{`
+        @keyframes um-status-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.45; } }
+        @keyframes um-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes um-ring-pulse { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.4); opacity: 0; } }
+      `}</style>
       <AnimatePresence>
         {showUpdateModal && (
           <motion.div
@@ -437,9 +454,9 @@ export default function UpdateModal() {
                   }}
                 >
                   {status === 'checking' ? (
-                    <motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}>
+                    <span style={{ display: 'inline-flex', animation: calmMotion ? 'none' : 'um-spin 1s linear infinite' }}>
                       <RefreshCw size={15} />
-                    </motion.span>
+                    </span>
                   ) : (
                     <RefreshCw size={15} />
                   )}
@@ -607,10 +624,14 @@ export default function UpdateModal() {
                                 }}>
                                   {/* Pulse effect */}
                                   {isActive && !calmMotion && (
-                                    <motion.div
-                                      animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
-                                      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                                      style={{ position: 'absolute', inset: -2, borderRadius: '50%', border: `2px solid ${theme.accent}` }}
+                                    <div
+                                      style={{
+                                        position: 'absolute',
+                                        inset: -2,
+                                        borderRadius: '50%',
+                                        border: `2px solid ${theme.accent}`,
+                                        animation: 'um-ring-pulse 2s ease-in-out infinite',
+                                      }}
                                     />
                                   )}
                                   {isDone ? <Check size={20} /> : <step.icon size={18} />}
@@ -622,9 +643,9 @@ export default function UpdateModal() {
                                 <div style={{ fontSize: 15, fontWeight: isActive ? 800 : 600, color: isActive ? theme.accentText : theme.text, display: 'flex', alignItems: 'center', gap: 8 }}>
                                    {step.label}
                                    {isActive && status === 'checking' && (
-                                      <motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}>
+                                      <span style={{ display: 'inline-flex', animation: calmMotion ? 'none' : 'um-spin 1s linear infinite' }}>
                                          <RefreshCw size={12} color={theme.accent} />
-                                      </motion.span>
+                                      </span>
                                    )}
                                 </div>
 

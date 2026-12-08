@@ -171,7 +171,7 @@ export default function AIChatDrawer() {
   const addToast = useToastStore((state) => state.addToast);
   const questionStats = useStatsStore((state) => state.questionStats);
   const streak = useStatsStore((state) => state.streak);
-  const { calmMotion, performanceLite, t } = useAdaptiveMotion();
+  const { calmMotion, t } = useAdaptiveMotion();
   const { mobile } = useViewportProfile();
   // Full-window glass mode: the chat fills the window next to the app sidebar, with
   // adjustable transparency + blur. Desktop only — phones already get a full-width sheet.
@@ -1676,15 +1676,16 @@ export default function AIChatDrawer() {
               style={immersive ? {
                 ...panelGeometry,
                 background: `color-mix(in srgb, ${theme.bg} ${Math.round(glass.settings.opacity * 100)}%, transparent)`,
-                // Glass over a large surface is repainted on every streamed token: keep it light while the answer is written.
-                backdropFilter: `blur(${loading ? Math.min(glass.settings.blur, 8) : performanceLite ? Math.min(glass.settings.blur, 10) : glass.settings.blur}px) saturate(150%)`,
-                WebkitBackdropFilter: `blur(${loading ? Math.min(glass.settings.blur, 8) : performanceLite ? Math.min(glass.settings.blur, 10) : glass.settings.blur}px) saturate(150%)`,
+                // Glass over a large surface is repainted on every streamed token: disable backdrop blur while streaming.
+                backdropFilter: loading ? 'none' : `blur(${Math.min(glass.settings.blur, 10)}px) saturate(150%)`,
+                WebkitBackdropFilter: loading ? 'none' : `blur(${Math.min(glass.settings.blur, 10)}px) saturate(150%)`,
                 border: `1px solid ${theme.border}`,
                 boxShadow: 'var(--elev-4), inset 0 1px 0 var(--glass-highlight)',
               } : {
                 ...panelGeometry,
                 background: `color-mix(in srgb, ${theme.bg} 90%, transparent)`,
-                backdropFilter: loading ? 'blur(8px) saturate(150%)' : 'blur(var(--blur-3)) saturate(165%)',
+                backdropFilter: loading ? 'none' : 'blur(10px) saturate(150%)',
+                WebkitBackdropFilter: loading ? 'none' : 'blur(10px) saturate(150%)',
                 border: `1px solid ${theme.border}`,
                 boxShadow: 'var(--elev-4), inset 0 1px 0 var(--glass-highlight)',
               }}

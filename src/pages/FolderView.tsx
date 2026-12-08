@@ -401,7 +401,11 @@ export default function FolderView() {
                 }
 
                 return (
-                  <div key={child.id} className="group relative">
+                  <div
+                    key={child.id}
+                    className="group relative"
+                    style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 160px' }}
+                  >
                     <Link
                       to={`/folder/${child.id}`}
                       className="glass-panel fx-lift press-feedback focus-ring block rounded-[var(--r-md)] p-4"
@@ -495,7 +499,9 @@ export default function FolderView() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {visibleQuizzes.map((quiz, i) => (
-                  <QuizCard key={quiz.id} quiz={quiz} index={i} showDelete />
+                  <div key={quiz.id} style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 160px' }}>
+                    <QuizCard quiz={quiz} index={i} showDelete />
+                  </div>
                 ))}
               </div>
             )}

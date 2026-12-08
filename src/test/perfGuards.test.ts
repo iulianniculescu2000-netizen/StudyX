@@ -49,9 +49,9 @@ describe('gărzi de performanță', () => {
     const withInfinite = tsx.filter((f) => /repeat:\s*Infinity/.test(read(f))).map(rel).sort();
     const KNOWN = [
       'components/BookTableOfContents.tsx', 'components/DropzoneOverlay.tsx', 'components/MagicImportCard.tsx',
-      'components/QuizImage.tsx', 'components/UpdateModal.tsx', 'components/WhatsNewTour.tsx',
-      'components/dashboard/DashboardHeroCard.tsx', 'components/organizare/Overview.tsx', 'components/sidebar/UpdateButton.tsx',
-      'components/ui/ProcessLoader.tsx', 'pages/ProfileSelect.tsx', 'pages/Welcome.tsx', 'pages/quiz-play/ai-panels.tsx',
+      'components/QuizImage.tsx', 'components/WhatsNewTour.tsx',
+      'components/organizare/Overview.tsx',
+      'pages/ProfileSelect.tsx', 'pages/Welcome.tsx', 'pages/quiz-play/ai-panels.tsx',
     ];
     for (const f of withInfinite) {
       expect(KNOWN, `buclă framer nouă în ${f}: preferă CSS pe transform/opacitate (rulează pe compozitor) și oprește-o sub calmMotion`).toContain(f);

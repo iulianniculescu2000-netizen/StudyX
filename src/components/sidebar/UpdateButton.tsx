@@ -25,9 +25,16 @@ export default function UpdateButton({
   let color: string = theme.text3;
 
   if (isChecking) {
-    icon = calmMotion
-      ? <span><RefreshCw size={14} /></span>
-      : <motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}><RefreshCw size={14} /></motion.span>;
+    icon = (
+      <span
+        style={{
+          display: 'inline-flex',
+          animation: calmMotion ? 'none' : 'sx-spin-slow 1s linear infinite',
+        }}
+      >
+        <RefreshCw size={14} />
+      </span>
+    );
     color = theme.text3;
   } else if (status === 'up-to-date') {
     icon = <Check size={14} />;

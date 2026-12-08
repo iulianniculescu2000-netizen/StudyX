@@ -192,12 +192,13 @@ export default function DashboardHeroCard() {
             {loading && (
               <span className="flex gap-1" aria-hidden>
                 {[0, 1, 2].map((i) => (
-                  <motion.span
+                  <span
                     key={i}
-                    animate={calmMotion ? undefined : { opacity: [0.35, 1, 0.35] }}
-                    transition={calmMotion ? undefined : { duration: dur.slow * 2, repeat: Infinity, delay: i * 0.15 }}
                     className="h-1 w-1 rounded-full"
-                    style={{ background: theme.accent2 }}
+                    style={{
+                      background: theme.accent2,
+                      animation: calmMotion ? 'none' : `sx-dot-pulse ${dur.slow * 2}s ease-in-out ${i * 0.15}s infinite`,
+                    }}
                   />
                 ))}
               </span>

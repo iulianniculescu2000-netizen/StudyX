@@ -123,7 +123,6 @@ export default function Residency() {
         <ResidencyNav
           deckCount={deckCount}
           startingDeck={startingDeck}
-          onOrganizare={() => navigate('/rezidentiat/organizare')}
           onFlashcards={() => (deckCount > 0 ? navigate('/rezidentiat/flashcarduri') : void openKumarDeck())}
           onAsk={() => setChatOpen(true)}
         />

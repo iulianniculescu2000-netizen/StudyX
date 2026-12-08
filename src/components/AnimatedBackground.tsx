@@ -24,9 +24,9 @@ const AnimatedBackground: React.FC = () => {
     >
 
       {/* Orbii sunt doar gradiente radiale (fără filter: blur, care costa un strat uriaș rasterizat),
-          iar mișcarea e o animație CSS de transform/opacity rulată pe compositor, fără JS pe cadru. */}
+          randați static fără animație infinită pentru a nu trezi GPU-ul la fiecare cadru. */}
       <div
-        className={useStaticBackground ? 'animated-background-orb' : 'animated-background-orb animated-background-orb--drift'}
+        className="animated-background-orb"
         style={{
           position: 'absolute',
           top: '-15%',
@@ -34,7 +34,7 @@ const AnimatedBackground: React.FC = () => {
           width: useStaticBackground ? '62vw' : '70vw',
           height: useStaticBackground ? '62vw' : '70vw',
           borderRadius: '50%',
-          opacity: useStaticBackground ? 0.08 : undefined,
+          opacity: useStaticBackground ? 0.08 : 0.075,
           background: `radial-gradient(circle closest-side, ${theme.orb1}, transparent)`,
         }}
       />

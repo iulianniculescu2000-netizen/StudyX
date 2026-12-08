@@ -48,6 +48,14 @@ export const ProcessLoader: FC<ProcessLoaderProps> = ({
         inline ? 'inline-flex' : 'p-4'
       } ${className}`}
     >
+      <style>{`
+        @keyframes pl-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes pl-spin-reverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+        @keyframes pl-core-pulse { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.25); opacity: 1; } }
+        @keyframes pl-laser-sweep { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(100% - 2px)); } }
+        @keyframes pl-vortex-scale { 0%, 100% { transform: scale(0.8); } 50% { transform: scale(1.3); } }
+        @keyframes pl-ecg-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
+      `}</style>
       {/* ── VARIANT 1: BIO-ORBIT DNA (Signature Medical Mode) ── */}
       {variant === 'bio-orbit' && (
         <div
@@ -63,58 +71,39 @@ export const ProcessLoader: FC<ProcessLoaderProps> = ({
           )}
 
           {/* Outer Orbit Ring */}
-          <motion.div
+          <div
             className="absolute rounded-full border-2 border-transparent"
             style={{
               width: dimensions.outerRing,
               height: dimensions.outerRing,
               borderTopColor: theme.accent,
               borderRightColor: `${theme.accent}60`,
+              animation: calmMotion ? 'none' : 'pl-spin 2.2s linear infinite',
             }}
-            animate={calmMotion ? undefined : { rotate: 360 }}
-            transition={
-              calmMotion
-                ? undefined
-                : { duration: 2.2, repeat: Infinity, ease: 'linear' }
-            }
           />
 
           {/* Inner Counter-Orbit Ring */}
-          <motion.div
+          <div
             className="absolute rounded-full border-2 border-transparent"
             style={{
               width: dimensions.innerRing,
               height: dimensions.innerRing,
               borderBottomColor: theme.isDark ? '#38bdf8' : '#0284c7',
               borderLeftColor: theme.isDark ? '#a855f7' : '#9333ea',
+              animation: calmMotion ? 'none' : 'pl-spin-reverse 3.2s linear infinite',
             }}
-            animate={calmMotion ? undefined : { rotate: -360 }}
-            transition={
-              calmMotion
-                ? undefined
-                : { duration: 3.2, repeat: Infinity, ease: 'linear' }
-            }
           />
 
           {/* Kinetic Pulsing Core */}
-          <motion.div
+          <div
             className="rounded-full flex items-center justify-center shadow-lg"
             style={{
               width: dimensions.core,
               height: dimensions.core,
               background: `linear-gradient(135deg, ${theme.accent}, #38bdf8)`,
               boxShadow: `0 0 12px ${theme.accent}80`,
+              animation: calmMotion ? 'none' : 'pl-core-pulse 1.8s ease-in-out infinite',
             }}
-            animate={
-              calmMotion
-                ? undefined
-                : { scale: [1, 1.25, 1], opacity: [0.85, 1, 0.85] }
-            }
-            transition={
-              calmMotion
-                ? undefined
-                : { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }
-            }
           />
         </div>
       )}
@@ -130,15 +119,20 @@ export const ProcessLoader: FC<ProcessLoaderProps> = ({
         >
           {/* Laser Sweep Bar */}
           {!calmMotion && (
-            <motion.div
-              className="absolute inset-x-0 h-[2px] shadow-md"
-              style={{
-                background: `linear-gradient(90deg, transparent, ${theme.accent}, #38bdf8, transparent)`,
-                boxShadow: `0 0 10px ${theme.accent}`,
-              }}
-              animate={{ top: ['0%', '100%', '0%'] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            />
+            <div className="absolute inset-0 pointer-events-none">
+              <div
+                className="h-full w-full"
+                style={{ animation: 'pl-laser-sweep 2.2s ease-in-out infinite' }}
+              >
+                <div
+                  className="h-[2px] w-full shadow-md"
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${theme.accent}, #38bdf8, transparent)`,
+                    boxShadow: `0 0 10px ${theme.accent}`,
+                  }}
+                />
+              </div>
+            </div>
           )}
 
           <div
@@ -157,32 +151,24 @@ export const ProcessLoader: FC<ProcessLoaderProps> = ({
           style={{ width: dimensions.box, height: dimensions.box }}
         >
           {[0, 1, 2].map((idx) => (
-            <motion.span
+            <span
               key={idx}
-              className="absolute rounded-full shadow-md"
+              className="absolute"
               style={{
                 width: size === 'sm' ? 6 : 10,
                 height: size === 'sm' ? 6 : 10,
-                background: idx === 0 ? theme.accent : idx === 1 ? '#38bdf8' : '#a855f7',
-                boxShadow: `0 0 8px ${theme.accent}`,
+                animation: calmMotion ? 'none' : 'pl-spin 1.8s linear infinite',
               }}
-              animate={
-                calmMotion
-                  ? undefined
-                  : {
-                      rotate: 360,
-                      scale: [0.8, 1.3, 0.8],
-                    }
-              }
-              transition={
-                calmMotion
-                  ? undefined
-                  : {
-                      rotate: { duration: 1.8, repeat: Infinity, ease: 'linear' },
-                      scale: { duration: 1.8, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.4 },
-                    }
-              }
-            />
+            >
+              <span
+                className="block h-full w-full rounded-full shadow-md"
+                style={{
+                  background: idx === 0 ? theme.accent : idx === 1 ? '#38bdf8' : '#a855f7',
+                  boxShadow: `0 0 8px ${theme.accent}`,
+                  animation: calmMotion ? 'none' : `pl-vortex-scale 1.8s ease-in-out ${idx * 0.4}s infinite`,
+                }}
+              />
+            </span>
           ))}
         </div>
       )}
@@ -190,13 +176,12 @@ export const ProcessLoader: FC<ProcessLoaderProps> = ({
       {/* ── ECG PULSE CARDIOGRAM BAR (Medical Signature, md and lg only) ── */}
       {variant === 'bio-orbit' && size !== 'sm' && !calmMotion && (
         <div className="w-28 h-1 bg-slate-800/60 rounded-full overflow-hidden relative my-2.5">
-          <motion.div
-            className="h-full w-1/2 absolute"
+          <div
+            className="h-full w-1/2 absolute left-0"
             style={{
               background: `linear-gradient(90deg, transparent, ${theme.accent}, #38bdf8, transparent)`,
+              animation: 'pl-ecg-sweep 1.8s ease-in-out infinite',
             }}
-            animate={{ left: ['-50%', '100%'] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           />
         </div>
       )}

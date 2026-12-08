@@ -228,7 +228,9 @@ export default function QuizList() {
           ) : (
             <motion.div key="grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {paginated.map((quiz, i) => (
-                <QuizCard key={quiz.id} quiz={quiz} index={i} showDelete />
+                <div key={quiz.id} style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 160px' }}>
+                  <QuizCard quiz={quiz} index={i} showDelete />
+                </div>
               ))}
               
               {filtered.length > paginated.length && (
@@ -261,7 +263,9 @@ export default function QuizList() {
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.7 }} exit={{ opacity: 0 }} transition={{ duration: calmMotion ? dur.instant : dur.fast }}>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {archivedQuizzes.map((quiz, i) => (
-                      <QuizCard key={quiz.id} quiz={quiz} index={i} showDelete />
+                      <div key={quiz.id} style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 160px' }}>
+                        <QuizCard quiz={quiz} index={i} showDelete />
+                      </div>
                     ))}
                   </div>
                 </motion.div>
