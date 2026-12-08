@@ -1,4 +1,5 @@
 mod commands;
+mod db;
 mod paths;
 mod state;
 mod vibrancy;
@@ -46,7 +47,13 @@ pub fn run() {
         .setup(|app| {
             let user_data_dir = paths::user_data_dir();
             let bundled_books_dir = resolve_bundled_books_dir(app);
-            app.manage(AppState::new(user_data_dir.clone(), bundled_books_dir));
+            let app_state = AppState::new(user_data_dir.clone(), bundled_books_dir);
+            if let Ok(db) = app_state.db.lock() {
+                if let Err(err) = db.migrate_json_profiles(&user_data_dir) {
+                    eprintln!("[StudyDb] JSON migration error: {err}");
+                }
+            }
+            app.manage(app_state);
 
             if let Some(window) = app.get_webview_window("main") {
                 vibrancy::apply_theme_vibrancy(&window, true);
@@ -98,6 +105,9 @@ pub fn run() {
             commands::storage::storage_delete_profile,
             commands::storage::auto_backup,
             commands::storage::hard_reset,
+            commands::storage::db_fts_upsert,
+            commands::storage::db_fts_search,
+            commands::storage::db_stats,
             // Dialogs
             commands::dialogs::open_json_files,
             commands::dialogs::open_image_file,

@@ -6,11 +6,13 @@ use chrono::Utc;
 use serde_json::{json, Value};
 use tauri::{AppHandle, State};
 
+use crate::db::{DbStats, FtsSearchHit, SearchDocInput};
 use crate::paths::safe_id;
 use crate::state::AppState;
 
 const MAX_STORAGE_BYTES: usize = 500 * 1024 * 1024;
 
+#[cfg_attr(not(test), allow(dead_code))]
 pub(crate) fn save_profile_namespace(
     user_data_dir: &Path,
     profile_id: &str,
@@ -79,14 +81,19 @@ pub async fn storage_save(
     namespace: String,
     serialized: String,
 ) -> Result<bool, String> {
-    let user_data_dir = state.user_data_dir.clone();
-    let res = tokio::task::spawn_blocking(move || {
-        save_profile_namespace(&user_data_dir, &profile_id, &namespace, &serialized)
-    })
-    .await
-    .map_err(|e| e.to_string())?;
+    if serialized.len() > MAX_STORAGE_BYTES {
+        return Ok(false);
+    }
+    let Some(s_id) = safe_id(&profile_id) else {
+        return Ok(false);
+    };
+    let Some(s_ns) = safe_id(&namespace) else {
+        return Ok(false);
+    };
 
-    Ok(res.unwrap_or(false))
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    db.save_namespace(&s_id, &s_ns, &serialized)?;
+    Ok(true)
 }
 
 #[tauri::command]
@@ -95,12 +102,49 @@ pub async fn storage_load(
     profile_id: String,
     namespace: String,
 ) -> Result<Value, String> {
+    let Some(s_id) = safe_id(&profile_id) else {
+        return Ok(Value::Null);
+    };
+    let Some(s_ns) = safe_id(&namespace) else {
+        return Ok(Value::Null);
+    };
+
+    let db_hit = {
+        let db = state.db.lock().map_err(|e| e.to_string())?;
+        db.load_namespace(&s_id, &s_ns)?
+    };
+
+    if let Some(payload) = db_hit {
+        return match serde_json::from_str::<Value>(&payload) {
+            Ok(parsed) => Ok(parsed),
+            Err(_) => Ok(json!({
+                "__corrupt": true,
+                "__namespace": s_ns
+            })),
+        };
+    }
+
+    // One-time fallback to legacy JSON file on disk.
     let user_data_dir = state.user_data_dir.clone();
-    tokio::task::spawn_blocking(move || {
-        load_profile_namespace(&user_data_dir, &profile_id, &namespace)
+    let s_id_disk = s_id.clone();
+    let s_ns_disk = s_ns.clone();
+    let disk_val = tokio::task::spawn_blocking(move || {
+        load_profile_namespace(&user_data_dir, &s_id_disk, &s_ns_disk)
     })
     .await
-    .map_err(|e| e.to_string())?
+    .map_err(|e| e.to_string())??;
+
+    if !disk_val.is_null()
+        && disk_val.get("__corrupt").and_then(|v| v.as_bool()) != Some(true)
+    {
+        if let Ok(serialized) = serde_json::to_string(&disk_val) {
+            if let Ok(db) = state.db.lock() {
+                let _ = db.save_namespace(&s_id, &s_ns, &serialized);
+            }
+        }
+    }
+
+    Ok(disk_val)
 }
 
 #[tauri::command]
@@ -112,9 +156,14 @@ pub async fn storage_delete_profile(
         return Ok(false);
     };
     let profiles_root = state.user_data_dir.join("profiles");
-    let target = profiles_root.join(s_id);
+    let target = profiles_root.join(&s_id);
     if target.parent() != Some(profiles_root.as_path()) {
         return Ok(false);
+    }
+
+    {
+        let db = state.db.lock().map_err(|e| e.to_string())?;
+        db.delete_profile(&s_id)?;
     }
 
     let ok = tokio::task::spawn_blocking(move || {
@@ -127,6 +176,39 @@ pub async fn storage_delete_profile(
     .map_err(|e| e.to_string())?;
 
     Ok(ok)
+}
+
+#[tauri::command]
+pub async fn db_fts_upsert(
+    state: State<'_, AppState>,
+    profile_id: String,
+    docs: Vec<SearchDocInput>,
+) -> Result<usize, String> {
+    let Some(s_id) = safe_id(&profile_id) else {
+        return Err("Invalid profile_id".to_string());
+    };
+    let mut db = state.db.lock().map_err(|e| e.to_string())?;
+    db.upsert_search_docs(&s_id, &docs)
+}
+
+#[tauri::command]
+pub async fn db_fts_search(
+    state: State<'_, AppState>,
+    profile_id: String,
+    query: String,
+    limit: Option<usize>,
+) -> Result<Vec<FtsSearchHit>, String> {
+    let Some(s_id) = safe_id(&profile_id) else {
+        return Ok(Vec::new());
+    };
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    db.fts_search(&s_id, &query, limit.unwrap_or(20))
+}
+
+#[tauri::command]
+pub async fn db_stats(state: State<'_, AppState>) -> Result<DbStats, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    db.db_stats()
 }
 
 #[tauri::command]

@@ -2,12 +2,70 @@ import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 
+export interface SearchDocInput {
+  docId: string;
+  kind: string;
+  title: string;
+  body: string;
+}
+
+export interface FtsSearchHit {
+  docId: string;
+  kind: string;
+  title: string;
+  snippet: string;
+  score: number;
+}
+
+export interface DbStats {
+  namespaceCount: number;
+  searchDocCount: number;
+  dbBytes: number;
+  journalMode: string;
+}
+
+export interface TauriDbBridge {
+  dbFtsUpsert: (profileId: string, docs: SearchDocInput[]) => Promise<number>;
+  dbFtsSearch: (profileId: string, query: string, limit?: number) => Promise<FtsSearchHit[]>;
+  dbStats: () => Promise<DbStats>;
+}
+
+const tauriDb: TauriDbBridge = {
+  dbFtsUpsert: (profileId, docs) => invoke<number>('db_fts_upsert', { profileId, docs }),
+  dbFtsSearch: (profileId, query, limit) =>
+    invoke<FtsSearchHit[]>('db_fts_search', { profileId, query, limit }),
+  dbStats: () => invoke<DbStats>('db_stats'),
+};
+
+export function getTauriDb(): TauriDbBridge | null {
+  if (typeof window === 'undefined' || !('__TAURI_INTERNALS__' in window)) {
+    return null;
+  }
+  const api = window.electronAPI as TauriElectronAPI | undefined;
+  if (
+    api &&
+    typeof api.dbFtsUpsert === 'function' &&
+    typeof api.dbFtsSearch === 'function' &&
+    typeof api.dbStats === 'function'
+  ) {
+    return {
+      dbFtsUpsert: api.dbFtsUpsert,
+      dbFtsSearch: api.dbFtsSearch,
+      dbStats: api.dbStats,
+    };
+  }
+  return tauriDb;
+}
+
 type ElectronAPIBase = NonNullable<Window['electronAPI']>;
 
 interface TauriElectronAPI extends ElectronAPIBase {
   setTheme: (payload: { mode: string; resolved: string; background: string }) => void;
   organizareReadPdf: (root: string, relPath: string) => Promise<ArrayBuffer>;
   organizareListPdfs: (root: string, sub?: string) => Promise<string[]>;
+  dbFtsUpsert?: (profileId: string, docs: SearchDocInput[]) => Promise<number>;
+  dbFtsSearch?: (profileId: string, query: string, limit?: number) => Promise<FtsSearchHit[]>;
+  dbStats?: () => Promise<DbStats>;
 }
 
 function listenSync<T>(eventName: string, handler: (payload: T) => void): () => void {
@@ -162,6 +220,7 @@ if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window && !window.
       invoke('storage_save', { profileId, namespace, serialized }),
     storageLoad: (profileId, namespace) => invoke('storage_load', { profileId, namespace }),
     storageDeleteProfile: (profileId) => invoke('storage_delete_profile', { profileId }),
+    ...tauriDb,
     onAppClose: (cb) => listenSync<void>('app:request-close', () => cb()),
 
     // Copilot
