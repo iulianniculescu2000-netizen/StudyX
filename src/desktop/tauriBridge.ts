@@ -30,6 +30,41 @@ export interface TauriDbBridge {
   dbStats: () => Promise<DbStats>;
 }
 
+export interface BookPageInput {
+  pageNum: number;
+  heading: string;
+  body: string;
+}
+
+export interface BookSearchHit {
+  bookCode: string;
+  pageNum: number;
+  heading: string;
+  snippet: string;
+  score: number;
+}
+
+export interface BookIndexEntry {
+  bookCode: string;
+  pageCount: number;
+  updatedAt: number;
+}
+
+export interface BookSearchStatus {
+  books: BookIndexEntry[];
+  totalPages: number;
+}
+
+export interface TauriBookSearchBridge {
+  bookSearchIndexPages: (bookCode: string, pages: BookPageInput[]) => Promise<number>;
+  bookSearchQuery: (
+    query: string,
+    bookCode?: string | null,
+    limit?: number,
+  ) => Promise<BookSearchHit[]>;
+  bookSearchStatus: () => Promise<BookSearchStatus>;
+}
+
 const tauriDb: TauriDbBridge = {
   dbFtsUpsert: (profileId, docs) => invoke<number>('db_fts_upsert', { profileId, docs }),
   dbFtsSearch: (profileId, query, limit) =>
@@ -57,6 +92,38 @@ export function getTauriDb(): TauriDbBridge | null {
   return tauriDb;
 }
 
+const tauriBookSearch: TauriBookSearchBridge = {
+  bookSearchIndexPages: (bookCode, pages) =>
+    invoke<number>('book_search_index_pages', { bookCode, pages }),
+  bookSearchQuery: (query, bookCode, limit) =>
+    invoke<BookSearchHit[]>('book_search_query', {
+      query,
+      bookCode: bookCode ?? null,
+      limit,
+    }),
+  bookSearchStatus: () => invoke<BookSearchStatus>('book_search_status'),
+};
+
+export function getTauriBookSearch(): TauriBookSearchBridge | null {
+  if (typeof window === 'undefined' || !('__TAURI_INTERNALS__' in window)) {
+    return null;
+  }
+  const api = window.electronAPI as TauriElectronAPI | undefined;
+  if (
+    api &&
+    typeof api.bookSearchIndexPages === 'function' &&
+    typeof api.bookSearchQuery === 'function' &&
+    typeof api.bookSearchStatus === 'function'
+  ) {
+    return {
+      bookSearchIndexPages: api.bookSearchIndexPages,
+      bookSearchQuery: api.bookSearchQuery,
+      bookSearchStatus: api.bookSearchStatus,
+    };
+  }
+  return tauriBookSearch;
+}
+
 type ElectronAPIBase = NonNullable<Window['electronAPI']>;
 
 interface TauriElectronAPI extends ElectronAPIBase {
@@ -66,6 +133,13 @@ interface TauriElectronAPI extends ElectronAPIBase {
   dbFtsUpsert?: (profileId: string, docs: SearchDocInput[]) => Promise<number>;
   dbFtsSearch?: (profileId: string, query: string, limit?: number) => Promise<FtsSearchHit[]>;
   dbStats?: () => Promise<DbStats>;
+  bookSearchIndexPages?: (bookCode: string, pages: BookPageInput[]) => Promise<number>;
+  bookSearchQuery?: (
+    query: string,
+    bookCode?: string | null,
+    limit?: number,
+  ) => Promise<BookSearchHit[]>;
+  bookSearchStatus?: () => Promise<BookSearchStatus>;
 }
 
 function listenSync<T>(eventName: string, handler: (payload: T) => void): () => void {
@@ -221,6 +295,7 @@ if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window && !window.
     storageLoad: (profileId, namespace) => invoke('storage_load', { profileId, namespace }),
     storageDeleteProfile: (profileId) => invoke('storage_delete_profile', { profileId }),
     ...tauriDb,
+    ...tauriBookSearch,
     onAppClose: (cb) => listenSync<void>('app:request-close', () => cb()),
 
     // Copilot

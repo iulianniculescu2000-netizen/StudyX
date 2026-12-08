@@ -1,6 +1,7 @@
 mod commands;
 mod db;
 mod paths;
+mod search;
 mod state;
 mod vibrancy;
 mod window_state;
@@ -108,6 +109,10 @@ pub fn run() {
             commands::storage::db_fts_upsert,
             commands::storage::db_fts_search,
             commands::storage::db_stats,
+            // Book Search
+            commands::search::book_search_index_pages,
+            commands::search::book_search_query,
+            commands::search::book_search_status,
             // Dialogs
             commands::dialogs::open_json_files,
             commands::dialogs::open_image_file,

@@ -132,11 +132,33 @@ impl StudyDb {
                 key   TEXT PRIMARY KEY,
                 value TEXT NOT NULL
             );
+
+            CREATE VIRTUAL TABLE IF NOT EXISTS book_pages_fts USING fts5(
+                book_code UNINDEXED,
+                page_num UNINDEXED,
+                heading,
+                body,
+                tokenize='unicode61 remove_diacritics 2'
+            );
+
+            CREATE TABLE IF NOT EXISTS book_index_meta (
+                book_code TEXT PRIMARY KEY,
+                page_count INTEGER NOT NULL,
+                updated_at INTEGER NOT NULL
+            );
             ",
         )
         .map_err(|e| e.to_string())?;
 
         Ok(Self { conn })
+    }
+
+    pub(crate) fn conn(&self) -> &Connection {
+        &self.conn
+    }
+
+    pub(crate) fn conn_mut(&mut self) -> &mut Connection {
+        &mut self.conn
     }
 
     /// One-time lossless import of legacy `<user_data_dir>/profiles/<profile_id>/<namespace>.json` files.
