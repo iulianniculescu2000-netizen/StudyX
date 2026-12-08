@@ -1,8 +1,10 @@
 mod commands;
 mod db;
 mod paths;
+mod pdf_engine;
 mod search;
 mod state;
+mod vectors;
 mod vibrancy;
 mod window_state;
 
@@ -113,6 +115,12 @@ pub fn run() {
             commands::search::book_search_index_pages,
             commands::search::book_search_query,
             commands::search::book_search_status,
+            commands::search::book_vector_upsert,
+            commands::search::book_hybrid_search,
+            commands::search::book_vector_status,
+            // PDF Engine
+            commands::pdf::pdf_inspect_path,
+            commands::pdf::pdf_extract_pages,
             // Dialogs
             commands::dialogs::open_json_files,
             commands::dialogs::open_image_file,

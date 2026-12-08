@@ -146,6 +146,16 @@ impl StudyDb {
                 page_count INTEGER NOT NULL,
                 updated_at INTEGER NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS book_vectors (
+                book_code TEXT NOT NULL,
+                page_num INTEGER NOT NULL,
+                model TEXT NOT NULL,
+                dim INTEGER NOT NULL,
+                vector BLOB NOT NULL,
+                updated_at INTEGER NOT NULL,
+                PRIMARY KEY (book_code, page_num, model)
+            );
             ",
         )
         .map_err(|e| e.to_string())?;

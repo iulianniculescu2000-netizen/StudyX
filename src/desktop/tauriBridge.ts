@@ -65,6 +65,59 @@ export interface TauriBookSearchBridge {
   bookSearchStatus: () => Promise<BookSearchStatus>;
 }
 
+export interface PdfMetadata {
+  pageCount: number;
+  title: string | null;
+  fileBytes: number;
+}
+
+export interface PdfPageText {
+  pageNum: number;
+  text: string;
+}
+
+export interface TauriPdfBridge {
+  pdfInspectPath: (filePath: string) => Promise<PdfMetadata>;
+  pdfExtractPages: (filePath: string, fromPage?: number, toPage?: number) => Promise<PdfPageText[]>;
+}
+
+export interface VectorEntryInput {
+  pageNum: number;
+  vector?: number[];
+  text?: string;
+}
+
+export interface HybridSearchHit {
+  bookCode: string;
+  pageNum: number;
+  heading: string;
+  snippet: string;
+  score: number;
+  bm25Rank: number | null;
+  vectorRank: number | null;
+}
+
+export interface VectorStatus {
+  totalVectors: number;
+  models: string[];
+}
+
+export interface TauriHybridSearchBridge {
+  bookVectorUpsert: (
+    bookCode: string,
+    model: string,
+    entries: VectorEntryInput[],
+  ) => Promise<number>;
+  bookHybridSearch: (
+    query: string,
+    queryVector?: number[] | null,
+    bookCode?: string | null,
+    model?: string,
+    limit?: number,
+  ) => Promise<HybridSearchHit[]>;
+  bookVectorStatus: () => Promise<VectorStatus>;
+}
+
 const tauriDb: TauriDbBridge = {
   dbFtsUpsert: (profileId, docs) => invoke<number>('db_fts_upsert', { profileId, docs }),
   dbFtsSearch: (profileId, query, limit) =>
@@ -124,6 +177,64 @@ export function getTauriBookSearch(): TauriBookSearchBridge | null {
   return tauriBookSearch;
 }
 
+const tauriPdf: TauriPdfBridge = {
+  pdfInspectPath: (filePath) => invoke<PdfMetadata>('pdf_inspect_path', { filePath }),
+  pdfExtractPages: (filePath, fromPage, toPage) =>
+    invoke<PdfPageText[]>('pdf_extract_pages', { filePath, fromPage, toPage }),
+};
+
+export function getTauriPdf(): TauriPdfBridge | null {
+  if (typeof window === 'undefined' || !('__TAURI_INTERNALS__' in window)) {
+    return null;
+  }
+  const api = window.electronAPI as TauriElectronAPI | undefined;
+  if (
+    api &&
+    typeof api.pdfInspectPath === 'function' &&
+    typeof api.pdfExtractPages === 'function'
+  ) {
+    return {
+      pdfInspectPath: api.pdfInspectPath,
+      pdfExtractPages: api.pdfExtractPages,
+    };
+  }
+  return tauriPdf;
+}
+
+const tauriHybridSearch: TauriHybridSearchBridge = {
+  bookVectorUpsert: (bookCode, model, entries) =>
+    invoke<number>('book_vector_upsert', { bookCode, model, entries }),
+  bookHybridSearch: (query, queryVector, bookCode, model, limit) =>
+    invoke<HybridSearchHit[]>('book_hybrid_search', {
+      query,
+      queryVector: queryVector ?? null,
+      bookCode: bookCode ?? null,
+      model,
+      limit,
+    }),
+  bookVectorStatus: () => invoke<VectorStatus>('book_vector_status'),
+};
+
+export function getTauriHybridSearch(): TauriHybridSearchBridge | null {
+  if (typeof window === 'undefined' || !('__TAURI_INTERNALS__' in window)) {
+    return null;
+  }
+  const api = window.electronAPI as TauriElectronAPI | undefined;
+  if (
+    api &&
+    typeof api.bookVectorUpsert === 'function' &&
+    typeof api.bookHybridSearch === 'function' &&
+    typeof api.bookVectorStatus === 'function'
+  ) {
+    return {
+      bookVectorUpsert: api.bookVectorUpsert,
+      bookHybridSearch: api.bookHybridSearch,
+      bookVectorStatus: api.bookVectorStatus,
+    };
+  }
+  return tauriHybridSearch;
+}
+
 type ElectronAPIBase = NonNullable<Window['electronAPI']>;
 
 interface TauriElectronAPI extends ElectronAPIBase {
@@ -140,6 +251,25 @@ interface TauriElectronAPI extends ElectronAPIBase {
     limit?: number,
   ) => Promise<BookSearchHit[]>;
   bookSearchStatus?: () => Promise<BookSearchStatus>;
+  pdfInspectPath?: (filePath: string) => Promise<PdfMetadata>;
+  pdfExtractPages?: (
+    filePath: string,
+    fromPage?: number,
+    toPage?: number,
+  ) => Promise<PdfPageText[]>;
+  bookVectorUpsert?: (
+    bookCode: string,
+    model: string,
+    entries: VectorEntryInput[],
+  ) => Promise<number>;
+  bookHybridSearch?: (
+    query: string,
+    queryVector?: number[] | null,
+    bookCode?: string | null,
+    model?: string,
+    limit?: number,
+  ) => Promise<HybridSearchHit[]>;
+  bookVectorStatus?: () => Promise<VectorStatus>;
 }
 
 function listenSync<T>(eventName: string, handler: (payload: T) => void): () => void {
@@ -296,6 +426,8 @@ if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window && !window.
     storageDeleteProfile: (profileId) => invoke('storage_delete_profile', { profileId }),
     ...tauriDb,
     ...tauriBookSearch,
+    ...tauriPdf,
+    ...tauriHybridSearch,
     onAppClose: (cb) => listenSync<void>('app:request-close', () => cb()),
 
     // Copilot
