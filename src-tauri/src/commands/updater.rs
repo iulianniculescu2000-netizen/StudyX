@@ -5,37 +5,64 @@ use tauri_plugin_updater::UpdaterExt;
 
 use crate::state::AppState;
 
+fn parse_changes(body: Option<&str>) -> Vec<String> {
+    let Some(raw) = body else {
+        return Vec::new();
+    };
+    raw.lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .map(|line| {
+            line.strip_prefix("- ")
+                .or_else(|| line.strip_prefix("* "))
+                .unwrap_or(line)
+                .trim()
+                .to_string()
+        })
+        .filter(|line| !line.is_empty())
+        .collect()
+}
+
 #[tauri::command]
 pub async fn updater_check(app: AppHandle) -> Result<Value, String> {
-    let updater = match app.updater() {
-        Ok(u) => u,
-        Err(e) => {
-            return Ok(json!({
-                "ok": false,
-                "available": false,
-                "error": e.to_string()
-            }));
-        }
-    };
+    let updater = app.updater().map_err(|e| e.to_string())?;
 
     match updater.check().await {
-        Ok(Some(update)) => Ok(json!({
-            "ok": true,
-            "available": true,
-            "version": update.version,
-            "currentVersion": update.current_version,
-            "notes": update.body
-        })),
-        Ok(None) => Ok(json!({
-            "ok": true,
-            "available": false,
-            "version": app.package_info().version.to_string()
-        })),
-        Err(e) => Ok(json!({
-            "ok": false,
-            "available": false,
-            "error": e.to_string()
-        })),
+        Ok(Some(update)) => {
+            let release_date = update
+                .date
+                .map(|d| d.to_string())
+                .unwrap_or_default();
+            let changes = parse_changes(update.body.as_deref());
+            Ok(json!({
+                "localVersion": update.current_version,
+                "hasUpdate": true,
+                "version": update.version,
+                "latestVersion": update.version,
+                "releaseDate": release_date,
+                "changes": changes,
+                "files": [],
+                "delivery": "native",
+                "isSequential": false,
+                "stepsRemaining": 1,
+                "contentUpdates": []
+            }))
+        }
+        Ok(None) => {
+            let local = app.package_info().version.to_string();
+            Ok(json!({
+                "localVersion": local,
+                "hasUpdate": false,
+                "version": local,
+                "latestVersion": local,
+                "releaseDate": "",
+                "changes": [],
+                "files": [],
+                "delivery": "native",
+                "contentUpdates": []
+            }))
+        }
+        Err(e) => Err(e.to_string()),
     }
 }
 
@@ -45,32 +72,31 @@ pub async fn updater_download(
     state: State<'_, AppState>,
     _manifest: Option<Value>,
 ) -> Result<Value, String> {
-    let updater = match app.updater() {
-        Ok(u) => u,
-        Err(e) => return Ok(json!({ "ok": false, "error": e.to_string() })),
-    };
+    let updater = app.updater().map_err(|e| e.to_string())?;
 
     let update = match updater.check().await {
         Ok(Some(u)) => u,
-        Ok(None) => return Ok(json!({ "ok": false, "error": "Nu există actualizări disponibile." })),
-        Err(e) => return Ok(json!({ "ok": false, "error": e.to_string() })),
+        Ok(None) => return Err("Nu există actualizări disponibile.".to_string()),
+        Err(e) => return Err(e.to_string()),
     };
 
     let mut downloaded: usize = 0;
     let app_handle = app.clone();
-    let bytes = match update
+    let bytes = update
         .download(
             |chunk_len, content_len| {
                 downloaded += chunk_len;
-                let percent = content_len
-                    .filter(|&total| total > 0)
-                    .map(|total| (downloaded as f64 / total as f64) * 100.0)
-                    .unwrap_or(0.0);
+                let total = content_len.unwrap_or(0);
+                let percent = if total > 0 {
+                    ((downloaded as f64 / total as f64) * 100.0).round() as u32
+                } else {
+                    0
+                };
                 let _ = app_handle.emit(
                     "updater:progress",
                     json!({
-                        "downloaded": downloaded,
-                        "total": content_len,
+                        "received": downloaded,
+                        "total": total,
                         "percent": percent
                     }),
                 );
@@ -78,16 +104,13 @@ pub async fn updater_download(
             || {},
         )
         .await
-    {
-        Ok(b) => b,
-        Err(e) => return Ok(json!({ "ok": false, "error": e.to_string() })),
-    };
+        .map_err(|e| e.to_string())?;
 
     let version = update.version.clone();
     *state.downloaded_update.lock().await = Some((update, bytes));
 
     Ok(json!({
-        "ok": true,
+        "mode": "native",
         "version": version
     }))
 }
@@ -110,10 +133,7 @@ pub async fn updater_install_downloaded(
 ) -> Result<Value, String> {
     let pending = state.downloaded_update.lock().await.take();
     let Some((update, bytes)) = pending else {
-        return Ok(json!({
-            "ok": false,
-            "error": "Nu există un pachet de actualizare descărcat."
-        }));
+        return Err("Nu există un pachet de actualizare descărcat.".to_string());
     };
 
     match update.install(bytes) {
@@ -121,10 +141,7 @@ pub async fn updater_install_downloaded(
             state.is_quitting.store(true, Ordering::SeqCst);
             app.restart();
         }
-        Err(e) => Ok(json!({
-            "ok": false,
-            "error": e.to_string()
-        })),
+        Err(e) => Err(e.to_string()),
     }
 }
 
