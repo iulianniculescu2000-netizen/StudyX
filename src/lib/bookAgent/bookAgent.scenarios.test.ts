@@ -1,11 +1,10 @@
 /**
- * Scenarii „Vezi în carte” fără AI, pe grile reale din băncile de rezidențiat (eșantion fix, determinist).
+ * Scenarii „Vezi în carte” fără AI, pe grile reale din banca de rezidențiat (eșantion fix, determinist).
  * Un candidat e „plauzibil” când pasajul întors (text, capitol, topic) conține tema grilei (`must`).
  * Raportul cu rata de acoperire apare în consolă la fiecare rulare.
  */
 import { describe, expect, it } from 'vitest';
-import lawrence from '../../data/rezidentiat/lawrence-kumar.json';
-import modele from '../../data/rezidentiat/modele-grile.json';
+import bancaRez from '../../data/rezidentiat/banca-rez.json';
 import { foldText, textOfPassage, type PassageQuery } from '../bookPassage';
 import { runBookAgent, type AgentAsk } from './index';
 
@@ -14,8 +13,7 @@ interface Bank { specialties: Array<{ quizzes: Array<{ questions: RawQuestion[] 
 
 /** Aceeași ordine ca la numerotarea eșantionului (disciplină › specialitate › test › întrebare). */
 const flatten = (banks: Bank[]): RawQuestion[] => banks.flatMap((d) => d.specialties.flatMap((s) => s.quizzes.flatMap((q) => q.questions)));
-const MODELE = flatten(modele as unknown as Bank[]);
-const LAWRENCE = flatten(lawrence as unknown as Bank[]);
+const BANCA = flatten(bancaRez as unknown as Bank[]);
 
 const queryOf = (question: RawQuestion): PassageQuery => ({
   question: question.text,
@@ -24,37 +22,25 @@ const queryOf = (question: RawQuestion): PassageQuery => ({
   wrongAnswers: question.options.filter((o) => !o.isCorrect).map((o) => o.text),
 });
 
-/** [banca, indice, începutul enunțului (garanție că indicele e cel bun), tema care trebuie să apară în pasaj]. */
-const SAMPLE: Array<['M' | 'L', number, string, RegExp]> = [
-  ['M', 1153, 'Tratamentul de fond, de referin', /artrit/],
-  ['M', 1150, 'Scopul tratamentului de fond', /artrit/],
-  ['M', 1119, 'Tratamentul de fond conven', /artrit/],
-  ['M', 883, 'Scorul Child-Pugh', /child|ciroz/],
-  ['M', 881, 'Între cauzele cele mai frecvente de ciroza', /ciroz/],
-  ['M', 844, 'Tratamentul antiviral este indicat', /hepatit|vhc/],
-  ['M', 1458, 'Diagnosticul de hipertiroidism frust', /tiroid|tsh/],
-  ['M', 1479, 'Tratamentul cetoacidozei diabetice', /cetoacid/],
-  ['M', 1097, 'Pancreatita acuta este provocata', /pancreatit/],
-  ['M', 1081, 'În apendicita acută', /apendic/],
-  ['M', 1775, 'Reprezintă forme clinice de colecistită', /colecist/],
-  ['M', 1644, 'În hernia inghinala directă', /hernia|inghinal/],
-  ['M', 2061, 'Complicatiile otitei medii', /otit/],
-  ['M', 309, 'Spitalizarea unei crize astmatice', /astm/],
-  ['M', 334, 'Durata tratamentului antibiotic', /pneumon/],
-  ['M', 1278, 'Stenoza pilorică la sugar', /pilor/],
-  ['M', 1313, 'Diagnosticul de diabet zaharat la copil', /diabet/],
-  ['M', 101, 'Indicaţia de tratament anticoagulant', /fibrila/],
-  ['M', 1551, 'Sindromul clinic anemic', /anem/],
-  ['M', 922, 'În caz de ulcer duodenal', /ulcer|pylori/],
-  ['M', 1654, 'Care este substratul morfopatologic al sindromului lui Mirizzi', /colecist|mirizzi/],
-  ['L', 303, 'Despre hernia obturatorie', /hernia|obturator/],
+/** [indice, începutul enunțului (garanție că indicele e cel bun), tema care trebuie să apară în pasaj]. */
+const SAMPLE: Array<[number, string, RegExp]> = [
+  [0, 'Coagulii arteriali se caracterizeaz', /tromb|coagul/],
+  [150, 'Referitor la antiaritmicele de clas', /antiaritmic|beta|blocant|aritmi/],
+  [350, 'Referitor la funcționarea dispozitivelor', /ventricular|insuficient|asistare/],
+  [650, 'Despre monitorizarea și prognosticul cancerelor', /tiroid/],
+  [850, 'Cauzele secundare ale anemiei hemolitice', /anemi|hemolitic/],
+  [1050, 'Manifestările clinice și complicațiile posibile', /hemolitic|nou-nascut|bilirubin|icter/],
+  [1250, 'Anemia normocromă normocitară din boala cronic', /rinichi|renal|anemi|eritropoietin/],
+  [1450, 'Care procent din forța de muncă ar putea deveni astmatic', /astm/],
+  [1750, 'Simptomele asociate răspunsului inflamator în sepsis', /sepsis|inflamat/],
+  [1950, 'Lipopeptidul cu timp de eliminare prelungit', /daptomicin|lipopeptid|antibiotic|sepsis/],
 ];
 
 const offline: AgentAsk = async () => { throw new Error('fără AI'); };
 const noWait = { sleep: async () => undefined };
-const rows = SAMPLE.map(([bank, index, start, must]) => ({ question: (bank === 'M' ? MODELE : LAWRENCE)[index], start, must }));
+const rows = SAMPLE.map(([index, start, must]) => ({ question: BANCA[index], start, must }));
 
-describe('„Vezi în carte” fără AI: eșantion fix din bănci', () => {
+describe('„Vezi în carte” fără AI: eșantion fix din bancă', () => {
   it('indicii eșantionului arată spre grilele așteptate', () => {
     for (const row of rows) expect(row.question?.text.startsWith(row.start), row.start).toBe(true);
   });

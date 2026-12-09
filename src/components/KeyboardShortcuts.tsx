@@ -182,7 +182,7 @@ export default function KeyboardShortcuts() {
                 whileTap={calmMotion ? undefined : { scale: 0.9 }}
                 onClick={() => setOpen(false)}
                 aria-label="Închide"
-                className="p-2 rounded-xl transition-all"
+                className="p-2 rounded-xl transition-[background-color,color,transform,opacity]"
                 style={{ color: theme.text3, background: theme.surface2, cursor: 'pointer' }}>
                 <X size={14} />
               </motion.button>

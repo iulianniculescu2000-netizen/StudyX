@@ -36,7 +36,7 @@ describe('gărzi de performanță', () => {
     for (const f of css) expect(read(f), rel(f)).not.toMatch(/transition\s*:\s*all\b/);
     const withAll = tsx.filter((f) => /\btransition-all\b/.test(read(f))).map(rel).sort();
     // Cazuri existente; fiecare poate fi îngustat la proprietățile animate efectiv.
-    const GRANDFATHERED = ['components/BookTableOfContents.tsx', 'components/KeyboardShortcuts.tsx', 'components/PremiumSelect.tsx'];
+    const GRANDFATHERED: string[] = [];
     for (const f of withAll) expect(GRANDFATHERED, `transition-all nou în ${f}`).toContain(f);
   });
 

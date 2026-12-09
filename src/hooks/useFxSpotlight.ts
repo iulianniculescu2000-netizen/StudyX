@@ -34,6 +34,10 @@ export function useFxSpotlight(): void {
       el?.style.removeProperty('--tilt-x');
       el?.style.removeProperty('--tilt-y');
     };
+    const resetActive = () => {
+      if (last) { clear(last); last = null; }
+      if (lastTilt) { clearTilt(lastTilt); lastTilt = null; }
+    };
     const update = () => {
       frame = 0;
       if (performance.now() < scrollingUntil) return;
@@ -43,16 +47,17 @@ export function useFxSpotlight(): void {
       const target = element?.closest<HTMLElement>('.fx-spot') ?? null;
       if (last && last !== target) clear(last);
       last = target;
+      let spotRect: DOMRect | null = null;
       if (target) {
-        const rect = target.getBoundingClientRect();
-        target.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-        target.style.setProperty('--my', `${event.clientY - rect.top}px`);
+        spotRect = target.getBoundingClientRect();
+        target.style.setProperty('--mx', `${event.clientX - spotRect.left}px`);
+        target.style.setProperty('--my', `${event.clientY - spotRect.top}px`);
       }
       const tilt = lite() ? null : element?.closest<HTMLElement>('.fx-lift, .depth-card') ?? null;
       if (lastTilt && lastTilt !== tilt) clearTilt(lastTilt);
       lastTilt = tilt;
       if (tilt) {
-        const rect = tilt.getBoundingClientRect();
+        const rect = tilt === target && spotRect ? spotRect : tilt.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const px = (event.clientX - rect.left) / rect.width - 0.5;
         const py = (event.clientY - rect.top) / rect.height - 0.5;
@@ -62,6 +67,7 @@ export function useFxSpotlight(): void {
     };
     const onScroll = () => {
       scrollingUntil = performance.now() + 120;
+      resetActive();
     };
     const onMove = (event: PointerEvent) => {
       if (performance.now() < scrollingUntil) return;
@@ -69,13 +75,14 @@ export function useFxSpotlight(): void {
       if (!frame) frame = requestAnimationFrame(update);
     };
     document.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', resetActive, { passive: true });
     document.addEventListener('scroll', onScroll, { passive: true, capture: true });
     return () => {
       document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', resetActive);
       document.removeEventListener('scroll', onScroll, true);
       if (frame) cancelAnimationFrame(frame);
-      clear(last);
-      clearTilt(lastTilt);
+      resetActive();
     };
   }, []);
 }

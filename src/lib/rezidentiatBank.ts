@@ -15,10 +15,14 @@ import type { Quiz, QuizImportData } from '../types';
 import { parseImportedQuiz } from './quizImport';
 import { useQuizStore } from '../store/quizStore';
 import { useFolderStore } from '../store/folderStore';
-import { REZIDENTIAT_ROOT_NAME } from './rezidentiatRoot';
+import { findRezidentiatRootFolder, REZIDENTIAT_ROOT_NAME } from './rezidentiatRoot';
+import { isFolderSessionQuiz } from './rezidentiatOverview';
 
 /** Generic marker on ANY rezidențiat-scoped quiz — every real bank, and AI packs generated in exam style from Residency chapters. */
 export const REZIDENTIAT_TAG = 'rezidentiat';
+
+export const CURRENT_BANK_ID = 'banca-rez-v2';
+export const CURRENT_BANK_TAG = 'rezidentiat-bank:banca-rez-v2';
 
 interface BankSpecialty {
   specialty: string;
@@ -40,20 +44,12 @@ export interface RezidentiatBankInfo {
 
 export const REZIDENTIAT_BANKS: RezidentiatBankInfo[] = [
   {
-    id: 'lawrence-kumar-v1',
-    tag: 'rezidentiat-bank:lawrence-kumar-v1',
-    label: 'Lawrence + Kumar',
-    sourceLabel: 'Lawrence (chirurgie) + Kumar (medicină internă)',
-    description: '~2050 de grile reale de rezidențiat, verificate',
-    load: async () => (await import('../data/rezidentiat/lawrence-kumar.json')).default as unknown as BankDiscipline[],
-  },
-  {
-    id: 'modele-grile-v1',
-    tag: 'rezidentiat-bank:modele-grile-v1',
-    label: 'Modele Grile',
-    sourceLabel: 'Cardiologie, Neurologie, Chirurgie, Pediatrie și alte 20+ discipline',
-    description: '~2175 de grile reale, organizate pe patologie',
-    load: async () => (await import('../data/rezidentiat/modele-grile.json')).default as unknown as BankDiscipline[],
+    id: CURRENT_BANK_ID,
+    tag: CURRENT_BANK_TAG,
+    label: 'Banca de grile — Kumar',
+    sourceLabel: 'Kumar și Clark — Medicină Clinică',
+    description: '2.082 de grile de rezidențiat, organizate pe capitole (118 seturi)',
+    load: async () => (await import('../data/rezidentiat/banca-rez.json')).default as unknown as BankDiscipline[],
   },
 ];
 
@@ -102,4 +98,101 @@ export async function importRezidentiatBank(bank: RezidentiatBankInfo): Promise<
   }
   useQuizStore.getState().addQuizzes(created);
   return { quizzes: quizCount, questions: totalQuestions };
+}
+
+const migrationStorageKey = (profileId: string) => `studyx:bank-migrated:${profileId}:${CURRENT_BANK_ID}`;
+
+function readMigrationDone(profileId: string): boolean {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(migrationStorageKey(profileId)) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeMigrationDone(profileId: string): void {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(migrationStorageKey(profileId), '1');
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+/**
+ * Elimină automat băncile vechi de grile (ex. `lawrence-kumar-v1`, `modele-grile-v1`)
+ * din profilul activ, curăță folderele rămase goale sub „Rezidențiat” și importă
+ * noua bancă curentă (`banca-rez-v2`) o singură dată per profil.
+ * Grilele create de utilizator, cele generate cu AI și flashcardurile rămân intacte.
+ */
+export async function syncRezidentiatBankMigration(
+  profileId = 'default',
+): Promise<{ removedQuizzes: number; removedFolders: number; imported?: { quizzes: number; questions: number } }> {
+  const quizStore = useQuizStore.getState();
+  const folderStore = useFolderStore.getState();
+
+  const legacyQuizzes = quizStore.quizzes.filter((quiz) =>
+    (quiz.tags ?? []).some((t) => t.startsWith('rezidentiat-bank:') && t !== CURRENT_BANK_TAG),
+  );
+  const legacyIds = new Set(legacyQuizzes.map((q) => q.id));
+
+  // Șterge și sesiunile mixte (`folder-session:*`) ale folderelor care rămân fără niciun set non-legacy.
+  const folderHasKeptQuiz = new Set<string>();
+  for (const q of quizStore.quizzes) {
+    if (!legacyIds.has(q.id) && !isFolderSessionQuiz(q) && q.folderId) {
+      folderHasKeptQuiz.add(q.folderId);
+    }
+  }
+  const staleMixIds = quizStore.quizzes
+    .filter((q) => isFolderSessionQuiz(q) && q.folderId && !folderHasKeptQuiz.has(q.folderId))
+    .map((q) => q.id);
+
+  const toDelete = [...legacyIds, ...staleMixIds];
+  if (toDelete.length > 0) {
+    quizStore.bulkDeleteQuizzes(toDelete);
+  }
+
+  // Curăță bottom-up folderele goale de sub „Rezidențiat” (fără a șterge rădăcina sau foldere cu conținut).
+  let removedFolders = 0;
+  const root = findRezidentiatRootFolder(folderStore.folders);
+  if (root) {
+    const insideRoot = new Set<string>([root.id]);
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const f of useFolderStore.getState().folders) {
+        if (f.parentId && insideRoot.has(f.parentId) && !insideRoot.has(f.id)) {
+          insideRoot.add(f.id);
+          grew = true;
+        }
+      }
+    }
+
+    let pruned = true;
+    while (pruned) {
+      pruned = false;
+      const currentFolders = useFolderStore.getState().folders;
+      const currentQuizzes = useQuizStore.getState().quizzes;
+      const usedFolderIds = new Set(currentQuizzes.map((q) => q.folderId).filter((id): id is string => !!id));
+      const parentIds = new Set(currentFolders.map((f) => f.parentId).filter((id): id is string => !!id));
+
+      for (const folder of currentFolders) {
+        if (folder.id === root.id || !insideRoot.has(folder.id)) continue;
+        if (!usedFolderIds.has(folder.id) && !parentIds.has(folder.id)) {
+          useFolderStore.getState().deleteFolder(folder.id);
+          removedFolders += 1;
+          pruned = true;
+        }
+      }
+    }
+  }
+
+  const currentBank = REZIDENTIAT_BANKS[0];
+  let imported: { quizzes: number; questions: number } | undefined;
+  const alreadyHasCurrent = currentBank ? isBankImported(currentBank) : true;
+  if (currentBank && !alreadyHasCurrent && (!readMigrationDone(profileId) || legacyQuizzes.length > 0)) {
+    imported = await importRezidentiatBank(currentBank);
+  }
+  writeMigrationDone(profileId);
+
+  return { removedQuizzes: legacyQuizzes.length, removedFolders, imported };
 }

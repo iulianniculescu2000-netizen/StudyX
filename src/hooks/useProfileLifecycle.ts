@@ -6,6 +6,7 @@ import { useStatsStore } from '../store/statsStore';
 import { useAIStore } from '../store/aiStore';
 import { flushProfileDataSync, loadProfileData, saveProfileData, saveProfileNamespace } from '../store/profileStorage';
 import { cancelIdleTask, scheduleIdleTask } from '../lib/idleTaskScheduler';
+import { syncRezidentiatBankMigration } from '../lib/rezidentiatBank';
 
 type AddToast = (message: string, type?: 'success' | 'error' | 'warning' | 'info', duration?: number) => void;
 
@@ -52,6 +53,7 @@ export function useProfileLifecycle({
 
         if (current) {
           await loadProfileData(current);
+          await syncRezidentiatBankMigration(current).catch(() => undefined);
         }
 
         prevProfileIdRef.current = current;

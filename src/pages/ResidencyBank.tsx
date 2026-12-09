@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronRight, Library, Play, Plus, Shuffle } from 'lucide-react';
+import { ChevronRight, Library, Play, Plus, Search, Shuffle, X } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import FxPage from '../components/fx/FxPage';
 import PageHeader from '../components/ui/PageHeader';
@@ -17,6 +17,9 @@ import { buildBankTree, type BankChapter } from '../lib/rezidentiatBankTree';
 import { startQuizMix } from '../lib/quizMixSession';
 import { plural } from '../lib/plural';
 import type { SpecialtyOverview } from '../lib/rezidentiatOverview';
+
+const fold = (value: string) =>
+  value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
 /** „Cardiologie — Test 3” devine „Test 3”: capitolul e deja titlul de deasupra. */
 function shortTitle(title: string, name: string): string {
@@ -81,7 +84,12 @@ function ChapterRow({ node, open, mounted, onToggle, first }: { node: BankChapte
                 key={quiz.id}
                 to={`/quiz/${quiz.id}`}
                 className="fine-row flex items-center gap-3 px-3.5 py-2.5"
-                style={{ borderRadius: 0, borderTop: index === 0 ? undefined : '1px solid var(--hairline)' }}
+                style={{
+                  borderRadius: 0,
+                  borderTop: index === 0 ? undefined : '1px solid var(--hairline)',
+                  contentVisibility: 'auto',
+                  containIntrinsicSize: '0 54px',
+                }}
               >
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[13.5px] font-semibold" style={{ color: theme.text }}>
@@ -114,6 +122,38 @@ export default function ResidencyBank() {
   const [seenChapters, setSeenChapters] = useState<ReadonlySet<number>>(() => new Set());
   const [choosingFolder, setChoosingFolder] = useState(false);
   const [importFolder, setImportFolder] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+
+  const needle = fold(query);
+  const filteredBooks = useMemo(() => {
+    if (!needle) return tree.books;
+    return tree.books
+      .map((book) => {
+        const chapters = book.chapters
+          .map((node) => {
+            const chapterMatches = fold(node.chapter.label).includes(needle);
+            if (chapterMatches) return node;
+            const matchingQuizzes = node.quizzes.filter((q) => fold(q.title).includes(needle));
+            if (matchingQuizzes.length === 0) return null;
+            return {
+              ...node,
+              quizzes: matchingQuizzes,
+              questionCount: matchingQuizzes.reduce((s, q) => s + q.questions.length, 0),
+            };
+          })
+          .filter((node): node is BankChapter => !!node);
+        if (chapters.length === 0) return null;
+        return { ...book, chapters };
+      })
+      .filter((b): b is NonNullable<typeof b> => !!b);
+  }, [tree.books, needle]);
+
+  const filteredOther = useMemo(() => {
+    if (!needle) return tree.other;
+    return tree.other.filter(
+      (s) => fold(s.name).includes(needle) || s.quizzes.some((q) => fold(q.title).includes(needle)),
+    );
+  }, [tree.other, needle]);
 
   if (!hydrated) return <PageSkeleton />;
 
@@ -142,11 +182,41 @@ export default function ResidencyBank() {
         />
         {importFolder && <ImportQuizButton hideTrigger open targetFolderId={importFolder} onClose={() => setImportFolder(null)} />}
 
+        {(tree.books.length > 0 || tree.other.length > 0) && (
+          <div className="glass-panel flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5">
+            <Search size={16} aria-hidden style={{ color: theme.text3, flexShrink: 0 }} />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Caută capitol sau set de grile…"
+              aria-label="Caută capitol sau set de grile"
+              className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:opacity-60"
+              style={{ color: theme.text }}
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Șterge căutarea"
+                className="fine-chip flex h-6 w-6 items-center justify-center rounded-full"
+                style={{ color: theme.text3 }}
+              >
+                <X size={13} aria-hidden />
+              </button>
+            )}
+          </div>
+        )}
+
         {tree.books.length === 0 && tree.other.length === 0 && (
           <EmptyState icon={Library} title="Banca de grile e goală." primary={{ label: 'Înapoi la Rezidențiat', to: '/rezidentiat' }} />
         )}
 
-        {tree.books.map((book) => (
+        {needle && filteredBooks.length === 0 && filteredOther.length === 0 && (
+          <EmptyState icon={Search} title="Niciun set nu se potrivește căutării." secondary={{ label: 'Șterge filtrul', onClick: () => setQuery('') }} />
+        )}
+
+        {filteredBooks.map((book) => (
           <section key={book.code} aria-label={book.name}>
             <div className="mb-2 flex items-center justify-between gap-3">
               <div className="min-w-0">
@@ -158,28 +228,33 @@ export default function ResidencyBank() {
               <ProgressRing percent={book.progress} label={`${book.progress}% parcurs din ${book.short}`} />
             </div>
             <div className="glass-panel overflow-hidden rounded-2xl">
-              {book.chapters.map((node, index) => (
-                <ChapterRow
-                  key={node.chapter.index}
-                  node={node}
-                  first={index === 0}
-                  open={openChapter === node.chapter.index}
-                  mounted={seenChapters.has(node.chapter.index)}
-                  onToggle={() => {
-                    setSeenChapters((seen) => (seen.has(node.chapter.index) ? seen : new Set(seen).add(node.chapter.index)));
-                    setOpenChapter((current) => (current === node.chapter.index ? null : node.chapter.index));
-                  }}
-                />
-              ))}
+              {book.chapters.map((node, index) => {
+                const isSearching = needle.length > 0;
+                const isOpen = isSearching || openChapter === node.chapter.index;
+                const isMounted = isSearching || seenChapters.has(node.chapter.index);
+                return (
+                  <ChapterRow
+                    key={node.chapter.index}
+                    node={node}
+                    first={index === 0}
+                    open={isOpen}
+                    mounted={isMounted}
+                    onToggle={() => {
+                      setSeenChapters((seen) => (seen.has(node.chapter.index) ? seen : new Set(seen).add(node.chapter.index)));
+                      setOpenChapter((current) => (current === node.chapter.index ? null : node.chapter.index));
+                    }}
+                  />
+                );
+              })}
             </div>
           </section>
         ))}
 
-        {tree.other.length > 0 && (
+        {filteredOther.length > 0 && (
           <section aria-label="Grilele tale și alte seturi">
             <SectionLabel className="mb-2">Grilele tale și alte seturi</SectionLabel>
             <div className="glass-panel overflow-hidden rounded-2xl">
-              {tree.other.map((specialty, index) => (
+              {filteredOther.map((specialty, index) => (
                 <Link
                   key={specialty.folder.id}
                   to={otherHref(specialty)}

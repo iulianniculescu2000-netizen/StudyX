@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useFolderStore } from '../store/folderStore';
 import { useQuizStore } from '../store/quizStore';
-import { importRezidentiatBank } from './rezidentiatBank';
+import { CURRENT_BANK_TAG, importRezidentiatBank, syncRezidentiatBankMigration } from './rezidentiatBank';
 import type { RezidentiatBankInfo } from './rezidentiatBank';
+import type { Quiz } from '../types';
 
 const bank = {
   tag: 'rezidentiat-bank:test',
@@ -12,7 +13,30 @@ const bank = {
   }],
 } as unknown as RezidentiatBankInfo;
 
+function makeQuiz(id: string, title: string, folderId: string | null, tags: string[]): Quiz {
+  return {
+    id,
+    title,
+    description: '',
+    emoji: '🩺',
+    color: 'blue',
+    category: 'Rezidențiat',
+    folderId,
+    tags,
+    createdAt: Date.now(),
+    questions: [{
+      id: `${id}-q1`,
+      text: 'Întrebare test',
+      options: [
+        { id: 'a', text: 'A', isCorrect: true },
+        { id: 'b', text: 'B', isCorrect: false },
+      ],
+    }],
+  };
+}
+
 beforeEach(() => {
+  localStorage.clear();
   useFolderStore.getState()._hydrate({ folders: [] });
   useQuizStore.getState()._hydrate({ quizzes: [], sessions: [] });
 });
@@ -31,5 +55,42 @@ describe('importRezidentiatBank', () => {
     await importRezidentiatBank(bank);
     const disciplines = useFolderStore.getState().folders.filter((f) => f.parentId === root);
     expect(disciplines).toHaveLength(1);
+  });
+});
+
+describe('syncRezidentiatBankMigration', () => {
+  it('șterge băncile vechi, curăță folderele goale, păstrează grilele proprii/AI și importă noua bancă', async () => {
+    const root = useFolderStore.getState().addFolder('Rezidențiat', '🩺', 'blue', null);
+    const oldDisc = useFolderStore.getState().addFolder('Chirurgie', '📚', 'blue', root);
+    const oldSpec = useFolderStore.getState().addFolder('Esofag', '🩹', 'blue', oldDisc);
+    const aiFolder = useFolderStore.getState().addFolder('Grile AI', '✨', 'purple', root);
+
+    useQuizStore.getState()._hydrate({
+      quizzes: [
+        makeQuiz('old-1', 'Esofag Set 1', oldSpec, ['rezidentiat', 'rezidentiat-bank:lawrence-kumar-v1']),
+        makeQuiz('old-2', 'Cardio Modele', oldSpec, ['rezidentiat', 'rezidentiat-bank:modele-grile-v1']),
+        makeQuiz('mix-old', 'Mix vechi', oldSpec, ['folder-session:' + oldSpec]),
+        makeQuiz('user-1', 'Grilele mele', null, ['facultate']),
+        makeQuiz('ai-1', 'Cardio AI', aiFolder, ['rezidentiat', 'ai-studio']),
+      ],
+      sessions: [],
+    });
+
+    const result = await syncRezidentiatBankMigration('prof-test');
+    expect(result.removedQuizzes).toBe(2);
+    expect(result.removedFolders).toBe(2); // oldSpec + oldDisc
+    expect(result.imported?.quizzes).toBe(118);
+    expect(result.imported?.questions).toBe(2082);
+
+    const remaining = useQuizStore.getState().quizzes;
+    expect(remaining.some((q) => q.id === 'old-1' || q.id === 'old-2' || q.id === 'mix-old')).toBe(false);
+    expect(remaining.some((q) => q.id === 'user-1')).toBe(true);
+    expect(remaining.some((q) => q.id === 'ai-1')).toBe(true);
+    expect(remaining.some((q) => q.tags?.includes(CURRENT_BANK_TAG))).toBe(true);
+
+    // A doua rulare este idempotentă
+    const second = await syncRezidentiatBankMigration('prof-test');
+    expect(second.removedQuizzes).toBe(0);
+    expect(second.imported).toBeUndefined();
   });
 });

@@ -133,6 +133,7 @@ const CATEGORY_ALIASES: Array<[string, number]> = [
   ['gastroenterologie', 12],
   ['hepatic', 13],
   ['hepatice', 13],
+  ['nefrologie', 14],
   ['renale', 14],
   ['renal', 14],
   ['tract urinar', 14],

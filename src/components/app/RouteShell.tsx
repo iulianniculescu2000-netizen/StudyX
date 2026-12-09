@@ -157,7 +157,7 @@ function PageWrapper({ children }: { children: ReactNode }) {
   return (
     <div
       ref={hostRef}
-      style={{ height: '100%', width: '100%', overflow: 'auto' }}
+      style={{ height: '100%', width: '100%', overflow: 'auto', overscrollBehaviorY: 'contain' }}
       className="custom-scrollbar route-scroll-host"
     >
       {children}

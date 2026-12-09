@@ -74,7 +74,7 @@ export default function BookTableOfContents({ source, theme }: { source: AIKnowl
   }
 
   const buttonBase =
-    'flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-all';
+    'flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-[background-color,border-color,color,transform,opacity]';
 
   if (isKumar) {
     return (

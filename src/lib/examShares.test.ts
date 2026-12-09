@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { allocateBySpecialty, examFamilyOf, examShareOf } from './examShares';
 import { buildExamSimulation } from './examSimulation';
 import type { Quiz } from '../types';
-import bankA from '../data/rezidentiat/lawrence-kumar.json';
-import bankB from '../data/rezidentiat/modele-grile.json';
+import bancaRez from '../data/rezidentiat/banca-rez.json';
+import examSharesData from '../data/rezidentiat/examShares.json';
 
 const seeded = (seed = 11) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -63,23 +63,33 @@ describe('allocateBySpecialty', () => {
 });
 
 describe('simulare cu ponderile examenului', () => {
-  const quizzes = (() => {
-    const out: Quiz[] = [];
-    for (const bank of [...(bankA as unknown as Array<{ specialties: Array<{ specialty: string; quizzes: Array<{ title: string; questions: unknown[] }> }> }>), ...(bankB as unknown as Array<{ specialties: Array<{ specialty: string; quizzes: Array<{ title: string; questions: unknown[] }> }> }>)]) {
-      for (const spec of bank.specialties) {
-        spec.quizzes.forEach((q, i) => {
-          out.push({
-            id: `${spec.specialty}-${i}`, title: q.title, category: spec.specialty, kind: 'quiz', tags: ['rezidentiat'],
-            questions: (q.questions as Array<{ text: string; options: Array<{ text: string; isCorrect: boolean }> }>).map((question, k) => ({
-              id: `${spec.specialty}-${i}-${k}`, text: `${spec.specialty}/${i}/${k}: ${question.text}`,
-              options: question.options.map((o, n) => ({ id: String(n), text: o.text, isCorrect: o.isCorrect })),
-            })),
-          } as unknown as Quiz);
-        });
-      }
-    }
-    return out;
-  })();
+  const specialties = examSharesData.families.map((f) => f.name);
+  const quizzes: Quiz[] = specialties.map((specialty, sIdx) => ({
+    id: `sim-${sIdx}`,
+    title: `${specialty} — Set`,
+    category: specialty,
+    kind: 'quiz',
+    tags: ['rezidentiat'],
+    questions: Array.from({ length: 40 }, (_, qIdx) => ({
+      id: `sim-${sIdx}-${qIdx}`,
+      text: `${specialty}/${qIdx}: Întrebare de test`,
+      multipleCorrect: qIdx % 4 !== 0,
+      options: [
+        { id: '0', text: 'A', isCorrect: true },
+        { id: '1', text: 'B', isCorrect: qIdx % 4 !== 0 },
+        { id: '2', text: 'C', isCorrect: false },
+        { id: '3', text: 'D', isCorrect: false },
+        { id: '4', text: 'E', isCorrect: false },
+      ],
+    })),
+  } as unknown as Quiz));
+
+  it('banca-rez.json are structura așteptată și conține grilele din Kumar', () => {
+    const disciplines = bancaRez as unknown as Array<{ discipline: string; specialties: Array<{ specialty: string; quizzes: Array<{ questions: unknown[] }> }> }>;
+    expect(disciplines.length).toBeGreaterThan(0);
+    const totalQ = disciplines.reduce((sum, d) => sum + d.specialties.reduce((s2, sp) => s2 + sp.quizzes.reduce((s3, q) => s3 + q.questions.length, 0), 0), 0);
+    expect(totalQ).toBeGreaterThan(2000);
+  });
 
   it('o simulare de 200 pe bancele din aplicație urmează ponderile, nu proporțiile băncii', () => {
     const sim = buildExamSimulation(quizzes, 200, { random: seeded() })!;

@@ -108,7 +108,7 @@ export default function PremiumSelect({ options, value, onChange, icon, label }:
         aria-expanded={open}
         aria-label={label && selected ? `${label}: ${selected.label}` : undefined}
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-xl transition-all hover:opacity-80 active:scale-[0.98]"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-xl transition-[background-color,border-color,color,transform,opacity] hover:opacity-80 active:scale-[0.98]"
         style={{ background: theme.surface2, border: `1px solid ${theme.border2}` }}
       >
         {icon}
