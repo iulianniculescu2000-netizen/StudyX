@@ -9,6 +9,7 @@ import type { Topic } from './organizare/types';
 import { rememberPrebuiltChunks } from '../ai/pageMarkers';
 import { BUNDLED_BOOK_NAMES } from './bundledBookNames';
 import { normalizeSearchText } from '../ai/medicalSynonyms';
+import { applyStructuredChapters, collectExtraStructuredPages, loadStructuredChapters } from './structuredChapters';
 
 const LOADERS: Record<BookCode, () => Promise<{ default: string[] }>> = {
   K: () => import('../data/rezidentiat/library/kumar.pages.json'),
@@ -24,12 +25,21 @@ const cache = new Map<BookCode, Promise<string[]>>();
  * Se regenerează cu: node scripts/map-owner-folder.mjs lawrence <folderCarti> "" src/data/rezidentiat/library/lawrence.extra.json
  */
 async function extraBookPages(book: BookCode): Promise<Array<{ printed: number; text: string }>> {
-  if (book !== 'L') return [];
-  const extra = (await import('../data/rezidentiat/library/lawrence.extra.json')).default as Record<string, string>;
-  return Object.entries(extra)
-    .map(([printed, text]) => ({ printed: Number(printed), text }))
-    .filter((entry) => Number.isFinite(entry.printed) && entry.text.trim())
-    .sort((a, b) => a.printed - b.printed);
+  const byPrinted = new Map<number, string>();
+  if (book === 'L') {
+    const extra = (await import('../data/rezidentiat/library/lawrence.extra.json')).default as Record<string, string>;
+    for (const [printed, text] of Object.entries(extra)) {
+      const n = Number(printed);
+      if (Number.isFinite(n) && text.trim()) byPrinted.set(n, text);
+    }
+  }
+  const chapters = await loadStructuredChapters(book);
+  for (const entry of collectExtraStructuredPages(book, chapters)) {
+    byPrinted.set(entry.printed, entry.text);
+  }
+  return Array.from(byPrinted.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map(([printed, text]) => ({ printed, text }));
 }
 
 /** Marcajul blocului de text din imagini (scheme, legende, casete, note) adăugat la finalul paginii. */
@@ -55,7 +65,12 @@ ${extra}` : text;
 export function loadBookPages(book: BookCode): Promise<string[]> {
   let pages = cache.get(book);
   if (!pages) {
-    pages = LOADERS[book]().then((m) => withFigureText(book, m.default));
+    pages = LOADERS[book]()
+      .then((m) => withFigureText(book, m.default))
+      .then(async (pagesWithFigures) => {
+        const chapters = await loadStructuredChapters(book);
+        return chapters.length > 0 ? applyStructuredChapters(book, pagesWithFigures, chapters) : pagesWithFigures;
+      });
     cache.set(book, pages);
     pages.catch(() => cache.delete(book));
   }

@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { StickyNote, Search, Trash2, X, Sparkles, Loader2, CreditCard, ExternalLink, FileQuestion, HelpCircle, Filter, Network, Pencil } from 'lucide-react';
+import { StickyNote, Search, Trash2, X, Sparkles, Loader2, CreditCard, ExternalLink, FileQuestion, HelpCircle, Filter, Network, Pencil, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import { useNotesStore } from '../store/notesStore';
 import { useQuizStore } from '../store/quizStore';
@@ -82,37 +82,63 @@ export default function Notes() {
     }, { replace: true });
   };
 
+  // Index questions once per quizzes change so enriched notes avoid O(notes × 2,000+) scans.
+  const questionLookup = useMemo(() => {
+    const map = new Map<string, { quiz: EnrichedNoteItem['quiz']; question: EnrichedNoteItem['question'] }>();
+    for (const quiz of quizzes) {
+      for (const q of quiz.questions) {
+        if (!map.has(q.id)) map.set(q.id, { quiz, question: q });
+      }
+    }
+    return map;
+  }, [quizzes]);
+
   // Build enriched notes list: questionId → { noteText, question, quiz }
   const enriched = useMemo(() => {
     return Object.entries(notes)
       .map(([questionId, text]) => {
-        let quizFound = null;
-        let questionFound = null;
-        for (const quiz of quizzes) {
-          const q = quiz.questions.find(q => q.id === questionId);
-          if (q) { quizFound = quiz; questionFound = q; break; }
-        }
-        return { questionId, text, quiz: quizFound, question: questionFound };
+        const hit = questionLookup.get(questionId);
+        return { questionId, text, quiz: hit?.quiz ?? null, question: hit?.question ?? null };
       })
       .filter(n => n.text.trim().length > 0)
       .sort((a, b) => (a.quiz?.title ?? '').localeCompare(b.quiz?.title ?? '', 'ro'));
-  }, [notes, quizzes]);
+  }, [notes, questionLookup]);
 
   const groupKeyOf = (n: { questionId: string; quiz: { id: string } | null }) =>
     isSchemaId(n.questionId) && !n.quiz ? SCHEMA_GROUP : (n.quiz?.id ?? '__orphan__');
 
   const schemaNoteCount = enriched.filter((n) => groupKeyOf(n) === SCHEMA_GROUP).length;
 
-  const filtered = enriched.filter(n => {
+  const filtered = useMemo(() => enriched.filter(n => {
     if (quizFilter && groupKeyOf(n) !== quizFilter) return false;
     if (!search.trim()) return true;
     return matchesQuery(`${n.text} ${n.question?.text ?? ''} ${n.quiz?.title ?? ''}`, search);
-  });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [enriched, quizFilter, search]);
   const filterTitle = quizFilter
     ? (quizzes.find(q => q.id === quizFilter)?.title ?? (quizFilter === SCHEMA_GROUP ? 'Scheme' : quizFilter === '__orphan__' ? 'Grilă ștearsă' : 'Grilă'))
     : '';
 
-  // Group by quiz
+  // Group all enriched notes by set for the overview cards
+  const groups = useMemo(() => {
+    const map = new Map<string, EnrichedNoteItem[]>();
+    for (const n of enriched) {
+      const key = groupKeyOf(n);
+      if (!map.has(key)) map.set(key, []);
+      map.get(key)!.push(n);
+    }
+    return Array.from(map.entries()).map(([key, list]) => ({
+      key,
+      quiz: list[0]?.quiz ?? null,
+      notes: list,
+      count: list.length,
+    }));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enriched]);
+
+  const showSetCards = enriched.length > 0 && !quizFilter && !search.trim();
+
+  // Group filtered notes by quiz for the virtualized list
   const grouped = useMemo(() => {
     const map = new Map<string, typeof filtered>();
     for (const n of filtered) {
@@ -370,16 +396,19 @@ export default function Notes() {
         )}
 
         {quizFilter && (
-          <div className="mb-4 flex">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <button
+              type="button"
               onClick={() => updateParam('quiz', '')}
-              aria-label={`Elimină filtrul pe grila ${filterTitle}`}
-              className="fine-chip press-feedback inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
+              aria-label={`Înapoi la toate seturile (elimină filtrul ${filterTitle})`}
+              className="fine-chip press-feedback focus-ring inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
               style={{ color: theme.accentText, background: `${theme.accent}15` }}>
-              <Filter size={12} aria-hidden="true" />
-              {filterTitle}
-              <X size={12} aria-hidden="true" />
+              <ChevronLeft size={14} aria-hidden="true" />
+              Toate seturile
             </button>
+            <span className="text-xs font-medium" style={{ color: theme.text3 }}>
+              {plural(filtered.length, 'notiță', 'notițe')} în {filterTitle}
+            </span>
           </div>
         )}
 
@@ -403,8 +432,59 @@ export default function Notes() {
           />
         )}
 
+        {/* Overview: clickable cards per quiz set */}
+        {showSetCards && (
+          <div className="grid gap-3.5 sm:grid-cols-2" data-testid="notes-set-grid">
+            {groups.map((group, idx) => {
+              const first = group.notes[0];
+              const isSchema = group.key === SCHEMA_GROUP;
+              const title = isSchema ? 'Scheme' : (group.quiz?.title ?? 'Grilă ștearsă');
+              const preview = first
+                ? (isSchemaId(first.questionId) && !first.quiz ? splitSchemaNote(first.text).title : first.text)
+                : '';
+              return (
+                <button
+                  key={group.key}
+                  type="button"
+                  {...(idx === 0 ? { 'data-tutorial': 'notes-entry' } : {})}
+                  onClick={() => updateParam('quiz', group.key)}
+                  className="glass-panel fx-lift fx-spot press-feedback focus-ring flex flex-col justify-between rounded-2xl p-4 text-left"
+                >
+                  <div className="flex w-full items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg"
+                        style={{ background: `${theme.accent}16`, color: theme.accentText }}
+                      >
+                        {isSchema ? <Network size={18} aria-hidden="true" /> : group.quiz ? <span aria-hidden="true">{group.quiz.emoji}</span> : <FileQuestion size={18} aria-hidden="true" />}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="truncate text-[15px] font-semibold" style={{ color: theme.text }}>{title}</div>
+                        {group.quiz?.category && (
+                          <div className="truncate text-[12px]" style={{ color: theme.text3 }}>{group.quiz.category}</div>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold" style={{ background: `${theme.accent}15`, color: theme.accentText }}>
+                        {plural(group.count, 'notiță', 'notițe')}
+                      </span>
+                      <ChevronRight size={15} aria-hidden="true" style={{ color: theme.text3 }} />
+                    </div>
+                  </div>
+                  {preview && (
+                    <p className="mt-3 truncate text-[12.5px]" style={{ color: theme.text2 }}>
+                      {preview}
+                    </p>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {/* Notes grouped by quiz - Virtualized */}
-        {flatItems.length > 0 && (
+        {!showSetCards && flatItems.length > 0 && (
           <div
             style={{
               height: `${rowVirtualizer.getTotalSize()}px`,

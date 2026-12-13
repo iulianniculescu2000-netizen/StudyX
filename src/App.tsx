@@ -96,10 +96,6 @@ function AppContent({ splashVisible }: { splashVisible: boolean }) {
   const [, setIsSwapping] = useState(false);
   const [addingProfile, setAddingProfile] = useState(false);
 
-  // Real input for Perspective AI: it used to get a hardcoded `currentLevel={5}`.
-  // The level comes from the same function the Realizări page uses
-  // (lib/gamificationProgress), so the two pages never disagree.
-  const predictiveLevel = useStudyLevel().level;
   useAchievementWatcher();
 
   const handleGlobalDrop = async (files: File[]) => {
@@ -299,7 +295,7 @@ function AppContent({ splashVisible }: { splashVisible: boolean }) {
                   <Route path="/notes" element={<PageRoute><Notes /></PageRoute>} />
                   <Route path="/settings" element={<PageRoute><Settings /></PageRoute>} />
                   <Route path="/gamification" element={<PageRoute><AIGamification userId={activeProfileId || ''} username={username || ''} /></PageRoute>} />
-                  <Route path="/analytics" element={<PageRoute><AIPredictiveAnalytics userId={activeProfileId} currentLevel={predictiveLevel} /></PageRoute>} />
+                  <Route path="/analytics" element={<PageRoute><AnalyticsRoute userId={activeProfileId} /></PageRoute>} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </m.div>
@@ -329,6 +325,11 @@ function AppContent({ splashVisible }: { splashVisible: boolean }) {
       )}
     </div>
   );
+}
+
+function AnalyticsRoute({ userId }: { userId: string | null }) {
+  const { level } = useStudyLevel();
+  return <AIPredictiveAnalytics userId={userId ?? ''} currentLevel={level} />;
 }
 
 export default function App() {

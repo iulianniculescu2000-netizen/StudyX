@@ -1,7 +1,7 @@
 import { plural } from '../lib/plural';
 import { useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ChevronRight, Layers, SearchX, Loader2, Play, Shuffle } from 'lucide-react';
+import { ChevronRight, Layers, SearchX, Play, Shuffle } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import FxPage from '../components/fx/FxPage';
 import SegmentedTabs from '../components/fx/SegmentedTabs';
@@ -10,13 +10,11 @@ import EmptyState from '../components/ui/EmptyState';
 import PageHeader from '../components/ui/PageHeader';
 import SectionLabel from '../components/ui/SectionLabel';
 import type { Quiz } from '../types';
-import { useToastStore } from '../store/toastStore';
 import { useQuizStore } from '../store/quizStore';
 import { useFolderStore } from '../store/folderStore';
 import BookShelf from '../components/residency/BookShelf';
 import { useRezidentiatOverview, useResidencyBooks } from '../components/residency/useResidencyData';
 import { bookDisciplineHint, disciplineKey, isFolderSessionQuiz, type SpecialtyOverview } from '../lib/rezidentiatOverview';
-import { startKumarDeckRoute } from '../lib/startKumarDeck';
 import { startQuizMix } from '../lib/quizMixSession';
 import { REZIDENTIAT_BANKS } from '../lib/rezidentiatBank';
 import { REZIDENTIAT_AI_FLASHCARDS_FOLDER_NAME, findRezidentiatRootFolder } from '../lib/rezidentiatRoot';
@@ -190,7 +188,6 @@ export default function ResidencyDiscipline() {
   const theme = useTheme();
   const navigate = useNavigate();
   const { folderId } = useParams<{ folderId: string }>();
-  const addToast = useToastStore((state) => state.addToast);
   const overview = useRezidentiatOverview();
   const { books } = useResidencyBooks();
   const folders = useFolderStore((state) => state.folders);
@@ -201,7 +198,6 @@ export default function ResidencyDiscipline() {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedId = searchParams.get('s');
   const setSelectedId = (id: string) => setSearchParams({ s: id }, { replace: true });
-  const [startingDeck, setStartingDeck] = useState(false);
 
   const discipline = overview.disciplines.find((d) => d.folder.id === folderId) ?? null;
   const selected = discipline?.specialties.find((s) => s.folder.id === selectedId) ?? discipline?.specialties[0] ?? null;
@@ -241,19 +237,6 @@ export default function ResidencyDiscipline() {
     );
   }
 
-  const openKumarDeck = async () => {
-    if (startingDeck) return;
-    setStartingDeck(true);
-    try {
-      const start = await startKumarDeckRoute();
-      if (start) navigate(start.path);
-      else addToast('Setul de carduri nu a putut fi încărcat.', 'error', 5000);
-    } catch (error) {
-      addToast(error instanceof Error ? error.message : 'Setul de carduri nu a putut fi încărcat.', 'error', 5000);
-    } finally {
-      setStartingDeck(false);
-    }
-  };
 
   return (
     <FxPage className="px-4 py-6 sm:px-8 sm:py-10">
@@ -312,7 +295,7 @@ export default function ResidencyDiscipline() {
             <div className="glass-panel overflow-hidden rounded-2xl">
               <button
                 type="button"
-                onClick={() => void openKumarDeck()}
+                onClick={() => navigate('/rezidentiat/flashcarduri')}
                 className="fine-row flex w-full items-center gap-3 px-4 py-3.5 text-left"
                 style={{ borderRadius: 0 }}
               >
@@ -323,7 +306,7 @@ export default function ResidencyDiscipline() {
                   <div className="text-[14px] font-semibold" style={{ color: theme.text }}>Carduri Kumar</div>
                   <div className="text-[12px]" style={{ color: theme.text3 }}>Concepte cheie din manual, pe capitole</div>
                 </div>
-                {startingDeck ? <Loader2 size={16} className="animate-spin" style={{ color: theme.text3 }} /> : <ChevronRight size={16} style={{ color: theme.text3 }} />}
+                <ChevronRight size={16} style={{ color: theme.text3 }} />
               </button>
             </div>
             {aiDecks.length > 0 && (

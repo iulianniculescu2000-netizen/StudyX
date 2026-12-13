@@ -216,7 +216,7 @@ export default function Stats() {
   // Sessions per day (last 14 days)
   const last14Days = useMemo(() => lastLocalDays(new Date(), 14).map(({ key, date: d }) => {
     const dayStr = d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' });
-    const daySessions = sessionsByDay.get(key) ?? [];
+    const daySessions = (sessionsByDay.get(key) ?? []).filter((s) => s.total > 0);
     const count = daySessions.length;
     const dayAccuracy = daySessions.reduce((acc, s) => acc + s.score / s.total, 0);
     const avg = count > 0 ? Math.round((dayAccuracy / count) * 100) : 0;
@@ -229,6 +229,7 @@ export default function Stats() {
   // Accuracy per quiz
   const quizAccuracyData = useMemo(() => quizzes
     .map(q => ({
+      id: q.id,
       name: q.title.length > 15 ? q.title.substring(0, 15) + '...' : q.title,
       acuratete: quizAccuracy.get(q.id) ?? 0,
       sesiuni: sessionCountByQuiz.get(q.id) ?? 0,
@@ -516,7 +517,7 @@ export default function Stats() {
                 </h2>
                 <div className="space-y-3">
                   {quizAccuracyData.map(q => (
-                    <div key={q.name} className="flex items-center gap-3">
+                    <div key={q.id} className="flex items-center gap-3">
                       <span className="text-sm w-36 truncate flex-shrink-0" style={{ color: theme.text2 }}>{q.name}</span>
                       <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: theme.surface2 }}>
                         <motion.div className="h-full w-full origin-left rounded-full"
@@ -574,16 +575,18 @@ export default function Stats() {
                   </div>
                 ))}
               </div>
-              <Link
-                to="/analytics"
-                className="glass-panel fx-lift press-feedback focus-ring mt-4 flex items-center justify-between gap-3 rounded-[var(--r-md)] px-4 py-3"
-              >
-                <span>
-                  <span className="block text-sm font-semibold" style={{ color: theme.text }}>Vezi pregătirea în Perspective AI</span>
-                  <span className="block text-xs" style={{ color: theme.text3 }}>Estimări și ritmul necesar, calculate din activitatea ta</span>
-                </span>
-                <ArrowRight size={16} style={{ color: theme.accentText }} />
-              </Link>
+              {(readiness.weakCount > 0 || readiness.dueCount > 0) && (
+                <Link
+                  to="/review"
+                  className="glass-panel fx-lift press-feedback focus-ring mt-4 flex items-center justify-between gap-3 rounded-[var(--r-md)] px-4 py-3"
+                >
+                  <span>
+                    <span className="block text-sm font-semibold" style={{ color: theme.text }}>Începe o sesiune de recapitulare</span>
+                    <span className="block text-xs" style={{ color: theme.text3 }}>Recapitulează întrebările slabe și restante</span>
+                  </span>
+                  <ArrowRight size={16} style={{ color: theme.accentText }} />
+                </Link>
+              )}
             </StatsCard>
 
             {errorTypes.typed > 0 && (
@@ -651,7 +654,7 @@ export default function Stats() {
                 <div className="space-y-2">
                   {weakQuestionItems.map(({ ws, quiz, question, acc }, wi) => (
                       <button
-                        key={ws.questionId}
+                        key={`${ws.quizId}:${ws.questionId}`}
                         onClick={() => navigate(`/play/${quiz.id}`, { state: { wrongQuestionsOnly: [ws.questionId] } })}
                         title="Exersează doar această întrebare"
                         className={`fine-row press-feedback focus-ring flex w-full items-start gap-3 rounded-[var(--r-sm)] p-3 text-left ${calmMotion ? '' : 'fx-rise'}`}

@@ -31,6 +31,7 @@ export default function Mascot({ accent, thinking = false, calm = false, size = 
   const svgRef = useRef<SVGSVGElement | HTMLDivElement>(null);
   const gazeRef = useRef<SVGGElement | HTMLDivElement>(null);
   const [asleep, setAsleep] = useState(false);
+  const asleepRef = useRef(false);
   const [greeting, setGreeting] = useState(false);
   const autonomous = expression === undefined && !isStatic && !calm;
   const height = Math.round(size * (VIEW_H / VIEW_W));
@@ -41,36 +42,61 @@ export default function Mascot({ accent, thinking = false, calm = false, size = 
     if (!autonomous) return;
     let frame = 0;
     let sleepTimer = 0;
-    const armSleep = () => {
-      window.clearTimeout(sleepTimer);
-      sleepTimer = window.setTimeout(() => setAsleep(true), SLEEP_AFTER_MS);
+    let lastSleepArm = 0;
+    let cachedCenter: { cx: number; cy: number } | null = null;
+
+    const updateCenter = () => {
+      const svg = svgRef.current;
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      if (rect.width > 0) {
+        cachedCenter = { cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2 };
+      }
     };
+
+    const wakeAndArmSleep = () => {
+      if (asleepRef.current) {
+        asleepRef.current = false;
+        setAsleep(false);
+      }
+      const now = Date.now();
+      if (now - lastSleepArm < 1000) return;
+      lastSleepArm = now;
+      window.clearTimeout(sleepTimer);
+      sleepTimer = window.setTimeout(() => {
+        asleepRef.current = true;
+        setAsleep(true);
+      }, SLEEP_AFTER_MS);
+    };
+
     const onMove = (event: PointerEvent) => {
-      setAsleep(false);
-      armSleep();
+      wakeAndArmSleep();
       if (calm || frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        const svg = svgRef.current;
         const gaze = gazeRef.current;
-        if (!svg || !gaze) return;
-        const rect = svg.getBoundingClientRect();
-        const dx = (event.clientX - (rect.left + rect.width / 2)) / 260;
-        const dy = (event.clientY - (rect.top + rect.height / 2)) / 260;
+        if (!gaze) return;
+        if (!cachedCenter) updateCenter();
+        if (!cachedCenter) return;
+        const dx = (event.clientX - cachedCenter.cx) / 260;
+        const dy = (event.clientY - cachedCenter.cy) / 260;
         // Mascota autonomă e desenată în straturi HTML (vezi mai jos): privirea se mută în px, nu în unități viewBox.
         const x = Math.max(-1, Math.min(1, dx)) * LOOK_RANGE * unit;
         const y = Math.max(-1, Math.min(1, dy)) * (LOOK_RANGE * 0.7) * unit;
         gaze.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
       });
     };
-    const onKey = () => { setAsleep(false); armSleep(); };
-    armSleep();
+    const onResize = () => { cachedCenter = null; };
+    const onKey = () => wakeAndArmSleep();
+    wakeAndArmSleep();
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('resize', onResize);
     window.addEventListener('keydown', onKey);
     return () => {
       window.clearTimeout(sleepTimer);
       window.cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('resize', onResize);
       window.removeEventListener('keydown', onKey);
     };
   }, [calm, autonomous, unit]);

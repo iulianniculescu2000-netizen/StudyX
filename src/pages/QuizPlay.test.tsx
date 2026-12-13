@@ -113,6 +113,7 @@ describe('QuizPlay (characterization)', () => {
       pick('q1 corect');
       check();
       expect(screen.getByText(/Explicație:/)).toBeTruthy();
+      fireEvent.click(screen.getByRole('tab', { name: /Notiță/ }));
       expect(screen.getByText('Notița mea')).toBeTruthy();
       await rate('Știam sigur');
       expect(counter(2, 2)).toBe(true);
@@ -172,7 +173,7 @@ describe('QuizPlay (characterization)', () => {
       fireEvent.click(screen.getByRole('button', { name: /Anterior/ }));
       await settle();
       expect(screen.getAllByText('Întrebarea q2').length).toBeGreaterThan(0);
-      expect(screen.getByText('Notița mea')).toBeTruthy(); // revealed again
+      expect(screen.getByTestId('post-reveal-panel')).toBeTruthy(); // revealed again
     });
   });
 
@@ -197,7 +198,7 @@ describe('QuizPlay (characterization)', () => {
   });
 
   describe('penalty scoring', () => {
-    it('+1 correct, -0.25 per wrong option, clamped at 0, unanswered neutral', async () => {
+    it('official points: 4 per simple, 0 for a wrong multiple, no penalty', async () => {
       const multi = question('m', {
         multipleCorrect: true,
         options: [
@@ -208,7 +209,7 @@ describe('QuizPlay (characterization)', () => {
       });
       useQuizStore.setState({ quizzes: [makeQuiz([question('q1'), multi], { penaltyMode: true })] });
       renderPlay();
-      expect(screen.getByText('Scor cu penalizare')).toBeTruthy();
+      expect(screen.getByText('Punctaj oficial Rezidențiat')).toBeTruthy();
       pick('q1 corect');
       check();
       await rate('Știam sigur');
@@ -216,11 +217,12 @@ describe('QuizPlay (characterization)', () => {
       pick('mc');
       check();
       await rate('Nu știam');
-      // 1 - 2*0.25 = 0.5
-      expect(getResults()!.session.penalizedScore).toBe(0.5);
+      // simple correct = 4, wrongly answered multiple = 0 (no negative marking)
+      expect(getResults()!.session.penalizedScore).toBe(4);
+      expect(getResults()!.session.maxScore).toBe(8);
     });
 
-    it('clamps a negative net score to 0', async () => {
+    it('gives 0 (no negative marking) for a wrong answer', async () => {
       useQuizStore.setState({ quizzes: [makeQuiz([question('q1')], { penaltyMode: true })] });
       renderPlay();
       pick('q1 greșit');
@@ -304,12 +306,12 @@ describe('QuizPlay (characterization)', () => {
       renderPlay();
       key('a');
       key('Enter');
-      expect(screen.getByText('Notița mea')).toBeTruthy();
+      expect(screen.getByTestId('post-reveal-panel')).toBeTruthy();
       key('3'); // rate confident -> next
       expect(counter(2, 3)).toBe(true);
       key('2'); // select second option (b)
       key(' ');
-      expect(screen.getByText('Notița mea')).toBeTruthy();
+      expect(screen.getByTestId('post-reveal-panel')).toBeTruthy();
       key('Enter'); // revealed + Enter -> next without rating
       expect(counter(3, 3)).toBe(true);
       key('ArrowLeft');
@@ -321,6 +323,7 @@ describe('QuizPlay (characterization)', () => {
       renderPlay();
       key('a');
       key('Enter');
+      fireEvent.click(screen.getByRole('tab', { name: /Notiță/ }));
       const area = screen.getByPlaceholderText(/Adaugă o notiță/) as HTMLTextAreaElement;
       area.focus();
       fireEvent.keyDown(area, { key: '3' });

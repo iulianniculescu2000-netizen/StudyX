@@ -23,7 +23,6 @@ function renderPanel(result: AIAnalysisResult) {
       aiText={result.explanation}
       analysisResult={result}
       examMode={false}
-      usesRemoteAI
       nextTopicHint={null}
       revealed
       onExplain={() => undefined}

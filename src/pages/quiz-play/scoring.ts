@@ -17,20 +17,31 @@ export function scoreAnswers(questions: Question[], answers: AnswerMap): { score
 }
 
 /**
- * Rezidențiat scoring: +1 per fully correct question, -0.25 per wrong option selected,
- * unanswered questions are neutral. Net total is rounded to 2 decimals and clamped at 0.
+ * Official Rezidențiat scoring (all-or-nothing, no negative marking):
+ *  - complement simplu (one correct option): 4 points
+ *  - complement multiplu (several correct options): 5 points
+ * A question counts only when the selected set equals the correct set exactly.
+ * Nullified questions (material not read yet) are excluded from both the points and the maximum.
  */
-export function penalizedScore(questions: Question[], answers: AnswerMap): number {
-  let net = 0;
+export const SIMPLE_POINTS = 4;
+export const MULTIPLE_POINTS = 5;
+
+export function questionPoints(q: Question): number {
+  return getCorrectOptionIds(q.options).length > 1 ? MULTIPLE_POINTS : SIMPLE_POINTS;
+}
+
+export function officialScore(
+  questions: Question[],
+  answers: AnswerMap,
+  nullifiedIds: ReadonlySet<string> = new Set(),
+): { points: number; maxPoints: number } {
+  let points = 0;
+  let maxPoints = 0;
   for (const q of questions) {
+    if (nullifiedIds.has(q.id)) continue;
+    maxPoints += questionPoints(q);
     const selected = answers[q.id] ?? [];
-    if (selected.length === 0) continue;
-    const correctIds = getCorrectOptionIds(q.options);
-    if (isCorrectSelection(selected, correctIds)) {
-      net += 1;
-    } else {
-      net -= selected.filter((id) => !correctIds.includes(id)).length * 0.25;
-    }
+    if (selected.length > 0 && isCorrectSelection(selected, getCorrectOptionIds(q.options))) points += questionPoints(q);
   }
-  return Math.max(0, Math.round(net * 100) / 100);
+  return { points, maxPoints };
 }

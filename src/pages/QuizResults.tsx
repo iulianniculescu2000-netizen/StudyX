@@ -21,6 +21,8 @@ import { useAdaptiveMotion } from '../hooks/useAdaptiveMotion';
 import { useStoresHydrated } from '../hooks/useStoresHydrated';
 import PageSkeleton from '../components/ui/PageSkeleton';
 import EmptyState from '../components/ui/EmptyState';
+import BackPill from '../components/fx/BackPill';
+import { folderHref } from '../lib/rezidentiatRoutes';
 import TourHelpButton from '../tutorial/TourHelpButton';
 import ResultHero from './results/ResultHero';
 import ExamReport from './results/ExamReport';
@@ -285,7 +287,13 @@ ${missedSummary}${wrongEntries.length > 8 ? `
     <div className="min-h-full pt-6 pb-20 px-4 sm:px-6 relative z-10">
       <div className="max-w-3xl mx-auto shell-main-stage">
 
-        <div className="mb-2 flex justify-end"><TourHelpButton tour="quizResults" label="Ghid pentru rezultatele grilei" /></div>
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <BackPill
+            to={quiz.folderId ? folderHref(quiz.folderId, folders) : '/quizzes'}
+            label={quiz.folderId ? (folders.find((f) => f.id === quiz.folderId)?.name ?? 'Înapoi') : 'Toate grilele'}
+          />
+          <TourHelpButton tour="quizResults" label="Ghid pentru rezultatele grilei" />
+        </div>
         <div data-tutorial="quiz-results-score">
         <ResultHero key={session.id} quiz={quiz} session={session} sessions={sessions}
           pct={pct} grade={grade} duration={duration} formatTime={formatTime}

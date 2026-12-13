@@ -289,17 +289,19 @@ export function buildExplanationPrompt(
     .join('\n\n');
 }
 
-export function buildMnemonicPrompt(concept: string, contextPayload?: AIContextPayload, correctAnswer?: string) {
+export function buildMnemonicPrompt(concept: string, contextPayload?: AIContextPayload, correctAnswer?: string, questionText?: string) {
   return [
     AI_PERSONALITY,
     GROUNDING_RULES,
     TRUSTED_GENERAL_KNOWLEDGE_RULES,
+    questionText ? `GRILA: ${sanitizeUserInput(questionText)}` : '',
     `CONCEPT: ${sanitizeUserInput(concept)}`,
     correctAnswer ? `RĂSPUNS CORECT DE REȚINUT: ${sanitizeUserInput(correctAnswer)}` : '',
     contextPayload?.summary ? `CONTEXT:\n${contextPayload.summary}` : '',
-    'Creează un mnemonic medical memorabil pentru studenți români. Poate fi acronim, rimă, poveste scurtă sau asociere vizuală.',
+    'Creează un ajutor de memorare pentru ACEASTĂ grilă, pentru studenți români la medicină. Nu scrie sfaturi generice („repetă de mai multe ori”, „asociază cu o imagine”).',
+    'Spune CONCRET: (1) ce anume trebuie reținut (faptul exact, cu cifrele/numele/criteriile din grilă), (2) cum să-l reții (acronim, rimă, imagine sau poveste scurtă, aleasă după ce se potrivește cel mai bine), (3) mnemonicul propriu-zis.',
     'REGULĂ DE CORECTITUDINE: fiecare literă sau element al mnemonicului corespunde unui element real și complet din ce trebuie reținut; nu adăuga, nu omite și nu inventa fapte ca să iasă acronimul. Dacă nu poți face un acronim corect, folosește o imagine sau o rimă.',
-    'Returnează strict JSON: {"mnemonic":"textul mnemonic complet"}',
+    'Returnează strict JSON: {"retain":"ce reții, 1-2 propoziții","how":"tehnica aleasă și de ce, 1 propoziție","mnemonic":"mnemonicul complet"}',
   ]
     .filter(Boolean)
     .join('\n\n');

@@ -495,7 +495,7 @@ export async function generateHint(question: Question) {
   });
 }
 
-export async function generateMnemonicForConcept(concept: string, correctAnswer: string) {
+export async function generateMnemonicForConcept(concept: string, correctAnswer: string, questionText?: string) {
   const query = `${concept} ${correctAnswer}`;
   const { chunks, summary } = await buildRelevantContext(query, 3, null, true);
 
@@ -508,14 +508,16 @@ export async function generateMnemonicForConcept(concept: string, correctAnswer:
   const raw = await groqRequest({
     task: 'mnemonic',
     messages: [
-      { role: 'system', content: buildMnemonicPrompt(concept, context, correctAnswer) },
+      { role: 'system', content: buildMnemonicPrompt(concept, context, correctAnswer, questionText) },
       { role: 'user', content: `Creează un mnemonic creativ în JSON, integral în română, pentru a reține răspunsul "${correctAnswer}" la conceptul "${concept}".` },
     ],
     skipLibraryContext: true,
   });
 
-  const parsed = validateJson<{ mnemonic: string }>(raw);
-  return parsed.value?.mnemonic ?? '';
+  const parsed = validateJson<{ retain?: string; how?: string; mnemonic?: string }>(raw);
+  const { retain, how, mnemonic } = parsed.value ?? {};
+  if (!mnemonic?.trim()) throw new Error('Mnemonic gol');
+  return [retain && `**Ce reții:** ${retain}`, how && `**Cum:** ${how}`, `**Mnemonic:** ${mnemonic}`].filter(Boolean).join('\n\n');
 }
 
 export async function explainWrongOptions(question: Question) {

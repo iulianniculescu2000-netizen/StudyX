@@ -838,11 +838,6 @@ button.citation-source[data-tier="book"]:hover {
   width: 6px;
   height: 6px;
 }
-*:not(.no-scrollbar):hover::-webkit-scrollbar,
-*::-webkit-scrollbar:hover {
-  width: 8px;
-  height: 8px;
-}
 *::-webkit-scrollbar-track {
   background: transparent;
 }
@@ -862,12 +857,6 @@ button.citation-source[data-tier="book"]:hover {
 html, body, * {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--text3) 26%, transparent) transparent;
-}
-*:hover {
-  scrollbar-color: color-mix(in srgb, var(--text3) 48%, transparent) transparent;
-}
-*:active {
-  scrollbar-color: var(--accent) transparent;
 }
 
 /* ── Scroll Performance Optimizations ── */
@@ -1740,7 +1729,6 @@ button.card-lift:not(:disabled):active {
 .fx-mesh i {
   position: absolute;
   border-radius: 50%;
-  animation: fx-drift 22s ease-in-out infinite alternate;
 }
 .fx-mesh i:nth-child(1) {
   width: 680px;
@@ -1895,7 +1883,7 @@ button:hover > .pip-layered .pip-hand,
 }
 :root:is([data-performance="lite"], [data-power-save="true"]) :is(
   .glow-pulse, .float-gentle, .shimmer-text, .animate-streak-fire, .streaming-cursor, .logo-dot-pulse,
-  .skeleton-block, .fx-mesh i, .animated-background-orb, .animated-background-orb--drift, .fx-rise,
+  .skeleton-block, .skeleton-block::after, .fx-mesh i, .animated-background-orb, .animated-background-orb--drift, .fx-rise,
   .pip-motion .pip-float, .pip-motion .pip-eyes, .pip-motion .pip-ant,
   .pip-motion[data-state="thinking"] .pip-dots circle, .premium-modal,
   .pip-layered .pip-float, .pip-layered .pip-eyes, .pip-layered .pip-ant, .pip-layered[data-state="thinking"] .pip-dot
@@ -1949,7 +1937,7 @@ button:hover > .pip-layered .pip-hand,
     scroll-behavior: auto !important;
   }
   .glow-pulse, .float-gentle, .shimmer-text, .animate-streak-fire, .streaming-cursor, .logo-dot-pulse,
-  .skeleton-block, .fx-mesh i, .animated-background-orb, .animated-background-orb--drift, .fx-rise {
+  .skeleton-block, .skeleton-block::after, .fx-mesh i, .animated-background-orb, .animated-background-orb--drift, .fx-rise {
     animation: none !important;
   }
   .skeleton-block { background: var(--skeleton); }

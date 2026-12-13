@@ -4,16 +4,16 @@ import { THEMES } from '../../../theme/themes';
 import { getQuizPlayLayout } from '../layout';
 import OptionList from './OptionList';
 
-const layout = getQuizPlayLayout({ density: 'normal', shortHeight: false, crampedHeight: false, mobile: false, narrow: false, tablet: false, uiScale: 1 });
+const layout = getQuizPlayLayout({ density: 'normal', shortHeight: false, crampedHeight: false, mobile: false, narrow: false, uiScale: 1 });
 const props = {
   options: [{ id: 'a', text: 'Alpha', isCorrect: true }, { id: 'b', text: 'Beta', isCorrect: true }, { id: 'c', text: 'Gamma', isCorrect: false }],
   correctIds: ['a', 'b'], selectedNow: [], revealed: false, isMultiple: true,
-  wasPartial: false, shakeId: null, theme: THEMES.light, layout, focusMode: false, calmMotion: false, onSelect: vi.fn(),
+  wasPartial: false, theme: THEMES.light, layout, focusMode: false, calmMotion: false, onSelect: vi.fn(),
 };
 
 describe('stable answer feedback', () => {
   it.each(['light', 'dark'] as const)('keeps dense small-screen feedback operable in %s', (theme) => {
-    const dense = getQuizPlayLayout({ density: 'dense', shortHeight: true, crampedHeight: true, mobile: true, narrow: true, tablet: false, uiScale: 0.82 });
+    const dense = getQuizPlayLayout({ density: 'dense', shortHeight: true, crampedHeight: true, mobile: true, narrow: true, uiScale: 0.82 });
     const onSelect = vi.fn();
     render(<OptionList {...props} theme={THEMES[theme]} layout={dense} focusMode calmMotion revealed wasPartial selectedNow={['a']} onSelect={onSelect} />);
     const missed = screen.getByRole('button', { name: /Beta.*corect omis/ });

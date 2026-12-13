@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ProgressBar from '../components/fx/ProgressBar';
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, ChevronRight } from 'lucide-react';
 import { useQuizStore } from '../store/quizStore';
 import { useStatsStore } from '../store/statsStore';
 import { useAIStore } from '../store/aiStore';
@@ -28,9 +28,10 @@ import {
 } from '../helpers/quizAi';
 import { evaluateSelection, getCorrectOptionIds, shuffleArray } from './quiz-play/helpers';
 import { EXAM_SIM_TAG, examSourceKey } from '../lib/examSimulation';
-import { AIExplanationPanel, HintPanel, MnemonicPanel } from './quiz-play/ai-panels';
+import { HintPanel } from './quiz-play/ai-panels';
 import { getFocusTokens, getQuizPlayLayout } from './quiz-play/layout';
-import { penalizedScore, scoreAnswers } from './quiz-play/scoring';
+import { parseBankExplanation } from '../lib/explanationBreakdown';
+import { officialScore, scoreAnswers } from './quiz-play/scoring';
 import { useQuizTimers } from './quiz-play/hooks/useQuizTimers';
 import { useQuizKeyboard } from './quiz-play/hooks/useQuizKeyboard';
 import { useQuizAssist } from './quiz-play/hooks/useQuizAssist';
@@ -38,9 +39,7 @@ import { useAnswerFeedback } from './quiz-play/hooks/useAnswerFeedback';
 import SessionHero from './quiz-play/components/SessionHero';
 import QuestionCard from './quiz-play/components/QuestionCard';
 import OptionList from './quiz-play/components/OptionList';
-import NoteBox from './quiz-play/components/NoteBox';
-import BookSourceButton from './quiz-play/components/BookSourceButton';
-import ChatContinuePanel from './quiz-play/components/ChatContinuePanel';
+import PostRevealPanel from './quiz-play/components/PostRevealPanel';
 import { ActionDock, InlineConfirm } from './quiz-play/components/ActionDock';
 import RelevantDocModal from './quiz-play/RelevantDocModal';
 
@@ -153,9 +152,9 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
   const theme = useTheme();
   const { calmMotion, t } = useAdaptiveMotion();
   const viewport = useViewportProfile();
-  const { mobile, compact, crampedHeight } = viewport;
+  const { mobile, narrow, compact, crampedHeight } = viewport;
   const addSession = useQuizStore((s) => s.addSession);
-  const recordAnswer = useStatsStore((s) => s.recordAnswer);
+  const recordAnswers = useStatsStore((s) => s.recordAnswers);
   const recordStudySession = useStatsStore((s) => s.recordStudySession);
   const hasKey = useAIStore((s) => s.hasKey);
   const activeProfileId = useUserStore((s) => s.activeProfileId);
@@ -165,6 +164,7 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
   useEffect(() => () => useFocusModeStore.getState().setFocusMode(false), []);
 
   const [currentIdx, setCurrentIdx] = useState(0);
+  const [navDir, setNavDir] = useState<1 | -1>(1);
   const [questionQueue, setQuestionQueue] = useState<Question[]>(orderedQuestions);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [selectedNow, setSelectedNow] = useState<string[]>([]); // for current question
@@ -181,20 +181,23 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
   // Self-assessment captured after reveal. Kept in a ref so finishQuiz
   // reads the latest rating synchronously when grading the last card.
   const confidenceRef = useRef<Record<string, Confidence>>({});
+  // Questions from material the user hasn't read: nullified for this set (no score, no stats).
+  const nullifiedRef = useRef<Set<string>>(new Set());
+  const [nullifiedCount, setNullifiedCount] = useState(0);
 
   const question = questionQueue[currentIdx];
   const isLast = currentIdx === questionQueue.length - 1;
-  const answeredCount = Object.keys(answers).length;
+  const answeredCount = Object.keys(answers).length + nullifiedCount;
   const progress = questionQueue.length > 0 ? (answeredCount / questionQueue.length) * 100 : 0;
   const isMultiple = question?.multipleCorrect ?? false;
 
   // Forwarded lazily: the time-up handler needs finishQuiz, which is declared further down.
   const timeUpRef = useRef<() => void>(() => {});
-  const { timeElapsed, examSecondsLeft, questionTimer } = useQuizTimers({
-    examMode, timedMode, examMinutes, startedAt, currentIdx, revealed,
+  const { examSecondsLeft, questionTimer } = useQuizTimers({
+    timedMode, examMinutes, startedAt, currentIdx, revealed,
     onTimeUp: () => timeUpRef.current(),
   });
-  const { shakeId, feedbackAnim, answerStreak, clearFeedback, playFeedback } = useAnswerFeedback();
+  const { feedbackAnim, answerStreak, clearFeedback, playFeedback } = useAnswerFeedback();
   const assist = useQuizAssist({ question, revealed, examMode, currentIdx, answers, selectedNow, activeProfileId });
   const { aiText, aiLoading, mnemonicLoading, resetAssistiveState: resetAssist } = assist;
 
@@ -215,8 +218,11 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
   const finishQuiz = useCallback((finalAnswers: Record<string, string[]>) => {
     if (finishedRef.current) return;
     finishedRef.current = true;
-    const { score, partialAnswerIds } = scoreAnswers(questionQueue, finalAnswers);
-    questionQueue.forEach((q) => {
+    const nullified = nullifiedRef.current;
+    const counted = questionQueue.filter((q) => !nullified.has(q.id));
+    const { score, partialAnswerIds } = scoreAnswers(counted, finalAnswers);
+    const batchEntries: Array<{ quizId: string; questionId: string; correct: boolean; confidence?: Confidence }> = [];
+    counted.forEach((q) => {
       const answer = finalAnswers[q.id];
       // Întrebările nevăzute (examen expirat / sărite) NU intră în statistici ca „greșite".
       if (answer === undefined) return;
@@ -224,38 +230,46 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
       // Partial counts as wrong for spaced-repetition tracking
       // Simularea lucrează pe copii: greșelile se înregistrează pe întrebarea sursă, ca să intre în coada de repetiție și în caietul de erori.
       const source = quiz.tags?.includes(EXAM_SIM_TAG) ? examSourceKey(q) : null;
-      recordAnswer(source?.quizId ?? quiz.id, source?.questionId ?? q.id, result === 'correct', confidenceRef.current[q.id]);
+      batchEntries.push({
+        quizId: source?.quizId ?? quiz.id,
+        questionId: source?.questionId ?? q.id,
+        correct: result === 'correct',
+        confidence: confidenceRef.current[q.id],
+      });
     });
+    recordAnswers(batchEntries);
     const duration = Math.floor((Date.now() - startedAt) / 1000);
     recordStudySession(duration);
 
-    // Single canonical write of the AI personalization profile (topic accuracy, weak/strong
-    // topics, study patterns, mistake bank) — recordAnswer above already updated the SM-2
-    // stats store, so questionStats is fresh by the time we read it here.
     if (activeProfileId) {
       const finishedAt = Date.now();
-      const allQuestions = useQuizStore.getState().quizzes.flatMap((item) =>
-        item.questions.map((q) => ({ ...q, category: item.category })),
-      );
-      const sessionItems = questionQueue.map((q) => {
-        const userAnswers = finalAnswers[q.id] ?? [];
-        const correctIds = getCorrectOptionIds(q.options);
-        return {
-          questionId: (quiz.tags?.includes(EXAM_SIM_TAG) ? examSourceKey(q)?.questionId : undefined) ?? q.id,
-          correct: evaluateSelection(userAnswers, correctIds) === 'correct',
-          confidence: confidenceRef.current[q.id],
-          userAnswer: getAnswerTextForOptionIds(q.options, userAnswers),
-          correctAnswer: getCorrectAnswerText(q),
-        };
-      });
-      recordQuizSession(activeProfileId, {
-        stats: useStatsStore.getState().questionStats,
-        questions: allQuestions,
-        streak: useStatsStore.getState().streak.currentStreak,
-        sessionItems,
-        durationSeconds: duration,
-        finishedAt,
-      });
+      const statsSnapshot = useStatsStore.getState().questionStats;
+      const streakSnapshot = useStatsStore.getState().streak.currentStreak;
+      const quizzesSnapshot = useQuizStore.getState().quizzes;
+      setTimeout(() => {
+        const allQuestions = quizzesSnapshot.flatMap((item) =>
+          item.questions.map((q) => ({ ...q, category: item.category })),
+        );
+        const sessionItems = counted.map((q) => {
+          const userAnswers = finalAnswers[q.id] ?? [];
+          const correctIds = getCorrectOptionIds(q.options);
+          return {
+            questionId: (quiz.tags?.includes(EXAM_SIM_TAG) ? examSourceKey(q)?.questionId : undefined) ?? q.id,
+            correct: evaluateSelection(userAnswers, correctIds) === 'correct',
+            confidence: confidenceRef.current[q.id],
+            userAnswer: getAnswerTextForOptionIds(q.options, userAnswers),
+            correctAnswer: getCorrectAnswerText(q),
+          };
+        });
+        recordQuizSession(activeProfileId, {
+          stats: statsSnapshot,
+          questions: allQuestions,
+          streak: streakSnapshot,
+          sessionItems,
+          durationSeconds: duration,
+          finishedAt,
+        });
+      }, 0);
     }
 
     const session: QuizSession = {
@@ -265,17 +279,18 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
       startedAt,
       finishedAt: Date.now(),
       score,
-      total: questionQueue.length,
+      total: counted.length,
       mode: examMode ? 'exam' : timedMode ? 'test' : 'study',
-      // Rezidențiat penalty scoring: only when quiz.penaltyMode is on.
-      ...(quiz.penaltyMode ? { penalizedScore: penalizedScore(questionQueue, finalAnswers) } : {}),
+      // Official Rezidențiat scoring (4p simplu / 5p multiplu, fără penalizare): only when quiz.penaltyMode is on.
+      ...(quiz.penaltyMode ? (() => { const { points, maxPoints } = officialScore(counted, finalAnswers); return { penalizedScore: points, maxScore: maxPoints }; })() : {}),
+      ...(nullified.size > 0 ? { nullified: [...nullified] } : {}),
       ...(partialAnswerIds.length > 0 ? { partialAnswers: partialAnswerIds } : {}),
     };
     // A one-question note review must not become the quiz's best score or a
     // completed attempt. The result still receives this session via route state.
     if (!standaloneQuestion) addSession(session);
     navigate(`/results/${quiz.id}${standaloneQuestion ? '?single=1' : ''}`, { replace: true, state: { session, orderedQuestions: questionQueue } });
-  }, [questionQueue, quiz, startedAt, addSession, navigate, recordAnswer, recordStudySession, examMode, timedMode, activeProfileId, standaloneQuestion]);
+  }, [questionQueue, quiz, startedAt, addSession, navigate, recordAnswers, recordStudySession, examMode, timedMode, activeProfileId, standaloneQuestion]);
 
   const resetAssistiveState = useCallback(() => {
     resetAssist(); // also discards any AI reply still in flight
@@ -285,6 +300,7 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
   const handleSkipQuestion = useCallback(() => {
     // Skip is only meaningful in study mode before revealing the answer.
     if (examMode || timedMode || revealed || questionQueue.length <= 1 || isLast) return;
+    setNavDir(1);
     resetAssistiveState();
     setQuestionQueue((prev) => {
       const next = [...prev];
@@ -319,6 +335,12 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
 
   const confirmSelection = useCallback(() => {
     if (selectedNow.length === 0 || finishedRef.current) return;
+    if (nullifiedRef.current.has(question.id)) {
+      const nextNullified = new Set(nullifiedRef.current);
+      nextNullified.delete(question.id);
+      nullifiedRef.current = nextNullified;
+      setNullifiedCount(nextNullified.size);
+    }
     const newAnswers = { ...answers, [question.id]: selectedNow };
     setAnswers(newAnswers);
     if (examMode) {
@@ -332,22 +354,38 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
     }
   }, [selectedNow, question, answers, examMode, isLast, finishQuiz, playFeedback]);
 
+  const handleNullify = useCallback(() => {
+    if (!question || revealed || examMode || finishedRef.current) return;
+    nullifiedRef.current = new Set(nullifiedRef.current).add(question.id);
+    setNullifiedCount(nullifiedRef.current.size);
+    setNavDir(1);
+    resetAssistiveState();
+    setSelectedNow([]);
+    if (isLast) finishQuiz(answers);
+    else setCurrentIdx((i) => i + 1);
+  }, [question, revealed, examMode, isLast, answers, finishQuiz, resetAssistiveState]);
+
   const handleNext = useCallback(() => {
+    setNavDir(1);
     resetAssistiveState();
     if (isLast) {
       finishQuiz(answers);
     } else {
-      setCurrentIdx((i) => i + 1);
-      setSelectedNow([]);
-      setRevealed(false);
+      const nextIdx = currentIdx + 1;
+      const nextQuestion = questionQueue[nextIdx];
+      const nextAnswer = nextQuestion ? answers[nextQuestion.id] : undefined;
+      setCurrentIdx(nextIdx);
+      setSelectedNow(nextAnswer ?? []);
+      setRevealed(!examMode && nextAnswer !== undefined);
     }
-  }, [isLast, answers, finishQuiz, resetAssistiveState]);
+  }, [isLast, currentIdx, questionQueue, answers, examMode, finishQuiz, resetAssistiveState]);
 
   // Go back to review or change an already-answered question — every real exam
   // simulator allows this before final submission. Restores that question's own
   // recorded selection/reveal state rather than resetting it.
   const handleGoPrevious = useCallback(() => {
     if (currentIdx === 0) return;
+    setNavDir(-1);
     resetAssistiveState();
     const prevIdx = currentIdx - 1;
     const prevQuestion = questionQueue[prevIdx];
@@ -439,17 +477,24 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
     onSelect: handleSelect,
     onConfirm: confirmSelection,
     onNext: handleNext,
-    onHint: assist.handleGetHint,
+    onHint: hasKey ? assist.handleGetHint : () => {},
     onConfidence: handleConfidence,
     onPrevious: handleGoPrevious,
   });
 
   const segments = useMemo(
-    () => questionQueue.map((q, i) => ({ done: answers[q.id] !== undefined, current: i === currentIdx })),
-    [questionQueue, answers, currentIdx],
+    () => questionQueue.map((q, i) => ({ done: answers[q.id] !== undefined || nullifiedRef.current.has(q.id), current: i === currentIdx })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [questionQueue, answers, currentIdx, nullifiedCount],
   );
 
-  const correctIds = getCorrectOptionIds(question.options);
+  const correctIds = useMemo(() => getCorrectOptionIds(question.options), [question.options]);
+  const cleanedExplanation = useMemo(() => cleanQuestionExplanation(question.explanation), [question.explanation]);
+  const parsedExplanation = useMemo(() => parseBankExplanation(cleanedExplanation), [cleanedExplanation]);
+  const originalOptions = useMemo(
+    () => quiz.questions.find((q) => q.id === question.id)?.options ?? question.options,
+    [quiz.questions, question.id, question.options],
+  );
   const currentSelection = answers[question.id] ?? selectedNow;
   const selectionResult = evaluateSelection(currentSelection, correctIds);
   const wasWrong = currentSelection.length > 0 && selectionResult === 'wrong';
@@ -457,13 +502,19 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
   const selectedAnswerText = getAnswerTextForOptionIds(question.options, currentSelection);
   const correctAnswerText = getCorrectAnswerText(question);
   const { analysisResult, nextTopicHint } = assist;
+  // Personalised AI explanation for a wrong answer starts by itself (cached per question + answer); on failure it shows the error, not a template.
+  useEffect(() => {
+    if (revealed && !examMode && hasKey && wasWrong && aiText === null && !aiLoading && !assist.aiError) void assist.handleAIExplain();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [revealed, examMode, hasKey, wasWrong, aiText, aiLoading, assist.aiError, question.id]);
   const studyFocusTopic = analysisResult?.recommendedTopic ?? analysisResult?.missingConcept ?? nextTopicHint ?? question.tags?.[0] ?? null;
   const autoAdvanceDelayMs = (!revealed || !autoAdvance || examMode || aiLoading || mnemonicLoading || autoAdvanceHold)
     ? undefined
-    : aiText ? 6500 : cleanQuestionExplanation(question.explanation) ? 4500 : 3200;
+    : aiText ? 6500 : cleanedExplanation ? 4500 : 3200;
   const focus = getFocusTokens(theme, focusMode);
   const layout = getQuizPlayLayout(viewport);
-  const { denseLayout, shellPaddingClass, contentCardPaddingClass, questionWidthClass } = layout;
+  const { denseLayout, shellPaddingClass, contentCardPaddingClass, questionWidthClass, splitWidthClass } = layout;
+  const isDesktopSplit = revealed && !examMode && !mobile && !narrow;
   const modeLabel = examMode
     ? 'Simulare examen'
     : timedMode
@@ -499,62 +550,61 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
       </div>
 
       <div className={`min-h-full relative z-10 ${shellPaddingClass}`}>
-        <div className="max-w-[1120px] mx-auto shell-main-stage">
+        <div className={`${isDesktopSplit ? splitWidthClass : 'max-w-[1120px]'} mx-auto shell-main-stage`}>
           <SessionHero
             quiz={quiz}
             theme={theme}
             layout={layout}
             mobile={mobile}
+            calmMotion={calmMotion}
             pageTransition={t.page}
             modeLabel={modeLabel}
             examMode={examMode}
             timedMode={timedMode}
             examMinutes={examMinutes}
             examSecondsLeft={examSecondsLeft}
-            timeElapsed={timeElapsed}
+            startedAt={startedAt}
             questionTimer={questionTimer}
             autoAdvance={autoAdvance}
             focusMode={focusMode}
-            revealed={revealed}
-            isLast={isLast}
             isMultiple={isMultiple}
             currentIdx={currentIdx}
             total={total}
-            answeredCount={answeredCount}
+            answerStreak={answerStreak}
             progress={progress}
             segments={segments}
             onToggleAuto={() => setAutoAdvance((v) => !v)}
             onToggleFocus={toggleFocusMode}
             onPrevious={handleGoPrevious}
-            onSkip={handleSkipQuestion}
           />
 
-          {/* Question */}
-          <div className={`${questionWidthClass} mx-auto w-full flex flex-col`}>
-            <div
-              className={`glass-panel rounded-[var(--r-xl)] ${contentCardPaddingClass}`}
-              style={focusMode ? { background: focus.surface, borderColor: focus.border, boxShadow: focus.panelShadow } : undefined}
+          {/* Question + Split-View Stage */}
+          <div className={`${isDesktopSplit ? 'w-full' : `${questionWidthClass} mx-auto w-full`} flex flex-col`}>
+            <motion.div
+              key={`${question.id}-${currentIdx}`}
+              initial={calmMotion ? { opacity: 0 } : { opacity: 0, x: navDir * 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: calmMotion ? dur.instant : dur.fast, ease: ease.emphasized }}
+              className={isDesktopSplit ? 'grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-start' : 'flex flex-col'}
             >
-              <AnimatePresence mode="wait">
-                <motion.div key={`${question.id}-${currentIdx}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={t.pop}
-                  className={`flex-1 flex flex-col ${feedbackAnim === 'wrong' ? 'anim-shake' : feedbackAnim === 'correct' ? 'anim-bounce' : feedbackAnim === 'partial' ? 'anim-pulse-partial' : ''}`}
-                >
-                  <QuestionCard
-                    question={question}
-                    theme={theme}
-                    layout={layout}
-                    focusMode={focusMode}
-                    modeLabel={modeLabel}
-                    currentIdx={currentIdx}
-                    total={total}
-                    isMultiple={isMultiple}
-                    revealed={revealed}
-                  />
+              {/* Left column: Question + Options + Primary & Secondary actions */}
+              <div
+                className={`glass-panel rounded-[var(--r-xl)] ${contentCardPaddingClass} ${feedbackAnim === 'wrong' ? 'anim-shake' : feedbackAnim === 'correct' ? 'anim-bounce' : feedbackAnim === 'partial' ? 'anim-pulse-partial' : ''}`}
+                style={focusMode ? { background: focus.surface, borderColor: focus.border, boxShadow: focus.panelShadow } : undefined}
+              >
+                <QuestionCard
+                  question={question}
+                  theme={theme}
+                  layout={layout}
+                  focusMode={focusMode}
+                  modeLabel={modeLabel}
+                  currentIdx={currentIdx}
+                  total={total}
+                  isMultiple={isMultiple}
+                  revealed={revealed}
+                />
 
+                {assist.hintLevel > 0 && (
                   <HintPanel
                     calmMotion={calmMotion}
                     examMode={examMode}
@@ -562,176 +612,157 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
                     hintLevel={assist.hintLevel}
                     hintData={assist.hintData}
                     hintLoading={assist.hintLoading}
+                    error={assist.hintError}
                     revealed={revealed}
                     showSmartNudge={assist.showSmartNudge}
                     onGetHint={assist.handleGetHint}
                     theme={theme}
                   />
+                )}
 
-                  <OptionList
-                    options={question.options}
-                    correctIds={correctIds}
-                    selectedNow={selectedNow}
-                    revealed={revealed}
+                <OptionList
+                  options={question.options}
+                  correctIds={correctIds}
+                  selectedNow={selectedNow}
+                  revealed={revealed}
+                  isMultiple={isMultiple}
+                  wasPartial={wasPartial}
+                  theme={theme}
+                  layout={layout}
+                  focusMode={focusMode}
+                  calmMotion={calmMotion}
+                  onSelect={handleSelect}
+                />
+
+                {/* Unified secondary action bar: Hint, Skip (Amână), Nullify (Nu am citit materia) */}
+                {!revealed && !examMode && (
+                  <div className="mb-3 flex flex-wrap items-center gap-2">
+                    {assist.hintLevel === 0 && (
+                      <HintPanel
+                        calmMotion={calmMotion}
+                        examMode={examMode}
+                        usesRemoteAI={hasKey}
+                        hintLevel={assist.hintLevel}
+                        hintData={assist.hintData}
+                        hintLoading={assist.hintLoading}
+                        revealed={revealed}
+                        showSmartNudge={assist.showSmartNudge}
+                        onGetHint={assist.handleGetHint}
+                        theme={theme}
+                      />
+                    )}
+                    {!timedMode && !isLast && total > 1 && (
+                      <button
+                        type="button"
+                        onClick={handleSkipQuestion}
+                        title="Sari peste această întrebare și revino la final"
+                        className="fine-chip press-feedback inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold"
+                        style={{ color: theme.text3, border: `1px solid ${theme.border}` }}
+                      >
+                        <ChevronRight size={12} aria-hidden="true" />
+                        Amână
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleNullify}
+                      data-testid="nullify-question"
+                      className="fine-chip press-feedback rounded-full px-3 py-1.5 text-[11px] font-semibold"
+                      style={{ color: theme.text3, border: `1px dashed ${theme.border}` }}
+                      title="Grila devine nulă: nu intră în scor, nici în statistici"
+                    >
+                      Nu am citit materia · anulează grila
+                    </button>
+                  </div>
+                )}
+
+                {/* Confirm button */}
+                {showActionDock ? null : ((!revealed && !examMode) || (isMultiple && examMode && !revealed)) ? (
+                  <InlineConfirm
+                    theme={theme}
+                    calmMotion={calmMotion}
+                    examMode={examMode}
                     isMultiple={isMultiple}
-                    wasPartial={wasPartial}
-                    shakeId={shakeId}
+                    selectedCount={selectedNow.length}
+                    onConfirm={confirmSelection}
+                  />
+                ) : null}
+
+                {/* Confidence rating (replaces the plain Next button in study modes) */}
+                {revealed && !showActionDock && (
+                  <ConfidenceButtons
+                    onRate={handleConfidence}
+                    theme={theme}
+                    calmMotion={calmMotion}
+                    isLast={isLast}
+                    denseLayout={denseLayout}
+                    autoAdvanceMs={autoAdvanceDelayMs}
+                    onCancelAutoAdvance={setAutoAdvanceHold}
+                  />
+                )}
+
+                {showActionDock && (
+                  <ActionDock
                     theme={theme}
                     layout={layout}
-                    focusMode={focusMode}
+                    mobile={mobile}
                     calmMotion={calmMotion}
-                    onSelect={handleSelect}
+                    examMode={examMode}
+                    timedMode={timedMode}
+                    revealed={revealed}
+                    isLast={isLast}
+                    isMultiple={isMultiple}
+                    selectedCount={selectedNow.length}
+                    answerStreak={answerStreak}
+                    questionTimer={questionTimer}
+                    timerTone={timerTone}
+                    currentIdx={currentIdx}
+                    total={total}
+                    onRate={handleConfidence}
+                    onNext={handleNext}
+                    onConfirm={confirmSelection}
                   />
+                )}
+              </div>
 
-                  {/* Confirm button */}
-                  <AnimatePresence>
-                    {showActionDock ? null : ((!revealed && !examMode) || (isMultiple && examMode && !revealed)) ? (
-                      <InlineConfirm
-                        theme={theme}
-                        calmMotion={calmMotion}
-                        examMode={examMode}
-                        isMultiple={isMultiple}
-                        selectedCount={selectedNow.length}
-                        onConfirm={confirmSelection}
-                      />
-                    ) : null}
-                  </AnimatePresence>
-
-                  {/* Explanation */}
-                  <AnimatePresence>
-                    {revealed && !examMode && cleanQuestionExplanation(question.explanation) && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 6 }}
-                        className="mb-4 p-4 rounded-2xl overflow-hidden"
-                        style={{ background: `${theme.accent}0C`, border: `1px solid ${theme.accent}25` }}
-                      >
-                        <p className="explanation-body text-sm whitespace-pre-line" style={{ color: theme.text2 }}>
-                          <span className="font-semibold" style={{ color: theme.accentText }}>Explicație: </span>
-                          {cleanQuestionExplanation(question.explanation)}
-                        </p>
-                        <div className="mt-3">
-                          <BookSourceButton onOpen={() => void assist.openQuestionSource()} status={assist.sourceStatus} loadingLabel={assist.sourceStepLabel} theme={theme} />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  {/* Grilele din bănci nu au explicație proprie: „Vezi în carte” trebuie să existe și fără ea. */}
-                  {revealed && !examMode && !cleanQuestionExplanation(question.explanation) && (
-                    <div className="mb-3">
-                      <BookSourceButton onOpen={() => void assist.openQuestionSource()} status={assist.sourceStatus} loadingLabel={assist.sourceStepLabel} theme={theme} />
-                    </div>
-                  )}
-
-                  {/* Explanation and Mnemonic used to be able to stack expanded at once — a single
-                      tab switcher keeps one active at a time when both are relevant (wrong answer). */}
-                  {revealed && !examMode && wasWrong && (
-                    <div className="mb-3 flex items-center gap-2">
-                      {(['explanation', 'mnemonic'] as const).map((panel) => (
-                        <button
-                          key={panel}
-                          onClick={() => assist.setActiveAIPanel(panel)}
-                          className="fine-chip rounded-full px-3.5 py-1.5 text-[11px] font-black uppercase tracking-[0.1em]"
-                          data-active={assist.activeAIPanel === panel}
-                          style={{ color: assist.activeAIPanel === panel ? undefined : theme.text3 }}
-                        >
-                          {panel === 'explanation' ? 'Explicație' : 'Mnemonic'}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {assist.activeAIPanel === 'explanation' && (
-                    <AIExplanationPanel
-                      aiLoading={aiLoading}
-                      aiText={aiText}
-                      analysisResult={analysisResult}
-                      examMode={examMode}
-                      usesRemoteAI={hasKey}
-                      nextTopicHint={nextTopicHint}
-                      revealed={revealed}
-                      onExplain={assist.handleAIExplain}
-                      theme={theme}
-                    />
-                  )}
-
-                  {assist.activeAIPanel === 'mnemonic' && (
-                    <MnemonicPanel
-                      examMode={examMode}
-                      usesRemoteAI={hasKey}
-                      mnemonicLoading={mnemonicLoading}
-                      mnemonicText={assist.mnemonicText}
-                      revealed={revealed}
-                      wasWrong={wasWrong}
-                      onGenerate={assist.handleGenerateMnemonic}
-                      theme={theme}
-                    />
-                  )}
-
-                  <AnimatePresence>
-                    {revealed && !examMode && hasKey && (
-                      <ChatContinuePanel
-                        theme={theme}
-                        question={question}
-                        analysisResult={analysisResult}
-                        studyFocusTopic={studyFocusTopic}
-                        correctAnswerText={correctAnswerText}
-                        selectedAnswerText={selectedAnswerText}
-                        wasWrong={wasWrong}
-                        wasPartial={wasPartial}
-                      />
-                    )}
-                  </AnimatePresence>
-
-                  {/* Personal note */}
-                  <AnimatePresence>
-                    {revealed && !examMode && <NoteBox questionId={question.id} theme={theme} />}
-                  </AnimatePresence>
-
-                  {/* Confidence rating (replaces the plain Next button in study modes) */}
-                  <AnimatePresence>
-                    {revealed && !showActionDock && (
-                      <ConfidenceButtons
-                        onRate={handleConfidence}
-                        theme={theme}
-                        calmMotion={calmMotion}
-                        isLast={isLast}
-                        denseLayout={denseLayout}
-                        autoAdvanceMs={autoAdvanceDelayMs}
-                        onCancelAutoAdvance={setAutoAdvanceHold}
-                      />
-                    )}
-                  </AnimatePresence>
-
-                  <AnimatePresence>
-                    {showActionDock && (
-                      <ActionDock
-                        theme={theme}
-                        layout={layout}
-                        mobile={mobile}
-                        calmMotion={calmMotion}
-                        examMode={examMode}
-                        timedMode={timedMode}
-                        revealed={revealed}
-                        isLast={isLast}
-                        isMultiple={isMultiple}
-                        selectedCount={selectedNow.length}
-                        answerStreak={answerStreak}
-                        questionTimer={questionTimer}
-                        timerTone={timerTone}
-                        currentIdx={currentIdx}
-                        total={total}
-                        onRate={handleConfidence}
-                        onNext={handleNext}
-                        onConfirm={confirmSelection}
-                      />
-                    )}
-                  </AnimatePresence>
+              {/* Right column (desktop split-view) or stacked card (compact/mobile): Post-reveal tabs */}
+              {revealed && !examMode && (
+                <motion.div
+                  initial={calmMotion ? false : { opacity: 0, x: 14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: calmMotion ? dur.instant : dur.fast, ease: ease.emphasized }}
+                  className={isDesktopSplit ? '' : 'mt-4'}
+                >
+                  <PostRevealPanel
+                    question={question}
+                    originalOptions={originalOptions}
+                    cleanedExplanation={cleanedExplanation}
+                    parsedExplanation={parsedExplanation}
+                    theme={theme}
+                    hasKey={hasKey}
+                    wasWrong={wasWrong}
+                    wasPartial={wasPartial}
+                    isDesktopSplit={isDesktopSplit}
+                    aiLoading={aiLoading}
+                    aiText={aiText}
+                    aiError={assist.aiError}
+                    analysisResult={analysisResult}
+                    nextTopicHint={nextTopicHint}
+                    mnemonicLoading={mnemonicLoading}
+                    mnemonicText={assist.mnemonicText}
+                    mnemonicError={assist.mnemonicError}
+                    studyFocusTopic={studyFocusTopic}
+                    correctAnswerText={correctAnswerText}
+                    selectedAnswerText={selectedAnswerText}
+                    sourceStatus={assist.sourceStatus}
+                    sourceStepLabel={assist.sourceStepLabel}
+                    onOpenSource={() => void assist.openQuestionSource()}
+                    onExplain={assist.handleAIExplain}
+                    onGenerateMnemonic={assist.handleGenerateMnemonic}
+                  />
                 </motion.div>
-              </AnimatePresence>
-            </div>
+              )}
+            </motion.div>
           </div>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useIsPresent } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
   Search, X, BookOpen, FileQuestion, ArrowRight, Command, Stethoscope, Folder as FolderIcon,
-  StickyNote, Database, Trophy, TrendingUp, BarChart3, Settings, LayoutDashboard, Layers, Brain, Sparkles,
+  StickyNote, Database, Trophy, BarChart3, Settings, LayoutDashboard, Layers, Brain, Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import { useQuizStore } from '../store/quizStore';
@@ -24,6 +24,7 @@ import { getContentIndex, searchContent, type ContentHit, type Segment } from '.
 import { BOOK_SHORT, chapterTopics, curriculumChapters } from '../lib/curriculum';
 import { chapterBookHref } from '../lib/organizare/appLinks';
 import { findRezidentiatRootFolder, isUnderRezidentiatRoot } from '../lib/rezidentiatRoot';
+import { rezidentiatHrefForFolder } from '../lib/rezidentiatRoutes';
 import { useRezidentiatOverview } from './residency/useResidencyData';
 import { dispatchOpenBook } from './pdf/bookRequest';
 import { loadBookPages } from '../lib/bookText';
@@ -96,7 +97,6 @@ const PAGES: PageDef[] = [
   { id: 'notes', label: 'Notițe', sub: 'Notițele tale la întrebări', href: '/notes', icon: StickyNote, color: 'green', words: 'note caiet' },
   { id: 'vault', label: 'Biblioteca AI', sub: 'Cursuri, cărți și surse', href: '/vault', icon: Database, color: 'blue', words: 'surse carti cursuri vault biblioteca' },
   { id: 'achievements', label: 'Realizări', sub: 'Trofee, provocări și nivel', href: '/gamification', icon: Trophy, color: 'orange', words: 'realizari trofee insigne provocari gamification nivel' },
-  { id: 'insights', label: 'Perspective AI', sub: 'Predicții și lacune de cunoaștere', href: '/analytics', icon: TrendingUp, color: 'purple', words: 'perspective predictii analiza analytics lacune' },
   { id: 'stats', label: 'Statistici', sub: 'Progres, acuratețe și trenduri', href: '/stats', icon: BarChart3, color: 'teal', words: 'statistici progres acuratete grafice' },
   { id: 'settings', label: 'Setări', sub: 'Temă, backup, performanță și AI', href: '/settings', icon: Settings, color: 'teal', words: 'setari tema backup performanta aspect' },
 ];
@@ -176,7 +176,7 @@ function useDataEntries(): IndexEntry[] {
           section: 'rezidentiat',
           label: discipline.folder.name,
           sub: `Disciplină · ${toQuestionCountLabel(discipline.questionCount)} · ${discipline.progress}% parcurs`,
-          href: `/rezidentiat/${discipline.folder.id}`,
+          href: rezidentiatHrefForFolder(discipline.folder.id, folders) ?? `/rezidentiat/${discipline.folder.id}`,
           emoji: discipline.folder.emoji,
           color: discipline.folder.color,
           icon: Stethoscope,
@@ -193,7 +193,7 @@ function useDataEntries(): IndexEntry[] {
             section: 'rezidentiat',
             label: specialty.name,
             sub: `${discipline.folder.name} · ${toQuestionCountLabel(specialty.questionCount)} · ${specialty.progress}% parcurs`,
-            href: `/rezidentiat/${discipline.folder.id}?s=${specialty.folder.id}`,
+            href: rezidentiatHrefForFolder(specialty.folder.id, folders) ?? `/rezidentiat/${discipline.folder.id}?s=${specialty.folder.id}`,
             emoji: specialty.folder.emoji,
             color: specialty.folder.color,
             icon: Stethoscope,

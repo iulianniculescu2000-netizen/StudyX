@@ -29,8 +29,8 @@ function vendorChunk(id: string): string | undefined {
     if (id.includes('react') || id.includes('scheduler')) return 'react-vendor';
     if (id.includes('react-router')) return 'router-vendor';
     if (id.includes('framer-motion')) return 'motion-vendor';
-    if (id.includes('recharts/es6/chart') || id.includes('recharts/es6/cartesian') || id.includes('recharts/es6/component/Tooltip') || id.includes('recharts/es6/component/ResponsiveContainer')) return 'charts-core-vendor';
-    if (id.includes('recharts/es6/polar') || id.includes('recharts/es6/component/Legend')) return 'charts-polar-vendor';
+    // One chunk for all of recharts: splitting core/polar created a circular import
+    // ("Cannot read properties of undefined (reading 'axis')" in the packaged app).
     if (id.includes('recharts')) return 'charts-vendor';
     if (id.includes('tesseract.js')) return 'ocr-vendor';
     if (id.includes('pdfjs-dist')) return 'pdfjs-vendor';

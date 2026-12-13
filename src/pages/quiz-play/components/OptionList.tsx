@@ -1,7 +1,8 @@
+import { motion } from 'framer-motion';
 import { Check, Circle, Minus, X } from 'lucide-react';
 import type { Option } from '../../../types';
 import type { Theme } from '../../../theme/themes';
-import { dur } from '../../../theme/motion';
+import { dur, ease } from '../../../theme/motion';
 import { getFocusTokens, type QuizPlayLayout } from '../layout';
 
 interface OptionListProps {
@@ -12,7 +13,6 @@ interface OptionListProps {
   isMultiple: boolean;
   /** Revealed answer was partially right: missed correct options get an amber dashed outline. */
   wasPartial: boolean;
-  shakeId: string | null;
   theme: Theme;
   layout: QuizPlayLayout;
   focusMode: boolean;
@@ -91,7 +91,18 @@ export default function OptionList({
               ? (correctIds.includes(opt.id)
                   ? (wasPartial && !selectedNow.includes(opt.id)
                       ? <Minus size={15} aria-hidden="true" />
-                      : <Check size={15} aria-hidden="true" />)
+                      : calmMotion
+                        ? <Check size={15} aria-hidden="true" />
+                        : (
+                          <motion.span
+                            initial={{ scale: 0.6 }}
+                            animate={{ scale: [0.6, 1.22, 1] }}
+                            transition={{ duration: dur.base, ease: ease.emphasized }}
+                            className="inline-flex"
+                          >
+                            <Check size={15} aria-hidden="true" />
+                          </motion.span>
+                        ))
                   : selectedNow.includes(opt.id) ? <X size={15} aria-hidden="true" /> : String.fromCharCode(65 + i))
               : selectedNow.includes(opt.id)
                 ? (isMultiple ? <Check size={15} aria-hidden="true" /> : <Circle size={12} fill="currentColor" aria-hidden="true" />)

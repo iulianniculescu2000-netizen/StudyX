@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   LayoutDashboard, BookOpen, BarChart3, RefreshCw,
-  StickyNote, CreditCard, Database, Stethoscope, Trophy, TrendingUp, Brain,
+  StickyNote, CreditCard, Database, Stethoscope, Trophy, Brain,
 } from 'lucide-react';
 import { useTheme } from '../../theme/ThemeContext';
 import { useStatsStore } from '../../store/statsStore';
@@ -135,9 +135,6 @@ export default function SidebarNav({ collapsed, compact, dueCount, activeQuizCou
             <Tip label="Realizări">
               <NavItem to="/gamification" icon={<Trophy size={17} />} label="Realizări" collapsed hue={NAV_HUE.gamification} />
             </Tip>
-            <Tip label="Perspective AI">
-              <NavItem to="/analytics" icon={<TrendingUp size={17} />} label="Perspective AI" collapsed hue={NAV_HUE.analytics} />
-            </Tip>
 
             {/* zone divider: Studiu ↑ / Resurse ↓ — a text label wouldn't fit collapsed, so a hairline stands in for it */}
             <div className="my-1.5 mx-3" style={{ height: 1, background: theme.border }} />
@@ -222,7 +219,6 @@ export default function SidebarNav({ collapsed, compact, dueCount, activeQuizCou
             </div>
             <div data-tutorial="nav-stats"><NavItem to="/stats" icon={<BarChart3 size={15} />} label="Statistici" collapsed={false} hue={NAV_HUE.stats} /></div>
             <NavItem to="/gamification" icon={<Trophy size={15} />} label="Realizări" collapsed={false} hue={NAV_HUE.gamification} />
-            <NavItem to="/analytics" icon={<TrendingUp size={15} />} label="Perspective AI" collapsed={false} hue={NAV_HUE.analytics} />
 
             <div className="mb-1 mt-4 px-2.5 text-[10px] font-black uppercase tracking-[0.16em]" style={{ color: theme.text3, opacity: 0.55 }}>
               Resurse

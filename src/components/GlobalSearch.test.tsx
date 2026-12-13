@@ -103,7 +103,6 @@ describe('GlobalSearch (Ctrl+K)', () => {
     ['cardio', 'Cardiologie', '/rezidentiat/disc-cardio'],
     ['aritmii', 'Aritmii', '/rezidentiat/disc-cardio?s=spec-aritmii'],
     ['realizari', 'Realizări', '/gamification'],
-    ['perspective', 'Perspective AI', '/analytics'],
     ['statistici', 'Statistici', '/stats'],
   ])('„%s” găsește „%s” și duce la %s', (term, label, href) => {
     setup();

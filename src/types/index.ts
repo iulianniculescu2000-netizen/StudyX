@@ -70,8 +70,12 @@ export interface QuizSession {
   total: number;
   mode: 'study' | 'test' | 'exam';
   timePerQuestion?: Record<string, number>; // questionId -> seconds
-  /** Only set when quiz.penaltyMode is true. Score net: +1 correct, -0.25/wrong option */
+  /** Only set when quiz.penaltyMode is true. Official Rezidențiat points: 4 per simple, 5 per multiple, all-or-nothing, no penalty. */
   penalizedScore?: number;
+  /** Maximum official points for the questions that counted (nullified ones excluded). */
+  maxScore?: number;
+  /** Question IDs the user nullified (material not read yet): excluded from score, total and stats. */
+  nullified?: string[];
   /** Question IDs answered partially correct (some correct selected, no wrong selected) */
   partialAnswers?: string[];
 }

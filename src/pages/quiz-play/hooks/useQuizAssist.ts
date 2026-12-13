@@ -6,9 +6,6 @@ import type { BookPassage, PassageQuery } from '../../../lib/bookPassage';
 import { AGENT_STEP_LABEL, type AgentCall, type AgentStep, type AiProblem } from '../../../lib/bookAgent';
 import { AGENT_SYSTEM_PROMPT } from '../../../lib/bookAgent/prompts';
 import {
-  buildAnalysisFallback,
-  buildHintFallback,
-  buildMnemonicFallback,
   getAnswerTextForOptionIds,
   getCorrectAnswerText,
 } from '../../../helpers/quizAi';
@@ -85,6 +82,9 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
   const [aiLoading, setAiLoading] = useState(false);
   const [mnemonicText, setMnemonicText] = useState<string | null>(null);
   const [mnemonicLoading, setMnemonicLoading] = useState(false);
+  /** Set when the AI call failed: the panel shows a real error with retry instead of a generic template. */
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [mnemonicError, setMnemonicError] = useState<string | null>(null);
   /** Which post-reveal AI panel is showing — explanation and mnemonic used to be able to stack at once. */
   const [activeAIPanel, setActiveAIPanel] = useState<'explanation' | 'mnemonic'>('explanation');
   const [analysisResult, setAnalysisResult] = useState<AIAnalysisResult | null>(null);
@@ -93,6 +93,7 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
   const [hintLevel, setHintLevel] = useState(0); // 0: none, 1: light, 2: medium, 3: full
   const [hintData, setHintData] = useState<HintResult | null>(null);
   const [hintLoading, setHintLoading] = useState(false);
+  const [hintError, setHintError] = useState<string | null>(null);
   const [showSmartNudge, setShowSmartNudge] = useState(false);
   /** Pasajul din cărțile incluse găsit de agent pentru întrebarea curentă. */
   const [relevantPassage, setRelevantPassage] = useState<BookPassage | null>(null);
@@ -124,6 +125,7 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
   useEffect(() => {
     setHintLevel(0);
     setHintData(null);
+    setHintError(null);
   }, [currentIdx]);
 
   const clearAssist = useCallback(() => {
@@ -131,24 +133,20 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
     setAiLoading(false);
     setMnemonicText(null);
     setMnemonicLoading(false);
+    setAiError(null);
+    setMnemonicError(null);
     setAnalysisResult(null);
     setAnalysisQuestionId(null);
     setNextTopicHint(null);
     setHintLevel(0);
     setHintData(null);
+    setHintError(null);
     setActiveAIPanel('explanation');
     setRelevantDocModalOpen(false);
   }, []);
 
-  /** Between questions: discard anything still in flight, then clear. */
   const resetAssistiveState = useCallback(() => {
     aiRequestIdRef.current += 1;
-    clearAssist();
-  }, [clearAssist]);
-
-  /** A brand-new question set was built: clear everything incl. the vault-lookup memory. */
-  const resetForNewSet = useCallback(() => {
-    vaultCheckedRef.current.clear();
     clearAssist();
   }, [clearAssist]);
 
@@ -161,14 +159,14 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
     }
 
     setHintLoading(true);
+    setHintError(null);
     try {
       const { generateHint } = await loadAIEngine();
       const result = await generateHint(question);
       setHintData(result);
       setHintLevel(1);
     } catch {
-      setHintData(buildHintFallback(question));
-      setHintLevel(1);
+      setHintError('Nu am putut genera indiciul cu AI. Verifică furnizorul AI din Setări și încearcă din nou.');
     } finally {
       setHintLoading(false);
     }
@@ -183,20 +181,15 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
     const requestId = ++aiRequestIdRef.current;
     const isStale = () => aiRequestIdRef.current !== requestId;
     setAiLoading(true);
+    setAiError(null);
     const currentAnswers = answers[question.id] ?? selectedNow;
     const userAnswer = getAnswerTextForOptionIds(question.options, currentAnswers);
     const correctAnswer = getCorrectAnswerText(question);
     const isCorrect = isCorrectSelection(currentAnswers, getCorrectOptionIds(question.options));
-    const applyFallback = () => {
-      const fallbackAnalysis = buildAnalysisFallback({ question, userAnswer, correctAnswer, isCorrect });
-      setAnalysisResult(fallbackAnalysis);
-      setAnalysisQuestionId(question.id);
-      setAiText(fallbackAnalysis.explanation);
-      setNextTopicHint(fallbackAnalysis.recommendedTopic ?? null);
-    };
+    const failed = () => setAiError('Nu am putut genera explicația cu AI. Verifică furnizorul AI din Setări și încearcă din nou.');
     try {
       if (!activeProfileId) {
-        applyFallback();
+        failed();
         return;
       }
       // Aceeași grilă cu același răspuns: explicația primită deja se refolosește, fără altă cerere către AI.
@@ -217,7 +210,7 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
       setAiText(analysis.explanation);
     } catch {
       if (isStale()) return;
-      applyFallback();
+      failed();
     } finally {
       // Leave the spinner alone if a newer request owns it now.
       if (!isStale()) setAiLoading(false);
@@ -229,23 +222,24 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
     const requestId = ++aiRequestIdRef.current;
     const isStale = () => aiRequestIdRef.current !== requestId;
     setMnemonicLoading(true);
+    setMnemonicError(null);
     const correctAnswer = getCorrectAnswerText(question);
     const concept = analysisResult?.missingConcept || analysisResult?.recommendedTopic || correctAnswer || question.text;
     try {
       if (!activeProfileId) {
-        setMnemonicText(buildMnemonicFallback(concept, correctAnswer));
+        setMnemonicError('Nu am putut genera mnemonicul cu AI.');
         return;
       }
       const { getUserProfile, generateMnemonicForConcept } = await loadAIEngine();
       const profile = getUserProfile(activeProfileId);
       const repeatedMistake = profile.mistakeBank.find((entry) => entry.questionId === question.id)?.wrongCount ?? 0;
       const targetConcept = repeatedMistake >= 2 ? concept : `${correctAnswer} | ${question.text}`;
-      const mnemonic = await generateMnemonicForConcept(targetConcept, correctAnswer);
+      const mnemonic = await generateMnemonicForConcept(targetConcept, correctAnswer, question.text);
       if (isStale()) return; // belongs to a question the user already left
       setMnemonicText(mnemonic);
     } catch {
       if (isStale()) return;
-      setMnemonicText(buildMnemonicFallback(concept, correctAnswer));
+      setMnemonicError('Nu am putut genera mnemonicul cu AI. Verifică furnizorul AI din Setări și încearcă din nou.');
     } finally {
       if (!isStale()) setMnemonicLoading(false);
     }
@@ -275,22 +269,24 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
     vaultCheckedRef.current.add(question.id);
     const query = queryOf(question);
     let cancelled = false;
-    (async () => {
-      try {
-        const [{ findPassageCandidates }, { FALLBACK_MIN_SCORE }] = await Promise.all([import('../../../lib/bookPassage'), import('../../../lib/bookAgent')]);
-        const [best] = await findPassageCandidates(query, 1);
-        if (cancelled || !best || best.score < FALLBACK_MIN_SCORE) return;
-        addToast(
-          'Ai un pasaj relevant în carte pentru această grilă',
-          'info',
-          7500,
-          { label: 'Vezi în carte', onClick: () => { void openSourceRef.current(); } },
-        );
-      } catch {
-        // Doar o amabilitate: nu întrerupe niciodată sesiunea.
-      }
-    })();
-    return () => { cancelled = true; };
+    const timer = setTimeout(() => {
+      (async () => {
+        try {
+          const [{ findPassageCandidates }, { FALLBACK_MIN_SCORE }] = await Promise.all([import('../../../lib/bookPassage'), import('../../../lib/bookAgent')]);
+          const [best] = await findPassageCandidates(query, 1);
+          if (cancelled || !best || best.score < FALLBACK_MIN_SCORE) return;
+          addToast(
+            'Ai un pasaj relevant în carte pentru această grilă',
+            'info',
+            7500,
+            { label: 'Vezi în carte', onClick: () => { void openSourceRef.current(); } },
+          );
+        } catch {
+          // Doar o amabilitate: nu întrerupe niciodată sesiunea.
+        }
+      })();
+    }, 700);
+    return () => { cancelled = true; clearTimeout(timer); };
   }, [revealed, examMode, question, answers, selectedNow, addToast]);
 
   /**
@@ -334,9 +330,9 @@ export function useQuizAssist({ question, revealed, examMode, currentIdx, answer
   const sourceStepLabel = sourceStatus === 'loading' && sourceLookup?.step ? AGENT_STEP_LABEL[sourceLookup.step] : 'Caut în carte…';
 
   return {
-    aiText, aiLoading, mnemonicText, mnemonicLoading, activeAIPanel, setActiveAIPanel,
-    analysisResult, nextTopicHint, hintLevel, hintData, hintLoading, showSmartNudge,
-    handleGetHint, handleAIExplain, handleGenerateMnemonic, resetAssistiveState, resetForNewSet,
+    aiText, aiLoading, aiError, mnemonicError, mnemonicText, mnemonicLoading, activeAIPanel, setActiveAIPanel,
+    analysisResult, nextTopicHint, hintLevel, hintData, hintLoading, hintError, showSmartNudge,
+    handleGetHint, handleAIExplain, handleGenerateMnemonic, resetAssistiveState,
     relevantPassage, relevantDocModalOpen, setRelevantDocModalOpen,
     openQuestionSource, sourceStatus, sourceStepLabel,
   };

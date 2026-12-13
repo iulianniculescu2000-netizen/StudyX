@@ -22,7 +22,7 @@ describe('Notes question links', () => {
         { id: 'a', text: 'A', isCorrect: true }, { id: 'b', text: 'B', isCorrect: false },
       ] }],
     }] });
-    render(<MemoryRouter><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
+    render(<MemoryRouter initialEntries={['/notes?quiz=quiz%201']}><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
     expect(screen.getByRole('link', { name: 'Deschide întrebarea: Care este semnul clinic?' }).getAttribute('href'))
       .toBe('/play/quiz%201?question=q2');
   });
@@ -36,7 +36,7 @@ describe('Notes question links', () => {
         { id: 'a', text: 'A', isCorrect: true }, { id: 'b', text: 'B', isCorrect: false },
       ] }],
     }] });
-    render(<MemoryRouter><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
+    render(<MemoryRouter initialEntries={['/notes?quiz=quiz-1']}><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
     const quizLink = screen.getByRole('link', { name: /Cardiologie/ });
     expect(quizLink.getAttribute('href')).toBe('/quiz/quiz-1');
     expect(quizLink.textContent).toContain('Cardiologie');
@@ -54,7 +54,7 @@ describe('Notes question links', () => {
         { id: 'q2', text: 'Întrebare 2', options: [{ id: 'a', text: 'A', isCorrect: true }] },
       ],
     }] });
-    const { container } = render(<MemoryRouter><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
+    const { container } = render(<MemoryRouter initialEntries={['/notes?quiz=quiz-1']}><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
     const firstEntry = container.querySelector('[data-tutorial="notes-entry"]');
     expect(firstEntry).not.toBeNull();
     expect(screen.getByText('Notiță 1')).toBeInTheDocument();
@@ -74,8 +74,8 @@ describe('Notes question links', () => {
     const { fireEvent } = await import('@testing-library/react');
     render(<MemoryRouter><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
 
-    expect(screen.getByText('Notiță despre pneumonie')).toBeInTheDocument();
-    expect(screen.getByText('Notiță despre cardiologie')).toBeInTheDocument();
+    // On initial render without search or ?quiz=, set cards are shown
+    expect(screen.getByTestId('notes-set-grid')).toBeInTheDocument();
 
     const searchInput = screen.getByLabelText('Caută în notițe');
     fireEvent.change(searchInput, { target: { value: 'pneumonie' } });
@@ -95,7 +95,7 @@ describe('Notes schemes', () => {
     useNotesStore.getState()._hydrate({ notes: { [id]: `Schema mea\n\n\`\`\`schema\n${code}\n\`\`\`` } });
     useQuizStore.setState({ quizzes: [], sessions: [], _hasHydrated: true });
   });
-  const view = () => render(<MemoryRouter><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
+  const view = () => render(<MemoryRouter initialEntries={['/notes?quiz=__schema__']}><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
 
   it('shows a schema note under Scheme, not Grilă ștearsă, without open link', async () => {
     const { container } = view();
@@ -120,5 +120,42 @@ describe('Notes schemes', () => {
     expect(useNotesStore.getState().notes[id]).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: 'Șterge' }));
     expect(useNotesStore.getState().notes[id]).toBeUndefined();
+  });
+});
+
+describe('Notes set cards', () => {
+  beforeEach(() => {
+    useNotesStore.getState()._hydrate({ notes: { q1: 'Notiță Cardio', q2: 'Notiță Pneumo' } });
+    useQuizStore.setState({
+      quizzes: [
+        {
+          id: 'q-cardio', title: 'Cardiologie', description: '', emoji: '❤️',
+          category: 'Medicină', kind: 'quiz', createdAt: 0, color: 'blue',
+          questions: [{ id: 'q1', text: 'Întrebare 1', options: [{ id: 'a', text: 'A', isCorrect: true }] }],
+        },
+        {
+          id: 'q-pneumo', title: 'Pneumologie', description: '', emoji: '🫁',
+          category: 'Medicină', kind: 'quiz', createdAt: 0, color: 'blue',
+          questions: [{ id: 'q2', text: 'Întrebare 2', options: [{ id: 'a', text: 'A', isCorrect: true }] }],
+        },
+      ],
+      sessions: [],
+      _hasHydrated: true,
+    });
+  });
+
+  it('shows set cards by default, opens a set on click, and returns via Toate seturile', () => {
+    render(<MemoryRouter><ThemeProvider><Notes /></ThemeProvider></MemoryRouter>);
+    expect(screen.getByTestId('notes-set-grid')).toBeInTheDocument();
+    expect(screen.getAllByText('1 notiță').length).toBe(2);
+
+    fireEvent.click(screen.getByRole('button', { name: /Cardiologie/ }));
+    expect(screen.queryByTestId('notes-set-grid')).toBeNull();
+    expect(screen.getByText('Întrebare 1')).toBeInTheDocument();
+    expect(screen.getByText('Notiță Cardio')).toBeInTheDocument();
+    expect(screen.queryByText('Notiță Pneumo')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /Înapoi la toate seturile/ }));
+    expect(screen.getByTestId('notes-set-grid')).toBeInTheDocument();
   });
 });

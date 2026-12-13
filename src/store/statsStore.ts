@@ -18,6 +18,8 @@ interface StatsStore {
   achievements: AchievementsState;
   setAchievements: (next: AchievementsState) => void;
   recordAnswer: (quizId: string, questionId: string, correct: boolean, confidence?: Confidence, opts?: { flashcard?: boolean }) => void;
+  /** Batch version of `recordAnswer`: updates `questionStats` in a single store write. */
+  recordAnswers: (entries: Array<{ quizId: string; questionId: string; correct: boolean; confidence?: Confidence; opts?: { flashcard?: boolean } }>) => void;
   /** Salvează (sau șterge, cu `null`) tipul erorii pe o întrebare deja răspunsă; nu atinge programarea repetărilor. */
   setErrorType: (key: string, type: ErrorTypeId | null) => void;
   recordStudySession: (durationSeconds: number) => void;
@@ -166,30 +168,36 @@ export const useStatsStore = create<StatsStore>()(
     setAchievements: (next) => set({ achievements: next }),
 
     recordAnswer: (quizId, questionId, correct, confidence, opts) => {
-      const key = `${quizId}:${questionId}`;
+      get().recordAnswers([{ quizId, questionId, correct, confidence, opts }]);
+    },
+
+    recordAnswers: (entries) => {
+      if (entries.length === 0) return;
+      const now = Date.now();
       set((s) => {
-        const existing: QuestionStat = s.questionStats[key] ?? {
-          questionId, quizId,
-          timesCorrect: 0, timesWrong: 0,
-          lastSeen: 0, nextReview: 0, interval: 0, eFactor: 2.5,
-          consecutiveCorrect: 0,
-        };
-
-        const review = calcNextReview(existing, correct, confidence, opts);
-
-        const updated: QuestionStat = {
-          ...existing,
-          timesCorrect: existing.timesCorrect + (correct ? 1 : 0),
-          timesWrong: existing.timesWrong + (correct ? 0 : 1),
-          lastSeen: Date.now(),
-          nextReview: review.nextReview,
-          interval: review.interval,
-          eFactor: review.eFactor,
-          consecutiveCorrect: review.consecutiveCorrect,
-          ...(confidence ? { lastConfidence: confidence } : {}),
-        };
-
-        return { questionStats: { ...s.questionStats, [key]: updated } };
+        const nextStats = { ...s.questionStats };
+        for (const { quizId, questionId, correct, confidence, opts } of entries) {
+          const key = `${quizId}:${questionId}`;
+          const existing: QuestionStat = nextStats[key] ?? {
+            questionId, quizId,
+            timesCorrect: 0, timesWrong: 0,
+            lastSeen: 0, nextReview: 0, interval: 0, eFactor: 2.5,
+            consecutiveCorrect: 0,
+          };
+          const review = calcNextReview(existing, correct, confidence, opts);
+          nextStats[key] = {
+            ...existing,
+            timesCorrect: existing.timesCorrect + (correct ? 1 : 0),
+            timesWrong: existing.timesWrong + (correct ? 0 : 1),
+            lastSeen: now,
+            nextReview: review.nextReview,
+            interval: review.interval,
+            eFactor: review.eFactor,
+            consecutiveCorrect: review.consecutiveCorrect,
+            ...(confidence ? { lastConfidence: confidence } : {}),
+          };
+        }
+        return { questionStats: nextStats };
       });
     },
 

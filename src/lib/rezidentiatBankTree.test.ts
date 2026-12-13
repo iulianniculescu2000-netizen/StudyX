@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildRezidentiatOverview } from './rezidentiatOverview';
-import { buildBankTree } from './rezidentiatBankTree';
+import { buildBankTree, bankHrefForFolder } from './rezidentiatBankTree';
+import { rezidentiatHrefForFolder } from './rezidentiatRoutes';
 import type { Folder, Quiz, QuestionStat } from '../types';
 
 const folder = (id: string, name: string, parentId: string | null = null): Folder =>
@@ -43,5 +44,14 @@ describe('banca de grile pe cărți și capitole', () => {
     expect(tree.books).toEqual([]);
     expect(tree.other.map((s) => s.folder.id).sort()).toEqual(['ped', 'rare']);
     expect(tree.questionCount).toBe(12);
+  });
+
+  it('mapează folderele de disciplină și specialitate spre /rezidentiat/banca?carte=...&capitol=...', () => {
+    expect(bankHrefForFolder('dk', folders)).toBe('/rezidentiat/banca?carte=K');
+    expect(bankHrefForFolder('dl', folders)).toBe('/rezidentiat/banca?carte=L');
+    expect(rezidentiatHrefForFolder('dk', folders)).toBe('/rezidentiat/banca?carte=K');
+    expect(rezidentiatHrefForFolder('cardio', folders)).toMatch(/^\/rezidentiat\/banca\?carte=K&capitol=\d+$/);
+    expect(rezidentiatHrefForFolder('hernii', folders)).toMatch(/^\/rezidentiat\/banca\?carte=L&capitol=\d+$/);
+    expect(rezidentiatHrefForFolder('dp', folders)).toBe('/rezidentiat/dp');
   });
 });

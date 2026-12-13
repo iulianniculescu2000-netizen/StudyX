@@ -1,4 +1,5 @@
 import { isRezidentiatRootFolder } from './rezidentiatRoot';
+import { bankHrefForFolder } from './rezidentiatBankTree';
 
 interface RouteFolder {
   id: string;
@@ -13,6 +14,9 @@ interface RouteFolder {
  * three Rezidențiat levels (deeper folders stay on the generic view).
  */
 export function rezidentiatHrefForFolder(folderId: string, folders: RouteFolder[]): string | null {
+  const bankHref = bankHrefForFolder(folderId, folders);
+  if (bankHref) return bankHref;
+
   const folder = folders.find((f) => f.id === folderId);
   if (!folder) return null;
   if (isRezidentiatRootFolder(folder)) return '/rezidentiat';

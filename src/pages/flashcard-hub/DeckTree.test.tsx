@@ -179,7 +179,7 @@ describe('filtre Toate / Rezidențiat / Altele', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Rezidențiat' }));
     expect(screen.getByRole('tab', { name: 'Rezidențiat' }).getAttribute('aria-selected')).toBe('true');
     const chirurgie = group('disc:chirurgie');
-    expect(within(chirurgie).getByRole('link', { name: /Deschide Chirurgie/ }).getAttribute('href')).toBe('/rezidentiat/chir');
+    expect(within(chirurgie).getByRole('link', { name: /Deschide Chirurgie/ }).getAttribute('href')).toBe('/rezidentiat/banca?carte=L');
     // Medicina internă nu are folder-disciplină: trimite la pagina Rezidențiat.
     expect(within(group('disc:medicina-interna')).getByRole('link', { name: /Deschide/ }).getAttribute('href')).toBe('/rezidentiat');
     expect(screen.queryByText('Pachet m1')).toBeNull();

@@ -1,6 +1,7 @@
-import type { Quiz } from '../types';
+import type { Folder, Quiz } from '../types';
 import { BOOK_NAMES, BOOK_SHORT, chapterForLabel, chaptersOfBook, type BookCode, type CurriculumChapter } from './curriculum';
 import { disciplineKey, type RezidentiatOverview, type SpecialtyOverview } from './rezidentiatOverview';
+import { isRezidentiatRootFolder } from './rezidentiatRoot';
 
 /** Cărțile care au foldere în „Banca de grile”, în ordinea afișării. */
 export const BANK_BOOKS: BookCode[] = ['K', 'L'];
@@ -37,11 +38,42 @@ export interface BankTree {
 
 const percent = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
 
-/** Cartea unei discipline din bancă: Medicină internă → Kumar, Chirurgie → Lawrence; alte discipline nu au carte. */
-function bookOfDiscipline(name: string): BookCode | null {
+/** Cartea unei discipline din bancă: Medicină internă → Kumar, Chirurgie → Lawrence, Sinopsis → Sinopsis. */
+export function bookOfDiscipline(name: string): BookCode | null {
   const key = disciplineKey(name);
   if (key === 'medicina-interna') return 'K';
   if (key === 'chirurgie') return 'L';
+  if (key === 'sinopsis') return 'S';
+  return null;
+}
+
+/**
+ * Maps a Rezidențiat discipline or specialty folder (inside Medicină internă / Chirurgie / Sinopsis)
+ * directly to the new book/chapter view (`/rezidentiat/banca?carte=K&capitol=...`).
+ */
+export function bankHrefForFolder(
+  folderId: string,
+  folders: readonly Pick<Folder, 'id' | 'name' | 'parentId'>[],
+): string | null {
+  const folder = folders.find((f) => f.id === folderId);
+  if (!folder?.parentId) return null;
+
+  const parent = folders.find((f) => f.id === folder.parentId);
+  if (!parent) return null;
+
+  if (isRezidentiatRootFolder(parent)) {
+    const book = bookOfDiscipline(folder.name);
+    return book ? `/rezidentiat/banca?carte=${book}` : null;
+  }
+
+  const grandparent = parent.parentId ? folders.find((f) => f.id === parent.parentId) : undefined;
+  if (grandparent && isRezidentiatRootFolder(grandparent)) {
+    const book = bookOfDiscipline(parent.name);
+    if (!book) return null;
+    const chapter = chapterForLabel(folder.name, book);
+    return chapter ? `/rezidentiat/banca?carte=${chapter.book}&capitol=${chapter.index}` : `/rezidentiat/banca?carte=${book}`;
+  }
+
   return null;
 }
 

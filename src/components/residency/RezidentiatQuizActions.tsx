@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookPlus, FolderPlus, Loader2, PenLine, Plus, Sparkles, Trash2, Upload } from 'lucide-react';
+import { FolderPlus, PenLine, Plus, Sparkles, Trash2, Upload } from 'lucide-react';
 import { useTheme } from '../../theme/ThemeContext';
 import { useAdaptiveMotion } from '../../hooks/useAdaptiveMotion';
 import { useFolderStore } from '../../store/folderStore';
@@ -19,15 +19,13 @@ type Dialog = 'ai' | 'folder' | 'import-folder' | null;
 interface MenuItem { id: string; label: string; hint: string; icon: ReactNode; run: () => void }
 
 interface Props {
-  onAddBook: () => void;
-  addingBook: boolean;
 }
 
 /**
  * Butonul „+” din antetul paginii Rezidențiat: grile cu AI, import de grile, folder nou, grilă scrisă de mână și cartea nouă.
  * Grilele aterizează în Rezidențiat › Grile, în folderul ales.
  */
-export default function RezidentiatQuizActions({ onAddBook, addingBook }: Props) {
+export default function RezidentiatQuizActions(_props: Props = {}) {
   const theme = useTheme();
   const navigate = useNavigate();
   const { calmMotion, t } = useAdaptiveMotion();
@@ -41,7 +39,6 @@ export default function RezidentiatQuizActions({ onAddBook, addingBook }: Props)
     { id: 'import', label: 'Importă grile', hint: 'JSON, document sau din alt AI', icon: <Upload size={16} />, run: () => open('import-folder') },
     { id: 'manual', label: 'Grilă scrisă de mână', hint: 'O creezi tu, întrebare cu întrebare', icon: <PenLine size={16} />, run: () => { setMenuOpen(false); navigate('/create'); } },
     { id: 'folder', label: 'Folder nou', hint: 'Îți organizezi grilele', icon: <FolderPlus size={16} />, run: () => open('folder') },
-    { id: 'book', label: 'Adaugă un material', hint: 'PDF pentru banca de materiale și AI', icon: <BookPlus size={16} />, run: () => { setMenuOpen(false); onAddBook(); } },
   ];
 
   return (
@@ -53,11 +50,11 @@ export default function RezidentiatQuizActions({ onAddBook, addingBook }: Props)
         aria-haspopup="menu"
         aria-expanded={menuOpen}
         title="Adaugă"
-        disabled={addingBook}
+        
         className="fine-row press-feedback flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full disabled:opacity-60"
         style={{ background: menuOpen ? `${theme.accent}18` : theme.surface2, color: menuOpen ? theme.accentText : theme.text2 }}
       >
-        {addingBook ? <Loader2 size={16} className="animate-spin" /> : <Plus size={18} style={{ transform: menuOpen ? 'rotate(45deg)' : undefined, transition: 'transform 0.2s' }} />}
+        <Plus size={18} style={{ transform: menuOpen ? 'rotate(45deg)' : undefined, transition: 'transform 0.2s' }} />
       </button>
 
       <AnimatePresence>

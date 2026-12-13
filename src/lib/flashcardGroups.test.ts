@@ -200,10 +200,10 @@ describe('clasificarea Rezidențiat', () => {
   it('grupează pe disciplină, în ordine fixă, cu ruta reală a paginii disciplinei', () => {
     const groups = groupByDiscipline(filterByDeckFilter(decks, 'rezidentiat', context), folders, context);
     expect(groups.map((g) => g.id)).toEqual(['medicina-interna', 'chirurgie', 'alte']);
-    expect(groups[0].href).toBe('/rezidentiat/interna');
+    expect(groups[0].href).toBe('/rezidentiat/banca?carte=K');
     expect(groups[0].label).toBe('Medicină internă');
     expect(groups[0].due).toBe(2);
-    expect(groups[1].href).toBe('/rezidentiat/chir');
+    expect(groups[1].href).toBe('/rezidentiat/banca?carte=L');
     expect(groups[2].href).toBe('/rezidentiat');
     expect(groups[2].decks.map((d) => d.quiz.id)).toEqual(['s1']);
   });

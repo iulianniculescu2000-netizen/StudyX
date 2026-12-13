@@ -1,9 +1,12 @@
+import { useEffect, useRef } from 'react';
 import { plural } from '../../lib/plural';
 import { motion } from 'framer-motion';
 import { Scale, type LucideIcon } from 'lucide-react';
 import type { Quiz, QuizSession } from '../../types';
 import { useTheme } from '../../theme/ThemeContext';
 import { useAdaptiveMotion } from '../../hooks/useAdaptiveMotion';
+import { useCountUp } from '../../hooks/useCountUp';
+import { celebrate } from '../../lib/fxConfetti';
 import { dur, ease } from '../../theme/motion';
 import ResultProgress from './ResultProgress';
 import ResultMetrics from './ResultMetrics';
@@ -25,6 +28,18 @@ interface ResultHeroProps {
 export default function ResultHero({ quiz, session, sessions, pct, grade, duration, formatTime, wrongCount, unansweredCount = 0, disciplineResults }: ResultHeroProps) {
   const theme = useTheme();
   const { calmMotion, t } = useAdaptiveMotion();
+  const displayPct = useCountUp(pct, 550, 0);
+  const rawPenalty = session.penalizedScore ?? 0;
+  const animatedPenalty = useCountUp(Math.max(0, rawPenalty), 550, 0);
+  const displayPenalty = rawPenalty <= 0 ? rawPenalty : animatedPenalty;
+  const celebratedRef = useRef(false);
+
+  useEffect(() => {
+    if (celebratedRef.current || calmMotion || pct < 75 || session.total <= 0) return;
+    celebratedRef.current = true;
+    celebrate();
+  }, [calmMotion, pct, session.total]);
+
   return (
     <motion.div initial={calmMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }}
       transition={t.hero} style={{ background: 'linear-gradient(145deg, var(--accent-soft), transparent 60%), var(--glass-panel-strong)' }} className="glass-panel text-center mb-8 overflow-hidden rounded-[var(--r-xl)] px-5 sm:px-6 py-7 sm:py-8">
@@ -41,7 +56,7 @@ export default function ResultHero({ quiz, session, sessions, pct, grade, durati
       <p className="mb-6" style={{ color: theme.text2 }}>{quiz.title}</p>
 
       {/* Score ring */}
-      <div className="relative w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-6">
+      <div className="relative w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-6" aria-label={`Scor ${pct}%`}>
         <svg aria-hidden="true" className="w-full h-full -rotate-90" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="42" fill="none" stroke={theme.surface2} strokeWidth="8" />
           <motion.circle cx="50" cy="50" r="42" fill="none"
@@ -53,7 +68,7 @@ export default function ResultHero({ quiz, session, sessions, pct, grade, durati
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="metric-value" style={{ color: theme.text }}>{pct}%</span>
+          <span className="metric-value" style={{ color: theme.text }}>{displayPct}%</span>
           <span className="text-xs" style={{ color: theme.text3 }}>scor</span>
         </div>
       </div>
@@ -115,18 +130,21 @@ export default function ResultHero({ quiz, session, sessions, pct, grade, durati
           <div className="flex items-center gap-2 mb-1" style={{ color: theme.danger }}>
             <Scale size={14} />
             <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-              Scor net Rezidențiat
+              Punctaj Rezidențiat
             </span>
           </div>
           <div style={{ fontSize: 28, fontWeight: 800, color: theme.danger, lineHeight: 1 }}>
-            {session.penalizedScore}
+            {displayPenalty}
             <span style={{ fontSize: 16, fontWeight: 500, color: `${theme.danger}99`, marginLeft: 4 }}>
-              / {session.total} pct
+              / {session.maxScore ?? session.total} pct
             </span>
           </div>
           <div style={{ fontSize: 12, color: theme.text2, marginTop: 6 }}>
-            {session.total > 0 ? Math.round((session.penalizedScore / session.total) * 100) : 0}% din punctajul maxim ·{' '}
-            <span style={{ color: theme.text3 }}>+1 corect · −0.25/greșit</span>
+            {(session.maxScore ?? session.total) > 0 ? Math.round((session.penalizedScore / (session.maxScore ?? session.total)) * 100) : 0}% din punctajul maxim ·{' '}
+            <span style={{ color: theme.text3 }}>4p simplu · 5p multiplu · fără penalizare</span>
+            {session.nullified && session.nullified.length > 0 && (
+              <div style={{ color: theme.text3, marginTop: 4 }}>{session.nullified.length} grile anulate (materie necitită) — nu intră în punctaj</div>
+            )}
           </div>
         </motion.div>
       )}

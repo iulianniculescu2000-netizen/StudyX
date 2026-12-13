@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 export const TIME_PER_QUESTION = 30;
 
 interface Options {
-  examMode: boolean;
   timedMode: boolean;
   /** Total exam minutes (0 = no countdown). */
   examMinutes: number;
@@ -17,24 +16,15 @@ interface Options {
 }
 
 /**
- * The three clocks of a play session:
- *  - `timeElapsed`: seconds since start (not counted in exam mode)
+ * Countdown clocks for timed/exam play sessions:
  *  - `examSecondsLeft`: whole-simulation countdown derived from the start time, so a backgrounded tab cannot drift
  *  - `questionTimer`: per-question countdown in timed mode, re-armed on every question / un-reveal;
  *    reaching 0 is reported through `onTimeUp` from the tick itself (no state-watching effect)
+ * (Study-mode elapsed time lives in `<SessionClock />` to avoid 1s full-tree re-renders.)
  */
-export function useQuizTimers({ examMode, timedMode, examMinutes, startedAt, currentIdx, revealed, onTimeUp }: Options) {
-  const [timeElapsed, setTimeElapsed] = useState(0);
+export function useQuizTimers({ timedMode, examMinutes, startedAt, currentIdx, revealed, onTimeUp }: Options) {
   const [examSecondsLeft, setExamSecondsLeft] = useState(examMinutes * 60);
   const [questionTimer, setQuestionTimer] = useState(TIME_PER_QUESTION);
-
-  useEffect(() => {
-    if (examMode) return; // Don't track time in exam mode
-    const intervalId = setInterval(() => {
-      setTimeElapsed((t) => t + 1);
-    }, 1000);
-    return () => clearInterval(intervalId);
-  }, [examMode]);
 
   useEffect(() => {
     if (!examMinutes) return;
@@ -73,5 +63,5 @@ export function useQuizTimers({ examMode, timedMode, examMinutes, startedAt, cur
     return () => clearInterval(intervalId);
   }, [currentIdx, timedMode, revealed]);
 
-  return { timeElapsed, examSecondsLeft, questionTimer };
+  return { examSecondsLeft, questionTimer };
 }

@@ -49,7 +49,7 @@ describe('composed result hero in calm / lite mode', () => {
     presentation.reducedMotion = false;
     presentation.performanceLite = false;
     const { container, unmount } = render(<ResultHero {...props} />);
-    expect(screen.getByText('75%')).toBeTruthy();
+    expect(screen.getByLabelText('Scor 75%')).toBeTruthy();
     expect(Number(container.querySelectorAll('circle')[1].getAttribute('stroke-dashoffset'))).toBeCloseTo(2 * Math.PI * 42);
     unmount();
     presentation.reducedMotion = true;
@@ -68,7 +68,7 @@ describe('composed result hero in calm / lite mode', () => {
     const { container } = render(<ResultHero {...props} pct={0}
       quiz={{ ...quiz, penaltyMode: true }} session={{ ...session, total: 0, score: 0, penalizedScore: -0.25, partialAnswers: [] }} />);
     expect(Number(container.querySelectorAll('circle')[1].getAttribute('stroke-dashoffset'))).toBeCloseTo(2 * Math.PI * 42);
-    expect(screen.getByText('Scor net Rezidențiat')).toBeTruthy();
+    expect(screen.getByText('Punctaj Rezidențiat')).toBeTruthy();
     expect(screen.getByText(/0% din punctajul maxim/)).toBeTruthy();
   });
 });

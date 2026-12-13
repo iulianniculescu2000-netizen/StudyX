@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ChevronRight, Library, Play, Plus, Search, Shuffle, X } from 'lucide-react';
+import { useMemo, useState, type CSSProperties } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Folder, FolderOpen, Library, Play, Plus, Search, Shuffle, X } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import FxPage from '../components/fx/FxPage';
 import PageHeader from '../components/ui/PageHeader';
@@ -17,6 +17,8 @@ import { buildBankTree, type BankChapter } from '../lib/rezidentiatBankTree';
 import { startQuizMix } from '../lib/quizMixSession';
 import { plural } from '../lib/plural';
 import type { SpecialtyOverview } from '../lib/rezidentiatOverview';
+
+const CHAPTER_COLORS = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#6366f1', '#14b8a6'];
 
 const fold = (value: string) =>
   value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
@@ -115,11 +117,28 @@ function otherHref(specialty: SpecialtyOverview): string {
 /** „Banca de grile”: folderele Kumar și Lawrence, în fiecare capitolele cărții cu seturile de grile ale capitolului. */
 export default function ResidencyBank() {
   const theme = useTheme();
+  const navigate = useNavigate();
   const overview = useRezidentiatOverview();
   const hydrated = useQuizStore((state) => state._hasHydrated);
-  const tree = useMemo(() => buildBankTree(overview), [overview]);
-  const [openChapter, setOpenChapter] = useState<number | null>(null);
-  const [seenChapters, setSeenChapters] = useState<ReadonlySet<number>>(() => new Set());
+  const fullTree = useMemo(() => buildBankTree(overview), [overview]);
+  // /rezidentiat/banca?carte=K opens one book's folder (from the three folders on the Rezidențiat page).
+  const [searchParams, setSearchParams] = useSearchParams();
+  const bookFilter = searchParams.get('carte');
+  const capitolParam = searchParams.get('capitol');
+  const selectedChapterIdx = capitolParam !== null && /^\d+$/.test(capitolParam) ? Number(capitolParam) : null;
+  const openSubfolder = (index: number | null) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (index === null) next.delete('capitol');
+      else next.set('capitol', String(index));
+      return next;
+    });
+  };
+  const tree = useMemo(() => {
+    if (bookFilter !== 'K' && bookFilter !== 'L' && bookFilter !== 'S') return fullTree;
+    const books = fullTree.books.filter((book) => book.code === bookFilter);
+    return { ...fullTree, books, other: [], questionCount: books.reduce((sum, book) => sum + book.questionCount, 0) };
+  }, [fullTree, bookFilter]);
   const [choosingFolder, setChoosingFolder] = useState(false);
   const [importFolder, setImportFolder] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -155,6 +174,16 @@ export default function ResidencyBank() {
     );
   }, [tree.other, needle]);
 
+  const singleBook = bookFilter && tree.books.length === 1 ? tree.books[0] : null;
+  const selectedMatch = useMemo(() => {
+    if (selectedChapterIdx === null || needle) return null;
+    for (const book of tree.books) {
+      const idx = book.chapters.findIndex((c) => c.chapter.index === selectedChapterIdx);
+      if (idx >= 0) return { book, node: book.chapters[idx], color: CHAPTER_COLORS[idx % CHAPTER_COLORS.length] };
+    }
+    return null;
+  }, [selectedChapterIdx, needle, tree.books]);
+
   if (!hydrated) return <PageSkeleton />;
 
   return (
@@ -162,8 +191,10 @@ export default function ResidencyBank() {
       <div className="mx-auto max-w-4xl space-y-7">
         <PageHeader
           back={{ to: '/rezidentiat', label: 'Rezidențiat' }}
-          title="Banca de grile"
-          subtitle={`${plural(tree.questionCount, 'grilă', 'grile')} · ${plural(tree.books.length, 'carte', 'cărți')}`}
+          title={singleBook ? singleBook.short : 'Banca de grile'}
+          subtitle={singleBook
+            ? `${singleBook.name} · ${plural(singleBook.chapters.length, 'capitol', 'capitole')} · ${plural(singleBook.questionCount, 'grilă', 'grile')}`
+            : `${plural(tree.questionCount, 'grilă', 'grile')} · ${plural(tree.books.length, 'carte', 'cărți')}`}
           actions={(
             <button
               type="button"
@@ -216,37 +247,159 @@ export default function ResidencyBank() {
           <EmptyState icon={Search} title="Niciun set nu se potrivește căutării." secondary={{ label: 'Șterge filtrul', onClick: () => setQuery('') }} />
         )}
 
-        {filteredBooks.map((book) => (
-          <section key={book.code} aria-label={book.name}>
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <SectionLabel className="mb-0">{book.short}</SectionLabel>
-                <div className="px-1 text-[12px]" style={{ color: theme.text3 }}>
-                  {book.name} · {plural(book.chapters.length, 'capitol', 'capitole')} · {plural(book.questionCount, 'grilă', 'grile')}
+        {selectedMatch ? (() => {
+          const { book, node, color } = selectedMatch;
+          const next = node.quizzes[0];
+          const single = node.specialties.length === 1 ? node.specialties[0] : null;
+          return (
+            <section aria-label={node.chapter.title} className="space-y-4">
+              <button
+                type="button"
+                onClick={() => openSubfolder(null)}
+                className="fine-chip press-feedback focus-ring inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold"
+                style={{ color: theme.accentText, background: `${theme.accent}15` }}
+              >
+                <ChevronLeft size={15} aria-hidden /> Înapoi la {book.short}
+              </button>
+
+              <div className="glass-panel rounded-2xl p-5">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex min-w-0 items-start gap-3.5">
+                    <div
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
+                      style={{ background: `${color}22`, color }}
+                    >
+                      <FolderOpen size={24} strokeWidth={2} aria-hidden />
+                    </div>
+                    <div className="min-w-0">
+                      <span
+                        className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider"
+                        style={{ background: `${color}18`, color }}
+                      >
+                        Cap. {node.chapter.number}
+                      </span>
+                      <h2 className="mt-1.5 text-[18px] font-bold leading-snug" style={{ color: theme.text }}>
+                        {node.chapter.title}
+                      </h2>
+                      <div className="mt-1 text-[12.5px]" style={{ color: theme.text3 }}>
+                        {plural(node.quizzes.length, 'set', 'seturi')} · {plural(node.questionCount, 'grilă', 'grile')}
+                      </div>
+                    </div>
+                  </div>
+                  <ProgressRing percent={node.progress} label={`${node.progress}% parcurs din ${node.chapter.title}`} />
                 </div>
+
+                {(next || (single && node.quizzes.length > 1)) && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    {next && (
+                      <Link
+                        to={`/quiz/${next.id}`}
+                        className="press-feedback flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold text-white hover:brightness-110"
+                        style={{ background: theme.accent }}
+                      >
+                        <Play size={13} aria-hidden /> {node.answered === 0 ? 'Începe' : 'Continuă'}
+                      </Link>
+                    )}
+                    {single && node.quizzes.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const id = startQuizMix(single.folder, node.quizzes, { title: `${node.chapter.title} — sesiune completă`, residency: true });
+                          if (id) navigate(`/play/${id}`);
+                        }}
+                        className="fine-chip press-feedback flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-medium"
+                        style={{ color: theme.text2 }}
+                      >
+                        <Shuffle size={13} aria-hidden /> Joacă tot
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
-              <ProgressRing percent={book.progress} label={`${book.progress}% parcurs din ${book.short}`} />
-            </div>
-            <div className="glass-panel overflow-hidden rounded-2xl">
-              {book.chapters.map((node, index) => {
-                const isSearching = needle.length > 0;
-                const isOpen = isSearching || openChapter === node.chapter.index;
-                const isMounted = isSearching || seenChapters.has(node.chapter.index);
-                return (
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {node.quizzes.map((quiz) => (
+                  <Link
+                    key={quiz.id}
+                    to={`/quiz/${quiz.id}`}
+                    className="glass-panel fx-lift fx-spot press-feedback flex items-center justify-between gap-3 rounded-2xl p-4"
+                  >
+                    <div className="min-w-0">
+                      <div className="truncate text-[14px] font-semibold" style={{ color: theme.text }}>
+                        {shortTitle(quiz.title, node.specialties.find((s) => s.quizzes.includes(quiz))?.name ?? node.chapter.title)}
+                      </div>
+                      <div className="mt-0.5 text-[12px]" style={{ color: theme.text3 }}>
+                        {plural(quiz.questions.length, 'grilă', 'grile')}
+                      </div>
+                    </div>
+                    <ChevronRight size={16} aria-hidden style={{ color: theme.text3, flexShrink: 0 }} />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          );
+        })() : filteredBooks.map((book) => (
+          <section key={book.code} aria-label={book.name}>
+            {!singleBook && (
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <SectionLabel className="mb-0">{book.short}</SectionLabel>
+                  <div className="px-1 text-[12px]" style={{ color: theme.text3 }}>
+                    {book.name} · {plural(book.chapters.length, 'capitol', 'capitole')} · {plural(book.questionCount, 'grilă', 'grile')}
+                  </div>
+                </div>
+                <ProgressRing percent={book.progress} label={`${book.progress}% parcurs din ${book.short}`} />
+              </div>
+            )}
+            {needle ? (
+              <div className="glass-panel overflow-hidden rounded-2xl">
+                {book.chapters.map((node, index) => (
                   <ChapterRow
                     key={node.chapter.index}
                     node={node}
                     first={index === 0}
-                    open={isOpen}
-                    mounted={isMounted}
-                    onToggle={() => {
-                      setSeenChapters((seen) => (seen.has(node.chapter.index) ? seen : new Set(seen).add(node.chapter.index)));
-                      setOpenChapter((current) => (current === node.chapter.index ? null : node.chapter.index));
-                    }}
+                    open
+                    mounted
+                    onToggle={() => { setQuery(''); openSubfolder(node.chapter.index); }}
                   />
-                );
-              })}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2" data-testid="chapter-subfolders">
+                {book.chapters.map((node, index) => {
+                  const color = CHAPTER_COLORS[index % CHAPTER_COLORS.length];
+                  return (
+                    <button
+                      key={node.chapter.index}
+                      type="button"
+                      onClick={() => openSubfolder(node.chapter.index)}
+                      className="glass-panel fx-lift fx-spot press-feedback fx-rise rounded-2xl p-5 text-left"
+                      style={{ '--i': index } as CSSProperties}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div
+                          className="flex h-11 w-11 items-center justify-center rounded-2xl"
+                          style={{ background: `${color}22`, color }}
+                        >
+                          <Folder size={22} strokeWidth={2} aria-hidden />
+                        </div>
+                        <ProgressRing percent={node.progress} label={`${node.progress}% parcurs din ${node.chapter.title}`} />
+                      </div>
+                      <div className="mt-3.5 text-[11px] font-bold uppercase tracking-wider" style={{ color }}>
+                        Capitolul {node.chapter.number}
+                      </div>
+                      <div className="mt-1 line-clamp-2 text-[16px] font-bold leading-snug" style={{ color: theme.text }}>
+                        {node.chapter.title}
+                      </div>
+                      <div className="mt-3 flex items-center justify-between text-[12.5px] font-semibold" style={{ color: theme.text3 }}>
+                        <span>{plural(node.quizzes.length, 'set', 'seturi')} · {plural(node.questionCount, 'grilă', 'grile')}</span>
+                        <ChevronRight size={15} aria-hidden style={{ color }} />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </section>
         ))}
 

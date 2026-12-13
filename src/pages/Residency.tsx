@@ -1,24 +1,21 @@
 import { plural } from '../lib/plural';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { BookOpen, ChevronRight, Library, Play } from 'lucide-react';
+import { BookOpen, ChevronRight, Play } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import { useQuizStore } from '../store/quizStore';
 import { useFolderStore } from '../store/folderStore';
 import { isFlashcardDeck } from '../lib/deckKind';
 import { buildResidencyContext, classifyResidencyDeck } from '../lib/flashcardGroups';
 import { useUIStore } from '../store/uiStore';
-import { useToastStore } from '../store/toastStore';
 import TourHelpButton from '../tutorial/TourHelpButton';
 import BundledBooksSection from '../components/residency/BundledBooksSection';
-import MaterialsBank from '../components/residency/MaterialsBank';
+import BookFolders from '../components/residency/BookFolders';
 import RezidentiatQuizActions, { UserQuizFolders } from '../components/residency/RezidentiatQuizActions';
-import { useAddRezidentiatBook } from '../hooks/useAddRezidentiatBook';
 import ImportPanel from '../components/residency/ImportPanel';
 import { useRezidentiatOverview } from '../components/residency/useResidencyData';
 import type { BookCode } from '../lib/curriculum';
 import { buildBankTree } from '../lib/rezidentiatBankTree';
-import { startKumarDeckRoute } from '../lib/startKumarDeck';
 import { adoptStrayResidencyQuizzes } from '../lib/rezidentiatPlacement';
 import { useUserStore } from '../store/userStore';
 import { useOrganizareStore } from '../store/organizareStore';
@@ -26,10 +23,8 @@ import FxPage from '../components/fx/FxPage';
 import PageHeader from '../components/ui/PageHeader';
 import SectionLabel from '../components/ui/SectionLabel';
 import ResidencyNav from '../components/residency/ResidencyNav';
-import ProgressRing from '../components/residency/ProgressRing';
 import PageSkeleton from '../components/ui/PageSkeleton';
 import DuplicatesPanel from '../components/residency/DuplicatesPanel';
-import GlassIconStack from '../components/depth/GlassIconStack';
 import PlanCard from '../components/residency/PlanCard';
 import ContinueChapter from '../components/residency/ContinueChapter';
 import { usePlanProgress } from '../components/residency/useResidencyData';
@@ -38,7 +33,6 @@ import { usePlanProgress } from '../components/residency/useResidencyData';
 export default function Residency() {
   const theme = useTheme();
   const navigate = useNavigate();
-  const addToast = useToastStore((state) => state.addToast);
   const setChatOpen = useUIStore((state) => state.setChatOpen);
   const overview = useRezidentiatOverview();
   // /rezidentiat?book=K&chapter=10 (din Ctrl+K și din Organizare) deschide cartea și capitolul.
@@ -68,22 +62,8 @@ export default function Residency() {
   }, [allQuizzes, allFolders]);
   useEffect(() => { if (hydrated) adoptStrayResidencyQuizzes(); }, [hydrated]);
   const bank = useMemo(() => buildBankTree(overview), [overview]);
-  const [startingDeck, setStartingDeck] = useState(false);
-  const addBook = useAddRezidentiatBook();
+  const startingDeck = false;
 
-  const openKumarDeck = async () => {
-    if (startingDeck) return;
-    setStartingDeck(true);
-    try {
-      const start = await startKumarDeckRoute();
-      if (start) navigate(start.path);
-      else addToast('Setul de carduri nu a putut fi încărcat.', 'error', 5000);
-    } catch (error) {
-      addToast(error instanceof Error ? error.message : 'Setul de carduri nu a putut fi încărcat.', 'error', 5000);
-    } finally {
-      setStartingDeck(false);
-    }
-  };
 
   // Before the profile loads every list is empty: showing "nothing yet" (or offering to add every bank) would be wrong.
   if (!hydrated) return <PageSkeleton />;
@@ -94,7 +74,6 @@ export default function Residency() {
 
   return (
     <FxPage className="px-4 py-6 sm:px-8 sm:py-10">
-      <input {...addBook.inputProps} />
       <div className="mx-auto max-w-4xl space-y-7">
         <PageHeader
           title="Rezidențiat"
@@ -115,7 +94,7 @@ export default function Residency() {
               >
                 <BookOpen size={18} strokeWidth={2.3} aria-hidden />
               </button>
-              <RezidentiatQuizActions onAddBook={addBook.open} addingBook={addBook.busy !== null} />
+              <RezidentiatQuizActions />
             </>
           )}
         />
@@ -123,7 +102,7 @@ export default function Residency() {
         <ResidencyNav
           deckCount={deckCount}
           startingDeck={startingDeck}
-          onFlashcards={() => (deckCount > 0 ? navigate('/rezidentiat/flashcarduri') : void openKumarDeck())}
+          onFlashcards={() => navigate('/rezidentiat/flashcarduri')}
           onAsk={() => setChatOpen(true)}
         />
 
@@ -164,27 +143,10 @@ export default function Residency() {
 
         {booksOpen && <BundledBooksSection overview={overview} plan={planProgress} focus={shelfFocus} />}
 
-        {hasBank && (
-          <section data-tutorial="residency-disciplines">
-            <SectionLabel className="mb-2">Banca de grile</SectionLabel>
-            <div className="fx-rise" style={{ '--i': 3 } as CSSProperties}>
-              <Link
-                to="/rezidentiat/banca"
-                className="glass-panel fx-lift fx-spot press-feedback flex items-center gap-4 rounded-2xl p-[18px]"
-              >
-                <GlassIconStack icon={<Library size={20} />} color={theme.accentText} />
-                <div className="min-w-0 flex-1">
-                  <div className="text-[16px] font-semibold" style={{ color: theme.text }}>Banca de grile</div>
-                  <div className="mt-0.5 text-[12.5px]" style={{ color: theme.text3 }}>
-                    {bank.books.length > 0 ? `${bank.books.map((book) => book.short).join(' · ')} · ` : ''}{plural(bank.questionCount, 'grilă', 'grile')}
-                  </div>
-                </div>
-                <ProgressRing percent={bank.progress} label={`${bank.progress}% parcurs`} />
-                <ChevronRight size={16} aria-hidden style={{ color: theme.text3 }} />
-              </Link>
-            </div>
-          </section>
-        )}
+        <section data-tutorial="residency-disciplines">
+          <SectionLabel className="mb-2">Banca de grile</SectionLabel>
+          <BookFolders books={bank.books} />
+        </section>
 
         <UserQuizFolders />
 
@@ -207,8 +169,6 @@ export default function Residency() {
         <div data-tutorial="residency-import" className="empty:hidden">
           <ImportPanel />
         </div>
-
-        <MaterialsBank onAdd={addBook.open} adding={addBook.busy} onDropFiles={(files) => void addBook.addFiles(files)} />
 
       </div>
     </FxPage>

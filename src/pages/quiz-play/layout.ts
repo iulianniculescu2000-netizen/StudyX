@@ -6,12 +6,11 @@ export interface QuizPlayLayoutInput {
   crampedHeight: boolean;
   mobile: boolean;
   narrow: boolean;
-  tablet: boolean;
   uiScale: number;
 }
 
 /** Responsive class names for the play screen, derived once from the viewport profile. */
-export function getQuizPlayLayout({ density, shortHeight, crampedHeight, mobile, narrow, tablet, uiScale }: QuizPlayLayoutInput) {
+export function getQuizPlayLayout({ density, shortHeight, crampedHeight, mobile, narrow, uiScale }: QuizPlayLayoutInput) {
   const denseLayout = density === 'dense';
   return {
     denseLayout,
@@ -27,7 +26,8 @@ export function getQuizPlayLayout({ density, shortHeight, crampedHeight, mobile,
         : 'px-5 py-5 sm:px-6 sm:py-6',
     contentCardPaddingClass: denseLayout ? 'p-3' : crampedHeight ? 'p-3 sm:p-4' : 'p-4 sm:p-5',
     questionCardPaddingClass: denseLayout ? 'p-3.5 sm:p-4' : crampedHeight ? 'p-4 sm:p-5' : 'p-5 sm:p-6',
-    questionWidthClass: mobile ? 'max-w-full' : narrow ? 'max-w-[840px]' : tablet ? 'max-w-[920px]' : 'max-w-3xl',
+    questionWidthClass: mobile ? 'max-w-full' : narrow ? 'max-w-[840px]' : 'max-w-[780px]',
+    splitWidthClass: 'max-w-[1220px]',
     optionStackClass: denseLayout ? 'space-y-2 mb-3.5' : crampedHeight ? 'space-y-2.5 mb-4' : 'space-y-3 mb-5',
     optionPaddingClass: denseLayout ? 'p-3' : crampedHeight ? 'p-3.5 sm:p-4' : 'p-4',
     heroControlsWrapClass: denseLayout ? 'flex flex-wrap items-center gap-1.5' : 'flex flex-wrap items-center gap-2',
