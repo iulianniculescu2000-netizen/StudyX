@@ -383,7 +383,7 @@ export default function DailyReview() {
                   onClick={() => revealAnswer(selected)}
                   className="w-full py-3.5 rounded-[var(--r-lg)] font-semibold text-white mb-4"
                   style={{ background: `linear-gradient(135deg, ${theme.accent2}, ${theme.accent})` }}>
-                  Confirmă selecția
+                  Verifică selecția
                 </motion.button>
               )}
             </AnimatePresence>

@@ -549,7 +549,7 @@ function QuizPlaySession({ quiz, orderedQuestions, examMode, timedMode, examMinu
           transition={{ duration: dur.slow, ease: ease.emphasized }} label="Progres test" />
       </div>
 
-      <div className={`min-h-full relative z-10 ${shellPaddingClass}`}>
+      <div className={`min-h-full relative z-10 ${shellPaddingClass}${showActionDock ? ' pb-32' : ''}`}>
         <div className={`${isDesktopSplit ? splitWidthClass : 'max-w-[1120px]'} mx-auto shell-main-stage`}>
           <SessionHero
             quiz={quiz}

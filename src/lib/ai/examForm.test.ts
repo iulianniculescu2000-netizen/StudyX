@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import type { Question } from '../../types';
-import lawrenceText from '../../data/rezidentiat/library/lawrence.txt?raw';
 import { MIN_KEY_SUPPORT, findFormIssues, isReorderable, keySupport, polishGeneratedQuestions, rebalanceKeyLetters } from './examForm';
 
 let n = 0;
@@ -125,9 +124,12 @@ describe('sprijinul cheii în textul sursă (cărțile)', () => {
     expect(result.questions).toHaveLength(3);
   });
 
-  it('cu cărțile din repo: citate reale trec, o cheie din alt domeniu pică', () => {
-    const chunk = lawrenceText.slice(200000, 206000);
-    const sentence = chunk.split(/(?<=\.)\s/).find((s) => s.length > 60 && s.length < 160) ?? '';
+  it('cu text de manual: citate reale trec, o cheie din alt domeniu pică', () => {
+    const chunk = (
+      'Apendicita acută debutează clasic prin durere abdominală periumbilicală care migrează ulterior în fosa iliacă dreaptă, asociată cu anorexie, greață, vărsături și subfebrilitate. ' +
+      'La examenul obiectiv se constată sensibilitate la palpare în punctul McBurney, apărare musculară localizată și semnul Blumberg pozitiv.'
+    ).repeat(3);
+    const sentence = 'durere abdominală periumbilicală care migrează ulterior în fosa iliacă dreaptă';
     expect(keySupport(sentence, chunk)).toBeGreaterThan(0.9);
     expect(keySupport('hipotiroidism congenital mixedem cretinism', chunk)).toBeLessThan(MIN_KEY_SUPPORT);
   });

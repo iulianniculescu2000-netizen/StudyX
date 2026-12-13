@@ -26,7 +26,6 @@ export type TourId =
   | 'quizSession'
   | 'quizResults'
   | 'gamification'
-  | 'analytics'
   | 'crunch';
 
 /**
@@ -72,7 +71,6 @@ export const TOUR_META: Record<TourId, TourMeta> = {
   quizSession: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
   quizResults: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
   gamification: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
-  analytics: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
   crunch: { version: CURRENT_TOUR_VERSION, repeatOnNewVersion: false },
 };
 
@@ -101,7 +99,6 @@ export const GUIDE_LIST: ReadonlyArray<{ id: Exclude<TourId, 'whatsNew' | 'welco
   { id: 'quizSession', title: 'Rezolvarea unei grile', description: 'Alegerea răspunsurilor, verificarea și navigarea în sesiune.' },
   { id: 'quizResults', title: 'Rezultatele unei grile', description: 'Interpretarea rezultatului și alegerea următorului pas de studiu.' },
   { id: 'gamification', title: 'Realizări', description: 'Nivelul, seria de studiu și realizările câștigate.' },
-  { id: 'analytics', title: 'Perspective AI', description: 'Interpretarea estimărilor, lacunelor și recomandărilor de studiu.' },
   { id: 'crunch', title: 'Aproape de examen', description: 'O sesiune de recuperare adaptată timpului disponibil.' },
 ];
 

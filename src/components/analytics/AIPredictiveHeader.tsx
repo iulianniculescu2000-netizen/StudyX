@@ -14,7 +14,6 @@ export default function AIPredictiveHeader({ currentLevel, period, onPeriodChang
   return (
     <PageHeader
       title="Perspective AI"
-      tour={{ id: 'analytics', label: 'Ghid pentru Perspective AI' }}
       subtitle="Calculat din răspunsurile tale; AI-ul intervine doar când îl întrebi."
       actions={(
         <>

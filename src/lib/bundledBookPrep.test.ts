@@ -208,4 +208,26 @@ describe('pregătirea automată a cărților de bază', () => {
     expect(sourcesOf(kumar.name)).toHaveLength(0);
     expect(useBundledPrepStore.getState().phase).toBe('done');
   });
+
+  it('sare cărțile fără conținut (0 capitole) și curăță sursa veche dacă exista', async () => {
+    await run();
+    const lawrence = REZIDENTIAT_LIBRARY_BOOKS[1];
+    expect(sourcesOf(lawrence.name)).toHaveLength(1);
+    loads[lawrence.id] = async () => '';
+    await run();
+    expect(sourcesOf(lawrence.name)).toHaveLength(0);
+    expect(useBundledPrepStore.getState().failedBookIds).toEqual([]);
+  });
+
+  it('permite reindexarea chiar dacă textul cărții scade semnificativ față de indexul vechi', async () => {
+    loads[REZIDENTIAT_LIBRARY_BOOKS[0].id] = async () => pagedText(20);
+    await run();
+    const kumar = REZIDENTIAT_LIBRARY_BOOKS[0];
+    const beforeId = sourcesOf(kumar.name)[0].id;
+    loads[kumar.id] = async () => pagedText(2);
+    await run();
+    const after = sourcesOf(kumar.name)[0];
+    expect(after.id).toBe(beforeId);
+    expect(after.charCount).toBe((await loads[kumar.id]()).length);
+  });
 });

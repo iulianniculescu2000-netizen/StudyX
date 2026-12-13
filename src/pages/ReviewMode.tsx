@@ -537,7 +537,7 @@ export default function ReviewMode() {
                 onClick={() => setRevealed(true)}
                 className="w-full py-4 rounded-[var(--r-lg)] font-bold text-white mb-3 press-feedback"
                 style={{ background: `linear-gradient(135deg, ${theme.accent2}, ${theme.accent})`, boxShadow: 'var(--elev-1)' }}>
-                Confirmă ({selected.length} selectate)
+                Verifică selecția ({selected.length})
               </motion.button>
             )}
 

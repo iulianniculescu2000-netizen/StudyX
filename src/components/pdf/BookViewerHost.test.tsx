@@ -29,12 +29,13 @@ describe('BookViewerHost', () => {
     expect(screen.getByRole('dialog', { name: 'Curs.pdf' })).toHaveTextContent('Document · text indexat');
   });
 
-  it('păstrează cititorul de PDF pentru manualele curriculare', () => {
+  it('păstrează cititorul de PDF pentru manualele curriculare', async () => {
+    vi.useRealTimers();
     render(<BookViewerHost />);
     act(() => window.dispatchEvent(new CustomEvent('studyx:open-book', {
       detail: { book: 'K', pdfPage: 8 },
     })));
-    expect(screen.getByRole('dialog', { name: /Kumar/i })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: /Kumar/i }, { timeout: 3000 })).toBeInTheDocument();
   });
 
   it('Lawrence: pagina citată din afara PDF-ului arată textul paginii, nu ultima pagină a PDF-ului', async () => {

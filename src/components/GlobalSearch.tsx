@@ -401,7 +401,16 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   // Capcana se oprește de la începutul animației de ieșire, ca să nu intre în conflict cu un modal de dedesubt.
   const isPresent = useIsPresent();
   const dialogRef = useFocusTrap(isPresent, onClose);
+  const inputRef = useRef<HTMLInputElement>(null);
   const baseId = useId();
+
+  useEffect(() => {
+    inputRef.current?.focus({ preventScroll: true });
+    const raf = requestAnimationFrame(() => {
+      inputRef.current?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
   const listId = `${baseId}-list`;
   const titleId = `${baseId}-title`;
 
@@ -521,6 +530,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             </div>
 
             <input
+              ref={inputRef}
               data-autofocus
               type="text"
               role="combobox"

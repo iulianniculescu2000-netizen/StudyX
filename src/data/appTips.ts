@@ -40,7 +40,7 @@ export const APP_TIPS: AppTip[] = [
     id: 'schemas',
     emoji: '🧩',
     text: 'AI-ul îți desenează algoritmi și scheme adevărate, nu doar text — cere-i „fă-mi o schemă"',
-    action: { label: 'Deschide AI', route: '/vault' },
+    action: { label: 'Biblioteca AI', route: '/vault' },
   },
   {
     id: 'tracks',

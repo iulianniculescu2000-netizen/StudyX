@@ -1,4 +1,29 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('./bookText', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./bookText')>();
+  const kPages = Array.from({ length: 82 }, () => '');
+  kPages[10] = '## Hipertensiunea arterială\n\nTensiunea arterială crescută se tratează prin modificarea stilului de viață și antihipertensive.';
+  kPages[20] = '## Diabetul zaharat\n\nControlul glicemic previne complicațiile microvasculare și macrovasculare pe termen lung.';
+  kPages[30] = '## Insuficiența cardiacă\n\nDispneea de efort și edemele periferice sunt manifestări clinice frecvente.';
+  kPages[40] = '## Boala cronică de rinichi\n\nRata de filtrare glomerulară estimată scade progresiv în stadiile avansate.';
+  kPages[56] = [
+    '## Anemia feriprivă',
+    '## Tratament',
+    'Fierul oral este suficient în majoritatea cazurilor. Cel mai eficient preparat de fier este sulfatul feros, iar fierul intravenos se rezervă intoleranței sau malabsorbției și tratării cauzei.',
+    'Cauzele eșecului tratamentului cu fier oral:\n\n• lipsa complianței\n\n• pierderi continue de sânge\n\n• diagnostic incorect\n\n• talasemie',
+  ].join('\n\n');
+  kPages[74] = [
+    '## Artrita reumatoidă',
+    '## Tratament',
+    'Tratamentul de fond de referință în artrita reumatoidă este reprezentat de metotrexat. Când metotrexatul nu poate fi utilizat, se recomandă leflunomidă sau hidroxiclorochină ca monoterapie.',
+  ].join('\n\n');
+  return {
+    ...actual,
+    loadBookPages: async (book: string) => (book === 'K' ? kPages : []),
+  };
+});
+
 import { findPassageCandidates, foldText, passageFromCandidate, textOfPassage, verifiedQuotes } from './bookPassage';
 import { chapterOutline, chapterRanges, pageContext, rangesOfChapters } from './bookKnowledge';
 

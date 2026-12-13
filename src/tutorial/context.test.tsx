@@ -96,7 +96,7 @@ describe('contextual steps', () => {
       sourceCount: 3, readySourceCount: 1, indexingSourceCount: 1, failedSourceCount: 1,
       dueCardCount: 2, newCardCount: 1, residencyQuizCount: 1, residencyDeckCount: 1,
       simulationQuestionCount: 20 }];
-    expect(Object.keys(TOURS)).toHaveLength(23);
+    expect(Object.keys(TOURS)).toHaveLength(22);
     for (const tour of Object.values(TOURS)) {
       expect(tour.steps.some((step) => typeof step.body === 'function'), tour.id).toBe(true);
       for (const ctx of contexts) for (const step of tour.steps) {

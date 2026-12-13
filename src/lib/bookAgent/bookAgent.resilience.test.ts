@@ -1,4 +1,19 @@
 import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('../bookText', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../bookText')>();
+  const kPages = Array.from({ length: 65 }, (_, i) => `## Capitol ${i + 1}\n\nNotiță clinică generală pentru subiectul ${i + 1}.`);
+  kPages[56] = [
+    '## Anemia feriprivă',
+    '## Tratament',
+    'Fierul oral este suficient în majoritatea cazurilor. Cel mai eficient preparat de fier este sulfatul feros. Fierul intravenos și tratarea cauzei sunt esențiale la pacienții cu anemie feriprivă și Hb scăzută.',
+  ].join('\n\n');
+  return {
+    ...actual,
+    loadBookPages: async (book: string) => (book === 'K' ? kPages : []),
+  };
+});
+
 import { findPassageCandidates } from '../bookPassage';
 import { buildJudgePrompt } from './prompts';
 import { classifyAiError, runBookAgentDetailed } from './index';

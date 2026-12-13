@@ -169,4 +169,20 @@ describe('GlobalSearch (Ctrl+K)', () => {
     window.removeEventListener('studyx:open-book', listener);
     expect(seen).toEqual([{ book: 'K', pdfPage: 2 }]);
   });
+
+  it('mută focusul în căutarea globală la Ctrl+K chiar dacă un alt input era focalizat', () => {
+    render(
+      <MemoryRouter>
+        <ThemeProvider>
+          <input aria-label="Alt input" />
+          <GlobalSearch />
+        </ThemeProvider>
+      </MemoryRouter>,
+    );
+    const external = screen.getByLabelText('Alt input');
+    external.focus();
+    expect(document.activeElement).toBe(external);
+    openSearch();
+    expect(document.activeElement).toBe(screen.getByRole('combobox'));
+  });
 });

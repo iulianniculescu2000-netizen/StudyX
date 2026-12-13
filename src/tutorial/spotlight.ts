@@ -19,10 +19,14 @@ export function useSpotlight(selector: string | undefined, padding = 8) {
     // so there's nothing to reset here.
     if (!selector) return;
 
-    const detach = () => {
+    const detachResize = () => {
       current = null;
       ro?.disconnect();
       ro = null;
+    };
+
+    const cleanupAll = () => {
+      detachResize();
       mo?.disconnect();
       mo = null;
     };
@@ -69,7 +73,7 @@ export function useSpotlight(selector: string | undefined, padding = 8) {
     };
 
     const attach = (el: HTMLElement) => {
-      detach();
+      detachResize();
       current = el;
       // The SVG mask already cuts a fully-undimmed hole around the target, and the
       // pulsing ring border (rendered separately) signals focus — an extra CSS
@@ -96,7 +100,7 @@ export function useSpotlight(selector: string | undefined, padding = 8) {
       if (found && found !== current) {
         attach(found);
       } else if (!found) {
-        detach();
+        detachResize();
         commit(null);
       } else {
         snap();
@@ -122,7 +126,7 @@ export function useSpotlight(selector: string | undefined, padding = 8) {
       vv?.removeEventListener('scroll', snap);
       cancelAnimationFrame(frame);
       clearTimeout(settle);
-      detach();
+      cleanupAll();
       window.removeEventListener('resize', snap);
       window.removeEventListener('scroll', snap, true);
     };

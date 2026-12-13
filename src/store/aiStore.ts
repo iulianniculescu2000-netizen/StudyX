@@ -253,7 +253,7 @@ export interface AIActions {
     type?: AIKnowledgeSourceType,
     options?: AddKnowledgeSourceOptions,
   ) => Promise<AIKnowledgeSource>;
-  removeKnowledgeSource: (sourceId: string) => Promise<void>;
+  removeKnowledgeSource: (sourceId: string, options?: { allowProtected?: boolean }) => Promise<void>;
   /** Id-urile surselor PDF gata de folosit ale căror fragmente nu au nicio pagină (indexate înainte de markerii de pagină). */
   findSourcesWithoutPages: () => Promise<string[]>;
   /**
@@ -264,7 +264,7 @@ export interface AIActions {
   reindexKnowledgeSource: (
     sourceId: string,
     text: string,
-    options?: { signal?: AbortSignal; localEmbeddings?: boolean; onIndexProgress?: (progress: { processed: number; total: number; percent: number }) => void },
+    options?: { signal?: AbortSignal; localEmbeddings?: boolean; allowShrink?: boolean; onIndexProgress?: (progress: { processed: number; total: number; percent: number }) => void },
   ) => Promise<AIKnowledgeSource>;
   addLibraryFolder: (name: string, emoji?: string, parentId?: string | null) => string;
   renameLibraryFolder: (folderId: string, name: string) => void;
@@ -938,7 +938,7 @@ export const useAIStore = create<AIState & AIActions>()(
             if (!hasPages) {
               throw new Error('Din acest fișier nu am putut citi numerele paginilor, deci indexul vechi a rămas neschimbat. Încearcă un PDF digital (cu text).');
             }
-            if (existing.chunkCount > 0 && chunks.length < existing.chunkCount * REINDEX_MIN_CHUNK_RATIO) {
+            if (!options.allowShrink && existing.chunkCount > 0 && chunks.length < existing.chunkCount * REINDEX_MIN_CHUNK_RATIO) {
               throw new Error('Fișierul ales dă mult mai puține fragmente decât cartea indexată; pare alt document. Indexul vechi a rămas neschimbat.');
             }
 
@@ -972,10 +972,10 @@ export const useAIStore = create<AIState & AIActions>()(
           }
         },
 
-        removeKnowledgeSource: async (sourceId) => {
+        removeKnowledgeSource: async (sourceId, options) => {
           const target = get().knowledgeSources.find((source) => source.id === sourceId);
           // Cărțile de bază nu se șterg (respins în tăcere; interfața ascunde acțiunea prin `isProtectedSource`).
-          if (target && isProtectedSource(target)) return;
+          if (target && !options?.allowProtected && isProtectedSource(target)) return;
           await removeChunksBySource(sourceId);
           set((state) => ({
             knowledgeSources: state.knowledgeSources.filter((source) => source.id !== sourceId),

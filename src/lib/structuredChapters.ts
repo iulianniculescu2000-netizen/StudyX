@@ -1,5 +1,6 @@
 import { basePlan } from './curriculum';
 import { parsePageRange, parsePrintedPages, type BookCode } from './bookPages';
+import type { PrebuiltChunk } from '../ai/pageMarkers';
 
 export type StructuredBlock =
   | { id?: string; type: 'heading'; level?: number; text: string }
@@ -17,6 +18,19 @@ export interface StructuredPage {
   blocks: StructuredBlock[];
 }
 
+export interface StructuredSection {
+  id?: string;
+  heading: string;
+  level?: number;
+  path?: string[];
+  bookPageStart?: number;
+  bookPageEnd?: number;
+  citation?: string;
+  blocks?: StructuredBlock[];
+  markdown?: string;
+  plainText?: string;
+}
+
 export interface StructuredChapterJson {
   schemaVersion: string;
   book: {
@@ -31,6 +45,7 @@ export interface StructuredChapterJson {
     bookPageStart?: number;
     bookPageEnd?: number;
   };
+  sections?: StructuredSection[];
   pages: StructuredPage[];
 }
 
@@ -153,24 +168,22 @@ export function printedToPdfPageMap(book: BookCode): Map<number, number> {
 }
 
 /**
- * Overlays structured chapter pages onto the book's base `pages.json` array.
+ * Builds the 1-based sparse PDF page array directly from structured chapters.
  * Sub-chapters that share a boundary printed page (e.g. p. 157, 177, 181) are merged in order.
- * Pages without a structured JSON match keep their original text as fallback.
+ * Returns `[]` when no structured pages map into the compiled PDF.
  */
-export function applyStructuredChapters(
+export function buildStructuredBookPages(
   book: BookCode,
-  basePages: readonly string[],
   chapters: readonly StructuredChapterJson[],
 ): string[] {
-  if (chapters.length === 0) return [...basePages];
-  const out = [...basePages];
+  if (chapters.length === 0) return [];
   const pageMap = printedToPdfPageMap(book);
   const grouped = new Map<number, string[]>();
 
   for (const chapter of chapters) {
     for (const page of chapter.pages) {
       const pdfPage = pageMap.get(page.bookPage);
-      if (!pdfPage || pdfPage < 1 || pdfPage > out.length) continue;
+      if (!pdfPage || pdfPage < 1) continue;
       const formatted = formatStructuredPage(page);
       if (!formatted) continue;
       const existing = grouped.get(pdfPage);
@@ -182,6 +195,9 @@ export function applyStructuredChapters(
     }
   }
 
+  if (grouped.size === 0) return [];
+  const maxPdfPage = Math.max(...grouped.keys());
+  const out = Array.from({ length: maxPdfPage }, () => '');
   for (const [pdfPage, parts] of grouped.entries()) {
     out[pdfPage - 1] = parts.join('\n\n');
   }
@@ -217,6 +233,132 @@ export function collectExtraStructuredPages(
   return Array.from(grouped.entries())
     .sort((a, b) => a[0] - b[0])
     .map(([printed, parts]) => ({ printed, text: parts.join('\n\n') }));
+}
+
+function splitBody(body: string, maxChars = 2200): string[] {
+  const trimmed = body.trim();
+  if (!trimmed || trimmed.length <= maxChars) return trimmed ? [trimmed] : [];
+  const paragraphs = trimmed.split(/\n{2,}/);
+  const out: string[] = [];
+  let current = '';
+  for (const para of paragraphs) {
+    const p = para.trim();
+    if (!p) continue;
+    if (!current) {
+      current = p;
+    } else if (current.length + 2 + p.length <= maxChars) {
+      current = `${current}\n\n${p}`;
+    } else {
+      out.push(current);
+      current = p;
+    }
+  }
+  if (current) out.push(current);
+  return out;
+}
+
+/**
+ * Builds prebuilt AI chunks directly from structured chapters (`sections[]`, falling back to `pages[]`),
+ * resolving both PDF-mapped pages and extra printed pages absent from the compiled PDF.
+ */
+export function buildStructuredChunks(
+  book: BookCode,
+  chapters: readonly StructuredChapterJson[],
+  bookName: string,
+  basePageCount: number,
+): PrebuiltChunk[] {
+  if (chapters.length === 0) return [];
+  const pageMap = printedToPdfPageMap(book);
+  const extraPages = collectExtraStructuredPages(book, chapters);
+  const extraIndexByPrinted = new Map<number, number>(extraPages.map((entry, idx) => [entry.printed, idx]));
+
+  const resolvePageRange = (
+    bookPageStart?: number,
+    bookPageEnd?: number,
+  ): { page?: number; pageEnd?: number; printedPage?: number } => {
+    if (bookPageStart === undefined) return {};
+    const mappedStart = pageMap.get(bookPageStart);
+    if (mappedStart !== undefined) {
+      const mappedEnd = bookPageEnd !== undefined ? pageMap.get(bookPageEnd) : undefined;
+      return {
+        page: mappedStart,
+        ...(mappedEnd !== undefined && mappedEnd > mappedStart ? { pageEnd: mappedEnd } : {}),
+        printedPage: bookPageStart,
+      };
+    }
+    const extraIdx = extraIndexByPrinted.get(bookPageStart);
+    if (extraIdx !== undefined) {
+      const page = basePageCount + extraIdx + 1;
+      const extraEndIdx = bookPageEnd !== undefined ? extraIndexByPrinted.get(bookPageEnd) : undefined;
+      const extraEnd = extraEndIdx !== undefined ? basePageCount + extraEndIdx + 1 : undefined;
+      return {
+        page,
+        ...(extraEnd !== undefined && extraEnd > page ? { pageEnd: extraEnd } : {}),
+        printedPage: bookPageStart,
+      };
+    }
+    return {};
+  };
+
+  const chunks: PrebuiltChunk[] = [];
+  for (const chapter of chapters) {
+    const chapterLabel = chapter.chapter.chapterNumber
+      ? `Cap. ${chapter.chapter.chapterNumber} — ${chapter.chapter.title}`
+      : chapter.chapter.title;
+
+    if (chapter.sections && chapter.sections.length > 0) {
+      for (const section of chapter.sections) {
+        const heading = section.path?.length ? section.path.join(' › ') : section.heading;
+        const rawBody =
+          section.markdown?.trim() ||
+          (section.blocks ? section.blocks.map(formatStructuredBlock).filter(Boolean).join('\n\n') : '') ||
+          section.plainText?.trim() ||
+          '';
+        if (!rawBody) continue;
+        const startPage = section.bookPageStart ?? chapter.chapter.bookPageStart;
+        const endPage = section.bookPageEnd ?? startPage;
+        const resolved = resolvePageRange(startPage, endPage);
+        for (const part of splitBody(rawBody)) {
+          chunks.push({
+            id: `${book}-s-${chunks.length}`,
+            text: `[${bookName} · ${chapterLabel} · ${heading}]\n\n${part}`,
+            heading,
+            chapter: chapterLabel,
+            ...resolved,
+          });
+        }
+      }
+    } else {
+      for (const page of chapter.pages) {
+        const rawBody = formatStructuredPage(page);
+        if (!rawBody) continue;
+        const heading = page.activeSectionPath?.length ? page.activeSectionPath.join(' › ') : chapterLabel;
+        const resolved = resolvePageRange(page.bookPage, page.bookPage);
+        for (const part of splitBody(rawBody)) {
+          chunks.push({
+            id: `${book}-s-${chunks.length}`,
+            text: `[${bookName} · ${chapterLabel} · ${heading}]\n\n${part}`,
+            heading,
+            chapter: chapterLabel,
+            ...resolved,
+          });
+        }
+      }
+    }
+  }
+
+  return chunks;
+}
+
+/** Synchronous count of drop-in structured chapter files per book (zero runtime load cost). */
+export function structuredChapterCounts(): Record<BookCode, number> {
+  const counts: Record<BookCode, number> = { K: 0, L: 0, S: 0 };
+  for (const path of Object.keys(CHAPTER_LOADERS)) {
+    if (path.includes('/kumar/')) counts.K += 1;
+    else if (path.includes('/lawrence/')) counts.L += 1;
+    else if (path.includes('/sinopsis/')) counts.S += 1;
+  }
+  return counts;
 }
 
 /** Lazily loads all structured chapter JSONs belonging to a book (`K` / `L` / `S`), cached per book. */

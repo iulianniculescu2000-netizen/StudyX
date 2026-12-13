@@ -27,13 +27,14 @@ import AISettings from '../components/AISettings';
 import AIKeyGuide from '../tutorial/AIKeyGuide';
 import { WHATS_NEW_OPEN_EVENT } from '../components/WhatsNewTour';
 import { WELCOME_FILM_OPEN_EVENT } from '../components/film/filmEvents';
-import { GUIDE_LIST } from '../tutorial/tourMeta';
+import { GUIDE_LIST, RELEASE_DISPLAY_NAME } from '../tutorial/tourMeta';
 import { useAdaptiveMotion } from '../hooks/useAdaptiveMotion';
 import { detectDeviceCapabilities, liteReason } from '../lib/deviceTier';
 import { getHealthBadgeLabel } from '../lib/healthReporter';
 import { runStartupHealthCheck } from '../lib/startupHealthCheck';
 import { clearRollbackSnapshot, formatSnapshotDate, getRollbackSnapshot } from '../lib/rollback';
 import { isAIDebugEnabled, setAIDebugEnabled } from '../ai/debug';
+import { structuredChapterCounts } from '../lib/structuredChapters';
 import { saveProfileData } from '../store/profileStorage';
 import { useQuizStore } from '../store/quizStore';
 import { useFolderStore } from '../store/folderStore';
@@ -346,27 +347,27 @@ export default function Settings() {
   };
 
   const handleReset = async () => {
-    if (window.electronAPI?.hardReset) {
-      await window.electronAPI.hardReset();
-      return;
-    }
-    // Browser build has no electronAPI — `?.` on hardReset used to make this
-    // a silent no-op: the user confirms an "ireversibil" reset and nothing
-    // happens, with no indication it didn't work.
     try {
-      localStorage.clear();
+      try { localStorage.clear(); } catch { /* ignore */ }
+      try { sessionStorage.clear(); } catch { /* ignore */ }
       if (window.indexedDB?.databases) {
         const databases = await window.indexedDB.databases();
         await Promise.all(
           databases
             .filter((db): db is { name: string } => !!db.name)
-            .map((db) => new Promise<void>((resolve) => {
-              const req = window.indexedDB.deleteDatabase(db.name);
-              req.onsuccess = () => resolve();
-              req.onerror = () => resolve();
-              req.onblocked = () => resolve();
-            })),
+            .map((db) => Promise.race([
+              new Promise<void>((resolve) => {
+                const req = window.indexedDB.deleteDatabase(db.name);
+                req.onsuccess = () => resolve();
+                req.onerror = () => resolve();
+                req.onblocked = () => resolve();
+              }),
+              new Promise<void>((resolve) => setTimeout(resolve, 1500)),
+            ])),
         );
+      }
+      if (window.electronAPI?.hardReset) {
+        await window.electronAPI.hardReset();
       }
       window.location.reload();
     } catch (error) {
@@ -674,6 +675,20 @@ export default function Settings() {
               setConfirmMemory(false);
             }}
           />
+          {(() => {
+            const counts = structuredChapterCounts();
+            const parts = [
+              counts.K > 0 ? `Kumar (${counts.K} ${counts.K === 1 ? 'pachet' : 'pachete'})` : null,
+              counts.L > 0 ? `Lawrence (${counts.L} ${counts.L === 1 ? 'pachet' : 'pachete'})` : null,
+              counts.S > 0 ? `Sinopsis (${counts.S} ${counts.S === 1 ? 'pachet' : 'pachete'})` : null,
+            ].filter(Boolean);
+            if (parts.length === 0) return null;
+            return (
+              <div className="mt-3 border-t pt-3 text-[11.5px]" style={{ borderColor: theme.border, color: theme.text3 }}>
+                Pachete structurate active pe fundal pentru AI: <span className="font-semibold" style={{ color: theme.text2 }}>{parts.join(' · ')}</span>
+              </div>
+            );
+          })()}
         </Section>
         )}
 
@@ -701,7 +716,7 @@ export default function Settings() {
           <Divider />
           <ActionRow
             icon={<Sparkles size={16} />}
-            label="Prezentarea StudyX 1.0"
+            label={`Ce e nou în StudyX ${RELEASE_DISPLAY_NAME}`}
             description="Ce poți face în aplicație, cu trimitere la fiecare pagină."
             buttonLabel="Vezi"
             onClick={() => window.dispatchEvent(new CustomEvent(WHATS_NEW_OPEN_EVENT))}

@@ -112,15 +112,26 @@ function parsePage(book: BookCode, page: number, text: string, carriedHeading: s
       heading = block.replace(/^#+\s*/, '').trim();
       continue;
     }
-    if (block.length < 25 && !/[.:;]$/.test(block)) continue; // antet sau număr rătăcit
+    const clean = block
+      .replace(/(?:^|\s)>\s+/g, ' ')
+      .replace(/^>\s*/, '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!clean || (clean.length < 25 && !/[.:;]$/.test(clean))) continue; // antet sau număr rătăcit
     // Lista începe uneori în același bloc cu introducerea („… sunt: lipsa complianței”): primul element e coada de după „:”.
-    const inline = /^(.{40,}:)\s+([^.:]{3,100})$/su.exec(block);
-    const intro = inline ? inline[1] : block;
-    if (inline || /:$/.test(block)) {
+    const inline = /^(.{40,}:)\s+([^.:]{3,100})$/su.exec(clean);
+    const intro = inline ? inline[1] : clean;
+    if (inline || /:$/.test(clean)) {
       const items: string[] = inline ? [inline[2].trim()] : [];
       let j = i + 1;
       while (j < blocks.length && items.length < 14 && !blocks[j].startsWith('#') && blocks[j].length < SHORT_ITEM && /^[\p{Ll}\d•●▪*-]/u.test(blocks[j]) && !/\.\s+\p{Lu}/u.test(blocks[j])) {
-        items.push(blocks[j].replace(/^[•●▪*-]\s*/, ''));
+        items.push(
+          blocks[j]
+            .replace(/^[•●▪*-]\s*/, '')
+            .replace(/\*\*([^*]+)\*\*/g, '$1')
+            .trim(),
+        );
         j += 1;
       }
       paras.push({ book, page, heading, kind: 'paragraph', text: intro });
@@ -130,7 +141,7 @@ function parsePage(book: BookCode, page: number, text: string, carriedHeading: s
       }
       continue;
     }
-    paras.push({ book, page, heading, kind: 'paragraph', text: block });
+    paras.push({ book, page, heading, kind: 'paragraph', text: clean });
   }
   return { paras, heading };
 }

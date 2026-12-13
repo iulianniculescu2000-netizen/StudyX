@@ -16,13 +16,19 @@ const SHORTCUTS = [
   { category: 'Asistent AI', items: [
     { keys: ['Ctrl', 'Shift', 'F'], description: 'Chat în ecran complet' },
   ]},
+  { category: 'Grile', items: [
+    { keys: ['1–5 / A–E'], description: 'Selectează o variantă' },
+    { keys: ['Enter', 'Spațiu'], description: 'Verifică selecția / următoarea grilă' },
+    { keys: ['←'], description: 'Întrebarea anterioară' },
+    { keys: ['H'], description: 'Cere un indiciu AI' },
+  ]},
   { category: 'Flashcarduri', items: [
     { keys: ['Spațiu'], description: 'Întoarce cartonașul' },
     { keys: ['1', '2', '3'], description: 'Greu, Bine, Ușor' },
   ]},
   { category: 'Recapitulare', items: [
-    { keys: ['1', '2', '3', '4'], description: 'Notează răspunsul, de la „Nu știam” la „Sigur”' },
-    { keys: ['Enter'], description: 'Confirmă / continuă' },
+    { keys: ['1', '2', '3', '4'], description: 'Notează răspunsul: Din nou, Greu, Bine, Ușor' },
+    { keys: ['Enter'], description: 'Verifică selecția / continuă' },
   ]},
 ];
 
@@ -198,11 +204,11 @@ export default function KeyboardShortcuts() {
                   </p>
                   <div className="space-y-2">
                     {section.items.map((item) => (
-                      <div key={item.description} className="flex items-center justify-between">
+                      <div key={item.description} className="flex items-center justify-between gap-3">
                         <span className="text-sm" style={{ color: theme.text2 }}>
                           {item.description}
                         </span>
-                        <div className="flex items-center gap-1">
+                        <div className="flex shrink-0 items-center gap-1">
                           {item.keys.map((k, i) => (
                             <span key={k} className="flex items-center gap-1">
                               {i > 0 && <span className="text-xs" style={{ color: theme.text3 }}>{item.keys.includes('Ctrl') ? '+' : '/'}</span>}

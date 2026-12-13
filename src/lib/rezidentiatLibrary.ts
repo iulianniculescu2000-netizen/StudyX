@@ -22,7 +22,7 @@ export const REZIDENTIAT_LIBRARY_BOOKS: RezidentiatLibraryBook[] = [
     id: 'kumar-clark',
     name: BUNDLED_BOOK_NAMES.kumar,
     label: 'Kumar și Clark — Medicină Clinică',
-    description: 'Capitolele de rezidențiat, ~2200 de pagini de text',
+    description: 'Capitolele structurate de rezidențiat',
     load: async () => (await import('./bookText')).bundledBookText('K'),
   },
   {
@@ -65,9 +65,14 @@ export async function findOutdatedBundledBooks(
   return out;
 }
 
-/** Reindexează o carte inclusă din textul curat; vechiul index rămâne activ până se termină (ca la `reindexKnowledgeSource`). */
+/** Reindexează o carte inclusă din textul curat; dacă nu are încă capitole, curăță sursa veche. */
 export async function reindexRezidentiatLibraryBook(sourceId: string, book: RezidentiatLibraryBook): Promise<void> {
-  await useAIStore.getState().reindexKnowledgeSource(sourceId, await book.load(), { localEmbeddings: true });
+  const text = await book.load();
+  if (!text.trim()) {
+    await useAIStore.getState().removeKnowledgeSource(sourceId, { allowProtected: true });
+    return;
+  }
+  await useAIStore.getState().reindexKnowledgeSource(sourceId, text, { localEmbeddings: true, allowShrink: true });
 }
 
 export async function importRezidentiatLibraryBook(book: RezidentiatLibraryBook): Promise<void> {
@@ -76,6 +81,7 @@ export async function importRezidentiatLibraryBook(book: RezidentiatLibraryBook)
     await useAIStore.getState().removeKnowledgeSource(stale.id);
   }
   const text = await book.load();
+  if (!text.trim()) return;
   const folderId = findOrCreateRezidentiatLibraryRoot();
   // Intră direct în folderul Rezidențiat (cărțile de bază nu se mută din el, deci nu există mutare ulterioară).
   await useAIStore.getState().addKnowledgeSource(book.name, text, 'pdf', { folderId, localEmbeddings: true });

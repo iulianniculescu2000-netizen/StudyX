@@ -24,8 +24,20 @@ export interface BookHit {
 export const BOOK_MIN_QUERY = 3;
 const SNIPPET_RADIUS = 70;
 
+function cleanBookPageForSearch(text: string): string {
+  return text
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^>\s?/gm, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/^\|[\s|:-]+\|$/gm, '')
+    .replace(/\s*\|\s*/g, ' · ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 export function buildBookIndex(book: BookCode, pages: readonly string[]): BookIndex {
-  return { book, raw: pages, folded: pages.map((page) => foldSameLength(page ?? '')) };
+  const cleaned = pages.map((page) => cleanBookPageForSearch(page ?? ''));
+  return { book, raw: cleaned, folded: cleaned.map((page) => foldSameLength(page)) };
 }
 
 /** Cuvintele interogării, normalizate; cuvintele de o literă se ignoră. */

@@ -69,7 +69,6 @@ function ActiveTour({ tourId, profileId }: { tourId: SpotlightTourId; profileId:
   const { pathname, search } = useLocation();
   const currentStep = useTutorialStore((state) => state.currentStep);
   const { nextStep, prevStep, finishTour } = useTutorialStore.getState();
-  useOverlayFlag(true);
 
   const tour = TOURS[tourId];
   // Which steps apply is decided once, when the tour opens: a step that depended on "no key yet"
@@ -81,6 +80,7 @@ function ActiveTour({ tourId, profileId }: { tourId: SpotlightTourId; profileId:
   const total = steps.length;
   const index = Math.min(currentStep, total - 1);
   const step = steps[index];
+  useOverlayFlag(Boolean(step));
   const isLast = index === total - 1;
   const isFirst = index === 0;
 
@@ -93,6 +93,9 @@ function ActiveTour({ tourId, profileId }: { tourId: SpotlightTourId; profileId:
   // The context as the current step was shown, so a "do it yourself" step can tell what changed since.
   const [atEntry, setAtEntry] = useState<TourContext>(ctx);
   const close = useCallback(() => finishTour(profileId), [finishTour, profileId]);
+  useEffect(() => {
+    if (total === 0) close();
+  }, [close, total]);
   // Which way the user was last moving, so an optional step that gets skipped does not trap "Înapoi".
   const directionRef = useRef<1 | -1>(1);
   const advance = useCallback(() => {
@@ -135,7 +138,11 @@ function ActiveTour({ tourId, profileId }: { tourId: SpotlightTourId; profileId:
     if (!step?.optional || !step.target) return undefined;
     const selector = step.target;
     const timer = window.setTimeout(() => {
-      if (document.querySelector(selector)) return;
+      const el = document.querySelector(selector);
+      if (el) {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) return;
+      }
       if (directionRef.current === -1 && index > 0) back();
       else advance();
     }, OPTIONAL_STEP_WAIT_MS);

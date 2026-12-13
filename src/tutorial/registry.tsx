@@ -19,7 +19,6 @@ import { flashcardSessionTour } from './tours/flashcardSession';
 import { quizSessionTour } from './tours/quizSession';
 import { quizResultsTour } from './tours/quizResults';
 import { gamificationTour } from './tours/gamification';
-import { analyticsTour } from './tours/analytics';
 import { crunchTour } from './tours/crunch';
 import type { TourId } from './tourMeta';
 import type { TourDefinition } from './types';
@@ -49,7 +48,6 @@ export const TOURS: Record<SpotlightTourId, TourDefinition> = {
   quizSession: quizSessionTour,
   quizResults: quizResultsTour,
   gamification: gamificationTour,
-  analytics: analyticsTour,
   crunch: crunchTour,
 };
 

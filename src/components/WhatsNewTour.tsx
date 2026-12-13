@@ -296,7 +296,7 @@ const FocusDemo = () => <div className="mx-auto w-full max-w-[420px]"><FocusCard
 const SLIDES: Slide[] = [
   {
     id: 'hero',
-    badge: `Versiunea ${RELEASE_DISPLAY_NAME}`,
+    badge: 'Versiunea 1.0',
     title: 'StudyX 1.0',
     description: 'Prima versiune completă: grile, flashcarduri, o bibliotecă AI și un plan pentru rezidențiat, într-o singură aplicație.',
     Demo: HeroDemo,
@@ -422,8 +422,16 @@ export default function WhatsNewTour() {
 
   // "Arată-mi": step out of the slides, open the page and run its short tour; when that tour ends (finished or
   // closed) the slides come back on the next slide, so the user can carry on to the end. The slides are only
+  const showMeTimersRef = useRef<number[]>([]);
+  const clearShowMeTimers = useCallback(() => {
+    for (const id of showMeTimersRef.current) window.clearTimeout(id);
+    showMeTimersRef.current = [];
+  }, []);
+  useEffect(() => clearShowMeTimers, [clearShowMeTimers]);
+
   // marked seen when they are really closed, never while they are paused for a page tour.
   const showMe = useCallback((cta: NonNullable<Slide['cta']>) => {
+    clearShowMeTimers();
     if (!cta.tour) {
       close();
       navigate(cta.to);
@@ -433,9 +441,9 @@ export default function WhatsNewTour() {
     resumeRef.current = { index: Math.min(index + 1, slides.length - 1), tour };
     setOpen(false);
     navigate(cta.to);
-    window.setTimeout(() => useTutorialStore.getState().startTour(tour), 400);
+    const startTimer = window.setTimeout(() => useTutorialStore.getState().startTour(tour), 400);
     // If the page tour never starts (another tour got in first), do not strand the user outside the slides.
-    window.setTimeout(() => {
+    const fallbackTimer = window.setTimeout(() => {
       const pending = resumeRef.current;
       if (pending && pending.tour === tour && useTutorialStore.getState().activeTour !== tour) {
         resumeRef.current = null;
@@ -444,7 +452,8 @@ export default function WhatsNewTour() {
         setOpen(true);
       }
     }, 3000);
-  }, [close, index, navigate, slides.length]);
+    showMeTimersRef.current = [startTimer, fallbackTimer];
+  }, [clearShowMeTimers, close, index, navigate, slides.length]);
 
   useEffect(() => {
     return useTutorialStore.subscribe((state, previous) => {

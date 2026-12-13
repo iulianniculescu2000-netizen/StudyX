@@ -41,8 +41,8 @@ export default function BookViewerHost() {
     };
     const openAt = (detail: Partial<OpenBookDetail> & SourceCitationTarget, turn: number) => {
       const book = detail.book;
-      // Lawrence are pagini indexate după ultima pagină a PDF-ului (vezi bookText): cititorul de PDF le-ar strânge la ultima pagină.
-      if (book === 'L' && typeof detail.pdfPage === 'number') {
+      // Cărțile pot avea pagini indexate după ultima pagină a PDF-ului (de ex. Kumar Cap. 9 EAB sau Lawrence): cititorul de PDF le-ar strânge la ultima pagină.
+      if (book && typeof detail.pdfPage === 'number') {
         extraPageAt(book, detail.pdfPage).then(
           (extra) => {
             if (turn !== latest) return;

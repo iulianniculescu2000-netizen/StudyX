@@ -18,7 +18,7 @@ const overviewSteps: TourStep[] = [
     {
       id: 'residency-disciplines',
       title: 'Banca de grile',
-      body: 'Banca are câte un folder pentru Kumar și Lawrence, iar în fiecare folder capitolele cărții cu seturile lor de grile. Deschizi un capitol, vezi progresul și continui de unde ai rămas. „Joacă tot” amestecă seturile capitolului într-o sesiune.',
+      body: 'Banca are trei foldere dedicate: Kumar (activ cu capitolele și seturile de grile), Sinopsis și Lawrence (pregătite pentru grilele viitoare). Deschizi un capitol, vezi progresul și continui de unde ai rămas. „Joacă tot” amestecă seturile capitolului într-o sesiune.',
       icon: <Layers size={22} />,
       target: '[data-tutorial="residency-disciplines"]',
       targetPadding: 8,
@@ -31,7 +31,7 @@ const overviewSteps: TourStep[] = [
     {
       id: 'residency-add',
       title: 'Grilele tale, cu „+”',
-      body: 'Din acest buton faci grile cu AI (alegi nivelul), imporți grile dintr-un fișier sau dintr-un alt AI, scrii o grilă de mână, creezi un folder sau adaugi un material PDF în banca ta.',
+      body: 'Din acest buton faci grile cu AI (alegi nivelul), imporți grile dintr-un fișier sau dintr-un alt AI, scrii o grilă de mână sau creezi un folder nou.',
       icon: <Plus size={22} />,
       target: '[data-tutorial="rez-quiz-add"]',
       targetPadding: 6,
@@ -56,7 +56,7 @@ const overviewSteps: TourStep[] = [
     {
       id: 'residency-resources',
       title: 'Resurse',
-      body: 'Sus ai Organizarea, flashcardurile și un chat care răspunde din cărți, cu pagina. Pictograma de carte de lângă „+” arată cărțile de bază (Kumar, Lawrence, Sinopsis), care vin cu aplicația și sunt sursa de adevăr; materialele tale le completează. Grilele generate de AI intră singure în Grile › specialitate.',
+      body: 'Sus ai taburile Grile, Flashcarduri și Întreabă (chatul care răspunde din pachetele structurate ale cărților, cu pagina), iar planul de pregătire din Organizare este chiar în cardul de plan de pe pagină. Grilele generate de AI intră singure în Grile › specialitate.',
       icon: <BookOpen size={22} />,
       target: '[data-tutorial="residency-resources"]',
       targetPadding: 8,

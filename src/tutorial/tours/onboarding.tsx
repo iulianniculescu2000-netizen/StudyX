@@ -90,7 +90,7 @@ export const onboardingTour: TourDefinition = {
     {
       id: 'spaced-repetition',
       title: 'Repetarea care se adaptează',
-      body: 'La fiecare card alegi Greu, Bine sau Ușor (tastele 1, 2, 3). Pe ce știi bine îl vezi tot mai rar, pe ce greșești revine curând. „Sesiune zilnică” strânge tot ce e scadent azi.',
+      body: '„Sesiune zilnică” strânge grilele programate pentru azi: pe ce știi bine îl vezi tot mai rar, iar pe ce greșești revine curând (flashcardurile se repetă în secțiunea lor separată).',
       icon: <RefreshCw size={22} />,
       target: '[data-tutorial="nav-daily-review"]',
       targetPadding: 6,

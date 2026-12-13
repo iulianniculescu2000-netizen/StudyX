@@ -1,4 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('./bookText', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./bookText')>();
+  const kPages = Array.from({ length: 80 }, () => '');
+  kPages[74] = '## Artrita reumatoidă\n\n## Tratament\n\nTratamentul de fond de referință în artrita reumatoidă este reprezentat de metotrexat. Dacă metotrexatul nu poate fi utilizat, se recomandă leflunomidă sau hidroxiclorochină ca monoterapie.';
+  return {
+    ...actual,
+    loadBookPages: async (book: string) => (book === 'K' ? kPages : []),
+  };
+});
+
 import { findPassageCandidates, isExceptionQuestion, withinOneEdit } from './bookPassage';
 
 describe('căutare tolerantă la greșeli', () => {

@@ -3,7 +3,7 @@ import { filterRelevantChunks, resolveRetrievalText } from './ai-chat/retrievalQ
 import { suggestsDiagram } from '../ai/promptKit';
 import { buildAnswerQuizRequest, chatQuizTitle } from '../lib/ai/answerQuizRequest';
 import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
@@ -252,6 +252,8 @@ export default function AIChatDrawer() {
   const [manualMode, setManualMode] = useState(false);
   const [modePickerOpen, setModePickerOpen] = useState(false);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const onQuizPlayRoute = pathname.startsWith('/play/') || pathname.startsWith('/daily-review');
   const [activeCitationKey, setActiveCitationKey] = useState<string | null>(null);
   const [view, setView] = useState<DrawerView>('chat');
   /** Chat sheet widened to studio size — schemas and tables need the room. */
@@ -1636,7 +1638,7 @@ export default function AIChatDrawer() {
           data-tutorial="ai-chat-button"
           className="fixed right-9 z-[9998] flex h-14 w-14 items-center justify-center rounded-full press-feedback focus-ring"
           style={{
-            bottom: '24px',
+            bottom: onQuizPlayRoute ? '88px' : '24px',
           }}
         >
           <Mascot accent={theme.accent} thinking={loading || hasRunningAgentJob} calm={calmMotion} size={72} />

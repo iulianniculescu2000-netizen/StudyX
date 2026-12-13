@@ -1,7 +1,6 @@
 /**
- * Textul organizat al cărților incluse în aplicație (Kumar, Lawrence, Sinopsis), pagină cu pagină, extras din exact
- * PDF-urile livrate în installer (scripts/extract-book-pages.mjs). Numerotarea e cea din plan (`topic.pdf`), deci un
- * capitol se citește direct din paginile lui, fără bibliotecă AI și fără reindexare.
+ * Textul organizat al cărților incluse în aplicație (Kumar, Lawrence, Sinopsis), provenit exclusiv din
+ * pachetele structurate `.studyx.json` (`src/data/rezidentiat/chapters/`).
  */
 import { basePlan } from './curriculum';
 import { parsePageRange, type BookCode, type PageRange } from './bookPages';
@@ -9,68 +8,28 @@ import type { Topic } from './organizare/types';
 import { rememberPrebuiltChunks } from '../ai/pageMarkers';
 import { BUNDLED_BOOK_NAMES } from './bundledBookNames';
 import { normalizeSearchText } from '../ai/medicalSynonyms';
-import { applyStructuredChapters, collectExtraStructuredPages, loadStructuredChapters } from './structuredChapters';
-
-const LOADERS: Record<BookCode, () => Promise<{ default: string[] }>> = {
-  K: () => import('../data/rezidentiat/library/kumar.pages.json'),
-  L: () => import('../data/rezidentiat/library/lawrence.pages.json'),
-  S: () => import('../data/rezidentiat/library/sinopsis.pages.json'),
-};
+import {
+  buildStructuredBookPages,
+  buildStructuredChunks,
+  collectExtraStructuredPages,
+  loadStructuredChapters,
+} from './structuredChapters';
 
 const cache = new Map<BookCode, Promise<string[]>>();
 
 /**
- * Pagini care există în folderul proprietarului, dar nu în PDF-ul din aplicație (Lawrence: 69 din 414). Intră doar în căutare și chat,
- * după paginile PDF-ului, cu pagina tipărită în marcaj; numerotarea paginilor din aplicație și cititorul rămân neatinse.
- * Se regenerează cu: node scripts/map-owner-folder.mjs lawrence <folderCarti> "" src/data/rezidentiat/library/lawrence.extra.json
+ * Pagini din pachetele structurate a căror pagină tipărită nu există în PDF-ul din aplicație
+ * (de ex. Kumar Cap. 9 EAB p. 195–202). Intră în indexarea AI și în cititorul de text.
  */
 async function extraBookPages(book: BookCode): Promise<Array<{ printed: number; text: string }>> {
-  const byPrinted = new Map<number, string>();
-  if (book === 'L') {
-    const extra = (await import('../data/rezidentiat/library/lawrence.extra.json')).default as Record<string, string>;
-    for (const [printed, text] of Object.entries(extra)) {
-      const n = Number(printed);
-      if (Number.isFinite(n) && text.trim()) byPrinted.set(n, text);
-    }
-  }
   const chapters = await loadStructuredChapters(book);
-  for (const entry of collectExtraStructuredPages(book, chapters)) {
-    byPrinted.set(entry.printed, entry.text);
-  }
-  return Array.from(byPrinted.entries())
-    .sort((a, b) => a[0] - b[0])
-    .map(([printed, text]) => ({ printed, text }));
-}
-
-/** Marcajul blocului de text din imagini (scheme, legende, casete, note) adăugat la finalul paginii. */
-export const FIGURE_TEXT_LABEL = 'Din figuri și casete:';
-
-/**
- * Textul din imagini (etichete de scheme și algoritmi, legende, titluri de cadrane, note de subsol, casete „De reținut”) pe care PDF-ul din aplicație îl pierde,
- * extras pagină cu pagină în proiectul Grile rezidențiat și adăugat doar unde lipsește (scripts/build-book-figures.py). Examenul întreabă și din el.
- * Se lipește la finalul paginii, sub un marcaj, ca să rămână separat de proza paginii.
- */
-async function withFigureText(book: BookCode, pages: string[]): Promise<string[]> {
-  const all = (await import('../data/rezidentiat/library/figures.json')).default as Record<string, Record<string, string>>;
-  const figures = all[book] ?? {};
-  return pages.map((text, index) => {
-    const extra = figures[String(index + 1)];
-    return extra ? `${text.trimEnd()}
-
-${FIGURE_TEXT_LABEL}
-${extra}` : text;
-  });
+  return collectExtraStructuredPages(book, chapters);
 }
 
 export function loadBookPages(book: BookCode): Promise<string[]> {
   let pages = cache.get(book);
   if (!pages) {
-    pages = LOADERS[book]()
-      .then((m) => withFigureText(book, m.default))
-      .then(async (pagesWithFigures) => {
-        const chapters = await loadStructuredChapters(book);
-        return chapters.length > 0 ? applyStructuredChapters(book, pagesWithFigures, chapters) : pagesWithFigures;
-      });
+    pages = loadStructuredChapters(book).then((chapters) => buildStructuredBookPages(book, chapters));
     cache.set(book, pages);
     pages.catch(() => cache.delete(book));
   }
@@ -144,19 +103,16 @@ export function bookTextFor(book: BookCode, topic: Pick<Topic, 'group' | 'pdf'> 
 }
 
 /**
- * Textul curat al unei cărți incluse, pentru indexarea în biblioteca AI (chat, citări). În locul textului OCR, fragmentele vin din
- * paginile extrase din PDF (diacritice, titluri și liste corecte) și primesc numărul paginii din PDF, la fel ca la un PDF importat:
- * citările din chat arată „p. N” și deschid cartea la pagina potrivită. Harta paginilor e predată indexării prin canalul lateral
- * din `pageMarkers` (legată de text prin amprentă), deci textul întors trebuie folosit exact așa, după `trim()`.
+ * Textul curat al unei cărți incluse, pentru indexarea în biblioteca AI (chat, citări).
+ * Fragmentele vin direct din secțiunile structurate ale fișierelor `.studyx.json`.
  */
 export async function bundledBookText(book: BookCode): Promise<string> {
+  const chapters = await loadStructuredChapters(book);
+  if (chapters.length === 0) return '';
   const pages = await loadBookPages(book);
-  const extra = await extraBookPages(book);
-  // Fragmentele vin din baza structurată a cărții: un subiect și o secțiune pe fragment, cu titlurile și pagina exactă.
-  const { structureBook, structuredChunks, extraPageChunks } = await import('./bookStructure');
   const name = BUNDLED_BOOK_NAMES[BOOK_KEYS[book]];
-  const main = structuredChunks(structureBook(book, pages), name);
-  const chunks = [...main, ...extraPageChunks(extra, pages.length, name, main.length)];
+  const chunks = buildStructuredChunks(book, chapters, name, pages.length);
+  if (chunks.length === 0) return '';
   const clean = chunks.map((chunk) => chunk.text).join('\n\n').trim();
   rememberPrebuiltChunks(clean, chunks);
   return clean;

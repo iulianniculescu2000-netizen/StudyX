@@ -63,7 +63,7 @@ export default function QuestionCard({ question, theme, layout, focusMode, modeL
 
       {isMultiple && !revealed && (
         <p className="text-sm mt-2" style={{ color: theme.text3 }}>
-          Selectează toate răspunsurile corecte, apoi apasă "Confirmă"
+          Selectează toate răspunsurile corecte, apoi apasă „Verifică selecția”
         </p>
       )}
     </div>

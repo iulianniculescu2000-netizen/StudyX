@@ -59,15 +59,23 @@ async function prepareOneBook(book: RezidentiatLibraryBook, guard: () => void, r
       // Se indexează deja (adăugare manuală pornită acum): nu pornim o a doua.
       if (same.some((source) => source.indexStatus === 'indexing')) return 'busy';
 
+      const text = await book.load();
+      guard();
+      if (!text.trim()) {
+        for (const old of same) {
+          await store.removeKnowledgeSource(old.id, { allowProtected: true });
+          guard();
+        }
+        return 'ok';
+      }
+
       const ready = same.find((source) => isSourceReady(source));
       if (ready) {
         const counts = await getIndexedChunkCounts();
         guard();
-        const text = await book.load();
-        guard();
         const stale = text.length !== ready.charCount || (counts[ready.id] ?? 0) === 0;
         if (stale) {
-          await store.reindexKnowledgeSource(ready.id, text, { localEmbeddings: true });
+          await store.reindexKnowledgeSource(ready.id, text, { localEmbeddings: true, allowShrink: true });
           guard();
         }
         const rootId = findOrCreateRezidentiatLibraryRoot();
@@ -79,8 +87,6 @@ async function prepareOneBook(book: RezidentiatLibraryBook, guard: () => void, r
 
       // O copie eșuată se înlocuiește (nu rămâne o dublură cu eroare).
       for (const failed of same.filter((source) => source.indexStatus === 'error')) await store.removeKnowledgeSource(failed.id);
-      guard();
-      const text = await book.load();
       guard();
       const rootId = findOrCreateRezidentiatLibraryRoot();
       await useAIStore.getState().addKnowledgeSource(book.name, text, 'pdf', { folderId: rootId, localEmbeddings: true });

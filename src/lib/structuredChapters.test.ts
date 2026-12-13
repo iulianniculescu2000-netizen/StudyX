@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  applyStructuredChapters,
+  buildStructuredBookPages,
+  buildStructuredChunks,
   collectExtraStructuredPages,
   formatStructuredBlock,
   formatStructuredPage,
@@ -76,7 +77,6 @@ describe('structuredChapters', () => {
     expect(map.get(190)).toBeGreaterThan(0);
 
     const targetPdfPage = map.get(157)!;
-    const base = Array.from({ length: targetPdfPage + 2 }, (_, i) => `Fallback page ${i + 1}`);
     const chA: StructuredChapterJson = {
       schemaVersion: '1.0',
       book: { preset: 'kumar' },
@@ -90,18 +90,29 @@ describe('structuredChapters', () => {
       pages: [{ pdfPage: 7, bookPage: 157, blocks: [{ type: 'paragraph', text: 'A doua jumătate p.157.' }] }],
     };
 
-    const result = applyStructuredChapters('K', base, [chA, chB]);
+    const result = buildStructuredBookPages('K', [chA, chB]);
+    expect(result).toHaveLength(targetPdfPage);
     expect(result[targetPdfPage - 1]).toBe('Prima jumătate p.157.\n\nA doua jumătate p.157.');
-    expect(result[0]).toBe('Fallback page 1');
+    expect(result[0]).toBe('');
   });
 
-  it('loads all 15 Kumar sub-chapters and exposes missing-PDF pages (p. 195-202 EAB) as extra pages', async () => {
+  it('loads all 11 Kumar chapters, exposes missing-PDF pages (p. 195-202 EAB), and builds prebuilt chunks', async () => {
     const chapters = await loadStructuredChapters('K');
-    expect(chapters).toHaveLength(15);
-    expect(chapters.some((c) => c.chapter.id === 'kumar-cap8-01-abilitati-clinice')).toBe(true);
-    expect(chapters.some((c) => c.chapter.id === 'kumar-cap9-09-dezechilibrele-acido-bazice')).toBe(true);
+    expect(chapters).toHaveLength(11);
+    expect(chapters.some((c) => c.chapter.id === 'kumar-cap8-sepsis-complet')).toBe(true);
+    expect(chapters.some((c) => c.chapter.id === 'kumar-cap9-apa-electroliti-eab-complet')).toBe(true);
+    expect(chapters.some((c) => c.chapter.id === 'kumar-cap16-hematologie-complet')).toBe(true);
+    expect(chapters.some((c) => c.chapter.id === 'kumar-cap30-cardiologie-complet')).toBe(true);
 
     const extras = collectExtraStructuredPages('K', chapters);
-    expect(extras.map((e) => e.printed)).toEqual([195, 196, 197, 198, 199, 200, 201, 202]);
-  });
+    for (const p of [195, 196, 197, 198, 199, 200, 201, 202]) {
+      expect(extras.some((e) => e.printed === p)).toBe(true);
+    }
+
+    const pages = buildStructuredBookPages('K', chapters);
+    const chunks = buildStructuredChunks('K', chapters, 'Kumar', pages.length);
+    expect(chunks.length).toBeGreaterThan(500);
+    expect(chunks.some((c) => c.chapter?.includes('Cap. 8') && typeof c.page === 'number' && c.printedPage !== undefined)).toBe(true);
+    expect(chunks.some((c) => c.printedPage === 195 && typeof c.page === 'number' && c.page > pages.length)).toBe(true);
+  }, 30000);
 });
