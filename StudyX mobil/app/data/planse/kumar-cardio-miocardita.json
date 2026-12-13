@@ -1,0 +1,44 @@
+{
+  "id": "kumar-cardio-miocardita",
+  "title": "Miocardita",
+  "sub": "Kumar · Cardiologie",
+  "pages": [
+    {
+      "n": "1",
+      "col": [
+        "#2E5C8A",
+        "#1F4266",
+        "#B0C1D3",
+        "#EEF2F6"
+      ],
+      "title": "Diagnosticul miocarditei: cele 5 explorări și fig. 30.105-30.106",
+      "sub": "Kumar, Cardiologie · carte p. 1119",
+      "html": "<div class=\"cols2\"><div class=\"card\"><h3><span class=\"k\">1</span>Explorările în miocardită<span class=\"hot\">picat 2023</span><span class=\"bk\">carte p. 1119</span></h3><div class=\"b\"><div class=\"tw\"><table style=\"margin-top:1mm;--ts:8.1pt\"><tr><th>Explorare</th><th>Ce spune cartea</th></tr><tr><td><span class=\"r\">Ecocardiografie</span></td><td><span class=\"r\">Obligatorie</span>. Funcție biventriculară <span class=\"r\">normală sau redusă</span>, cu anomalii de <span class=\"r\">cinetică parietală regională</span> de repaus</td></tr><tr><td><span class=\"r\">Teste de sânge</span></td><td><span class=\"r\">VSH și PCR</span> frecvent crescute în faza acută · <span class=\"r\">troponina cardiacă și CK</span> crescute · <span class=\"r\">serologia virală de obicei nu e utilă</span></td></tr><tr><td><span class=\"r\">IRM cardiac</span></td><td><span class=\"r\">Recomandată pentru confirmarea diagnosticului</span>. <span class=\"r\">Edem miocardic</span> pe secțiunile ponderate T2 și <span class=\"r\">captare neuniformă de gadoliniu</span> (Fig. 30.106)</td></tr><tr><td><span class=\"r\">Biopsia endomiocardică</span></td><td><span class=\"r\">Gold standard</span>, dar <span class=\"r\">rezervată doar pacienților selectați</span> (debut fulminant sau agravare clinică). E invazivă și se face doar în centre specializate</td></tr><tr><td><span class=\"r\">Angiografia coronariană</span></td><td>Deseori făcută pentru a <span class=\"r\">exclude ischemia acută</span> drept cauză a simptomelor de prezentare</td></tr></table></div><div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>Miocardita poate arăta ca un infarct (durere, troponină ↑), de aceea se face <span class=\"r\">coronarografie</span> să excluzi ischemia. Confirmarea o dă <span class=\"r\">IRM</span>, nu biopsia: biopsia e „gold standard” pe hârtie, dar o ceri doar în cazuri fulminante sau care se agravează.</div><div class=\"trap\"><b class=\"t\">Capcană de grilă 2023 primăvară (CM)</b>„Diagnosticul de miocardită se bazează pe...” Corecte: <span class=\"r\">ecocardiografia obligatorie</span>, <span class=\"r\">IRM recomandat</span>, <span class=\"r\">angiografia coronariană deseori făcută</span>, <span class=\"r\">ECG cu anomalii difuze de undă T și segment ST</span>. Fals: <span class=\"r\">biopsia la TOȚI pacienții</span> (doar la cei selectați).</div></div></div><div class=\"card alt\"><h3><span class=\"k\">2</span>Fig. 30.105 · biopsii miocardice<span class=\"bk\">carte p. 1119</span></h3><div class=\"b\"><ul class=\"a\"><li><span class=\"r\">(A)</span> miocard normal</li><li><span class=\"r\">(B)</span> miocardită, cu <span class=\"r\">numeroase celule inflamatorii interstițiale</span></li></ul><div class=\"gray\"><b class=\"t\">Imagine</b>Fotografia histologică din carte nu se redesenează, e doar descrisă după legendă.</div></div></div><div class=\"card\"><h3><span class=\"k\">3</span>Fig. 30.106 · IRM în miocardita acută<span class=\"bk\">carte p. 1119</span></h3><div class=\"b\"><ul class=\"a\"><li><span class=\"r\">Captare miocardică neuniformă de gadoliniu</span> (săgeți), în stratul <span class=\"r\">mediu și epicardic</span></li><li>Notații din figură: A perete toracic anterior · AS atriu stâng · VS ventricul stâng · AD atriu drept · VD ventricul drept</li></ul><div class=\"gray\"><b class=\"t\">Imagine</b>Imaginea IRM din carte nu se redesenează.</div></div></div><div class=\"card alt\"><h3><span class=\"k\">★</span>De reținut</h3><div class=\"b\"><div class=\"stack\"><div class=\"tile\"><b>Obligatorie</b> · <span class=\"r\">ecocardiografia</span></div><div class=\"tile\"><b>Confirmare</b> · <span class=\"r\">IRM cardiac</span> (edem T2 + gadoliniu)</div><div class=\"tile\"><b>Gold standard</b> · <span class=\"r\">biopsie</span>, doar la cazuri selectate</div><div class=\"tile\"><b>Coronarografie</b> · exclude <span class=\"r\">ischemia acută</span></div></div></div></div></div>",
+      "cards": 4,
+      "hot": [
+        "picat 2023"
+      ],
+      "reds": 33,
+      "figs": 0
+    },
+    {
+      "n": "2",
+      "col": [
+        "#C97A12",
+        "#94590B",
+        "#EACCA5",
+        "#FBF4EC"
+      ],
+      "title": "Tratamentul miocarditei, miocardita cu celule gigante, boala Chagas",
+      "sub": "Kumar, Cardiologie · carte p. 1119",
+      "html": "<div class=\"cols2\"><div class=\"card\"><h3><span class=\"k\">1</span>Tratamentul miocarditei<span class=\"bk\">carte p. 1119</span></h3><div class=\"b\"><ul class=\"a\"><li>În majoritatea cazurilor <span class=\"r\">se vindecă în câteva săptămâni</span></li><li>Un <span class=\"r\">mic procentaj</span> are evoluție agravată și poate necesita <span class=\"r\">transfer urgent</span> într-un centru cu acces la <span class=\"r\">oxigenare extracorporală prin membrană (ECMO)</span> și/sau <span class=\"r\">transplant cardiac</span></li><li><span class=\"r\">Repaus la pat</span> în faza acută</li><li><span class=\"r\">Fără sport timp de 6 luni</span></li><li><span class=\"r\">Insuficiența cardiacă</span> se tratează conform recomandărilor generale (cartea trimite la p. 1073)</li></ul></div></div><div class=\"card alt\"><h3><span class=\"k\">2</span>Miocardita cu celule gigante<span class=\"bk\">carte p. 1119</span></h3><div class=\"b\"><ul class=\"a\"><li>Formă <span class=\"r\">severă</span>, cu <span class=\"r\">celule multinucleate gigante</span> în miocard</li><li>Cauza e <span class=\"r\">necunoscută</span>, posibil asociată cu <span class=\"r\">sarcoidoza, timoamele și bolile autoimune</span></li><li>Evoluție <span class=\"r\">rapid progresivă</span>, prognostic <span class=\"r\">infaust</span></li><li>Se recomandă <span class=\"r\">tratament imunosupresor</span></li></ul><div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>E singura formă la care tratamentul cheie e <span class=\"r\">imunosupresia</span>, pentru că mecanismul probabil e autoimun.</div></div></div><div class=\"card\"><h3><span class=\"k\">3</span>Boala Chagas<span class=\"bk\">carte p. 1119</span></h3><div class=\"b\"><ul class=\"a\"><li>Cauză: protozoarul <span class=\"r\">Trypanosoma cruzi</span></li><li><span class=\"r\">Endemică în America de Sud</span>, peste 20 de milioane de infectați</li><li>Cartea trimite la p. 568 (boala) și p. 569 (tratament)</li><li><span class=\"r\">Amiodarona</span> controlează aritmiile ventriculare. IC se tratează conform recomandărilor generale</li></ul><div class=\"gray\"><b class=\"t\">Fără de tocit</b>Numărul de infectați (peste 20 de milioane) e epidemiologie.</div></div></div><div class=\"card alt\"><h3><span class=\"k\">4</span>Chagas, cele două faze<span class=\"hot\">picat 2026</span><span class=\"bk\">carte p. 1119</span></h3><div class=\"b\"><ul class=\"a\"><li><span class=\"r\">FAZA ACUTĂ</span>: evoluează cu <span class=\"r\">caracteristici de miocardită</span>, <span class=\"r\">febră + IC congestivă</span></li><li><span class=\"r\">FAZA CRONICĂ</span>: progresie spre <span class=\"r\">cardiomiopatie dilatativă</span>, tendință la <span class=\"r\">blocuri cardiace + aritmii ventriculare</span></li></ul><div class=\"trap\"><b class=\"t\">Capcană de grilă 2026 (CM)</b>Chagas, adevărate: <span class=\"r\">Trypanosoma cruzi</span>, <span class=\"r\">endemică în America de Sud</span>, <span class=\"r\">faza acută = miocardită cu febră și IC congestivă</span>, <span class=\"r\">faza cronică = cardiomiopatie dilatativă</span>. Fals: <span class=\"r\">Toxoplasma gondii</span>.</div></div></div><div class=\"card alt\"><h3><span class=\"k\">★</span>De reținut</h3><div class=\"b\"><div class=\"stack\"><div class=\"tile\"><b>Miocardită</b> · <span class=\"r\">se vindecă în săptămâni</span> · repaus · fără sport 6 luni</div><div class=\"tile\"><b>Celule gigante</b> · <span class=\"r\">imunosupresor</span> · prognostic infaust</div><div class=\"tile\"><b>Chagas</b> · <span class=\"r\">T. cruzi</span>, America de Sud</div><div class=\"tile\"><b>Chagas cronic</b> · <span class=\"r\">CMD + blocuri + aritmii</span> · amiodaronă</div></div></div></div></div>",
+      "cards": 5,
+      "hot": [
+        "picat 2026"
+      ],
+      "reds": 34,
+      "figs": 0
+    }
+  ],
+  "grile": []
+}

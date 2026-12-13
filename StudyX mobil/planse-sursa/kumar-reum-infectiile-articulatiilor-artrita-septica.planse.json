@@ -1,0 +1,456 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-reum-infectiile-articulatiilor-artrita-septica",
+ "theme": "Infecțiile articulațiilor (artrita septică)",
+ "book": "Kumar",
+ "chapter": "Reumatologie",
+ "source": "Kumar",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Artrita septică A articulațiilor native: urgență și diagnostic",
+   "sub": "Kumar, Reumatologie · carte p. 454–455 · risc, etiologie, diagnostic",
+   "pages": "454-455",
+   "color": "#C01E1E",
+   "dark": "#8B1313",
+   "sections": [
+    {
+     "title": "Definiție, incidență și factori de risc",
+     "page": "454–455",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**2 / 100.000** incidență anuală"
+      },
+      {
+       "t": "imp",
+       "md": "**11% 50%** mortalitate (sepsis poliart.)"
+      },
+      {
+       "t": "imp",
+       "md": "**20%** >1 articulație afectată"
+      },
+      {
+       "t": "p",
+       "md": "**Urgență medicală:** distrugerea articulației apare rapid (în câteva săptămâni)"
+      },
+      {
+       "t": "p",
+       "md": "**Cale:** leziune directă sau **însămânțare hematogenă** (infecție cutanată / alt sediu)"
+      },
+      {
+       "t": "p",
+       "md": "**Factori de risc:** vârstă >80 ani, DZ, AR, protezare articulară, chirurgie recentă, infecții piele, droguri i.v., alcoolism, injecții i.a. cu glucocorticoizi"
+      }
+     ]
+    },
+    {
+     "title": "Etiologie și tablou clinic",
+     "page": "455",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Cel mai frecvent agent: Staphylococcus aureus**"
+      },
+      {
+       "t": "p",
+       "md": "**Alte bacterii:** streptococi, alte specii stafilococ, Neisseria gonorrhoeae, Haemophilus influenzae (copii), **Gram-negativi** (vârstnici sau complicație AR)"
+      },
+      {
+       "t": "p",
+       "md": "**Tineri sănătoși:** articulație fierbinte, eritematoasă, tumefiată, extrem de dureroasă, imobilizată prin contractură musculară"
+      },
+      {
+       "t": "note",
+       "md": "**Capcană clinică:** la **vârstnici, imunodeprimați și pacienți cu**"
+      },
+      {
+       "t": "p",
+       "md": "**AR**, debutul poate fi **insidios, fără simptome sistemice (fără febră)**!"
+      }
+     ]
+    },
+    {
+     "title": "Investigațiile de urgență: ce faci și ce nu te ajută",
+     "page": "455",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**1. Puncția articulară URGENTĂ:** extrage lichid sinovial (de obicei purulent) → **colorație Gram și culturi** (inclusiv pentru gonococi și anaerobi!)"
+      },
+      {
+       "t": "p",
+       "md": "**2. Hemoculturi:** sunt adesea pozitive · **3. Leucocitoza:** obișnuită (poate lipsi la imunodeprimații severi)"
+      },
+      {
+       "t": "p",
+       "md": "**4. Probele de focar:** leziuni cutanate, spută, exsudat faringian, urină (indică sursa)"
+      },
+      {
+       "t": "imp",
+       "md": "**Radiografi le NU au nicio valoare în diagnosticul artritei septice acute! Terapia începe IMEDIAT pe suspiciune clinică, înaintea culturilor!**"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Urgență",
+     "md": "Mortalitate 11% (50% poliarticular) · distrucție rapidă"
+    },
+    {
+     "t": "Germen #1",
+     "md": "Staphylococcus aureus · Gram- la vârstnici / AR"
+    },
+    {
+     "t": "Atenție",
+     "md": "Fără febră la vârstnici, imunodeprimați și AR"
+    },
+    {
+     "t": "Diagnostic",
+     "md": "Puncție + Gram + culturi · Rx inutile acut"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Artrita septică: tratament empiric, țintit și proteze infectate",
+   "sub": "Kumar, Reumatologie · carte p. 455",
+   "pages": "455",
+   "color": "#2E5C8A",
+   "dark": "#1E3F60",
+   "sections": [
+    {
+     "title": "Principii și regimuri antibiotice în artrita septică nativă",
+     "page": "455",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Prognosticul în cazurile suspectate nedovedit microbiologic = similar celor dovedite → tratează imediat pe suspiciune + date locale + infecționist"
+      },
+      {
+       "t": "p",
+       "md": "**Durată standard: 2 săptămâni antibiotice i.v.** + **4 săptămâni antibiotice orale** · monitorizare clinică + **VSH și PCR**"
+      },
+      {
+       "t": "p",
+       "md": "**Gest local obligatoriu:** aspirație + imobilizare inițială → recuperare precoce (previne rigiditatea/atrofia) · **drenaj / evacuare artroscopică în TOATE cazurile**"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Situație",
+        "Linia 1",
+        "Linia 2 / Alergie penicilină"
+       ],
+       "rows": [
+        [
+         "**Empiric Gram-pozitivi**",
+         "**Vancomicină**",
+         "Clindamicină sau Cefalosporină"
+        ],
+        [
+         "**Empiric Gram-negativi**",
+         "**Cefalosporină generația a III-a**",
+         "Ciprofloxacină i.v."
+        ],
+        [
+         "**SASM confirmat** (sensibil meticilină)",
+         "**Flucloxacilină** (monoterapie sau + acid fusidic / gentamicină)",
+         "Alergie penicilină: Clindamicină sau Cefalosporină gen. III"
+        ],
+        [
+         "**SARM confirmat** (rezistent meticilină)",
+         "**Vancomicină (primă intenție)**",
+         "Ajustare ulterioară după antibiogramă"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Gestionarea protezelor articulare infectate",
+     "page": "455",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **Etapa 1: Îndepărtare proteză** · Chirurgie în 2 etape · Eradicare infecție, ↓ durere · **Etapa 2 + Oral 3–6 luni** · Reimplantare proteză nouă · **2–6 săpt i.v. + 3–6 luni p.o.**"
+      },
+      {
+       "t": "imp",
+       "md": "Adecvate agenților patogeni Înainte de proteza nouă"
+      },
+      {
+       "t": "imp",
+       "md": "Bacteriile formează biofilm pe metal/ciment. Fără scoaterea protezei în 2 etape și cură lungă (până la 3–6 luni oral), infecția revine."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Durată native",
+     "md": "2 săpt i.v. + 4 săpt p.o. + drenaj în toate cazurile"
+    },
+    {
+     "t": "SASM vs SARM",
+     "md": "SASM = Flucloxacilină · SARM = Vancomicină"
+    },
+    {
+     "t": "Gram-negativi",
+     "md": "Linia 1 = Cefalosporină gen III · Linia 2 = Cipro i.v."
+    },
+    {
+     "t": "Proteze",
+     "md": "2 etape · 4–6 săpt i.v. pre- reimplantare · 3–6 luni p.o."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Artrite bacteriene specifice: gonococică, TB, Lyme, bruceloză",
+   "sub": "Kumar, Reumatologie · carte p. 455–456",
+   "pages": "455-456",
+   "color": "#2E8B57",
+   "dark": "#1D5C38",
+   "sections": [
+    {
+     "title": "Artrita gonococică (N. gonorrhoeae)",
+     "page": "455",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Infecția gonococică diseminată: **0,5–3%** din cazuri · adulți tineri sănătoși (rate ↑ la bărbați și BSB)"
+      },
+      {
+       "t": "p",
+       "md": "**Tablou:** febră + **pustule distale caracteristice** + poliartralgii + **tenosinovită** → ulterior mono/oligoartrită de articulații mari"
+      },
+      {
+       "t": "p",
+       "md": "**Diagnostic:** hemoculturi pozitive în până la **70%** · teste amplificare acid nucleic (TAAN) pozitive chiar cu culturi negative · cultură genitală pozitivă, **lichid articular adesea steril** · testare alte BTS"
+      },
+      {
+       "t": "p",
+       "md": "**Tratament: ceftriaxonă i.v.** (sau cefotaximă/ceftizoximă) + **azitromicină** (1 doză p.o.) sau **doxiciclină** (7 zile) · fără puroi: 7 zile total (completare i.m.) · artrită purulentă: 7–14 zile i.v. + drenaj"
+      }
+     ]
+    },
+    {
+     "title": "Artrita tuberculoasă (M. tuberculosis)",
+     "page": "455–456",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**~1%** din persoanele cu TB · primară la copii, hematogenă (pulmon/rinichi) la adulți · risc mare la **HIV/SIDA**, alcoolism, debilitate"
+      },
+      {
+       "t": "p",
+       "md": "**Localizări: coloană vertebrală (50%)**, șold (12–15%), genunchi (10%), coaste (10%)"
+      },
+      {
+       "t": "p",
+       "md": "Debut insidios, granuloame cazeoase, febră, transpirații nocturne, scădere în greutate · poliartrita reactivă = **boala Poncet**"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Diagnostic & Tratament:** cultură lichid + biopsie sinovială, Rx"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "toracică, **IRM precoce la coloană** + biopsie CT disc · tratament **9 luni** + imobilizare coloană în faza acută"
+      }
+     ]
+    },
+    {
+     "title": "Alte artrite bacteriene: meningococică, endocardită, Lyme, bruceloză, lepră",
+     "page": "456",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Afecțiune",
+        "Tablou clinic & Diagnostic",
+        "Tratament / Cheie"
+       ],
+       "rows": [
+        [
+         "**Artrita meningococică**",
+         "Complică septicemia meningococică ca **poliartrită migratoare** · organisme rar cultivate (complexe imune)",
+         "Tratament urgent cu **penicilină**"
+        ],
+        [
+         "**Endocardita infecțioasă**",
+         "Artralgii, simptome similare **polimialgiei reumatice** sau artrită infecțioasă",
+         "Suspiciune la febră + suflu"
+        ],
+        [
+         "**Boala Lyme** (Borrelia burgdorferi)",
+         "**25%** artralgii, mai rar oligoartrită acută · **10%** netratate → artrită cronică · fără markeri de infecție activă · diagnostic: **anticorpi IgM** anti-Borrelia",
+         "**Amoxicilină** sau **doxiciclină** foarte eficiente precoce"
+        ],
+        [
+         "**Bruceloza**",
+         "Răspândire mondială · **Brucella melitensis** = cea mai frecventă cauză cronică · mono/oligoartrită migratoare mare (septică/reactivă), mai frecventă >6 luni",
+         "Diagnostic serologic / culturi"
+        ],
+        [
+         "**Lepra** (M. leprae)",
+         "Poliartrită simetrică ca AR (mâini/picioare umflate) + tenosinovită + afectare nervoasă (cu sau fără leziuni cutanate)",
+         "Reacții la antigenele M. leprae"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Gonococică",
+     "md": "Febră + pustule + tenosinovită · Ceftriaxonă + Azitro"
+    },
+    {
+     "t": "TB osteoarticulară",
+     "md": "Coloană 50% · IRM precoce · 9 luni · boala Poncet"
+    },
+    {
+     "t": "Lyme",
+     "md": "25% artralgii, 10% cronică · IgM Borrelia · Amoxi/Doxi"
+    },
+    {
+     "t": "Meningococ & brucela",
+     "md": "Meningococ = penicilină urgent · Brucela melitensis"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Artrite virale, aspecte musculoscheletice în HIV și infecții fungice",
+   "sub": "Kumar, Reumatologie · carte p. 456",
+   "pages": "456",
+   "color": "#6B4C9A",
+   "dark": "#4A3270",
+   "sections": [
+    {
+     "title": "Artrite virale: virusuri și tablouri caracteristice",
+     "page": "456",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Poliartrită tranzitorie sau artralgii (înainte, în timpul sau după boala virală) prin **efect toxic direct** sau **depunere de complexe imune** (EBV, varicelă, oreion, adenovirusuri, rubeolă, B19, VHB, VHC, arbovirus, HIV)."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Virus",
+        "Clinică & Diagnostic",
+        "Evoluție / Particularitate"
+       ],
+       "rows": [
+        [
+         "**Rubeola**",
+         "Poliartrită simetrică **MCF sau IFP** (fenotipic foarte asemănătoare AR) · **anticorpi IgM** anti-rubeolă",
+         "**Până la 50% femei** adulte tinere (doar **6% bărbați**) · remisie în câteva săpt · rar la 2–4 săpt post-vaccin"
+        ],
+        [
+         "**Eritrovirus (Parvovirus) B19**",
+         "Artrită acută autolimitată asociată cu eritem infecțios (**„boala obrazului pălmuit”**)",
+         "Autolimitată"
+        ],
+        [
+         "**Hepatita B (VHB)**",
+         "Poliartrită acută simetrică a articulațiilor mici ale mâinilor la **~1/3 din pacienți**, în **faza prodromală**",
+         "Se remite mai ales **înainte de debutul icterului**"
+        ],
+        [
+         "**Hepatita C (VHC)**",
+         "Cauzează **crioglobulinemie mixtă de tip II**",
+         "Vasculită + artralgii"
+        ],
+        [
+         "**Arbovirusuri**",
+         "**Virus Ross River** (Australia, Pacificul de Sud: artic. mici mâini), **chikungunya, o'nyong-nyong**",
+         "Ross River se remite în 2–4 săpt"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Infecția HIV și SIDA",
+     "page": "456",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Manifestările sunt frecvente (mai ales din infecții oportuniste"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "și antivirale prin cristalizare articulară, nu HIV direct)"
+      },
+      {
+       "t": "p",
+       "md": "**Artrita infecțioasă** la imunodeprimați are adesea **semne și simptome minime**"
+      },
+      {
+       "t": "p",
+       "md": "**Artralgii** frecvente · **artrită seronegativă** (membre inferioare, ca psoriazis/reactivă)"
+      },
+      {
+       "t": "p",
+       "md": "**Spondilita** apare, dar **NU este asociată cu HLA-B27**"
+      },
+      {
+       "t": "p",
+       "md": "Necroză avasculară (corticoizi/alcool), Sjögren, lupus-like, vasculite, miozite"
+      }
+     ]
+    },
+    {
+     "title": "Infecții fungice ale articulațiilor",
+     "page": "456",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "Apar **rar** · se pot observa **abcese osoase**",
+        "Leziuni articulare distructive în **blastomicoză**",
+        "Poliartrită benignă + **eritem nodos** ocazional în"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "**coccidioidomicoză** și **histoplasmoză**"
+      },
+      {
+       "t": "p",
+       "md": "**Diagnostic:** cultura lichidului sinovial purulent și testele cutanate pentru fungi"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Rubeolă",
+     "md": "50% femei (6% bărbați) · MCF/IFP ca AR · IgM+"
+    },
+    {
+     "t": "B19 & vhb/vhc",
+     "md": "B19 = obraz pălmuit · VHB prodromal · VHC = crio tip II"
+    },
+    {
+     "t": "Hiv/sida",
+     "md": "Spondilită fără HLA-B27 · infecții cu semne minime"
+    },
+    {
+     "t": "Fungice",
+     "md": "Blastomicoză (distrucție) · Coccidi/Histo (+ eritem nodos)"
+    }
+   ]
+  }
+ ]
+}

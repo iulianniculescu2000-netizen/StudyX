@@ -45,7 +45,7 @@ export function createPlanse(x) {
   Object.keys(LEG).forEach(id => { Object.keys(LQ(id)).forEach(k => KEY_TO_TOPIC.set(k, id)); });
   const topicOfKey = k => KEY_TO_TOPIC.get(k);
   /* ---------- ancore: ce pasaj din planșă răspunde la fiecare grilă ---------- */
-  const anchorsOf = (id, k) => ((ANC[id] || {})[k] || []).filter(a => a && a.t && a.p != null);
+  const anchorsOf = (id, k) => ((ANC[id] && ANC[id][k]) || ANC[k] || []).filter(a => a && a.t && a.p != null);
   /** Planșa către care duce grila: cea a primului pasaj sigur, altfel cea din legături. */
   function targetOf(id, k) {
     const a = anchorsOf(id, k).find(z => z.k !== 'x'); const l = LEG[id].q[k];
@@ -207,12 +207,13 @@ export function createPlanse(x) {
       </div>
       <div class="pl-bar">
         <div class="mode-seg pl-seg three" style="--mi:${MODES.findIndex(o => o[0] === m)}"><span class="mode-pill"></span>${MODES.map(([k, l]) => `<button class="${k === m ? 'on' : ''}" data-act="plMode" data-v="${k}">${l}</button>`).join('')}</div>
-        <div class="pl-tocbar"><span class="pl-cnt"></span><button class="link rez" data-act="plReveal">Arată tot</button></div>
+        <div class="pl-tocbar"><span class="pl-cnt"></span><button class="link rez" data-act="plReveal">Arată tot</button><div class="pl-tocprog"><i></i></div></div>
+        <div class="pl-rprog"><i id="pl-rprog-i"></i></div>
       </div>
       <div class="pl-paper m-${m}" style="--c:${p.col[0]};--cd:${p.col[1]};--cm:${p.col[2]};--cl:${p.col[3]}" data-plate="${esc(id)}:${i}">${p.html}<div class="pl-end"></div></div>
       <div class="pl-foot">
         ${bankFoot(id, i)}
-        <button class="btn ${known ? 'pl-known' : ''}" data-act="plKnown" data-v="${i}" style="width:100%">${ic('check', 17)}${known ? 'Învățată · atinge ca s-o reiei' : 'Am învățat planșa'}</button>
+        ${i < n - 1 ? (() => { const np = t.pages[i + 1]; return `<button class="glass press row pl-next-card" data-act="plGo" data-v="${i + 1}" style="--c:${np.col[0]}"><span class="pl-num">${esc(np.n)}</span><span style="flex:1;min-width:0;text-align:left"><small class="xs mut b" style="display:block">Planșa următoare</small><b class="pl-next-t">${esc(np.title)}</b></span><span class="mut">${ic('right', 18)}</span></button>`; })() : ''}
         <div class="pl-dots">${t.pages.map((q, j) => `<button class="${j === i ? 'on' : ''} ${s.known[j] ? 'k' : s.read[j] ? 'r' : ''}" data-act="plGo" data-v="${j}" aria-label="Planșa ${esc(q.n)}" style="--c:${q.col[0]}"></button>`).join('')}</div>
       </div>${hlBar(id, i)}`;
   }
@@ -415,6 +416,30 @@ export function createPlanse(x) {
       const f = e.target.closest('svg.fig'); if (f) { zoom(f); return; }
     });
     swipeNav(paper, id, i);
+    // Indicator subtil de progres la derulare (GPU-cheap scaleX)
+    const rprog = view.querySelector('#pl-rprog-i');
+    if (rprog && !view.dataset.plScroll) {
+      view.dataset.plScroll = '1';
+      let raf = 0;
+      const updProg = () => {
+        raf = 0;
+        const max = Math.max(1, view.scrollHeight - view.clientHeight);
+        const pct = Math.min(1, Math.max(0, view.scrollTop / max));
+        rprog.style.transform = `scaleX(${pct.toFixed(4)})`;
+      };
+      view.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(updProg); }, { passive: true });
+      updProg();
+    }
+    // Badge discret „Zoom” pe schemele SVG
+    figs.forEach(svg => {
+      if (svg.parentElement && !svg.parentElement.classList.contains('pl-fig-wrap')) {
+        const w = document.createElement('div'); w.className = 'pl-fig-wrap';
+        svg.parentNode.insertBefore(w, svg); w.appendChild(svg);
+        const bd = document.createElement('span'); bd.className = 'pl-fig-badge';
+        bd.innerHTML = `${ic('search', 11)}<span>Zoom</span>`;
+        w.appendChild(bd);
+      }
+    });
     countToc();
     if (hlOn(id, i)) applyHL(view, paper, id, i);
   }
@@ -424,6 +449,8 @@ export function createPlanse(x) {
     const paper = view.querySelector('.pl-paper'); const cnt = view.querySelector('.pl-cnt'); if (!paper || !cnt) return;
     const all = paper.querySelectorAll('.r').length, rev = paper.querySelectorAll('.r.rev').length;
     cnt.textContent = all ? `${rev} din ${all} verificate` : 'Planșa nu are text de tocit';
+    const bar = view.querySelector('.pl-tocprog i');
+    if (bar) bar.style.transform = `scaleX(${all ? (rev / all).toFixed(4) : '0'})`;
     if (all && rev === all && paper.classList.contains('m-toc') && !paper.dataset.tocDone) { paper.dataset.tocDone = '1'; toast('Ai trecut prin tot roșul planșei'); }
   }
   function prepFig(svg) {
@@ -448,21 +475,78 @@ export function createPlanse(x) {
     const box = document.createElement('div'); box.className = 'pl-zoom';
     const cl = svg.cloneNode(true); cl.classList.remove('pl-fig-pre', 'pl-fig-in');
     cl.querySelectorAll('[style]').forEach(el => { el.style.strokeDasharray = ''; el.style.strokeDashoffset = ''; el.style.animationDelay = ''; });
-    box.innerHTML = `<div class="pl-zbar"><span>Schema mărită · trage ca s-o parcurgi</span><button class="iconbtn" aria-label="Închide">${ic('x', 20)}</button></div><div class="pl-zin"></div>`;
-    box.querySelector('.pl-zin').appendChild(cl);
+    box.innerHTML = `<div class="pl-zbar"><span>Schema mărită</span><div class="pl-zctl"><button type="button" class="pl-zb" data-z="-" aria-label="Micșorează">−</button><button type="button" class="pl-zb" data-z="1" aria-label="Reset zoom">1×</button><button type="button" class="pl-zb" data-z="+" aria-label="Mărește">+</button></div><button class="iconbtn" data-z="x" aria-label="Închide">${ic('x', 20)}</button></div><div class="pl-zin"><div class="pl-zstage"></div></div>`;
+    const stage = box.querySelector('.pl-zstage');
+    const zin = box.querySelector('.pl-zin');
+    stage.appendChild(cl);
+    let scale = 1, tx = 0, ty = 0, lastTap = 0;
+    const clampScale = s => Math.min(3.5, Math.max(0.8, s));
+    const applyT = (anim = false) => {
+      stage.style.transition = anim ? 'transform .2s cubic-bezier(.22,1,.36,1)' : 'none';
+      stage.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${scale.toFixed(3)})`;
+      const btn1 = box.querySelector('[data-z="1"]');
+      if (btn1) btn1.textContent = `${scale.toFixed(1).replace(/\.0$/, '')}×`;
+    };
+    const resetT = () => { scale = 1; tx = 0; ty = 0; applyT(true); };
+    box.querySelector('[data-z="-"]').onclick = () => { scale = clampScale(scale - 0.5); if (scale <= 1) { tx = 0; ty = 0; } applyT(true); };
+    box.querySelector('[data-z="1"]').onclick = resetT;
+    box.querySelector('[data-z="+"]').onclick = () => { scale = clampScale(scale + 0.5); applyT(true); };
+    let mode = '', sx = 0, sy = 0, stx = 0, sty = 0, pDist = 0, pScale = 1;
+    const dist = ts => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+    zin.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) { mode = 'pinch'; pDist = dist(e.touches); pScale = scale; }
+      else if (e.touches.length === 1) {
+        const now = Date.now();
+        if (now - lastTap < 280) { lastTap = 0; if (scale > 1.15) resetT(); else { scale = 2.1; applyT(true); } return; }
+        lastTap = now; mode = 'pan'; sx = e.touches[0].clientX; sy = e.touches[0].clientY; stx = tx; sty = ty;
+      }
+    }, { passive: true });
+    zin.addEventListener('touchmove', e => {
+      if (mode === 'pinch' && e.touches.length === 2) {
+        if (e.cancelable) e.preventDefault();
+        scale = clampScale(pScale * (dist(e.touches) / Math.max(1, pDist)));
+        applyT(false);
+      } else if (mode === 'pan' && e.touches.length === 1 && scale > 1.02) {
+        if (e.cancelable) e.preventDefault();
+        tx = stx + (e.touches[0].clientX - sx);
+        ty = sty + (e.touches[0].clientY - sy);
+        applyT(false);
+      }
+    }, { passive: false });
+    zin.addEventListener('touchend', () => { mode = ''; if (scale <= 1.02) { scale = 1; tx = 0; ty = 0; applyT(true); } }, { passive: true });
     const close = () => { box.classList.add('out'); setTimeout(() => box.remove(), 200); };
-    box.querySelector('button').onclick = close;
+    box.querySelector('[data-z="x"]').onclick = close;
     ml.appendChild(box);
   }
   function swipeNav(paper, id, i) {
-    let sx = 0, sy = 0, dx = 0, dy = 0, on = false;
-    paper.addEventListener('touchstart', e => { const t = e.touches[0]; if (!t || e.touches.length > 1) { on = false; return; } on = true; sx = t.clientX; sy = t.clientY; dx = dy = 0; }, { passive: true });
-    paper.addEventListener('touchmove', e => { const t = e.touches[0]; if (on && t) { dx = t.clientX - sx; dy = t.clientY - sy; } }, { passive: true });
-    paper.addEventListener('touchend', e => {
+    let sx = 0, sy = 0, dx = 0, dy = 0, on = false, pill = null;
+    const t = T[id];
+    const hidePill = () => { if (pill) { pill.remove(); pill = null; } };
+    paper.addEventListener('touchstart', e => { const tc = e.touches[0]; if (!tc || e.touches.length > 1) { on = false; return; } on = true; sx = tc.clientX; sy = tc.clientY; dx = dy = 0; }, { passive: true });
+    paper.addEventListener('touchmove', e => {
+      const tc = e.touches[0]; if (!on || !tc) return;
+      dx = tc.clientX - sx; dy = tc.clientY - sy;
+      if (e.target.closest && e.target.closest('.tw')) return;
+      if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy) * 1.4 && t) {
+        const nextIdx = i + (dx < 0 ? 1 : -1);
+        if (nextIdx >= 0 && nextIdx < t.pages.length) {
+          if (!pill) { pill = document.createElement('div'); pill.className = 'pl-swipe-pill'; document.body.appendChild(pill); }
+          const nextP = t.pages[nextIdx];
+          pill.classList.toggle('right', dx < 0);
+          pill.classList.toggle('ready', Math.abs(dx) > 80);
+          pill.textContent = dx < 0 ? `Planșa ${nextP.n} →` : `← Planșa ${nextP.n}`;
+          pill.style.opacity = String(Math.min(1, (Math.abs(dx) - 24) / 56));
+        } else hidePill();
+      } else hidePill();
+    }, { passive: true });
+    const end = e => {
+      hidePill();
       if (!on) return; on = false;
-      if (e.target.closest && e.target.closest('.tw')) return; // tabelele se derulează pe orizontală
+      if (e.target && e.target.closest && e.target.closest('.tw')) return;
       if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 1.6) goPlate(id, i + (dx < 0 ? 1 : -1));
-    });
+    };
+    paper.addEventListener('touchend', end, { passive: true });
+    paper.addEventListener('touchcancel', () => { on = false; hidePill(); }, { passive: true });
   }
   function goPlate(id, j) {
     const t = T[id]; if (!t || j < 0 || j >= t.pages.length) return;
@@ -526,24 +610,38 @@ export function createPlanse(x) {
     wrap.addEventListener('click', ev => { if (ev.target === wrap) closePeek(); });
     const sheet = wrap.querySelector('.pl-peek-sheet');
     const headEl = wrap.querySelector('.pl-peek-head');
-    let sy = 0, dy = 0, dragOn = false;
-    headEl.addEventListener('touchstart', ev => {
+    const bodyEl = wrap.querySelector('.pl-peek-body');
+    let sy = 0, dy = 0, lastY = 0, lastT = 0, vy = 0, dragOn = false, armed = false;
+    const startPeek = (ev, fromHead) => {
       if (ev.touches.length !== 1 || ev.target.closest('button')) return;
-      dragOn = true; sy = ev.touches[0].clientY; dy = 0; sheet.classList.add('dragging');
-    }, { passive: true });
-    headEl.addEventListener('touchmove', ev => {
-      if (!dragOn || ev.touches.length !== 1) return;
-      dy = Math.max(0, ev.touches[0].clientY - sy);
+      if (!fromHead && bodyEl && bodyEl.scrollTop > 2) return;
+      armed = true; dragOn = fromHead; sy = lastY = ev.touches[0].clientY; dy = 0; vy = 0; lastT = Date.now();
+      if (dragOn) sheet.classList.add('dragging');
+    };
+    const movePeek = ev => {
+      if (!armed || ev.touches.length !== 1) return;
+      const cy = ev.touches[0].clientY, d = cy - sy;
+      if (!dragOn) {
+        if (d > 10 && (!bodyEl || bodyEl.scrollTop <= 2)) { dragOn = true; sy = cy; sheet.classList.add('dragging'); }
+        else if (d < -6) { armed = false; return; }
+        else return;
+      }
+      const now = Date.now(); vy = (cy - lastY) / Math.max(1, now - lastT); lastY = cy; lastT = now;
+      dy = Math.max(0, cy - sy);
       sheet.style.transform = `translateY(${dy.toFixed(1)}px)`;
       if (dy > 4 && ev.cancelable) ev.preventDefault();
-    }, { passive: false });
+    };
     const endPeek = () => {
+      if (!armed) return; armed = false;
       if (!dragOn) return; dragOn = false; sheet.classList.remove('dragging');
-      if (dy > 85) closePeek();
+      if (dy > 75 || (vy > 0.45 && dy > 28)) closePeek();
       else sheet.style.transform = '';
     };
-    headEl.addEventListener('touchend', endPeek, { passive: true });
-    headEl.addEventListener('touchcancel', endPeek, { passive: true });
+    headEl.addEventListener('touchstart', ev => startPeek(ev, true), { passive: true });
+    if (bodyEl) bodyEl.addEventListener('touchstart', ev => startPeek(ev, false), { passive: true });
+    sheet.addEventListener('touchmove', movePeek, { passive: false });
+    sheet.addEventListener('touchend', endPeek, { passive: true });
+    sheet.addEventListener('touchcancel', endPeek, { passive: true });
     ml.appendChild(wrap);
     if (T[id]) {
       renderPeekBody(wrap, id, i);
@@ -598,7 +696,12 @@ export function createPlanse(x) {
         const peek = document.getElementById('sx-pl-peek');
         const paper = (peek && peek.querySelector('.pl-paper')) || scr.querySelector('.view.current .pl-paper');
         if (!paper) return true;
-        const on = paper.classList.toggle('hl-focus'); t.classList.toggle('on', on); return true;
+        const on = paper.classList.toggle('hl-focus'); t.classList.toggle('on', on);
+        paper.querySelectorAll(':scope > .card, .cols2 > .card').forEach(c => {
+          const keep = !on || c.classList.contains('pl-card-hl') || !!c.querySelector('mark.pl-hl');
+          c.classList.toggle('pl-dim', !keep);
+        });
+        return true;
       }
       case 'plHlOff': {
         const peek = document.getElementById('sx-pl-peek');
@@ -659,5 +762,35 @@ export function createPlanse(x) {
     return false;
   }
 
-  return { segHTML, bookView, chapView, topicView, plateView, grileView, bind, act, qLink, qBtn, forSets, count: CATALOG.length };
+  function searchHTML(query) {
+    const nq = normQ(query).trim();
+    if (!nq) return '';
+    const tokens = nq.split(' ').filter(Boolean);
+    const topics = CATALOG.filter(c => {
+      const hay = normQ(`${c.title} ${c.sub || ''}`);
+      return tokens.every(tk => hay.includes(tk));
+    });
+    const plates = [];
+    for (const id of Object.keys(LEG)) {
+      const c = CATALOG.find(o => o.id === id);
+      const col = c ? c.col[0] : '#6B4C9A';
+      const list = (LEG[id] && LEG[id].plates) || [];
+      for (let idx = 0; idx < list.length; idx++) {
+        const p = list[idx];
+        const hay = normQ(`${p.title} ${p.n} ${p.pages || ''} ${c ? c.title : ''}`);
+        if (tokens.every(tk => hay.includes(tk))) {
+          plates.push({ id, idx, p, c, col });
+          if (plates.length >= 30) break;
+        }
+      }
+      if (plates.length >= 30) break;
+    }
+    if (!topics.length && !plates.length) {
+      return `<div class="glass" style="padding:20px 18px;text-align:center"><div class="b">Nicio planșă găsită</div><div class="sm mut" style="margin-top:5px">Încearcă alt cuvânt (ex. ECG, criterii, tratament).</div></div>`;
+    }
+    return `${topics.length ? `<div class="sec"><div class="h2" style="font-size:16px">Teme</div><span class="xs mut b">${topics.length}</span></div><div class="stack">${topics.map(c => `<div class="glass press row" style="padding:11px 14px" data-act="plTopic" data-v="${esc(c.id)}"><span class="pl-num" style="--c:${c.col[0]}">${ic('bookopen', 16)}</span><div style="flex:1;min-width:0"><div class="b" style="font-size:14px;line-height:1.25">${esc(c.title)}</div><div class="xs mut">${esc(c.sub || '')} · ${plural(c.n, 'planșă', 'planșe')}</div></div><span class="mut">${ic('right', 17)}</span></div>`).join('')}</div>` : ''}
+      ${plates.length ? `<div class="sec"><div class="h2" style="font-size:16px">Planșe</div><span class="xs mut b">${plates.length}${plates.length === 30 ? '+' : ''}</span></div><div class="stack">${plates.map(({ id, idx, p, c, col }) => `<div class="glass press row" style="padding:11px 14px" data-act="plOpen" data-v="${esc(id)}" data-p="${idx}"><span class="pl-num" style="--c:${col}">${esc(p.n)}</span><div style="flex:1;min-width:0"><div class="b" style="font-size:14px;line-height:1.25;overflow-wrap:anywhere">${esc(p.title)}</div><div class="xs mut">${c ? esc(c.title) + ' · ' : ''}carte p. ${esc(p.pages || '')}</div></div><span class="mut">${ic('right', 17)}</span></div>`).join('')}</div>` : ''}`;
+  }
+
+  return { segHTML, searchHTML, bookView, chapView, topicView, plateView, grileView, bind, act, qLink, qBtn, forSets, count: CATALOG.length };
 }

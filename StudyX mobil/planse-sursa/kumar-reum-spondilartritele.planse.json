@@ -1,0 +1,457 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-reum-spondilartritele",
+ "theme": "Spondilartritele (spondilita anchilozantă)",
+ "book": "Kumar",
+ "chapter": "Reumatologie",
+ "source": "Kumar",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Spondilartritele: concept, spectru și asocierea HLA-B27",
+   "sub": "Kumar, Reumatologie · carte p. 447–448 · Cadranul 18.34 · definiție, genetică, patogeneză",
+   "pages": "447-448",
+   "color": "#2E5C8A",
+   "dark": "#1E3F60",
+   "sections": [
+    {
+     "title": "Ce sunt spondilartritele (SPA)",
+     "page": "447–448",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Grup de afecțiuni care afectează **coloana vertebrală și articulațiile periferice**, cu predispoziție familială și asociere cu **antigene HLA de clasa I** (în special HLA-B27)."
+      },
+      {
+       "t": "p",
+       "md": "**Clasificare clinică:** formă **axială** (articulațiile sacroiliace și/sau coloana vertebrală) sau **periferică** (artrită, entezită și/sau dactilită), cu posibile suprapuneri între cele 2 forme"
+      },
+      {
+       "t": "p",
+       "md": "**Deosebire față de AR:** afectare mai limitată, **FĂRĂ FR și FĂRĂ ACPA**, dar cu inflamație frecventă a **entezei** și anchiloză articulară"
+      },
+      {
+       "t": "p",
+       "md": "**AxSpA** (spondilartrita axială): apare la **1%** din populația generală (detectabilă pe IRM) · când apar modificări radiografice la sacroiliace se numește **spondilită anchilozantă (SA)**"
+      }
+     ]
+    },
+    {
+     "title": "Cadranul 18.34 · formele clinice de SPA",
+     "page": "447",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**1. Spondilartrita axială**, inclusiv **spondilita anchilozantă (SA)**"
+      },
+      {
+       "t": "p",
+       "md": "**2. Artrita reactivă** (dobândită pe cale de transmitere sexuală)"
+      },
+      {
+       "t": "p",
+       "md": "**3. Artrita reactivă post-dizenterică**"
+      },
+      {
+       "t": "p",
+       "md": "**4. Artrita enteropatică** (colită ulcerativă, boala Crohn)"
+      },
+      {
+       "t": "p",
+       "md": "**5. Artrita psoriazică**"
+      },
+      {
+       "t": "imp",
+       "md": "Toate împart fondul genetic (HLA-B27), implicarea căii **IL-23 / IL-17**, sacroiliita frecventă și afectarea entezelor."
+      }
+     ]
+    },
+    {
+     "title": "Epidemiologia și genetica SA: de ce apare boala",
+     "page": "448",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **0,2–0,5%** · prevalență SA (Europa N / SUA) · **HLA-B27 + Poligenie** · **Mecanisme celulare** · 95% albi cu SA (Haida ↑, · • Peptid artritogenic → LT CD8+ · Africa/Japonia ↓) · MZ 70% · • Pliere greșită HLA-B27 → IL-23 · vs DZ 20–25% · IL-1, CYP2D6, · • Disbioză microbiom intestinal · **ERAP-1, IL-23 (GWAS)** · **• Activare axă IL-23 / IL-17 (Th17)** · **>90% vs 8%** · HLA-B27 la albi cu SA vs sănătoși"
+      },
+      {
+       "t": "imp",
+       "md": "**3 : 1** raport bărbați : femei (SA)"
+      },
+      {
+       "t": "box-list",
+       "kind": "imp",
+       "label": "",
+       "blocks": [
+        {
+         "t": "list",
+         "items": [
+          "➜"
+         ]
+        },
+        {
+         "t": "p",
+         "md": "• Limfocite și plasmocite la inserția ligamentelor pe os (enteză) • Eroziune osoasă locală → vindecare prin formare de os nou"
+        },
+        {
+         "t": "p",
+         "md": "**• Femeile prezintă boala mai târziu și sunt subdiagnosticate**"
+        },
+        {
+         "t": "note",
+         "md": "Debut tipic: adolescență → începutul anilor 30"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "SPA vs AR",
+     "md": "Fără FR/ACPA · domină entezita și anchiloza"
+    },
+    {
+     "t": "HLA-B27",
+     "md": ">90% (95% albi) în SA vs 8% sănătoși · MZ 70%"
+    },
+    {
+     "t": "Axa cheie",
+     "md": "Pliere greșită HLA-B27 + ERAP-1 → IL-23 / IL-17"
+    },
+    {
+     "t": "Vindecare",
+     "md": "Entezita se vindecă cu os nou (sindesmofite)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Spondilita anchilozantă: clinică axială, Schober și extra-articular",
+   "sub": "Kumar, Reumatologie · carte p. 448–449 · Cadranele 18.35 și 18.36",
+   "pages": "448-449",
+   "color": "#2E8B57",
+   "dark": "#1D5C38",
+   "sections": [
+    {
+     "title": "Cadranul 18.35 · lombalgia inflamatorie",
+     "page": "448",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**1. Vârsta de debut < 45 de ani**"
+      },
+      {
+       "t": "p",
+       "md": "**2. Ameliorare la efort** (mișcare)"
+      },
+      {
+       "t": "p",
+       "md": "**3. Fără ameliorare la repaus**"
+      },
+      {
+       "t": "p",
+       "md": "**4. Durere nocturnă cu ameliorare la ridicare**"
+      },
+      {
+       "t": "p",
+       "md": "**5. Debut insidios / durere cronică** (prezența a **4/5 criterii** sugerează SA cu **sensibilitate 80%**)"
+      },
+      {
+       "t": "imp",
+       "md": "Durerea mecanică (hernie, artroză) se calmează la repaus și doare la efort. În SA inflamația „îngheață” articulația noaptea, așa că mișcarea de dimineață o dezmorțește!"
+      }
+     ]
+    },
+    {
+     "title": "Manifestări spinale și Testul Schober",
+     "page": "448",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Prima manifestare:** lombalgie cu inflamație episodică a sacroiliacelor (adolescenți/tineri) + **durere fesieră** uni/bilaterală + redoare matinală"
+      },
+      {
+       "t": "p",
+       "md": "**Semn precoce:** menținerea lordozei lombare la flexia trunchiului · tardiv: **hipotrofia musculaturii paraspinale**"
+      },
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] "
+      },
+      {
+       "t": "imp",
+       "md": "**Flexie anterioară:** Interlinia crestelor iliace **creștere < 5 cm -5 cm dedesubt** = rigiditate spinală"
+      }
+     ]
+    },
+    {
+     "title": "Extra-spinal, periferic & cadranul 18.36",
+     "page": "448",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Torace:** costocondrită (durere toracică anterioară) · afectare costovertebrală → **reducere expansiune toracică**"
+      },
+      {
+       "t": "p",
+       "md": "**Periferic:** artrită asimetrică (articulații mari) · șold → **deformări fixe în flexie** · adolescenții pot avea monoartrită a membrelor inferioare"
+      },
+      {
+       "t": "p",
+       "md": "**Uveita anterioară acută (~30%):** uneori manifestarea de debut · durere oculară severă, fotofobie, vedere încețoșată ="
+      },
+      {
+       "t": "p",
+       "md": "**urgență medicală**"
+      },
+      {
+       "t": "p",
+       "md": "**Cadran 18.36 (extra-spinale sugestive de SpA):** leziuni psoriaziforme, distrofie unghială, aortită"
+      }
+     ]
+    },
+    {
+     "title": "Complicații organice în SA constituită",
+     "page": "448–449",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Cardiovascular:** insuficiență aortică la **1%** · anomalii de conducere cardiacă la **~5%**"
+      },
+      {
+       "t": "p",
+       "md": "**Respirator:** rareori, rigiditatea peretelui toracic → **boală pulmonară interstițială**"
+      },
+      {
+       "t": "p",
+       "md": "**Renal:** insuficiență renală la **10–35%**, cel mai frecvent legată de **utilizarea cronică a AINS**"
+      },
+      {
+       "t": "p",
+       "md": "**Osos: osteoporoză axială (~25%)**, cu **fractură vertebrală în 10%** din cazuri"
+      },
+      {
+       "t": "imp",
+       "md": "Insuficiența renală din SA NU vine de la HLA-B27, ci de la AINS luate cronic! Iar BPI este rară, nu frecventă."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Lombalgie",
+     "md": "4/5 criterii = sensibilitate 80% · ameliorare la efort"
+    },
+    {
+     "t": "Schober",
+     "md": "Marcaj 15 cm (10+5) → creștere <5 cm = rigiditate"
+    },
+    {
+     "t": "Uveită acută",
+     "md": "~30% din AxSpA · fotofobie + durere = urgență"
+    },
+    {
+     "t": "Organe",
+     "md": "IAo 1%, conducere 5%, osteoporoză 25% (fracturi 10%)"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Spondilita anchilozantă: investigații, scor BASDAI și imagistică",
+   "sub": "Kumar, Reumatologie · carte p. 449 · Fig. 18.28 și 18.29",
+   "pages": "449",
+   "color": "#6B4C9A",
+   "dark": "#4A3270",
+   "sections": [
+    {
+     "title": "Evaluare clinică (BASDAI) și analize",
+     "page": "449",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Scorul BASDAI** (Bath Ankylosing Spondylitis Disease Activity Index, scală **1–10**): oboseală, durere spinală, artralgie, tumefacție, sensibilitate localizată, inflamație enteze, durata și severitatea redorii matinale"
+      },
+      {
+       "t": "p",
+       "md": "**Analize de sânge: VSH și PCR** sunt de obicei mărite"
+      },
+      {
+       "t": "p",
+       "md": "**Testul HLA-B27: NU este diagnostic** singur (prezent la 8% din sănătoși), dar consolidează/confirmă diagnosticele suspectate"
+      }
+     ]
+    },
+    {
+     "title": "IRM cu gadoliniu vs radiografie",
+     "page": "449",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**IRM cu gadoliniu:** demonstrează **sacroiliita ÎNAINTE de a fi**"
+      },
+      {
+       "t": "note",
+       "md": "**vizibilă pe radiografia convențională**, precum și entezita"
+      },
+      {
+       "t": "p",
+       "md": "persistentă"
+      },
+      {
+       "t": "p",
+       "md": "**Radiografie (evoluție):** marginile corticale ale sacroiliacelor se erodează și devin sclerotice → în final **fuzionează** (la fel și articulațiile costovertebrale → scade expansiunea toracelui)"
+      },
+      {
+       "t": "p",
+       "md": "**Coloană:** estomparea marginilor vertebrale (joncțiune toraco-lombară, prin entezită) → **sindesmofite (punți)** → calcifierea ligamentelor → **coloana de „bambus”**"
+      }
+     ]
+    },
+    {
+     "title": "Fig. 18.28 · radiografie sacroiliace în SA",
+     "page": "449",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Articulațiile sacroiliace** sunt erodate și prezintă **scleroză marginală** (săgeți albe)"
+      },
+      {
+       "t": "p",
+       "md": "La **joncțiunea toracolombară** (săgeți negre) există formare de **sindesmofite (punți)**"
+      },
+      {
+       "t": "skip",
+       "md": "Radiografie de bazin și coloană lombară (carte p. 449). Nu se redesenează, se reține doar legenda de mai sus.",
+       "title": "Imaginea din carte"
+      }
+     ]
+    },
+    {
+     "title": "Fig. 18.29 · coloana vertebrală de „bambus”",
+     "page": "449",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "În **boala avansată**: calcificarea ligamentelor interspinoase, fuziunea articulațiilor interapofizare și **sindesmofite la toate nivelurile**"
+      },
+      {
+       "t": "p",
+       "md": "Articulațiile sacroiliace fuzionează complet"
+      },
+      {
+       "t": "skip",
+       "md": "Radiografie de profil a coloanei (carte p. 449). Nu se redesenează, se reține aspectul de „trestie de bambus”.",
+       "title": "Imaginea din carte"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "BASDAI",
+     "md": "Scor 1–10 de activitate (oboseală, durere, redoare, enteze)"
+    },
+    {
+     "t": "HLA-B27",
+     "md": "Nu e diagnostic singur · doar susține suspiciunea"
+    },
+    {
+     "t": "IRM gadoliniu",
+     "md": "Detectează sacroiliita precoce (înaintea Rx)"
+    },
+    {
+     "t": "RX tardiv",
+     "md": "Scleroză + fuziune SI · sindesmofite · „bambus”"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Spondilita anchilozantă: tratament și prognostic",
+   "sub": "Kumar, Reumatologie · carte p. 449–450 · fizioterapie, AINS, bDMARD",
+   "pages": "449-450",
+   "color": "#2E8B57",
+   "dark": "#1D5C38",
+   "sections": [
+    {
+     "title": "Algoritmul terapeutic din carte (de la diagnostic precoce la BDMARD)",
+     "page": "449–450",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **1. Diagnostic precoce** · **2. AINS regulat (Linia 1)** · **3. Artrită periferică** · **4. Eșec AINS → bDMARD** · Înainte de sindesmofite · Adesea necesar pt exerciții · **Sulfasalazină** · **Exerciții matinale zilnice** · Seara: AINS cu eliberare · Utilă pt artic. periferice, · Mobilitate spinală, postură · lentă / supozitor → somn · **DAR NU pt afectarea** · și expansiune toracică · **Fără control → cifoză dorsală** · **spinală!** · **Anti-TNF-α** (ADA, ETN, GOL, CZP, IFX) SAU Secukinumab (blocant IL-17)"
+      }
+     ]
+    },
+    {
+     "title": "Detalii critice despre tratament",
+     "page": "449–450",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Consecința eșecului (durere necontrolată + lipsă exerciții):**"
+      },
+      {
+       "t": "note",
+       "md": "**cifoză dorsală ireversibilă**, atrofia mușchilor paraspinali și"
+      },
+      {
+       "t": "p",
+       "md": "rigidizare cervicală (vederea frontală este afectată)"
+      },
+      {
+       "t": "p",
+       "md": "**Anti-TNF-α:** reduc substanțial inflamația spinală și periferică și cresc calitatea vieții, dar **nu există dovezi convingătoare de reducere a progresiei radiografice** în formele vechi"
+      },
+      {
+       "t": "p",
+       "md": "**Întrerupere bDMARD:** recăderea apare, dar poate fi întârziată cu câteva luni (posibil tratament intermitent)"
+      }
+     ]
+    },
+    {
+     "title": "Prognosticul",
+     "page": "450",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**> 80%** își păstrează activitatea profesională"
+      },
+      {
+       "t": "imp",
+       "md": "**bDMARD** scade rigiditatea permanentă"
+      },
+      {
+       "t": "imp",
+       "md": "**Cheia** diagnostic precoce + exerciții"
+      },
+      {
+       "t": "imp",
+       "md": "Odată ce punțile osoase (sindesmofitele) s-au format, coloana devine rigidă definitiv. Exercițiile și AINS trebuie începute înaintea lor!"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "AINS seara",
+     "md": "Eliberare lentă/supozitor → ajută somnul și exercițiile"
+    },
+    {
+     "t": "Sulfasalazină",
+     "md": "Doar periferic, NU pe coloană"
+    },
+    {
+     "t": "Biologice",
+     "md": "Anti-TNF-α sau Secukinumab (IL-17) la eșec AINS"
+    },
+    {
+     "t": "Prognostic",
+     "md": ">80% își păstrează locul de muncă"
+    }
+   ]
+  }
+ ]
+}

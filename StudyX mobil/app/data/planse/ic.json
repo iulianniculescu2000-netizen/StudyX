@@ -1,0 +1,1038 @@
+{
+  "id": "ic",
+  "title": "Insuficiența cardiacă",
+  "sub": "Kumar · Cardiologie",
+  "pages": [
+    {
+      "n": "1",
+      "col": [
+        "#6B4C9A",
+        "#4E3474",
+        "#C7B8DE",
+        "#F3EFF9"
+      ],
+      "title": "Insuficiența cardiacă: definiție și cauze",
+      "sub": "Kumar, Cardiologie · carte p. 1069 · Cadranul 30.20",
+      "html": "<div class=\"cols2 w1\">\n <div class=\"card\"><h3><span class=\"k\">1</span>Definiția<span class=\"bk\">carte p. 1069</span></h3><div class=\"b\">\n  <p>Insuficiența cardiacă este un <span class=\"r\">sindrom complex</span> care poate fi determinat de <span class=\"r\">orice modificări structurale sau funcționale cardiace</span> care afectează <span class=\"r\">funcția de pompă</span> a inimii, funcție necesară pentru susținerea circulației în limite fiziologice.</p>\n  <p class=\"imp\" style=\"font-weight:normal\">În țările occidentale <b>cea mai frecventă cauză</b> de insuficiență cardiacă este <b>boala coronariană</b>.</p>\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>IC nu e o boală, e un <b>rezultat</b>: pompa nu mai poate ține circulația la nivel normal. De aceea orice problemă a inimii (mușchi, valve, ritm, pericard) poate duce acolo. La grilă, „sindrom” și „orice modificare structurală sau funcțională” sunt cuvintele copiate din carte.</div>\n </div></div>\n <div class=\"card alt\"><h3><span class=\"k\">2</span>Cifrele din carte<span class=\"bk\">carte p. 1069</span></h3><div class=\"b\">\n  <div class=\"row\"><div class=\"stat\"><b>~50%</b>decedează la 5 ani</div><div class=\"stat\"><b>&gt;65 ani</b>IC = cauza principală de spitalizare</div></div>\n  <div class=\"row\" style=\"margin-top:2mm\"><div class=\"stat\"><b>5%</b>din internările pe secțiile medicale</div><div class=\"stat\"><b>↑ cu vârsta</b>incidența crește cu înaintarea în vârstă</div></div>\n  <p style=\"margin-top:2mm\">Prognosticul s-a îmbunătățit în ultimii 10 ani datorită terapiei bazate pe dovezi, dar mortalitatea rămâne ridicată.</p>\n  <div class=\"gray\"><b class=\"t\">Nu trebuie tocit (epidemiologie)</b>Aproximativ 26 de milioane de persoane afectate în lume · Marea Britanie: incidența globală aproximativ 2 la 1.000 · costul în Marea Britanie depășește 1 miliard de lire sterline pe an.</div>\n  <div class=\"gray\"><b class=\"t\">Nu e din IC</b>Sus pe p. 1069, Fig. 30.53 (defibrilatorul implantabil) și bibliografia ICD (NICE 2017, ESC 2015, HRS/EHRA/APHRS 2013) țin de subcapitolul anterior.</div>\n </div></div>\n</div>\n<div class=\"card\"><h3><span class=\"k\">3</span>Cadranul 30.20 · Cauzele insuficienței cardiace<span class=\"hot\">picat 2025</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1069</span></h3><div class=\"b\">\n <div class=\"cols2 w2\" style=\"gap:4mm\">\n  <div>\n   <div class=\"grp\" style=\"margin-top:0\">Cauze principale (doar 3)</div>\n   <svg class=\"fig\" viewBox=\"0 0 300 118\">\n    <g font-size=\"10.5\" font-family=\"Carlito\">\n     <text x=\"0\" y=\"16\" fill=\"#C01E1E\" font-weight=\"bold\">Boală cardiacă ischemică</text>\n     <rect x=\"0\" y=\"21\" width=\"200\" height=\"11\" rx=\"2\" fill=\"#C01E1E\"/><text x=\"206\" y=\"30\" fill=\"#C01E1E\" font-weight=\"bold\">35-40%</text>\n     <text x=\"0\" y=\"52\" fill=\"#C01E1E\" font-weight=\"bold\">Cardiomiopatie (dilatativă)</text>\n     <rect x=\"0\" y=\"57\" width=\"170\" height=\"11\" rx=\"2\" fill=\"#C01E1E\" opacity=\".8\"/><text x=\"176\" y=\"66\" fill=\"#C01E1E\" font-weight=\"bold\">30-34%</text>\n     <text x=\"0\" y=\"88\" fill=\"#C01E1E\" font-weight=\"bold\">Hipertensiune</text>\n     <rect x=\"0\" y=\"93\" width=\"100\" height=\"11\" rx=\"2\" fill=\"#C01E1E\" opacity=\".6\"/><text x=\"106\" y=\"102\" fill=\"#C01E1E\" font-weight=\"bold\">15-20%</text>\n    </g></svg>\n   <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>Cele trei principale atacă direct mușchiul: <b>ischemia</b> îl omoară (infarct), <b>CMD</b> îl lărgește și îl slăbește, <b>HTA</b> îl obosește prin presiune mare ani la rând. Truc: „<b>I-C-H</b>” = Ischemie, Cardiomiopatie dilatativă, Hipertensiune, în ordinea procentelor.</div>\n   <div class=\"trap\"><b class=\"t\">Capcana din grila 2025</b>FA, cardiomiopatia hipertrofică, embolia pulmonară și valvulopatiile mitrale sunt reale, dar sunt la <b>Alte cauze</b>. Răspunsul corect a fost hipertensiunea.</div>\n  </div>\n  <div>\n   <div class=\"grp\" style=\"margin-top:0\">Alte cauze (9 rânduri) și logica fiecăruia</div>\n   <div class=\"tw\"><table style=\"margin-top:1mm;--ts:8.1pt\">\n    <tr><th style=\"width:39%\">Rând din cadran</th><th>Exemplele din carte</th></tr>\n    <tr><td><b>Cardiomiopatie non-dilatativă</b></td><td>hipertrofică, restrictivă (amiloidoză, sarcoidoză)</td></tr>\n    <tr><td><b>Valvulopatii</b></td><td>mitrale, aortice, tricuspide</td></tr>\n    <tr><td><b>Boli cardiace congenitale</b></td><td>defect septal atrial, defect septal ventricular</td></tr>\n    <tr><td><b>Alcool și medicamente</b></td><td>chimioterapie: trastuzumab, imatinib</td></tr>\n    <tr><td><b>Circulație hiperdinamică</b></td><td>anemie, tireotoxicoză, hemocromatoză, boala Paget</td></tr>\n    <tr><td><b>Insuficiență cardiacă dreaptă</b></td><td>infarct de VD, hipertensiune pulmonară, embolie pulmonară, BPOC</td></tr>\n    <tr><td><b>Aritmii, bradicardie</b></td><td>fibrilație atrială · BAV complet, boală de nod sinusal</td></tr>\n    <tr><td><b>Boli pericardice</b></td><td>pericardită constrictivă, pericardită lichidiană</td></tr>\n    <tr><td><b>Infecții</b></td><td>miocardită, boală Chagas</td></tr>\n   </table></div>\n   <p style=\"margin-top:1.6mm;font-size:8.4pt\">Logica: mușchi rigid (CMH, restrictivă) · valve care scapă sau se îngustează · șunturi congenitale · toxice (trastuzumab) · inima obligată să pompeze prea mult (anemie, tireotoxicoză) · VD supraîncărcat de plămân · ritm prea rapid sau prea lent · pericard care strânge · inflamație.</p>\n  </div>\n </div>\n</div></div>\n<div class=\"tot grow\" style=\"align-content:end\">\n <div class=\"tile\"><b>Definiție</b>sindrom complex · orice modificare structurală sau funcțională · funcția de <span class=\"r\">pompă</span></div>\n <div class=\"tile\"><b>Cea mai frecventă</b>în Occident: <span class=\"r\">boala coronariană</span></div>\n <div class=\"tile\"><b>Cauze principale</b><span class=\"r\">ischemie 35-40 · CMD 30-34 · HTA 15-20%</span></div>\n <div class=\"tile\"><b>Restul</b>FA, CMH, valve, embolie, anemie, Chagas = <b>alte cauze</b></div>\n</div>",
+      "cards": 3,
+      "hot": [
+        "picat 2025"
+      ],
+      "reds": 6,
+      "figs": 1
+    },
+    {
+      "n": "2",
+      "col": [
+        "#2E8B57",
+        "#1F6640",
+        "#B5DCC5",
+        "#EEF8F2"
+      ],
+      "title": "Fiziopatologie (1): compensare și presarcină",
+      "sub": "Kumar, Cardiologie · carte p. 1069-1070 · Cadranul 30.21",
+      "html": "<div class=\"card\"><h3><span class=\"k\">1</span>Când compensarea devine boală: decompensarea<span class=\"hot\">picat 2023</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1069</span></h3><div class=\"b\">\n <div class=\"cols2 w1\" style=\"gap:4mm\">\n  <div>\n   <p>Modificările hemodinamice din IC determină adaptări ale inimii și ale vaselor periferice (Cadranul 30.21). Ele sunt <b>compensatorii</b> și mențin debitul cardiac și perfuzia periferică. Pe măsură ce IC progresează, aceste mecanisme sunt <b>depășite și devin patologice</b>.</p>\n   <p class=\"imp\" style=\"font-weight:normal\"><b>Vasoconstricția periferică patologică și retenția de sodiu</b>, determinate de <b>activarea sistemului renină-angiotensină-aldosteron</b>, duc la pierderea mecanismelor compensatorii favorabile și <b>semnifică decompensare cardiacă</b>.</p>\n  </div>\n  <div>\n   <div class=\"grp\" style=\"margin-top:0\">Factorii implicați (4), explicați pe planșele 2-3</div>\n   <ol class=\"n\">\n    <li class=\"r\">Întoarcerea venoasă (presarcina)</li>\n    <li class=\"r\">Rezistența la ieșire (postsarcina)</li>\n    <li class=\"r\">Contractilitatea miocardică</li>\n    <li class=\"r\">Retenția de sare și apă</li>\n   </ol>\n   <div class=\"trap\"><b class=\"t\">Capcană</b>„vasodilatație” în loc de vasoconstricție și „inhibarea” SRAA în loc de activare sunt inversările clasice.</div>\n  </div>\n </div>\n  </div></div>\n<div class=\"card\"><h3><span class=\"k\">2</span>Cadranul 30.21 · Modificări fiziopatologice în insuficiența cardiacă<span class=\"hot\">picat 2023</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1070</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"gap:4mm\">\n  <div class=\"tile\"><div class=\"grp\" style=\"margin-top:0\">În inimă <span class=\"g\" style=\"font-weight:normal\">(titlu pus de mine, în carte coloanele n-au titlu)</span></div>\n   <ul class=\"a\"><li class=\"r\">Dilatare ventriculară</li><li class=\"r\">Hipertrofie miocitară</li><li class=\"r\">Sinteză crescută de colagen</li><li>Alterarea expresiei genei miozinei</li><li>Alterarea densității ATP-azei sarcoplasmatice Ca<sup>2+</sup>-dependente</li></ul></div>\n  <div class=\"tile\"><div class=\"grp\" style=\"margin-top:0\">În organism <span class=\"g\" style=\"font-weight:normal\">(titlu pus de mine)</span></div>\n   <ul class=\"a\"><li class=\"r\">Secreție crescută de peptid natriuretic atrial</li><li class=\"r\">Retenție de sare și apă</li><li class=\"r\">Stimulare simpatică</li><li class=\"r\">Vasoconstricție periferică</li></ul></div>\n </div>\n <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>Stânga = inima se reconstruiește ca să ducă sarcina (se lărgește, se îngroașă, face colagen, își schimbă proteinele contractile și pompa de calciu). Dreapta = corpul „crede” că e hemoragie: ține sare și apă, strânge vasele, accelerează inima. Singurul mecanism care trage în sens invers este <b>ANP</b>, eliberat din atriile întinse.</div>\n</div></div>\n<div class=\"card grow\" style=\"--fs:8.7pt\"><h3><span class=\"k\">3</span>Întoarcerea venoasă (presarcina)<span class=\"bk\">carte p. 1070</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"gap:4mm;grid-template-columns:.85fr 1.25fr\">\n  <div>\n   <svg class=\"fig\" viewBox=\"0 0 260 190\" font-family=\"Carlito\">\n    <defs><marker id=\"pl2-ar2\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#555\"/></marker></defs>\n    <line x1=\"30\" y1=\"160\" x2=\"250\" y2=\"160\" stroke=\"#555\" stroke-width=\"1.4\" marker-end=\"url(#pl2-ar2)\"/>\n    <line x1=\"30\" y1=\"160\" x2=\"30\" y2=\"12\" stroke=\"#555\" stroke-width=\"1.4\" marker-end=\"url(#pl2-ar2)\"/>\n    <text x=\"140\" y=\"178\" font-size=\"10\" text-anchor=\"middle\" fill=\"#333\">volum diastolic ventricular (presarcina)</text>\n    <text x=\"14\" y=\"90\" font-size=\"10\" fill=\"#333\" transform=\"rotate(-90 14 90)\" text-anchor=\"middle\">debit cardiac</text>\n    <path d=\"M32,150 C80,60 130,38 240,30\" fill=\"none\" stroke=\"#2E8B57\" stroke-width=\"2.6\"/>\n    <text x=\"196\" y=\"24\" font-size=\"10\" fill=\"#1F6640\" font-weight=\"bold\">cord normal</text>\n    <path d=\"M32,155 C90,120 150,108 240,100\" fill=\"none\" stroke=\"#C01E1E\" stroke-width=\"2.6\"/>\n    <text x=\"150\" y=\"76\" font-size=\"10\" fill=\"#C01E1E\" font-weight=\"bold\">miocard disfuncțional</text>\n    <text x=\"150\" y=\"88\" font-size=\"9.5\" fill=\"#C01E1E\">(curbă aplatizată)</text>\n    <circle cx=\"90\" cy=\"131\" r=\"3.5\" fill=\"#C01E1E\"/><circle cx=\"190\" cy=\"104\" r=\"3.5\" fill=\"#C01E1E\"/>\n    <path d=\"M96,138 Q140,150 184,112\" fill=\"none\" stroke=\"#94590B\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\" marker-end=\"url(#pl2-ar2)\"/>\n    <text x=\"104\" y=\"152\" font-size=\"9\" fill=\"#94590B\">↑ presiune venoasă = ↑ volum diastolic</text>\n   </svg>\n   <div class=\"cap\">Schemă după legea Starling (cartea trimite la Fig. 10.8). Desen schematic, valori neexacte.</div>\n  </div>\n  <div>\n   <ol class=\"n\">\n    <li>Disfuncția miocardică scade volumul ejectat la fiecare bătaie și crește volumul rămas după sistolă.</li>\n    <li>Volumul diastolic crescut întinde fibrele și, prin <b>legea Starling</b>, restabilește contracția. Dar miocardul bolnav <b>aplatizează curba funcției ventriculare</b>.</li>\n    <li><b>Disfuncție ușoară</b>: debitul cardiac nu scade, e menținut prin <b>creșterea presiunii venoase</b>.\n     <ul class=\"sub\"><li>dar <span class=\"r\">fracția de ejecție scade precoce</span></li><li><b>tahicardia sinusală</b> compensează volumul-bătaie scăzut (DC = VB × FC)</li></ul></li>\n    <li><b>Disfuncție mai severă</b>: <span class=\"r\">DC se poate menține numai prin creșterea importantă a presiunii venoase și/sau prin tahicardie sinusală marcată</span>.\n     <ul class=\"sub\"><li>↑ presiune venoasă pulmonară ➜ <b>dispnee</b> (lichid interstițial și alveolar)</li><li>↑ presiune venoasă sistemică ➜ <b>ascită, hepatomegalie, edeme declive</b></li><li>rezervă scăzută ➜ DC crește inadecvat la <b>efort</b></li></ul></li>\n    <li><b>IC foarte severă</b>: deși presiunile venoase sunt mari, DC <b>scade și în repaus</b>.\n     <ul class=\"sub\"><li>sângele e redistribuit spre <b>inimă, creier, rinichi</b>, în detrimentul tegumentelor și mușchilor</li></ul></li>\n   </ol>\n  </div>\n </div>\n <div class=\"trap\"><b class=\"t\">Capcane</b>FE scade „tardiv” (fals, scade <b>precoce</b>) · „bradicardia” compensează (fals, <b>tahicardia</b>) · în IC ușoară DC „scade” (fals, e menținut).</div>\n</div></div>",
+      "cards": 3,
+      "hot": [
+        "picat 2023",
+        "picat 2023"
+      ],
+      "reds": 13,
+      "figs": 1
+    },
+    {
+      "n": "3",
+      "col": [
+        "#2E5C8A",
+        "#1F4266",
+        "#B5CAE0",
+        "#EEF3F9"
+      ],
+      "title": "Fiziopatologie (2): postsarcină, inotropism, cercul vicios",
+      "sub": "Kumar, Cardiologie · carte p. 1070 · Fig. 30.54",
+      "html": "<div class=\"cols2\">\n <div class=\"card\"><h3><span class=\"k\">1</span>Rezistența la ieșire (postsarcina)<span class=\"bk\">carte p. 1070</span></h3><div class=\"b\">\n  <p><b>Postsarcina</b> = sarcina sau rezistența împotriva căreia se contractă ventriculul. Este formată din:</p>\n  <ol class=\"n\"><li class=\"r\">rezistențele pulmonare și sistemice</li><li class=\"r\">caracteristicile fizice ale pereților vaselor</li><li class=\"r\">volumul de sânge ejectat</li></ol>\n  <svg class=\"fig\" viewBox=\"0 0 300 92\" font-family=\"Carlito\" style=\"margin-top:1.4mm\">\n   <defs><marker id=\"pl3-a3\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#2E5C8A\"/></marker></defs>\n   <g font-size=\"10\" text-anchor=\"middle\">\n    <rect x=\"95\" y=\"2\" width=\"110\" height=\"20\" rx=\"4\" fill=\"#EEF3F9\" stroke=\"#2E5C8A\"/><text x=\"150\" y=\"16\">↑ postsarcina</text>\n    <rect x=\"205\" y=\"36\" width=\"92\" height=\"20\" rx=\"4\" fill=\"#EEF3F9\" stroke=\"#2E5C8A\"/><text x=\"251\" y=\"50\">↓ debit cardiac</text>\n    <rect x=\"95\" y=\"70\" width=\"110\" height=\"20\" rx=\"4\" fill=\"#EEF3F9\" stroke=\"#2E5C8A\"/><text x=\"150\" y=\"84\">↑ volum telediastolic</text>\n    <rect x=\"3\" y=\"36\" width=\"92\" height=\"20\" rx=\"4\" fill=\"#EEF3F9\" stroke=\"#2E5C8A\"/><text x=\"49\" y=\"50\">dilatare ventriculară</text>\n   </g>\n   <g fill=\"none\" stroke=\"#2E5C8A\" stroke-width=\"1.4\">\n    <path d=\"M205,12 Q251,12 251,34\" marker-end=\"url(#pl3-a3)\"/><path d=\"M251,56 Q251,80 207,80\" marker-end=\"url(#pl3-a3)\"/>\n    <path d=\"M95,80 Q49,80 49,58\" marker-end=\"url(#pl3-a3)\"/><path d=\"M49,36 Q49,12 93,12\" marker-end=\"url(#pl3-a3)\"/>\n   </g></svg>\n  <div class=\"imp\" style=\"font-weight:normal\"><b>Legea Laplace:</b> tensiunea în miocard (T) este proporțională cu presiunea intraventriculară (P) înmulțită cu raza cavității (R): <b>T ∝ P × R</b>.</div>\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>Un ventricul mai larg (R mare) trebuie să-și încordeze peretele mai tare ca să scoată aceeași presiune. Deci dilatarea crește singură postsarcina și cercul se închide.</div>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">2</span>Contractilitatea (inotropismul)<span class=\"bk\">carte p. 1070</span></h3><div class=\"b\">\n  <ol class=\"n\">\n   <li>În IC <span class=\"r\">sistemul nervos simpatic este activat precoce prin intermediul baroreceptorilor</span>, ca mecanism compensator: crește inotropismul și menține debitul.</li>\n   <li>Activarea simpatică <b>cronică</b> are efecte nocive:\n    <ul class=\"sub\"><li>activare neurohormonală suplimentară</li><li><span class=\"r\">apoptoza miocitelor</span></li></ul></li>\n   <li>Organismul se apără prin <span class=\"r\">scăderea (down-regulation) receptorilor β</span>.</li>\n  </ol>\n  <div class=\"grp\">Inotropism</div>\n  <ul class=\"sub\"><li><b>pozitiv</b>: creșterea activității simpatice crește contractilitatea, componentă normală a relației Frank-Starling</li><li><b>negativ</b>: inhibitorii funcției miocardice (ex. <b>hipoxia</b>) scad contractilitatea</li></ul>\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>Simpaticul e un „doping”: ajută pe moment, dar pe termen lung omoară celule. De aici logica beta-blocantelor din tratament: protejezi inima de propriul ei doping.</div>\n </div></div>\n</div>\n<div class=\"card grow\"><h3><span class=\"k\">3</span>Fig. 30.54 · Răspunsul compensator devine „cerc vicios”<span class=\"bk\">carte p. 1070</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"grid-template-columns:1.9fr 1fr;gap:4mm\">\n  <svg class=\"fig\" viewBox=\"0 0 540 300\" font-family=\"Carlito\">\n   <defs><marker id=\"pl3-a4\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#1F4266\"/></marker></defs>\n   <g fill=\"none\" stroke=\"#1F4266\" stroke-width=\"1.5\">\n    <path d=\"M95,40 L95,52 L190,52 L190,64\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M450,40 L450,52 L350,52 L350,64\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M210,96 L210,108 L245,108 L245,118\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M350,96 L350,108 L315,108 L315,118\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M140,121 L170,121 L170,133 L188,133\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M280,146 L280,164\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M140,176 L213,176\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M280,192 L280,210\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M200,227 L90,227 L90,260\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M360,227 L435,227 L435,254\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M20,275 L8,275 L8,27 L28,27\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M8,121 L18,121\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M530,274 L536,274 L536,27 L522,27\" marker-end=\"url(#pl3-a4)\"/>\n    <path d=\"M536,6 L95,6 L95,12\" marker-end=\"url(#pl3-a4)\"/><path d=\"M536,27 L536,6\"/>\n   </g>\n   <g font-size=\"13\" text-anchor=\"middle\">\n    <rect x=\"30\" y=\"14\" width=\"130\" height=\"26\" rx=\"4\" fill=\"#EEF3F9\" stroke=\"#2E5C8A\"/><text x=\"95\" y=\"31\">Vasoconstricție</text>\n    <rect x=\"360\" y=\"14\" width=\"160\" height=\"26\" rx=\"4\" fill=\"#EEF3F9\" stroke=\"#2E5C8A\"/><text x=\"450\" y=\"31\">Retenție de Na⁺ și apă</text>\n    <rect x=\"150\" y=\"66\" width=\"120\" height=\"30\" rx=\"4\" fill=\"#fff\" stroke=\"#2E5C8A\"/><text x=\"210\" y=\"85\">↑ postsarcina</text>\n    <rect x=\"290\" y=\"66\" width=\"120\" height=\"30\" rx=\"4\" fill=\"#fff\" stroke=\"#2E5C8A\"/><text x=\"350\" y=\"85\">↑ presarcina</text>\n    <rect x=\"20\" y=\"104\" width=\"120\" height=\"34\" rx=\"4\" fill=\"#fff\" stroke=\"#2E5C8A\"/><text x=\"80\" y=\"118\">↑ FC /</text><text x=\"80\" y=\"133\">contractilitate</text>\n    <rect x=\"190\" y=\"120\" width=\"180\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#2E5C8A\"/><text x=\"280\" y=\"138\">↑ lucrul mecanic cardiac</text>\n    <rect x=\"20\" y=\"160\" width=\"120\" height=\"32\" rx=\"4\" fill=\"#fff\" stroke=\"#2E5C8A\"/><text x=\"80\" y=\"173\">Cardiotoxicitate</text><text x=\"80\" y=\"187\">directă</text>\n    <rect x=\"215\" y=\"166\" width=\"130\" height=\"26\" rx=\"4\" fill=\"#FFF1F1\" stroke=\"#C01E1E\"/><text x=\"280\" y=\"183\" fill=\"#8b1313\">Leziune miocitară</text>\n    <rect x=\"200\" y=\"212\" width=\"160\" height=\"30\" rx=\"4\" fill=\"#C01E1E\"/><text x=\"280\" y=\"231\" fill=\"#fff\" font-weight=\"bold\">↓ debit cardiac (IC)</text>\n    <rect x=\"20\" y=\"262\" width=\"140\" height=\"26\" rx=\"4\" fill=\"#EEF3F9\" stroke=\"#2E5C8A\"/><text x=\"90\" y=\"279\">Activare adrenergică</text>\n    <rect x=\"340\" y=\"256\" width=\"190\" height=\"38\" rx=\"4\" fill=\"#EEF3F9\" stroke=\"#2E5C8A\"/><text x=\"435\" y=\"272\">Activarea sistemului</text><text x=\"435\" y=\"287\">renină-angiotensină</text>\n   </g>\n   <text x=\"280\" y=\"268\" font-size=\"10.5\" font-style=\"italic\" fill=\"#C01E1E\" text-anchor=\"middle\">cerc vicios</text>\n  </svg>\n  <div>\n   <p><b>Ce spune legenda:</b> activarea <span class=\"r\">cronică</span> a sistemelor <span class=\"r\">renină-angiotensină și adrenergic</span> determină un „<span class=\"r\">cerc vicios</span>” de deteriorare cardiacă, care exacerbează suplimentar răspunsul fiziologic.</p>\n   <div class=\"why\"><b class=\"t\">Cum citești desenul</b>Pornește de jos: debitul scade ➜ corpul activează simpaticul și SRA ➜ vasoconstricție (↑ postsarcina), retenție (↑ presarcina), ↑ FC ➜ inima muncește mai mult ➜ miocitele se lezează (plus toxicitatea directă) ➜ debitul scade și mai mult. Fiecare tratament din IC rupe o săgeată din cerc.</div>\n   <p class=\"cap\" style=\"text-align:left\">Redesenat după Fig. 30.54. FC = frecvență cardiacă.</p>\n  </div>\n </div>\n</div></div>\n<div class=\"card\"><h3><span class=\"k\">4</span>Activarea neurohormonală și simpatică: retenția de sare și apă<span class=\"bk\">carte p. 1070</span></h3><div class=\"b\">\n <ol class=\"n\">\n  <li>Creșterea presiunii venoase din disfuncția ventriculară ➜ <b>retenție de sare și apă</b> și acumulare în interstițiu (multe din semnele clinice).</li>\n  <li><span class=\"r\">Scăderea debitului cardiac determină scăderea perfuziei renale și activarea sistemului renină-angiotensină</span> ➜ retenție suplimentară ➜ presiune venoasă și mai mare (Fig. 30.54).</li>\n  <li>Retenția de sodiu este <b>parțial compensată</b> de peptidele natriuretice atriale și de hormonul antidiuretic circulante.</li>\n </ol>\n <div class=\"trap\"><b class=\"t\">Capcană (grila 2023)</b>„Scăderea debitului cardiac <u>inhibă</u> sistemul renină-angiotensină” este fals. Rinichiul hipoperfuzat îl <b>activează</b>.</div>\n</div></div>",
+      "cards": 4,
+      "hot": [],
+      "reds": 10,
+      "figs": 2
+    },
+    {
+      "n": "4",
+      "col": [
+        "#3D6F6B",
+        "#2A4F4C",
+        "#B9D2CF",
+        "#EFF6F5"
+      ],
+      "title": "Fiziopatologie (3): remodelarea și calciul",
+      "sub": "Kumar, Cardiologie · carte p. 1070-1071 · Fig. 30.55",
+      "html": "<div class=\"card\"><h3><span class=\"k\">1</span>Remodelarea miocardică în insuficiența cardiacă<span class=\"bk\">carte p. 1070</span></h3><div class=\"b\">\n <p><b>Remodelarea VS</b> = un <b>proces progresiv</b> prin care se modifică <b>dimensiunea, forma și funcția</b> ventriculară, sub influența unor factori <b>mecanici, neurohormonali și posibil genetici</b>, în boli ca infarctul miocardic, cardiomiopatia, hipertensiunea arterială și bolile valvulare.</p>\n <div class=\"cols2\" style=\"margin-top:2mm;gap:4mm\">\n  <div class=\"tile\"><div class=\"grp\" style=\"margin-top:0\">Elementele definitorii (3)</div>\n   <ol class=\"n\"><li class=\"r\">hipertrofia</li><li class=\"r\">pierderea miocitelor</li><li class=\"r\">fibroza miocardică crescută</li></ol></div>\n  <div class=\"tile\"><div class=\"grp\" style=\"margin-top:0\">Timpul și consecința</div>\n   <ul class=\"a\"><li>continuă <span class=\"r\">luni de zile</span> după leziunea inițială</li><li>schimbarea formei ventriculului ➜ scade funcția cardiacă globală (Fig. 30.55A)</li><li>în <b>cardiomiopatii</b>, dilatarea sau hipertrofia progresivă apare <b>în absența ischemiei sau a infarctului</b> (Fig. 30.55B)</li></ul></div>\n </div>\n</div></div>\n<div class=\"card grow\"><h3><span class=\"k\">2</span>Fig. 30.55 · Remodelarea ventriculară, redesenată<span class=\"bk\">carte p. 1071</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"grid-template-columns:1.9fr 1fr;gap:4mm;align-items:center\"><div>\n <svg class=\"fig\" viewBox=\"0 0 600 382\" font-family=\"Carlito\">\n  <defs><marker id=\"pl4-a5\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#C01E1E\"/></marker></defs>\n  <g font-size=\"16\" font-weight=\"bold\" fill=\"#2A4F4C\">\n   <text x=\"0\" y=\"20\">A · Ischemică (după infarct miocardic acut)</text>\n   <text x=\"0\" y=\"210\">B · Non-ischemică (ex. cardiomiopatie): diastolică și sistolică</text>\n  </g>\n  <g font-size=\"14.5\" text-anchor=\"middle\" fill=\"#333\">\n   <text x=\"100\" y=\"40\">Infarctul inițial</text><text x=\"300\" y=\"40\">Expansiunea infarctului</text><text x=\"300\" y=\"56\" font-size=\"13\" fill=\"#666\">(ore spre zile)</text><text x=\"500\" y=\"40\">Remodelare globală</text><text x=\"500\" y=\"56\" font-size=\"13\" fill=\"#666\">(zile spre luni)</text>\n   <text x=\"100\" y=\"228\">Cord normal</text><text x=\"300\" y=\"228\">Cord hipertrofiat</text><text x=\"300\" y=\"244\" font-size=\"13\" fill=\"#C01E1E\">(IC diastolică)</text><text x=\"500\" y=\"228\">Cord dilatat</text><text x=\"500\" y=\"244\" font-size=\"13\" fill=\"#C01E1E\">(IC sistolică)</text>\n  </g>\n  <g transform=\"translate(0,16)\">\n  <ellipse cx=\"100\" cy=\"105\" rx=\"42\" ry=\"50\" fill=\"#E9A3A3\" stroke=\"#8b1313\"/><ellipse cx=\"100\" cy=\"110\" rx=\"24\" ry=\"33\" fill=\"#fff\"/>\n  <path d=\"M66,138 Q100,166 134,138 L126,132 Q100,152 74,132 z\" fill=\"#C01E1E\" opacity=\".75\"/>\n  <ellipse cx=\"300\" cy=\"108\" rx=\"46\" ry=\"54\" fill=\"#E9A3A3\" stroke=\"#8b1313\"/><ellipse cx=\"300\" cy=\"113\" rx=\"28\" ry=\"38\" fill=\"#fff\"/>\n  <path d=\"M262,140 Q300,178 338,140 L334,136 Q300,166 266,136 z\" fill=\"#C01E1E\" opacity=\".75\"/>\n  <ellipse cx=\"500\" cy=\"110\" rx=\"56\" ry=\"58\" fill=\"#E9A3A3\" stroke=\"#8b1313\"/><ellipse cx=\"500\" cy=\"114\" rx=\"42\" ry=\"46\" fill=\"#fff\"/>\n  <path d=\"M456,146 Q500,182 544,146 L541,142 Q500,174 459,142 z\" fill=\"#C01E1E\" opacity=\".75\"/>\n  <line x1=\"150\" y1=\"108\" x2=\"245\" y2=\"108\" stroke=\"#C01E1E\" stroke-width=\"2.4\" marker-end=\"url(#pl4-a5)\"/>\n  <line x1=\"352\" y1=\"108\" x2=\"436\" y2=\"108\" stroke=\"#C01E1E\" stroke-width=\"2.4\" marker-end=\"url(#pl4-a5)\"/>\n  </g><g transform=\"translate(0,36)\">\n  <ellipse cx=\"100\" cy=\"270\" rx=\"42\" ry=\"50\" fill=\"#E9A3A3\" stroke=\"#8b1313\"/><ellipse cx=\"100\" cy=\"275\" rx=\"24\" ry=\"33\" fill=\"#fff\"/>\n  <ellipse cx=\"300\" cy=\"270\" rx=\"48\" ry=\"52\" fill=\"#E9A3A3\" stroke=\"#8b1313\"/><ellipse cx=\"300\" cy=\"276\" rx=\"15\" ry=\"24\" fill=\"#fff\"/>\n  <ellipse cx=\"500\" cy=\"272\" rx=\"60\" ry=\"56\" fill=\"#E9A3A3\" stroke=\"#8b1313\"/><ellipse cx=\"500\" cy=\"275\" rx=\"49\" ry=\"47\" fill=\"#fff\"/>\n  <line x1=\"150\" y1=\"270\" x2=\"245\" y2=\"270\" stroke=\"#3D6F6B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#pl4-a5)\"/>\n  <text x=\"198\" y=\"262\" font-size=\"13\" fill=\"#3D6F6B\" text-anchor=\"middle\">sau</text>\n  <path d=\"M140,300 Q300,338 436,296\" fill=\"none\" stroke=\"#3D6F6B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#pl4-a5)\"/>\n  </g><text x=\"100\" y=\"196\" font-size=\"12.5\" fill=\"#8b1313\" text-anchor=\"middle\">zona infarctată</text>\n </svg>\n <p class=\"cap\">Desen schematic (secțiuni prin VS), nu la scară. Roșu închis = miocard infarctat.</p></div>\n <div>\n  <div class=\"why\"><b class=\"t\">Rândul A: de ce se lărgește tot ventriculul</b>Zona moartă se subțiază și se întinde (<b>expansiune</b>, ore spre zile). Restul peretelui preia sarcina, se întinde și el, iar în <b>zile spre luni</b> ventriculul devine sferic și mare. Așa un infarct mic duce la IC.</div>\n  <div class=\"why\"><b class=\"t\">Rândul B: două drumuri fără infarct</b>Peretele se îngroașă și cavitatea se micșorează ➜ <b>cord hipertrofiat = IC diastolică</b> (nu se umple). Sau cavitatea se lărgește cu perete subțire ➜ <b>cord dilatat = IC sistolică</b> (nu golește). Leagă asta de HFPEF și HFREF (planșa 6).</div>\n </div></div>\n</div></div>\n<div class=\"card\"><h3><span class=\"k\">3</span>Homeostazia anormală a calciului<span class=\"bk\">carte p. 1070-1071</span></h3><div class=\"b\">\n <div class=\"cols2 w1\" style=\"gap:4mm\">\n  <ol class=\"n\">\n   <li>Excitarea membranei ➜ <b>intrarea rapidă a calciului</b> din spațiul extracelular prin canalele de calciu.</li>\n   <li>Acesta declanșează <b>eliberarea calciului din reticulul sarcoplasmic</b> și inițiază contracția.</li>\n   <li><b>Relaxarea</b> = recaptarea și stocarea calciului în reticulul sarcoplasmic, proces controlat de modificările <b>oxidului nitric</b>.</li>\n  </ol>\n  <div>\n   <div class=\"imp\" style=\"margin-top:0;font-weight:normal\">În IC <b>curentul de calciu este prelungit</b> și se asociază cu <b>prelungirea contracției și a relaxării</b>.</div>\n   <div class=\"why\"><b class=\"t\">De ce contează</b>Calciul rămâne prea mult în celulă, deci mușchiul nici nu se contractă la timp, nici nu se relaxează la timp. Pompa de calciu alterată apare și în Cadranul 30.21.</div>\n  </div>\n </div>\n</div></div>\n<div class=\"tot\">\n <div class=\"tile\"><b>Remodelare</b><span class=\"r\">hipertrofie · pierdere de miocite · fibroză</span></div>\n <div class=\"tile\"><b>Durată</b>continuă <span class=\"r\">luni de zile</span> după leziune</div>\n <div class=\"tile\"><b>Cardiomiopatii</b>remodelare <b>fără</b> ischemie sau infarct</div>\n <div class=\"tile\"><b>Calciu în IC</b>curent <span class=\"r\">prelungit</span> ➜ contracție și relaxare prelungite</div>\n</div>",
+      "cards": 3,
+      "hot": [],
+      "reds": 7,
+      "figs": 1
+    },
+    {
+      "n": "5",
+      "col": [
+        "#C97A12",
+        "#94590B",
+        "#EED3AA",
+        "#FDF6EB"
+      ],
+      "title": "Neurohormonii: peptide natriuretice, endotelină, ADH",
+      "sub": "Kumar, Cardiologie · carte p. 1071",
+      "html": "<div class=\"card\"><h3><span class=\"k\">1</span>Peptidele natriuretice (ANP, BNP și CNP)<span class=\"hot\">picat 2024</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1071</span></h3><div class=\"b\">\n <div class=\"tw\"><table style=\"--ts:8.6pt\">\n  <tr><th style=\"width:12%\">Peptid</th><th style=\"width:22%\">De unde și de ce</th><th>Ce face și ce înseamnă în IC</th></tr>\n  <tr><td><b class=\"r\">ANP</b><br>atrial</td><td>eliberat din <span class=\"r\">miocitele atriale</span> ca răspuns la <span class=\"r\">întindere (stretch)</span></td><td>induce <span class=\"r\">diureză, natriureză, vasodilatație și suprimarea sistemului renină-angiotensină</span>. Nivelul circulant este <b>crescut</b> în IC congestivă și se corelează cu <b>clasa funcțională, prognosticul și statusul hemodinamic</b>.</td></tr>\n  <tr><td><b class=\"r\">BNP</b><br>tip B</td><td>secretat <span class=\"r\">predominant de ventriculi</span> ca răspuns la <span class=\"r\">stresul crescut din peretele miocardic</span></td><td><span class=\"r\">NT-proBNP este o proteină inactivă</span>, scindată din proBNP ca să fie eliberat BNP. Ambele sunt crescute în IC și se corelează cu <span class=\"r\">stresul peretelui ventricular și cu severitatea IC</span>. Sunt <b>buni predictori de evenimente cardiovasculare și de mortalitate</b>, deși monitorizarea lor <span class=\"r\">nu se folosește de rutină pentru ghidarea tratamentului</span>.</td></tr>\n  <tr><td><b>CNP</b><br>tip C</td><td>limitat la <b>endoteliul vascular</b> și la <b>sistemul nervos central</b></td><td>efecte <b>similare</b> cu ANP și BNP</td></tr>\n </table></div>\n <div class=\"cols2\" style=\"gap:4mm\">\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>Peptidele sunt „frâna” naturală a cercului vicios: unde SRAA strânge vasele și ține sare, ANP le lărgește și elimină sare. Truc: <b>A</b>NP = <b>A</b>triu, <b>B</b>NP = „<b>B</b>ig” ventricul, <b>C</b>NP = <b>C</b>apilar (endoteliu) și <b>C</b>reier.</div>\n  <div class=\"trap\"><b class=\"t\">Grila 2024 (afirmația falsă)</b>„ANP induce <u>vasoconstricție</u>” a fost răspunsul. Adevărate: BNP și NT-proBNP se corelează cu severitatea, NT-proBNP e inactivă, ANP suprimă SRA, ANP induce natriureză. Altă capcană posibilă: BNP secretat de „atrii”.</div>\n </div>\n</div></div>\n<div class=\"cols2 grow\">\n <div class=\"card\"><h3><span class=\"k\">2</span>Funcția endotelială: endotelina<span class=\"hot\">picat 2026</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1071</span></h3><div class=\"b\">\n  <ul class=\"a\">\n   <li>Endoteliul are rol central în reglarea <b>tonusului vasomotor</b>.</li>\n   <li>În IC <b>vasodilatația dependentă de endoteliu este afectată</b> în vasele periferice, unul din mecanismele care determină <span class=\"r\">scăderea toleranței la efort</span>.</li>\n   <li>Reacția patologică: eliberare anormală de <b>oxid nitric</b> și de vasoconstrictoare ca <b>endotelina (ET)</b>. Activitatea NO (vasodilatator puternic) este <span class=\"r\">insuficientă</span>.</li>\n  </ul>\n  <div class=\"grp\">Secreția de ET e stimulată de</div>\n  <ul class=\"sub\"><li class=\"r\">hipoxie</li><li class=\"r\">catecolamine</li><li class=\"r\">angiotensina II</li></ul>\n  <div class=\"grp\">Efectele ET</div>\n  <ul class=\"sub\"><li class=\"r\">vasoconstricție</li><li class=\"r\">stimulare simpatică</li><li class=\"r\">activarea sistemului renină-angiotensină</li><li class=\"r\">hipertrofie ventriculară stângă</li></ul>\n  <p style=\"margin-top:1.4mm\">ET plasmatică e crescută în IC și se corelează cu severitatea tulburărilor hemodinamice. Antagoniștii de ET administrați acut i.v. <b>ameliorează</b> hemodinamica în IC congestivă.</p>\n </div></div>\n <div class=\"stack\">\n  <div class=\"card\"><h3><span class=\"k\">3</span>Hormonul antidiuretic (vasopresina)<span class=\"hot\">picat 2023</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1071</span></h3><div class=\"b\">\n   <ol class=\"n\">\n    <li><span class=\"r\">ADH crește în IC cronică severă, în special la pacienții tratați cu diuretice.</span></li>\n    <li>ADH crescut ➜ <span class=\"r\">precipită hiponatremia</span>.</li>\n    <li>Hiponatremia = <span class=\"r\">indicator prognostic nefavorabil</span>.</li>\n   </ol>\n   <div class=\"why\"><b class=\"t\">De ce</b>Diureticul scade volumul, corpul „simte” hipovolemie și eliberează ADH, care reține apă liberă și diluează sodiul.</div>\n  </div></div>\n  <div class=\"card grow\"><h3><span class=\"k\">4</span>Capcane la endotelină (grila 2026)</h3><div class=\"b\">\n   <div class=\"trap\" style=\"margin-top:0\"><b class=\"t\">Ce a fost fals</b>„ET <u>suprimă</u> SRA” (asta face ANP, efect mutat de pe rândul vecin) · „ET <u>crește</u> toleranța la efort” (inversare, o <b>scade</b>).</div>\n   <div class=\"why\"><b class=\"t\">Ca să nu le încurci</b>ANP și ET sunt opuse în toate: ANP dilată, ET strânge · ANP suprimă SRA, ET îl activează.</div>\n  </div></div>\n </div>\n</div>\n<div class=\"tot\">\n <div class=\"tile\"><b>ANP</b>atrii, întindere ➜ <span class=\"r\">diureză, natriureză, vasodilatație, ↓ SRA</span></div>\n <div class=\"tile\"><b>BNP / NT-proBNP</b>ventriculi, stres parietal · NT-proBNP <span class=\"r\">inactiv</span> · nu ghidează tratamentul</div>\n <div class=\"tile\"><b>Endotelina</b><span class=\"r\">vasoconstricție, simpatic, ↑ SRA, HVS</span> · ↓ toleranța la efort</div>\n <div class=\"tile\"><b>ADH</b>IC severă + diuretice ➜ <span class=\"r\">hiponatremie</span> = prognostic prost</div>\n</div>",
+      "cards": 4,
+      "hot": [
+        "picat 2024",
+        "picat 2026",
+        "picat 2023"
+      ],
+      "reds": 26,
+      "figs": 0
+    },
+    {
+      "n": "6",
+      "col": [
+        "#6B4C9A",
+        "#4E3474",
+        "#C7B8DE",
+        "#F3EFF9"
+      ],
+      "title": "Sindroame clinice, tablou clinic, NYHA",
+      "sub": "Kumar, Cardiologie · carte p. 1071-1072 · Cadranele 30.22 și 30.23",
+      "html": "<div class=\"card\" style=\"--fs:8.8pt\"><h3><span class=\"k\">1</span>Sindroame clinice: clasificarea după FEVS<span class=\"hot\">picat 2023</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1071-1072</span></h3><div class=\"b\">\n <p>Cauzele de IC se pot manifesta <b>brusc</b> (insuficiență cardiacă acută, <b>ICA</b>) sau <b>insidios</b> (insuficiență cardiacă cronică, <b>ICC</b>). IC se clasifică frecvent după fracția de ejecție a VS:</p>\n <svg class=\"fig\" viewBox=\"0 0 600 62\" font-family=\"Carlito\" style=\"margin:1mm auto;width:88%\">\n  <rect x=\"0\" y=\"18\" width=\"240\" height=\"24\" fill=\"#C01E1E\"/><rect x=\"240\" y=\"18\" width=\"120\" height=\"24\" fill=\"#C97A12\"/><rect x=\"360\" y=\"18\" width=\"240\" height=\"24\" fill=\"#2E8B57\"/>\n  <g font-size=\"13\" fill=\"#fff\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"120\" y=\"35\">HFREF · FE &lt;40%</text><text x=\"300\" y=\"35\">HFmrEF · 40-50%</text><text x=\"480\" y=\"35\">HFPEF · FE &gt;50%</text></g>\n  <g font-size=\"11\" fill=\"#444\" text-anchor=\"middle\"><text x=\"0\" y=\"12\" text-anchor=\"start\">FEVS 0%</text><text x=\"240\" y=\"12\">40%</text><text x=\"360\" y=\"12\">50%</text><text x=\"600\" y=\"12\" text-anchor=\"end\">normal</text>\n  <text x=\"120\" y=\"58\">nu golește (IC sistolică)</text><text x=\"300\" y=\"58\">„zona gri”</text><text x=\"480\" y=\"58\">nu se umple (IC diastolică)</text></g>\n </svg>\n <div class=\"cols3\" style=\"gap:3mm\">\n  <div class=\"tile\"><div class=\"grp\" style=\"margin-top:0\">HFREF (FE redusă)</div>\n   <ul class=\"a\"><li>FE <span class=\"r\">&lt;40%</span></li><li>frecvent <span class=\"r\">boala cardiacă ischemică</span>, dar și valvulopatii, HTA</li><li><span class=\"r\">Terapiile care au redus morbiditatea și mortalitatea au avut beneficii doar la acest grup.</span></li></ul></div>\n  <div class=\"tile\"><div class=\"grp\" style=\"margin-top:0\">HFPEF (FE păstrată)</div>\n   <ul class=\"a\"><li>simptome și semne de IC cu FE <span class=\"r\">&gt;50%</span></li><li><span class=\"r\">rigiditate crescută a peretelui și complianță scăzută a VS</span> ➜ umplere diastolică împiedicată ➜ <span class=\"r\">scade debitul cardiac</span></li><li>eco: <b>↑ grosimea peretelui VS, ↑ dimensiunea AS</b>, relaxare anormală, volum VS normal sau aproape normal</li><li>mai frecventă la <span class=\"r\">hipertensivii vârstnici</span>, dar și în cardiomiopatii primare (hipertrofice, restrictive, infiltrative)</li></ul></div>\n  <div class=\"tile\"><div class=\"grp\" style=\"margin-top:0\">HFmrEF și DSVD</div>\n   <ul class=\"a\"><li><b>HFmrEF</b> (mid-range): FEVS <span class=\"r\">40-50%</span>, „zona gri”, clasificare recentă</li><li><b>DSVD</b> (disfuncția sistolică a VD) apare în:\n    <ul class=\"sub\"><li>boli cronice ale cordului stâng</li><li>HTP primară și secundară</li><li>infarct de VD</li><li>cardiomiopatia aritmogenă de VD</li><li>bolile congenitale ale adultului</li></ul></li></ul></div>\n </div>\n <div class=\"trap\"><b class=\"t\">Grila 2023 (HFPEF)</b>Corect: rigiditatea crescută și complianța scăzută. Fals: „debitul crește” · „atriul stâng e micșorat” · „HTP primară” (aia e la DSVD) · „ARNI” (ARNI e pentru FE redusă).</div>\n</div></div>\n<div class=\"cols2 grow\" style=\"--fs:8.8pt\">\n <div class=\"card\"><h3><span class=\"k\">2</span>Cadranul 30.22 · Tabloul clinic<span class=\"hot\">picat 2023</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1072</span></h3><div class=\"b\">\n  <div class=\"cols2\" style=\"gap:3mm\">\n   <div><div class=\"grp\" style=\"margin-top:0\">Simptome (4)</div>\n    <ul class=\"sub\"><li class=\"r\">dispnee de efort</li><li class=\"r\">ortopnee</li><li class=\"r\">dispnee paroxistică nocturnă</li><li class=\"r\">fatigabilitate</li></ul>\n    <div class=\"grp\">Semne (9)</div>\n    <ul class=\"sub\"><li class=\"r\">tahicardie</li><li class=\"r\">presiune venoasă jugulară crescută</li><li class=\"r\">cardiomegalie</li></ul></div>\n   <div><div class=\"grp\" style=\"margin-top:0\">Semne (continuare)</div>\n    <ul class=\"sub\"><li class=\"r\">zgomote cardiace III și IV</li><li class=\"r\">raluri subcrepitante bazale bilateral</li><li class=\"r\">revărsat pleural</li><li class=\"r\">edeme periferice gambiere</li><li class=\"r\">ascită</li><li class=\"r\">hepatomegalie dureroasă</li></ul></div>\n  </div>\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>Simptomele vin din <b>plămânul congestionat</b> (dispnee, ortopnee, DPN) și din <b>debitul mic</b> (oboseală). Semnele: plămân (raluri, revărsat), sistemic (jugulare, edeme, ascită, ficat de stază, întins deci <b>dureros</b>) și inima însăși (tahicardie compensatorie, cardiomegalie, Z3 și Z4).</div>\n  <div class=\"trap\"><b class=\"t\">Capcane (grila 2023)</b>„bradicardie” și „hepatomegalie nedureroasă” au fost false.</div>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">3</span>Cadranul 30.23 · Clasificarea NYHA<span class=\"bk\">carte p. 1072</span></h3><div class=\"b\">\n  <p style=\"margin-bottom:1.6mm\">Descrie simptomele și limitarea capacității de efort și e utilă pentru <b>evaluarea răspunsului la tratament</b>.</p>\n  <div class=\"tw\"><table style=\"--ts:8.5pt\">\n   <tr><th style=\"width:17%\">Clasa</th><th>Descriere</th></tr>\n   <tr><td><b>I</b></td><td><span class=\"r\">Fără limitarea activității fizice.</span> Activitatea obișnuită nu determină oboseală, dispnee sau palpitații.</td></tr>\n   <tr><td><b>II</b></td><td><span class=\"r\">Limitare ușoară.</span> Fără simptome în repaus, dar la <b>activitatea obișnuită</b> apar oboseală, dispnee, palpitații.</td></tr>\n   <tr><td><b>III</b></td><td><span class=\"r\">Limitare marcată.</span> Fără simptome în repaus, dar la activitate <b>mai scăzută decât cea obișnuită</b> apar simptomele.</td></tr>\n   <tr><td><b>IV</b></td><td><span class=\"r\">Simptome în repaus</span>, exacerbate de orice activitate fizică.</td></tr>\n  </table></div>\n  <svg class=\"fig\" viewBox=\"0 0 300 44\" font-family=\"Carlito\" style=\"margin-top:2mm\">\n   <defs><linearGradient id=\"pl6-gn\"><stop offset=\"0\" stop-color=\"#2E8B57\"/><stop offset=\".5\" stop-color=\"#C97A12\"/><stop offset=\"1\" stop-color=\"#C01E1E\"/></linearGradient></defs>\n   <rect x=\"0\" y=\"6\" width=\"300\" height=\"12\" rx=\"6\" fill=\"url(#pl6-gn)\"/>\n   <g font-size=\"10.5\" text-anchor=\"middle\" fill=\"#333\"><text x=\"37\" y=\"32\">I · nimic</text><text x=\"112\" y=\"32\">II · efort obișnuit</text><text x=\"188\" y=\"32\">III · efort mic</text><text x=\"263\" y=\"32\">IV · repaus</text></g>\n  </svg>\n  <div class=\"why\"><b class=\"t\">Truc</b>Întrebarea e mereu „<b>la ce efort apar simptomele?</b>”. II vs III: obișnuit vs mai puțin decât obișnuit. Doar IV are simptome în repaus.</div>\n </div></div>\n</div>",
+      "cards": 3,
+      "hot": [
+        "picat 2023",
+        "picat 2023"
+      ],
+      "reds": 25,
+      "figs": 2
+    },
+    {
+      "n": "7",
+      "col": [
+        "#2E5C8A",
+        "#1F4266",
+        "#B5CAE0",
+        "#EEF3F9"
+      ],
+      "title": "Diagnosticul insuficienței cardiace",
+      "sub": "Kumar, Cardiologie · carte p. 1072 · Cadranul 30.24 · Fig. 30.56",
+      "html": "<div class=\"card\"><h3><span class=\"k\">1</span>Pe ce se bazează diagnosticul<span class=\"bk\">carte p. 1072</span></h3><div class=\"b\">\n <ol class=\"n\">\n  <li>anamneză detaliată</li>\n  <li>datele examenului fizic</li>\n  <li>concentrațiile serice ale <b>peptidelor natriuretice</b></li>\n  <li>datele obiective ale disfuncției cardiace, prin structura și funcția VS (<b>de obicei ecocardiografic</b>)</li>\n </ol>\n <div class=\"imp\" style=\"font-weight:normal\">La <b>toți pacienții</b> trebuie stabilită <b>cauza principală</b> care a determinat insuficiența cardiacă.</div>\n</div></div>\n<div class=\"cols2 grow\">\n <div class=\"card\"><h3><span class=\"k\">2</span>Cadranul 30.24 · Diagnosticul IC (Ghidul ESC)<span class=\"bk\">carte p. 1072</span></h3><div class=\"b\">\n  <div class=\"tile\" style=\"border-left-color:#C01E1E\"><div class=\"grp\" style=\"margin-top:0;color:#8b1313\">HFREF necesită prezența a <span class=\"r\">trei</span> condiții</div>\n   <ol class=\"n\"><li>Simptome caracteristice de IC</li><li>Semne caracteristice de IC</li><li><span class=\"r\">FEVS scăzută</span></li></ol></div>\n  <div class=\"tile\" style=\"margin-top:2.4mm;border-left-color:#2E8B57\"><div class=\"grp\" style=\"margin-top:0;color:#1F6640\">HFPEF necesită prezența a <span class=\"r\">patru</span> condiții</div>\n   <ol class=\"n\"><li>Simptome caracteristice de IC</li><li>Semne caracteristice de IC</li><li><span class=\"r\">FEVS normală sau ușor redusă și VS nedilatat</span></li><li><span class=\"r\">Modificări structurale cardiace relevante</span> (hipertrofie de VS, dilatare de AS) <span class=\"r\">și/sau disfuncție diastolică</span></li></ol></div>\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>Primele două condiții sunt identice. La HFREF FE scăzută e dovada. La HFPEF FE e normală, deci e nevoie de o dovadă în plus (condiția 4): inima arată că e rigidă (perete gros, atriu mare, umplere proastă). De aici 3 vs 4.</div>\n  <div class=\"trap\"><b class=\"t\">Capcană probabilă</b>Numărul de condiții schimbat (HFPEF „trei”) sau „VS dilatat” la HFPEF.</div>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">3</span>Fig. 30.56 · Algoritmul de diagnostic<span class=\"bk\">carte p. 1072</span></h3><div class=\"b\">\n  <svg class=\"fig\" viewBox=\"0 0 300 410\" font-family=\"Carlito\">\n   <defs><marker id=\"pl7-a7\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#1F4266\"/></marker></defs>\n   <g font-size=\"11.5\" text-anchor=\"middle\">\n    <rect x=\"20\" y=\"0\" width=\"260\" height=\"36\" rx=\"4\" fill=\"#EEF3F9\" stroke=\"#2E5C8A\"/><text x=\"150\" y=\"15\">Suspiciune de IC pe baza</text><text x=\"150\" y=\"29\">simptomelor și semnelor</text>\n    <rect x=\"20\" y=\"58\" width=\"260\" height=\"50\" rx=\"4\" fill=\"#fff\" stroke=\"#2E5C8A\"/><text x=\"150\" y=\"75\">Se evaluează bolile cardiace prin</text><text x=\"150\" y=\"90\"><tspan font-weight=\"bold\">ECG, Rx, peptide natriuretice</tspan></text><text x=\"150\" y=\"103\" fill=\"#C01E1E\" font-weight=\"bold\">(normal &lt;100 pg/ml)</text>\n    <rect x=\"0\" y=\"130\" width=\"130\" height=\"38\" rx=\"4\" fill=\"#EEF8F2\" stroke=\"#2E8B57\"/><text x=\"65\" y=\"146\">Normal: probabilitate</text><text x=\"65\" y=\"160\">scăzută de IC</text>\n    <rect x=\"160\" y=\"130\" width=\"140\" height=\"38\" rx=\"4\" fill=\"#FFF1F1\" stroke=\"#C01E1E\"/><text x=\"230\" y=\"146\">Anormal:</text><text x=\"230\" y=\"160\" font-weight=\"bold\">ecocardiografie</text>\n    <rect x=\"0\" y=\"192\" width=\"130\" height=\"38\" rx=\"4\" fill=\"#EEF8F2\" stroke=\"#2E8B57\"/><text x=\"65\" y=\"208\">Normal: IC</text><text x=\"65\" y=\"222\">improbabilă</text>\n    <rect x=\"120\" y=\"254\" width=\"180\" height=\"78\" rx=\"4\" fill=\"#FFF1F1\" stroke=\"#C01E1E\"/><text x=\"210\" y=\"270\" font-weight=\"bold\">Anormal:</text><text x=\"210\" y=\"285\">investigarea etiologiei, gradului,</text><text x=\"210\" y=\"299\">factorilor precipitanți și a</text><text x=\"210\" y=\"313\">tipului de disfuncție cardiacă</text><text x=\"210\" y=\"327\" font-size=\"10.5\" fill=\"#555\">teste suplimentare unde e nevoie</text>\n    <rect x=\"70\" y=\"358\" width=\"200\" height=\"30\" rx=\"4\" fill=\"#2E5C8A\"/><text x=\"170\" y=\"378\" fill=\"#fff\" font-weight=\"bold\">Alegerea tratamentului</text>\n   </g>\n   <g fill=\"none\" stroke=\"#1F4266\" stroke-width=\"1.4\">\n    <path d=\"M150,36 L150,56\" marker-end=\"url(#pl7-a7)\"/>\n    <path d=\"M150,108 L150,118 L65,118 L65,128\" marker-end=\"url(#pl7-a7)\"/><path d=\"M150,118 L230,118 L230,128\" marker-end=\"url(#pl7-a7)\"/>\n    <path d=\"M230,168 L230,180 L65,180 L65,190\" marker-end=\"url(#pl7-a7)\"/><path d=\"M230,180 L230,252\" marker-end=\"url(#pl7-a7)\"/>\n    <path d=\"M210,332 L210,356\" marker-end=\"url(#pl7-a7)\"/>\n   </g>\n  </svg>\n  <p class=\"cap\">Redesenat după Fig. 30.56 (bazat pe ghidurile ESC și NICE).</p>\n  <div class=\"why\"><b class=\"t\">Logica</b>Peptidele normale <b>exclud</b> practic IC (valoare predictivă negativă). Ecoul e „judecătorul”: normal ➜ IC improbabilă, anormal ➜ cauți cauza.</div>\n </div></div>\n</div>",
+      "cards": 3,
+      "hot": [],
+      "reds": 6,
+      "figs": 1
+    },
+    {
+      "n": "8",
+      "col": [
+        "#3D6F6B",
+        "#2A4F4C",
+        "#B9D2CF",
+        "#EFF6F5"
+      ],
+      "title": "Investigațiile în insuficiența cardiacă",
+      "sub": "Kumar, Cardiologie · carte p. 1072-1073",
+      "html": "<div class=\"card\"><h3><span class=\"k\">1</span>Cele 11 investigații: ce caută fiecare<span class=\"hot\">picat 2021</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1072-1073</span></h3><div class=\"b\" style=\"--fs:9.2pt\">\n <div class=\"tw\"><table style=\"--ts:9.7pt;line-height:1.36\">\n  <tr><th style=\"width:21%\">Investigația</th><th style=\"width:47%\">Ce evaluează (textul cărții)</th><th>De ce, pe scurt</th></tr>\n  <tr><td><b>1. Analize sanguine</b></td><td>hemogramă completă, creatinină și electroliți, teste hepatice, <span class=\"r\">troponina în IC acută</span>, <span class=\"r\">BNP sau NT-proBNP</span>, funcția tiroidiană</td><td>anemie și tiroidă = cauze sau agravanți · rinichi și electroliți pentru tratament</td></tr>\n  <tr><td><b>2. Radiografie toracică</b></td><td><span class=\"r\">cardiomegalie</span>, congestie venoasă pulmonară cu <span class=\"r\">redistribuția circulației către lobii superiori</span>, revărsat pleural la nivelul scizurilor, <span class=\"r\">linii Kerley B</span>, edem pulmonar</td><td>„vede” congestia: apa trece în interstițiu (Kerley B), apoi în alveole (edem)</td></tr>\n  <tr><td><b>3. ECG</b></td><td>ischemie, hipertrofie ventriculară, aritmii</td><td>cauza (ischemia) și agravanții (FA)</td></tr>\n  <tr style=\"background:#FFF6F6\"><td><b class=\"r\">4. Ecocardiografie</b></td><td><span class=\"r\">dimensiunea cavităților cardiace, funcția sistolică și diastolică, tulburările cineticii parietale regionale, bolile valvulare și cardiomiopatiile</span></td><td>investigația-cheie, măsoară FE (HFREF vs HFPEF)</td></tr>\n  <tr><td><b>5. Eco de stres</b></td><td>viabilitatea miocardului disfuncțional prin <b>testul cu dobutamină</b>, care identifică <b>rezerva contractilă</b> a miocardului <b>siderat sau hibernant</b></td><td>merită revascularizat? (planșa 13)</td></tr>\n  <tr><td><b>6. Cardiologie nucleară</b></td><td><b>angiografia cu radionuclizi (ARN)</b> cuantifică fracția de ejecție · <b>SPECT sau PET</b> identifică ischemia și viabilitatea</td><td>alternativă la eco pentru FE și viabilitate</td></tr>\n  <tr><td><b>7. IRM cardiac</b></td><td>structură, funcție și viabilitate, fie cu <b>dobutamină</b> (rezervă contractilă), fie prin <span class=\"r\">captarea tardivă de gadoliniu</span> („imagistica de infarct”)</td><td>gadoliniul se fixează în cicatrice</td></tr>\n  <tr><td><b>8. Cateterism cardiac</b></td><td>diagnosticul <b>IC ischemice</b> (și posibilitatea de revascularizare) · presiunea în <b>artera pulmonară</b>, presiunea atrială stângă (<b>presiunea capilară blocată</b>), presiunea telediastolică VS</td><td>coronarografia arată ce se poate repara</td></tr>\n  <tr><td><b>9. Biopsie cardiacă</b></td><td>diagnosticul cardiomiopatiilor, ca <b>amiloidoza</b> · urmărirea transplantaților pentru <b>rejet</b></td><td>doar țesutul arată amiloidul sau rejetul</td></tr>\n  <tr><td><b>10. Test de efort cardiopulmonar</b></td><td><span class=\"r\">consumul maxim de oxigen (VO₂) este predictiv pentru spitalizări și mortalitate</span> · <b>testul de mers de 6 minute</b> = alternativă</td><td>măsoară cât duce pacientul de fapt</td></tr>\n  <tr><td><b>11. Holter ECG 24 h</b></td><td>suspiciune de aritmii · în IC severă sau cardiomiopatii ereditare, pentru a decide <b>implantarea de defibrilator</b> (TV susținută)</td><td>caută TV, care cere ICD</td></tr>\n </table></div>\n <p class=\"g\" style=\"font-size:7.8pt;margin-top:1mm\">Cartea le listează cu buline, fără numere. Numerotarea e a mea. Holter-ul apare pe p. 1073, de aceea sunt 11 rânduri.</p>\n <div class=\"cols2\" style=\"gap:4mm\">\n  <div class=\"trap\"><b class=\"t\">Grila 2021 (ecocardiografia)</b>A, B, D, E corecte = cavități, funcție sistolică și diastolică, cinetică regională, valve și cardiomiopatii. Fals: „captarea tardivă de gadoliniu” (rândul vecin, IRM).</div>\n  <div class=\"why\"><b class=\"t\">Truc de examen</b>Leagă un cuvânt de fiecare rând: troponina ➜ IC <b>acută</b> · Kerley ➜ Rx · dobutamină ➜ eco de stres și IRM · gadoliniu ➜ <b>IRM</b> · amiloidoză și rejet ➜ <b>biopsie</b> · VO₂ și 6 minute ➜ test de efort · ICD ➜ Holter.</div>\n </div>\n</div></div>\n<div class=\"tot grow\" style=\"align-content:end\">\n <div class=\"tile\"><b>Cheia</b><span class=\"r\">ecocardiografia</span>: cavități, sistolă și diastolă, cinetică, valve, CMP</div>\n <div class=\"tile\"><b>Rx</b>cardiomegalie · redistribuție spre <span class=\"r\">lobii superiori</span> · <span class=\"r\">Kerley B</span></div>\n <div class=\"tile\"><b>Viabilitate</b>eco de stres și IRM cu <b>dobutamină</b> · IRM cu <span class=\"r\">gadoliniu</span> · SPECT, PET</div>\n <div class=\"tile\"><b>Prognostic</b><span class=\"r\">VO₂ max</span> · alternativă: mers 6 minute</div>\n</div>",
+      "cards": 1,
+      "hot": [
+        "picat 2021"
+      ],
+      "reds": 14,
+      "figs": 0
+    },
+    {
+      "n": "9",
+      "col": [
+        "#2E8B57",
+        "#1F6640",
+        "#B5DCC5",
+        "#EEF8F2"
+      ],
+      "title": "Tratament: scop, prevenție, stil de viață",
+      "sub": "Kumar, Cardiologie · carte p. 1073",
+      "html": "<div class=\"cols2\">\n <div class=\"card\"><h3><span class=\"k\">1</span>Scopul tratamentului<span class=\"bk\">carte p. 1073</span></h3><div class=\"b\">\n  <ol class=\"n\"><li>ameliorarea simptomelor</li><li>prevenirea și controlul bolii care determină disfuncția cardiacă și IC</li><li>încetinirea progresiei bolii</li><li>îmbunătățirea calității și duratei vieții</li></ol>\n  <div class=\"grp\">Măsuri de prevenire a IC</div>\n  <ul class=\"sub\"><li>renunțarea la fumat, alcool și droguri ilicite</li><li>tratamentul eficient al HTA, diabetului zaharat și hipercolesterolemiei</li><li>terapia farmacologică după infarctul miocardic</li></ul>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">2</span>Principiile managementului<span class=\"bk\">carte p. 1073</span></h3><div class=\"b\">\n  <ul class=\"a\"><li>Se identifică și se tratează <b>orice factor care agravează</b> IC.</li><li>Se determină <b>cauza</b> IC și, dacă e posibil, se corectează.</li><li><b>Programele comunitare de nursing</b> (complianță, detectarea precoce a agravării) pot preveni spitalizările pentru decompensări acute.</li></ul>\n  <div class=\"why\"><b class=\"t\">Logica</b>Tratezi întâi cauza (ischemie, HTA, valvă) și ce o agravează (FA, anemie, infecție). Medicamentele vin după.</div>\n </div></div>\n</div>\n<div class=\"card grow\" style=\"--fs:8.8pt\"><h3><span class=\"k\">3</span>Recomandări generale privind stilul de viață<span class=\"hot\">picat 2023</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1073</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"gap:4mm\">\n  <ol class=\"n\">\n   <li><b>Educație</b>: consilierea pacientului și a familiei, mai ales despre <b>monitorizarea greutății</b> și <b>ajustarea dozei de diuretice</b>, poate preveni spitalizările (medici de familie, asistenți specializați în IC).</li>\n   <li><b>Dieta</b>:\n    <ul class=\"sub\"><li><span class=\"r\">restricția de sare este necesară</span> (fără alimente sărate, fără sare adăugată la gătit sau la masă)</li><li>în IC <b>severă</b>: <span class=\"r\">reducerea aportului de lichide</span> și <span class=\"r\">cântărire zilnică</span></li><li>alcool <b>cu moderație</b>, datorită <span class=\"r\">efectului inotrop negativ</span></li></ul></li>\n   <li><b>Fumatul</b>: <span class=\"r\">trebuie întrerupt</span>, la nevoie cu ajutorul clinicilor anti-fumat.</li>\n   <li><b>Activitate fizică, antrenament, reabilitare</b>:\n    <ul class=\"sub\"><li>IC compensată: <span class=\"r\">exerciții de anduranță de nivel scăzut</span>, încurajate activ</li><li>ex. 20-30 min mers pe jos de 3-5 ori pe săptămână, sau 20 min bicicletă până la 70-80% din FC maximă, de 5 ori pe săptămână</li><li>scop: reversarea „decondiționării” mușchiului periferic</li><li><span class=\"r\">activitatea izometrică intensă trebuie evitată</span></li><li>spitalizați pentru agravare: își <b>reduc</b> activitatea</li><li>repausul prelungit la pat ➜ <b>TVP</b>, evitată prin exerciții zilnice ale membrelor inferioare, heparină în doză mică s.c. și ciorapi elastici</li></ul></li>\n  </ol>\n  <div>\n   <ol class=\"n\" start=\"5\" style=\"counter-reset:n 4\">\n    <li><b>Vaccinarea</b>: <span class=\"r\">antipneumococică și antigripală</span>.</li>\n    <li><b>Activitate sexuală</b>: pacienții cu <b>nitrați</b> nu iau concomitent <b>inhibitori de PDE-5</b> (ex. sildenafil) ➜ <span class=\"r\">hipotensiune arterială severă</span>.</li>\n    <li><b>Condusul</b>: mașini și motociclete se pot conduce dacă nu există simptome care distrag atenția.\n     <ul class=\"sub\"><li class=\"g\">în Marea Britanie: IC simptomatică sau FEVS &lt;40% = interdicție pentru camioane mari și autobuze</li></ul></li>\n   </ol>\n   <div class=\"trap\"><b class=\"t\">Grila 2023 (stil de viață)</b>Corecte: cântărire zilnică, vaccinare pneumococică și antigripală, restricție de sare, oprirea fumatului. Fals: exerciții de anduranță de nivel <u>intens</u> (corect: <b>scăzut</b>).</div>\n   <div class=\"why\"><b class=\"t\">De ce așa</b>Sarea reține apă (încărcare de volum). Greutatea zilnică e cel mai simplu „monitor” de retenție. Efortul ușor reantrenează mușchii, efortul izometric intens crește brusc postsarcina.</div>\n  </div>\n </div>\n</div></div>\n<div class=\"cols2\">\n <div class=\"card\"><h3><span class=\"k\">4</span>Monitorizarea<span class=\"bk\">carte p. 1073</span></h3><div class=\"b\">\n  <p>Starea clinică e variabilă, spitalizările lungi și repetate sunt frecvente, <b>durata medie de internare 5-10 zile</b>. Responsabilitatea e împărțită între îngrijirea primară și secundară. Elementele esențiale:</p>\n  <ol class=\"n\"><li><b>capacitatea funcțională</b> (clasa NYHA, test de efort, ecocardiografie)</li><li><b>statusul fluidelor</b> (greutate, evaluare clinică, creatinină și electroliți)</li><li><b>frecvența cardiacă</b> (ECG, Holter)</li></ol>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">5</span>Echipa multidisciplinară<span class=\"bk\">carte p. 1073</span></h3><div class=\"b\">\n  <p>Îngrijirea IC ar trebui făcută de o echipă multidisciplinară: <b>cardiolog</b> sau medic specializat în IC, <b>asistentă de IC</b>, dietetician, farmacist, terapeut ocupațional, fizioterapeut și <b>consilier în îngrijiri paliative</b>.</p>\n  <p>Informarea pacienților și a îngrijitorilor e vitală. Comunicarea include sfaturi despre <b>anxietate, depresie</b> și problemele legate de „<b>sfârșitul vieții</b>”.</p>\n </div></div>\n</div>",
+      "cards": 5,
+      "hot": [
+        "picat 2023"
+      ],
+      "reds": 9,
+      "figs": 0
+    },
+    {
+      "n": "10",
+      "col": [
+        "#2E5C8A",
+        "#1F4266",
+        "#B5CAE0",
+        "#EEF3F9"
+      ],
+      "title": "Medicamentele de bază: diuretice, IECA, ARA, BB, antialdosteronice, ARNI",
+      "sub": "Kumar, Cardiologie · carte p. 1073-1074",
+      "html": "<div class=\"cols2\">\n <div class=\"card\"><h3><span class=\"k\">1</span>Diureticele<span class=\"hot\">picat 2025</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1073</span></h3><div class=\"b\">\n  <ul class=\"a\">\n   <li>Cresc excreția renală de sare și apă prin <span class=\"r\">blocarea reabsorbției tubulare de sodiu și clor</span>.</li>\n   <li>Se dau pacienților cu <b>supraîncărcare de fluide</b>.</li>\n  </ul>\n  <div class=\"grp\">Clase</div>\n  <ul class=\"sub\"><li>de ansă: <span class=\"r\">furosemid, bumetanid</span></li><li>tiazidice: <span class=\"r\">bendroflumetiazidă, hidroclorotiazidă</span></li></ul>\n  <ul class=\"a\">\n   <li>Ameliorează dispneea și toleranța la efort, dar <span class=\"r\">dovezile privind efectul asupra supraviețuirii sunt limitate</span>.</li>\n   <li>IC severă: <span class=\"r\">poate fi necesară combinația ansă + tiazidic</span>, inclusiv <b>metolazona</b>.</li>\n   <li>Monitorizare regulată: electroliți și funcție renală (<span class=\"r\">risc de hipokaliemie și hipomagneziemie</span>).</li>\n  </ul>\n  <div class=\"trap\"><b class=\"t\">Grila 2025</b>Corecte: hipoK și hipoMg, supraviețuire cu dovezi limitate. Fals: „<u>secreția</u> tubulară” · bumetanid „tiazidic” · combinația „contraindicată”.</div>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">2</span>IECA<span class=\"hot\">picat 2021</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1073</span></h3><div class=\"b\">\n  <ul class=\"a\">\n   <li>Studiile <b>CONSENS, SOLVD</b>: ameliorează simptomele și <span class=\"r\">reduc semnificativ mortalitatea</span>.</li>\n   <li>Beneficiază și IC asimptomatică post-infarct.</li>\n   <li>Îmbunătățesc supraviețuirea în <span class=\"r\">toate clasele funcționale (NYHA I-IV)</span> și sunt recomandați la <span class=\"r\">toți pacienții la risc de IC</span>.</li>\n  </ul>\n  <div class=\"grp\">Efecte adverse principale (4)</div>\n  <ul class=\"sub\"><li class=\"r\">tusea</li><li class=\"r\">hipotensiunea arterială</li><li class=\"r\">hiperkaliemia</li><li class=\"r\">disfuncția renală</li></ul>\n  <div class=\"grp\">Contraindicații (3)</div>\n  <ul class=\"sub\"><li class=\"r\">stenoza de arteră renală</li><li class=\"r\">sarcina</li><li class=\"r\">antecedente de angioedem</li></ul>\n  <p style=\"margin-top:1mm\">Se inițiază în <b>doză mică</b>, crescută treptat, cu monitorizarea TA și a funcției renale.</p>\n  <div class=\"trap\"><b class=\"t\">Grila 2021</b>Fals: „ginecomastie” (e la spironolactonă) și „hipokaliemie” (e <b>hiper</b>).</div>\n </div></div>\n</div>\n<div class=\"cols3 grow\">\n <div class=\"card\"><h3><span class=\"k\">3</span>ARA<span class=\"bk\">carte p. 1073</span></h3><div class=\"b\">\n  <ul class=\"a\"><li><b>candesartan, losartan, valsartan</b></li><li><span class=\"r\">linia a doua la intoleranții la IECA</span></li><li><span class=\"r\">nu afectează metabolismul bradikininei și nu determină tuse</span></li><li><b>CHARM</b>-alternativ: candesartanul a redus spitalizările pentru IC vs placebo la intoleranții la IECA</li><li class=\"g\">alte studii: Val-HeFT, ELITE II</li><li>valsartan + sacubitril (inhibitor de neprilizină) = eficace în IC</li></ul>\n  <div class=\"why\"><b class=\"t\">De ce fără tuse</b>Tusea de la IECA vine din bradikinina nedegradată. ARA blochează receptorul, nu enzima, deci bradikinina nu se acumulează.</div>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">4</span>BB și antialdosteronice<span class=\"bk\">carte p. 1074</span></h3><div class=\"b\">\n  <ul class=\"a\"><li>BB îmbunătățesc statusul funcțional, scad morbiditatea și mortalitatea CV <span class=\"g\">(CIBIS, CIBIS II, MERIT-HF, COMET)</span></li><li><span class=\"r\">bisoprolol și carvedilol reduc mortalitatea în toate gradele de severitate</span></li><li><b>nebivolol</b>: IC stabilă ușoară sau moderată, <span class=\"r\">vârsta peste 70 de ani</span></li><li>în IC semnificativă: <b>doză mică</b>, crescută treptat, cu monitorizarea FC și TA</li></ul>\n  <div class=\"grp\">Antagoniști de aldosteron</div>\n  <ul class=\"sub\"><li><b>RALES</b>: spironolactona <span class=\"r\">−30% mortalitate totală</span> în IC severă, dar <span class=\"r\">ginecomastie sau durere mamară la 1 din 10 bărbați</span></li><li><b>EPHESUS</b>: eplerenona (IMA + IC) <span class=\"r\">−15% mortalitate totală, −21% moarte subită</span>, <span class=\"r\">fără ginecomastie</span></li></ul>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">5</span>ARNI<span class=\"bk\">carte p. 1074</span></h3><div class=\"b\">\n  <ul class=\"a\"><li>inhibitori de receptor de angiotensină și de neprilizină = <b>clasă nouă</b></li><li><span class=\"r\">dublă inhibiție: receptorul AT1 și sistemul natriuretic</span> (neprilizina degradează peptidele natriuretice)</li><li><b>PARADIGM-HF</b>: sacubitril/valsartan în IC simptomatică cu <span class=\"r\">FE redusă</span></li><li><span class=\"r\">superioritate față de IECA</span> în scăderea morbidității și mortalității</li></ul>\n  <div class=\"imp\">Oprești IECA cu 3 zile înainte de ARNI (Cadranul 30.25).</div>\n  <div class=\"why\"><b class=\"t\">De ce 3 zile</b>IECA și neprilizina degradează amândouă bradikinina. Împreună ar crește riscul de angioedem.</div>\n  <p class=\"g\" style=\"font-size:7.6pt;margin-top:1mm\">Explicația cu bradikinina e logica mea, nu e scrisă în carte.</p>\n </div></div>\n</div>",
+      "cards": 5,
+      "hot": [
+        "picat 2025",
+        "picat 2021"
+      ],
+      "reds": 27,
+      "figs": 0
+    },
+    {
+      "n": "11",
+      "col": [
+        "#3D6F6B",
+        "#2A4F4C",
+        "#B9D2CF",
+        "#EFF6F5"
+      ],
+      "title": "Cadranul 30.25 · Medicația folosită în IC",
+      "sub": "Kumar, Cardiologie · carte p. 1074 · tabel refăcut complet",
+      "html": "<div class=\"card grow\" style=\"--fs:8.7pt\"><h3><span class=\"k\">1</span>Cadranul 30.25 · Medicament, doză (inițială/maximă), precauții<span class=\"bk\">carte p. 1074</span></h3><div class=\"b\">\n <div class=\"tw\"><table style=\"--ts:8.6pt;line-height:1.24\">\n  <tr><th style=\"width:24%\">Medicament</th><th style=\"width:31%\">Doză (inițială / maximă)</th><th>Precauții</th></tr>\n  <tr><td class=\"sec\" colspan=\"3\">IECA / ARA</td></tr>\n  <tr><td>Ramipril</td><td>1,25-2,5 mg zilnic / 10 mg zilnic</td><td rowspan=\"8\"><span class=\"r\">Monitorizarea funcției renale</span> și utilizare cu prudență dacă <span class=\"r\">creatinina serică &gt;250 µmol/L (&gt;2,83 mg/dl)</span> sau <span class=\"r\">TA &lt;90 mmHg</span></td></tr>\n  <tr><td>Enalapril</td><td>2,5 mg zilnic / 10 mg × 2 zilnic</td></tr>\n  <tr><td>Captopril</td><td>6,25 mg × 3 zilnic / 50 mg × 3 zilnic</td></tr>\n  <tr><td>Candesartan</td><td>4 mg zilnic / 32 mg zilnic</td></tr>\n  <tr><td>Lisinopril</td><td>2,5-5 mg zilnic / 20-40 mg zilnic</td></tr>\n  <tr><td>Perindopril</td><td>2 mg zilnic / 8-16 mg zilnic</td></tr>\n  <tr><td>Valsartan</td><td>80 mg zilnic / 320 mg zilnic</td></tr>\n  <tr><td>Losartan</td><td>50 mg zilnic / 100 mg zilnic</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Beta-blocante</td></tr>\n  <tr><td>Bisoprolol</td><td>1,25 mg zilnic / 10 mg zilnic</td><td rowspan=\"4\">Cu precauție în <span class=\"r\">boli pulmonare obstructive, bradiaritmii</span>. <span class=\"r\">De evitat în IC acută</span>, până când pacientul este stabil cardiovascular.</td></tr>\n  <tr><td>Carvedilol</td><td>3,125 mg × 2 zilnic / 50 mg × 2 zilnic</td></tr>\n  <tr><td>Metoprolol succinat (CR/XL)</td><td>12,5-25 mg zilnic / 200 mg zilnic</td></tr>\n  <tr><td>Nebivolol</td><td>1,25 mg zilnic / 10 mg zilnic</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">ARNI</td></tr>\n  <tr><td>Sacubitril/valsartan</td><td>24/26-49/51 mg × 2 zilnic / 97/103 mg × [ilizibil] zilnic</td><td>Monitorizarea funcției renale, evaluare pentru hiperpotasemie. <span class=\"r\">Oprirea IECA cu 3 zile înainte</span>, oprirea ARA <b>în ziua</b> administrării.</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Diuretice</td></tr>\n  <tr><td>Furosemid</td><td>20-40 mg zilnic / 250-500 mg zilnic</td><td rowspan=\"2\">Monitorizarea funcției renale și evaluare pentru „hiperpotasemie” [așa scrie în cadran] și hipomagneziemie</td></tr>\n  <tr><td>Bumetanid</td><td>0,5-1,0 mg zilnic / 5-10 mg zilnic</td></tr>\n  <tr><td>Bendroflumetiazid</td><td>2,5 mg zilnic / 10 mg zilnic</td><td>Rareori sunt necesare peste 2,5 mg zilnic. <b>Eficiență redusă când eRFG &lt;30</b> mL/min/1,73 m²</td></tr>\n  <tr><td>Metolazonă</td><td>2,5 mg zilnic / 10 mg zilnic</td><td>Se folosește în <b>IC severă</b></td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Antagoniști de aldosteron</td></tr>\n  <tr><td>Spironolactonă</td><td>12,5-25 mg zilnic / 50 mg zilnic</td><td rowspan=\"2\">Funcția renală, <span class=\"r\">hiperpotasemie</span>, iar pentru spironolactonă <span class=\"r\">ginecomastie</span></td></tr>\n  <tr><td>Eplerenonă</td><td>25 mg zilnic / 50 mg zilnic</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Glicozide cardiace</td></tr>\n  <tr><td>Digoxin</td><td>0,125-0,25 mg zilnic (doză redusă la vârstnici sau în disfuncția renală)</td><td>Prudență în <b>disfuncția renală</b>, în <b>tulburări de conducere</b> și în asociere cu <b>amiodarona</b></td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Vasodilatatoare</td></tr>\n  <tr><td>Isosorbid dinitrat</td><td>20-40 mg × 3 zilnic</td><td rowspan=\"2\" class=\"g\">(fără precauții în cadran)</td></tr>\n  <tr><td>Hidralazină</td><td>37,5-75 mg × 3 zilnic</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Blocantele canalelor I<sub>f</sub></td></tr>\n  <tr><td>Ivabradină</td><td>5 mg zilnic / 7,5 mg × 2 zilnic</td><td>Prudență în <span class=\"r\">boala de nod sinusal și în bloc AV</span></td></tr>\n </table></div>\n <p class=\"g\" style=\"font-size:7.6pt;margin-top:1mm\">Abrevieri din carte: IECA, inhibitorii enzimei de conversie · ARA, antagoniștii receptorilor de angiotensină II · AV, atrioventricular · ARNI, inhibitorii de receptori de angiotensină și de neprilizină.</p>\n <div class=\"cols2\" style=\"gap:4mm\">\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce (cum citești tabelul)</b>Nu toci dozele. Tocește <b>coloana de precauții</b>, de acolo vin grilele: fiecare precauție vine din mecanism. IECA/ARA scad filtrarea și cresc K ➜ creatinină și TA. BB răresc ritmul și pot da bronhospasm ➜ bronhopatii, bradiaritmii, nu în faza acută. Antialdosteronicele rețin K ➜ hiperpotasemie (spironolactona e și antiandrogen ➜ ginecomastie). Ivabradina lovește nodul sinusal ➜ boală de nod, BAV.</div>\n  <div class=\"trap\"><b class=\"t\">Atenție la o contradicție din carte</b>La furosemid și bumetanid cadranul scrie „hiperpotasemie”, dar textul de la p. 1073 scrie „risc de <b>hipokaliemie</b>” la diuretice (grila 2025 a cerut hipokaliemie). La grilă mergi pe textul: diureticele de ansă dau <b>hipo</b>K. La ARNI doza maximă „97/103 mg × _ zilnic” are cifra lipsă în carte (logic ar fi × 2).</div>\n </div>\n</div></div>",
+      "cards": 1,
+      "hot": [],
+      "reds": 9,
+      "figs": 0
+    },
+    {
+      "n": "12",
+      "col": [
+        "#2E8B57",
+        "#1F6640",
+        "#B5DCC5",
+        "#EEF8F2"
+      ],
+      "title": "Fig. 30.57 · Stadiile IC și opțiunile de tratament",
+      "sub": "Kumar, Cardiologie · carte p. 1075 · figura citită din imaginea paginii",
+      "html": "<div class=\"card grow\"><h3><span class=\"k\">1</span>Fig. 30.57 · Stadiile IC și opțiuni de tratament pentru IC sistolică<span class=\"hot\">picat ×3 (2023, 2024, 2025)</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1075</span></h3><div class=\"b\">\n <svg class=\"fig\" viewBox=\"0 0 640 364\" font-family=\"Carlito\"><defs><marker id=\"pl12-stA\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#C97A12\"/></marker><marker id=\"pl12-stB\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#A0456E\"/></marker><marker id=\"pl12-stC\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#2E8B57\"/></marker><marker id=\"pl12-stD\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#2E5C8A\"/></marker></defs><rect x=\"10\" y=\"308\" width=\"630\" height=\"22\" fill=\"#FBE7B5\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"10\" y=\"308\" width=\"5\" height=\"22\" fill=\"#C97A12\"/><text x=\"20\" y=\"323\" font-size=\"12.5\" fill=\"#222\">Scăderea factorilor de risc, educarea pacientului și familiei</text><rect x=\"46\" y=\"286\" width=\"594\" height=\"22\" fill=\"#FBE7B5\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"46\" y=\"286\" width=\"5\" height=\"22\" fill=\"#C97A12\"/><text x=\"56\" y=\"301\" font-size=\"12.5\" fill=\"#222\">Tratamentul HTA, diabetului, dislipidemiei · IECA sau ARA la unii pacienți</text><rect x=\"82\" y=\"264\" width=\"558\" height=\"22\" fill=\"#F6D9E6\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"82\" y=\"264\" width=\"5\" height=\"22\" fill=\"#A0456E\"/><text x=\"92\" y=\"279\" font-size=\"12.5\" fill=\"#222\">IECA sau ARA la toți pacienții · beta-blocante la pacienți selectați</text><rect x=\"118\" y=\"242\" width=\"522\" height=\"22\" fill=\"#D9EFC9\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"118\" y=\"242\" width=\"5\" height=\"22\" fill=\"#2E8B57\"/><text x=\"128\" y=\"257\" font-size=\"12.5\" fill=\"#222\">IECA și beta-blocante la toți pacienții</text><rect x=\"154\" y=\"220\" width=\"486\" height=\"22\" fill=\"#D9EFC9\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"154\" y=\"220\" width=\"5\" height=\"22\" fill=\"#2E8B57\"/><text x=\"164\" y=\"235\" font-size=\"12.5\" fill=\"#222\">Restricție alimentară de sodiu, diuretice și digoxin</text><rect x=\"190\" y=\"198\" width=\"450\" height=\"22\" fill=\"#D9EFC9\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"190\" y=\"198\" width=\"5\" height=\"22\" fill=\"#2E8B57\"/><text x=\"200\" y=\"213\" font-size=\"12.5\" fill=\"#222\">Resincronizare cardiacă dacă este prezent blocul de ramură</text><rect x=\"226\" y=\"176\" width=\"414\" height=\"22\" fill=\"#D9EFC9\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"226\" y=\"176\" width=\"5\" height=\"22\" fill=\"#2E8B57\"/><text x=\"236\" y=\"191\" font-size=\"12.5\" fill=\"#222\">Revascularizare, chirurgie de valvă mitrală</text><rect x=\"262\" y=\"154\" width=\"378\" height=\"22\" fill=\"#D9EFC9\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"262\" y=\"154\" width=\"5\" height=\"22\" fill=\"#2E8B57\"/><text x=\"272\" y=\"169\" font-size=\"12.5\" fill=\"#222\">De considerat o echipă multidisciplinară</text><rect x=\"298\" y=\"132\" width=\"342\" height=\"22\" fill=\"#D9EFC9\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"298\" y=\"132\" width=\"5\" height=\"22\" fill=\"#2E8B57\"/><text x=\"308\" y=\"147\" font-size=\"12.5\" fill=\"#222\">Antagoniști de aldosteron</text><rect x=\"334\" y=\"110\" width=\"306\" height=\"22\" fill=\"#D6E4F2\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"334\" y=\"110\" width=\"5\" height=\"22\" fill=\"#2E5C8A\"/><text x=\"344\" y=\"125\" font-size=\"12.5\" fill=\"#222\">Agenți inotropi</text><rect x=\"370\" y=\"88\" width=\"270\" height=\"22\" fill=\"#D6E4F2\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"370\" y=\"88\" width=\"5\" height=\"22\" fill=\"#2E5C8A\"/><text x=\"380\" y=\"103\" font-size=\"12.5\" fill=\"#222\">VAD, transplant</text><rect x=\"406\" y=\"66\" width=\"234\" height=\"22\" fill=\"#D6E4F2\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"406\" y=\"66\" width=\"5\" height=\"22\" fill=\"#2E5C8A\"/><text x=\"416\" y=\"81\" font-size=\"12.5\" fill=\"#222\">Centru de îngrijiri paleative</text><rect x=\"0\" y=\"168\" width=\"86\" height=\"52\" rx=\"5\" fill=\"#FBE7B5\" stroke=\"#C97A12\" stroke-width=\"1.5\"/><text x=\"43.0\" y=\"183\" font-size=\"13\" font-weight=\"bold\" fill=\"#C97A12\" text-anchor=\"middle\">Stadiul A</text><text x=\"43.0\" y=\"196\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">Risc înalt,</text><text x=\"43.0\" y=\"209\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">fără simptome</text><path d=\"M24,220 L24,306\" stroke=\"#C97A12\" stroke-width=\"2\" marker-end=\"url(#pl12-stA)\" fill=\"none\"/><rect x=\"36\" y=\"92\" width=\"90\" height=\"66\" rx=\"5\" fill=\"#F6D9E6\" stroke=\"#A0456E\" stroke-width=\"1.5\"/><text x=\"81.0\" y=\"107\" font-size=\"13\" font-weight=\"bold\" fill=\"#A0456E\" text-anchor=\"middle\">Stadiul B</text><text x=\"81.0\" y=\"120\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">Boli cardiace</text><text x=\"81.0\" y=\"133\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">structurale,</text><text x=\"81.0\" y=\"146\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">fără simptome</text><path d=\"M96,158 L96,262\" stroke=\"#A0456E\" stroke-width=\"2\" marker-end=\"url(#pl12-stB)\" fill=\"none\"/><rect x=\"112\" y=\"22\" width=\"192\" height=\"66\" rx=\"5\" fill=\"#D9EFC9\" stroke=\"#2E8B57\" stroke-width=\"1.5\"/><text x=\"208.0\" y=\"37\" font-size=\"13\" font-weight=\"bold\" fill=\"#2E8B57\" text-anchor=\"middle\">Stadiul C</text><text x=\"208.0\" y=\"50\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">Boli cardiace structurale,</text><text x=\"208.0\" y=\"63\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">simptome în antecedente</text><text x=\"208.0\" y=\"76\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">sau în prezent</text><path d=\"M132,88 L132,240\" stroke=\"#2E8B57\" stroke-width=\"2\" marker-end=\"url(#pl12-stC)\" fill=\"none\"/><rect x=\"312\" y=\"0\" width=\"186\" height=\"52\" rx=\"5\" fill=\"#D6E4F2\" stroke=\"#2E5C8A\" stroke-width=\"1.5\"/><text x=\"405.0\" y=\"15\" font-size=\"13\" font-weight=\"bold\" fill=\"#2E5C8A\" text-anchor=\"middle\">Stadiul D</text><text x=\"405.0\" y=\"28\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">Simptome refractare necesitând</text><text x=\"405.0\" y=\"41\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#222\" text-anchor=\"middle\">intervenții speciale</text><path d=\"M348,52 L348,108\" stroke=\"#2E5C8A\" stroke-width=\"2\" marker-end=\"url(#pl12-stD)\" fill=\"none\"/><defs><linearGradient id=\"pl12-gs\"><stop offset=\"0\" stop-color=\"#ddd\"/><stop offset=\"1\" stop-color=\"#C01E1E\"/></linearGradient></defs><rect x=\"10\" y=\"338\" width=\"620\" height=\"5\" fill=\"url(#pl12-gs)\"/><path d=\"M630,334 L640,340.5 L630,347 z\" fill=\"#C01E1E\"/><text x=\"10\" y=\"358\" font-size=\"12\" font-weight=\"bold\">Generalist</text><text x=\"640\" y=\"358\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"end\">Specialist</text></svg>\n <p class=\"cap\">Redesenat după Fig. 30.57. Treptele se adună: un stadiu primește tot ce e pe treptele de sub el, plus treptele lui. IECA, inhibitorii enzimei de conversie · ARA, antagoniștii receptorilor de angiotensină II · VAD, dispozitiv de asistare ventriculară.</p>\n <div class=\"cols2\" style=\"gap:4mm\">\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b><b>A</b> = încă n-are boală de inimă, doar risc ➜ tratezi riscul. <b>B</b> = inima e deja modificată, dar fără simptome ➜ <span class=\"r\">IECA sau ARA la toți</span>, BB doar la unii. <b>C</b> = au apărut simptomele ➜ <span class=\"r\">IECA și BB la toți</span>, apoi sare, diuretice, digoxin, CRT dacă e bloc de ramură, revascularizare, echipă, antialdosteronice. <b>D</b> = refractar ➜ inotrope, <span class=\"r\">VAD, transplant</span>, paleație. Săgeata de jos: de la generalist spre specialist.</div>\n  <div class=\"trap\"><b class=\"t\">Ce a picat (3 grile)</b>2023 stadiul B ➜ <b>IECA sau ARA la toți</b>. 2025 stadiul C ➜ A, B, C, D corecte, E (VAD) fals, e la D. 2024 stadiul C ➜ fals „resincronizare la <u>toți</u>” (doar <b>dacă există bloc de ramură</b>) și fals VAD.</div>\n </div>\n</div></div>\n<div class=\"cols3\">\n <div class=\"card\"><h3><span class=\"k\">2</span>Glicozidele cardiace<span class=\"bk\">carte p. 1075</span></h3><div class=\"b\">\n  <ul class=\"a\"><li><b>Digoxinul</b> e indicat la pacienții cu <span class=\"r\">fibrilație atrială și IC</span>.</li><li>La IC simptomatică tratată cu IECA și BB se dă <b>mai puțin frecvent</b>, ca terapie asociată.</li><li>Studiul <b>DIG</b>: <span class=\"r\">a redus spitalizările</span>.</li><li>Subanaliza <b>ROCKET AF</b>: mortalitatea <span class=\"r\">poate fi, de fapt, crescută</span>.</li></ul>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">3</span>Vasodilatatoarele și nitrații<span class=\"bk\">carte p. 1075</span></h3><div class=\"b\">\n  <ul class=\"a\"><li><span class=\"r\">Hidralazină + nitrați</span> reduc <b>presarcina și postsarcina</b>.</li><li>Se folosesc la <span class=\"r\">intoleranții la IECA sau ARA</span>.</li><li><b>Veterans Administration Cooperative Study</b>: au îmbunătățit supraviețuirea în IC cronică.</li><li><b>A-HeFT</b>: au redus mortalitatea și spitalizările la pacienții <span class=\"r\">afro-americani</span>.</li></ul>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">4</span>Inotrope și vasopresoare<span class=\"bk\">carte p. 1075</span></h3><div class=\"b\">\n  <ul class=\"a\"><li>I.v., în <b>IC acută</b> cu <b>deteriorare hemodinamică severă</b> (Cadranul 30.29).</li><li>Determină ameliorare hemodinamică.</li><li><span class=\"r\">Nu s-a dovedit că scad mortalitatea pe termen lung</span> față de placebo.</li></ul>\n </div></div>\n</div>",
+      "cards": 4,
+      "hot": [
+        "picat ×3 (2023, 2024, 2025)"
+      ],
+      "reds": 10,
+      "figs": 1
+    },
+    {
+      "n": "13",
+      "col": [
+        "#C97A12",
+        "#94590B",
+        "#EED3AA",
+        "#FDF6EB"
+      ],
+      "title": "Alte medicamente, ivabradina, revascularizarea, miocardul hibernant",
+      "sub": "Kumar, Cardiologie · carte p. 1075-1076",
+      "html": "<div class=\"cols2\">\n <div class=\"card\" style=\"--fs:8.9pt\"><h3><span class=\"k\">1</span>Alte medicamente<span class=\"bk\">carte p. 1075</span></h3><div class=\"b\">\n  <ol class=\"n\">\n   <li><span class=\"r\">Toți pacienții spitalizați necesită anticoagulare profilactică.</span></li>\n   <li>IC <span class=\"r\">crește de patru ori riscul de AVC</span>.</li>\n   <li><b>Anticoagulante orale</b> la:\n    <ul class=\"sub\"><li>fibrilație atrială</li><li>ritm sinusal cu istoric de <b>tromboembolism, anevrism de VS sau tromb</b></li></ul></li>\n   <li>În boala cardiacă ischemică cunoscută: continui <b>antiplachetarele</b> (aspirină, clopidogrel) și <b>statina</b>.</li>\n   <li>Aritmiile sunt frecvente și pot da moarte subită, dar <b>nu există dovezi</b> că tratamentul aritmiilor ventriculare complexe crește supraviețuirea, iar <span class=\"r\">antiaritmicele pot crește mortalitatea</span>.\n    <ul class=\"sub\"><li><b>SCD-HeFT</b>: <span class=\"r\">amiodarona fără niciun beneficiu</span> față de placebo (disfuncție VS, IC ușoară sau moderată)</li><li>spre deosebire de <span class=\"r\">ICD, care a redus mortalitatea cu 23%</span></li><li>IC cu aritmii ventriculare simptomatice ➜ evaluare pentru <b>ICD</b></li></ul></li>\n  </ol>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">2</span>Ivabradina<span class=\"bk\">carte p. 1075</span></h3><div class=\"b\">\n  <ul class=\"a\">\n   <li>Inhibă <span class=\"r\">canalele I<sub>f</sub> din nodul sinoatrial</span> ➜ <span class=\"r\">scade selectiv frecvența cardiacă fără să influențeze TA</span>.</li>\n   <li>În IC, FC crescută are consecințe CV mai grave.</li>\n   <li>Studiul <b>SHIFT</b>: a scăzut decesele CV și spitalizările pentru IC în IC cronică cu disfuncție VS (<span class=\"r\">FEVS ≤35%</span>) <span class=\"r\">în ritm sinusal</span>.</li>\n  </ul>\n  <div class=\"grp\">Când se folosește (pacient în ritm sinusal)</div>\n  <ul class=\"sub\"><li>FC rămâne crescută <b>deși ia beta-blocante</b></li><li>sau <b>nu tolerează beta-blocantele</b></li></ul>\n  <div class=\"why\"><b class=\"t\">De ce „ritm sinusal”</b>Ivabradina lucrează doar pe nodul sinusal. În FA ritmul nu mai vine de acolo, deci n-are pe ce acționa.</div>\n  <div class=\"trap\"><b class=\"t\">Capcane posibile</b>ivabradina „scade TA” (fals) · „în FA” (fals) · FEVS „≤45%” (prag mutat, corect ≤35%).</div>\n </div></div>\n</div>\n<div class=\"card\"><h3><span class=\"k\">3</span>Tratamentul non-farmacologic: revascularizarea<span class=\"bk\">carte p. 1075</span></h3><div class=\"b\">\n <div class=\"cols2 w1\" style=\"gap:4mm\">\n  <div>\n   <p>Boala coronariană e cea mai frecventă cauză de IC, dar <b>rolul revascularizării nu este clarificat</b>.</p>\n   <p>Pacienții cu <b>angină și disfuncție VS</b> au mortalitate operatorie mai mare (<span class=\"r\">10-20%</span>), dar <span class=\"r\">au cel mai mult de câștigat ulterior</span>, deoarece simptomele și prognosticul se ameliorează.</p>\n  </div>\n  <div><div class=\"grp\" style=\"margin-top:0\">Înainte de chirurgie se iau în considerare</div>\n   <ul class=\"sub\"><li>simptomele</li><li>vârsta</li><li>comorbiditățile</li><li>dovada <b>ischemiei miocardice reversibile</b></li></ul></div>\n </div>\n</div></div>\n<div class=\"card grow\" style=\"--fs:8.7pt\"><h3><span class=\"k\">4</span>Miocardul hibernant și miocardul siderat<span class=\"bk\">carte p. 1075-1076</span></h3><div class=\"b\">\n <div class=\"tw\"><table style=\"--ts:8.5pt\">\n  <tr><th style=\"width:16%\"></th><th style=\"width:42%\">Miocard <span class=\"r\">hibernant</span></th><th>Miocard <span class=\"r\">siderat</span> (stunned)</th></tr>\n  <tr><td><b>Definiția</b></td><td><span class=\"r\">disfuncție reversibilă a VS determinată de boala coronariană cronică</span>, care <span class=\"r\">răspunde pozitiv la testul de stres cu inotrope</span> ➜ miocard viabil, recuperabil după revascularizare</td><td><span class=\"r\">disfuncție ventriculară reversibilă care persistă după un episod de ischemie, deși fluxul sanguin a revenit la normal</span></td></tr>\n  <tr><td><b>Mecanismul</b></td><td>perfuzie scăzută, suficientă doar pentru a menține viabilitatea · consecința <b>episoadelor repetate de siderare</b> (ex. efort fizic repetat la coronarian)</td><td><b>nepotrivire (mismatch)</b> între flux (normal) și funcție (scăzută)</td></tr>\n  <tr><td><b>Fluxul</b></td><td>scăzut cronic</td><td>revenit la normal</td></tr>\n </table></div>\n <svg class=\"fig\" viewBox=\"0 0 600 70\" font-family=\"Carlito\" style=\"margin-top:2mm\">\n  <defs><marker id=\"pl13-a13\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#94590B\"/></marker></defs>\n  <g font-size=\"12\" text-anchor=\"middle\">\n   <rect x=\"0\" y=\"14\" width=\"150\" height=\"40\" rx=\"5\" fill=\"#FDF6EB\" stroke=\"#C97A12\"/><text x=\"75\" y=\"31\">episod de ischemie,</text><text x=\"75\" y=\"46\">flux revenit</text>\n   <rect x=\"210\" y=\"14\" width=\"150\" height=\"40\" rx=\"5\" fill=\"#FDF6EB\" stroke=\"#C97A12\"/><text x=\"285\" y=\"31\" font-weight=\"bold\">miocard siderat</text><text x=\"285\" y=\"46\">(mismatch)</text>\n   <rect x=\"430\" y=\"14\" width=\"170\" height=\"40\" rx=\"5\" fill=\"#FDF6EB\" stroke=\"#C97A12\"/><text x=\"515\" y=\"31\" font-weight=\"bold\">miocard hibernant</text><text x=\"515\" y=\"46\">(flux scăzut cronic)</text>\n  </g>\n  <line x1=\"150\" y1=\"34\" x2=\"206\" y2=\"34\" stroke=\"#94590B\" stroke-width=\"2\" marker-end=\"url(#pl13-a13)\"/>\n  <line x1=\"360\" y1=\"34\" x2=\"426\" y2=\"34\" stroke=\"#94590B\" stroke-width=\"2\" marker-end=\"url(#pl13-a13)\"/>\n  <text x=\"393\" y=\"10\" font-size=\"11\" fill=\"#94590B\" text-anchor=\"middle\">episoade repetate</text>\n </svg>\n <div class=\"cols2\" style=\"gap:4mm\">\n  <div>\n   <ul class=\"a\"><li>Prevalența se estimează după cât de des se ameliorează cinetica regională după revascularizare: <span class=\"r\">hibernant la 33%</span> din coronarieni.</li><li>Se identifică prin: <b>eco de stres, imagistică nucleară, IRM și PET</b>.</li></ul>\n  </div>\n  <div class=\"why\" style=\"margin-top:0\"><b class=\"t\">De ce contează clinic</b>Disfuncția din hibernare și siderare poate fi <b>atribuită greșit necrozei și cicatricii</b>, care nu se pot trata. Spre deosebire de ele, hibernantul și sideratul <b>răspund la revascularizarea coronariană</b>.</div>\n </div>\n</div></div>",
+      "cards": 4,
+      "hot": [],
+      "reds": 17,
+      "figs": 1
+    },
+    {
+      "n": "14",
+      "col": [
+        "#6B4C9A",
+        "#4E3474",
+        "#C7B8DE",
+        "#F3EFF9"
+      ],
+      "title": "CRT, ICD și transplantul cardiac",
+      "sub": "Kumar, Cardiologie · carte p. 1076 · Fig. 30.58 · Cadranele 30.26 și 30.27",
+      "html": "<div class=\"card\" style=\"--fs:8.7pt\"><h3><span class=\"k\">1</span>Terapia de resincronizare cardiacă (CRT) sau ICD<span class=\"hot\">picat ×2 (2021, 2023)</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1076</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"grid-template-columns:2fr 1fr;gap:4mm\">\n  <div>\n   <ol class=\"n\">\n    <li><b>Ce este</b>: <span class=\"r\">stimulare simultană în ambii ventriculi</span> (biventriculară), cu un electrod în <b>VD</b> și altul în <b>sinusul coronarian</b> pentru VS (Fig. 30.58).</li>\n    <li><b>Cui</b>: se asociază tratamentului medical optim la <span class=\"r\">disfuncție VS semnificativă și QRS prelungit (bloc de ramură stânga)</span>.</li>\n    <li><b>Ce face</b>:\n     <ul class=\"sub\"><li><span class=\"r\">poate reversa procesul de remodelare ventriculară</span></li><li><span class=\"r\">poate reduce regurgitarea mitrală funcțională</span></li><li><span class=\"r\">poate îmbunătăți funcția VS</span></li></ul></li>\n    <li><b>Dovezi</b>: <b>CARE-HF, COMPANION</b> ➜ mai puține simptome și evenimente, <span class=\"r\">scăderea mortalității în clasele III și IV NYHA</span>. Similar în studii recente la IC ușoară sau fără simptome.</li>\n    <li><b>CRT-D</b>: majoritatea pacienților cu CRT au și criterii de ICD ➜ dispozitiv combinat.</li>\n    <li>IC în stadiu final (<b>NYHA IV</b>) sau comorbidități care scurtează mult viața ➜ <b>în general nu sunt candidați la ICD</b>.</li>\n   </ol>\n  </div>\n  <div>\n   <svg class=\"fig\" viewBox=\"0 0 240 200\" font-family=\"Carlito\">\n    <path d=\"M60,40 Q30,90 70,160 Q120,200 170,160 Q215,110 180,45 Q120,10 60,40 z\" fill=\"#F3EFF9\" stroke=\"#6B4C9A\" stroke-width=\"2\"/>\n    <line x1=\"120\" y1=\"30\" x2=\"125\" y2=\"185\" stroke=\"#6B4C9A\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n    <text x=\"80\" y=\"110\" font-size=\"14\" font-weight=\"bold\" fill=\"#4E3474\">VD</text><text x=\"150\" y=\"110\" font-size=\"14\" font-weight=\"bold\" fill=\"#4E3474\">VS</text>\n    <text x=\"70\" y=\"62\" font-size=\"12\" fill=\"#4E3474\">AD</text>\n    <path d=\"M20,0 C40,40 60,80 88,150\" fill=\"none\" stroke=\"#C01E1E\" stroke-width=\"3\"/><circle cx=\"88\" cy=\"150\" r=\"5\" fill=\"#C01E1E\"/>\n    <path d=\"M30,0 C50,30 70,45 82,60\" fill=\"none\" stroke=\"#C01E1E\" stroke-width=\"3\"/><circle cx=\"82\" cy=\"60\" r=\"5\" fill=\"#C01E1E\"/>\n    <path d=\"M40,0 C100,15 170,30 195,95\" fill=\"none\" stroke=\"#C01E1E\" stroke-width=\"3\"/><circle cx=\"195\" cy=\"95\" r=\"5\" fill=\"#C01E1E\"/>\n    <text x=\"96\" y=\"168\" font-size=\"10.5\" fill=\"#8b1313\">electrod VD (+ ICD)</text><text x=\"150\" y=\"24\" font-size=\"10.5\" fill=\"#8b1313\">sinus coronarian ➜ VS</text>\n   </svg>\n   <p class=\"cap\">Schemă după Fig. 30.58 (stimulator biventricular cu defibrilator, CRT-D). În carte e o radiografie cu sondele în AD, VD (cu ICD) și VS.</p>\n  </div>\n </div>\n <div class=\"trap\"><b class=\"t\">Grilele 2021 și 2023</b>Fals: CRT în „AD și VD” (corect: ambii ventriculi) · „agravează remodelarea” · „nu influențează regurgitarea mitrală” · bloc de ramură „dreaptă”. Corect: clasele III și IV NYHA.</div>\n</div></div>\n<div class=\"card\" style=\"--fs:8.7pt\"><h3><span class=\"k\">2</span>Transplantul cardiac<span class=\"bk\">carte p. 1076</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"gap:4mm\">\n  <div>\n   <ul class=\"a\"><li><span class=\"r\">Tratamentul de elecție</span> la pacienții <b>mai tineri</b> cu IC severă ireductibilă și <span class=\"r\">speranță de viață &lt;6 luni</span>.</li><li>Supraviețuire (receptori bine selectați): <span class=\"r\">&gt;90% la 1 an și 75% la 5 ani</span>. Calitatea vieții se îmbunătățește dramatic. Disponibilitate limitată.</li></ul>\n  </div>\n  <div>\n   <div class=\"grp\" style=\"margin-top:0\">Grefa nu funcționează ca o inimă normală (denervare)</div>\n   <ul class=\"sub\"><li>↑ frecvența cardiacă de repaus</li><li>pierderea variabilității diurne a TA</li><li>reglarea afectată a SRAA</li><li>sindromul de „<b>inimă rigidă</b>” (rejet, denervare, leziuni ischemice la recoltare și implantare)</li><li>inimă donatoare prea mică ➜ ↑ presiunile drepte și stângi</li></ul>\n  </div>\n </div>\n</div></div>\n<div class=\"cols2 grow\" style=\"--fs:8.6pt\">\n <div class=\"card\"><h3><span class=\"k\">3</span>Cadranul 30.26 · Complicațiile transplantului<span class=\"bk\">carte p. 1076</span></h3><div class=\"b\">\n  <div class=\"grp\" style=\"margin-top:0\">Rejetul alogrefei</div>\n  <ul class=\"sub\"><li>umoral · vascular · mediat celular</li></ul>\n  <div class=\"grp\">Infecții</div>\n  <ul class=\"sub\"><li><b>precoce</b>: germeni de spital (stafilococi, bacterii Gram-negative)</li><li><b>tardive (2-6 luni)</b>: oportuniști (toxoplasmoză, CMV, fungi, <i>Pneumocystis</i>)</li></ul>\n  <div class=\"grp\">Altele</div>\n  <ul class=\"sub\"><li>vasculopatie de alogrefă</li><li>hipertensiune arterială · hipercolesterolemie · cancer</li></ul>\n  <div class=\"imp\" style=\"font-weight:normal\">Multe (infecții, cancer, HTA, hiperlipidemie) țin de <b>imunosupresie</b>. <b>Ateroscleroza coronariană a alogrefei</b> = principala cauză de eșec pe termen lung, la <b>30-50% la 5 ani</b>, prin rejet „vascular” plus HTA și hiperlipidemie.</div>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">4</span>Cadranul 30.27 · Contraindicațiile transplantului<span class=\"hot\">picat 2021</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1076</span></h3><div class=\"b\">\n  <ol class=\"n\"><li>Vârsta &gt;60 ani (diferă între centre)</li><li>Exces de alcool sau droguri</li><li>Boală psihică <span class=\"r\">necontrolată</span></li><li>Infecție <span class=\"r\">necontrolată</span></li><li>Insuficiență renală sau hepatică severe</li><li><span class=\"r\">Rezistențe vasculare pulmonare crescute</span></li><li>Boală sistemică cu afectare multiorganică</li><li>Cancer tratat, în remisiune, dar cu <b>&lt;5 ani</b> de urmărire</li><li>Tromboembolism recent</li><li>Altă boală cu prognostic sever</li></ol>\n  <div class=\"imp\">Absolute: creșterea rezistențelor vasculare pulmonare și cancerul activ.</div>\n  <div class=\"trap\"><b class=\"t\">Grila 2021</b>Fals: boală psihică sau infecție „<u>controlată</u>”.</div>\n </div></div>\n</div>",
+      "cards": 4,
+      "hot": [
+        "picat ×2 (2021, 2023)",
+        "picat 2021"
+      ],
+      "reds": 12,
+      "figs": 1
+    },
+    {
+      "n": "15",
+      "col": [
+        "#2E5C8A",
+        "#1F4266",
+        "#B5CAE0",
+        "#EEF3F9"
+      ],
+      "title": "Insuficiența cardiacă acută: definiție, cauze, sindroame, diagnostic",
+      "sub": "Kumar, Cardiologie · carte p. 1076-1077 · Cadranul 30.28",
+      "html": "<div class=\"cols2\">\n <div class=\"card\"><h3><span class=\"k\">1</span>Definiție și prognostic<span class=\"bk\">carte p. 1076</span></h3><div class=\"b\">\n  <p><b>ICA</b> = <span class=\"r\">debutul rapid al simptomelor și semnelor de IC</span>, prin funcție cardiacă anormală care <span class=\"r\">crește presiunile de umplere</span> ➜ dispnee severă prin lichid în spațiul interstițial și alveolar (<b>edem pulmonar</b>).</p>\n  <div class=\"row\" style=\"margin-top:2mm\"><div class=\"stat red\"><b>~10%</b>mortalitate la 60 de zile</div><div class=\"stat red\"><b>35%</b>deces sau respitalizare la 60 de zile</div></div>\n  <div class=\"row\" style=\"margin-top:2mm\"><div class=\"stat red\"><b>12% ➜ 30%</b>EPA: mortalitate în spital, apoi la 12 luni</div><div class=\"stat\"><b>&gt;65 ani</b>cauza principală de spitalizare</div></div>\n  <div class=\"grp\">Indicatori de prognostic nefavorabil</div>\n  <ul class=\"sub\"><li><span class=\"r\">presiunea capilară pulmonară blocată &gt;16 mmHg</span></li><li>sodiu seric scăzut</li><li>dimensiune telediastolică VS crescută la eco</li><li>consum miocardic de oxigen scăzut</li></ul>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">2</span>Etiologia ICA (similară cu ICC)<span class=\"bk\">carte p. 1076</span></h3><div class=\"b\">\n  <ol class=\"n\">\n   <li><b>Boală cardiacă ischemică</b>: SCA sau o complicație a infarctului (ruptură de mușchi papilari, defect septal ventricular) care necesită chirurgie.</li>\n   <li><b>Valvulopatii</b>: regurgitări în <b>endocardita infecțioasă</b> sau <b>tromboza protezelor</b>.\n    <ul class=\"sub\"><li><span class=\"r\">Disecția de aortă toracică poate determina regurgitare aortică severă.</span></li></ul></li>\n   <li><b>HTA</b>: episoade de edem pulmonar „<span class=\"r\">flash</span>”, deși funcția sistolică VS e păstrată.</li>\n   <li><b>Boala renală acută și cronică</b>: edem pulmonar prin încărcare cu fluide și scăderea excreției.</li>\n   <li><b>Fibrilația atrială</b>: frecvent asociată, poate necesita <b>cardioversie de urgență</b>.</li>\n  </ol>\n  <div class=\"trap\"><b class=\"t\">Grila 2023 (îndoielnică pentru acest subcapitol)</b>„Disecția de aortă poate determina regurgitare aortică severă” e aici, dar grila pare să vină mai ales din subcapitolul despre valva aortică.</div>\n </div></div>\n</div>\n<div class=\"card\"><h3><span class=\"k\">3</span>Cadranul 30.28 · Sindroame clinice în ICA<span class=\"bk\">carte p. 1077</span></h3><div class=\"b\">\n <div class=\"tw\"><table style=\"--ts:8.8pt\">\n  <tr><th style=\"width:27%\">Tip</th><th>Tablou clinic</th></tr>\n  <tr><td><b>Decompensarea acută a IC cronice</b></td><td>manifestări ușoare-moderate de IC, ex. dispnee</td></tr>\n  <tr><td><b>ICA hipertensivă</b></td><td><span class=\"r\">TA crescută, funcție VS păstrată</span>, edem pulmonar la radiografie</td></tr>\n  <tr><td><b>Edem pulmonar acut</b></td><td>tahipnee, ortopnee, raluri subcrepitante, <span class=\"r\">SaO₂ &lt;90% în aer atmosferic</span>, edem pulmonar la radiografie</td></tr>\n  <tr><td><b>Șoc cardiogen</b></td><td><span class=\"r\">TA sistolică &lt;90 mmHg</span>, „TA medie &gt;30 mmHg” [așa scrie în carte, probabil o scădere a TA medii cu &gt;30 mmHg], <span class=\"r\">diureză &lt;0,5 ml/kg pe oră</span>, FC &gt;60 b.p.m.</td></tr>\n  <tr><td><b>IC cu debit cardiac crescut</b></td><td><span class=\"r\">periferie caldă</span>, congestie pulmonară, TA poate fi scăzută, ex. <b>șoc septic</b></td></tr>\n  <tr><td><b>IC dreaptă</b></td><td>debit scăzut, <span class=\"r\">PVJ crescută, hepatomegalie, hipotensiune</span></td></tr>\n </table></div>\n <p class=\"g\" style=\"font-size:7.8pt;margin-top:1mm\">Modificat după Societatea Europeană de Cardiologie. În practică se folosesc și <b>scorul Killip</b> (evaluare clinică cardiorespiratorie) și <b>clasificarea Forrester</b> (cateterism cardiac drept), cu informații terapeutice și prognostice.</p>\n</div></div>\n<div class=\"cols2 grow\">\n <div class=\"card\"><h3><span class=\"k\">4</span>Fiziopatologia ICA<span class=\"bk\">carte p. 1077</span></h3><div class=\"b\">\n  <ul class=\"a\"><li>Similară cu ICC: activarea <b>axei renină-angiotensină-aldosteron</b> și a <b>sistemului nervos simpatic</b>.</li><li>Ischemia prelungită (ex. SCA) ➜ <span class=\"r\">miocard siderat</span>, care agravează disfuncția dar <b>poate răspunde la suport inotrop</b>.</li><li>Ischemie persistentă ➜ miocard <span class=\"r\">hibernant</span> (funcție scăzută persistent prin flux scăzut), recuperabil prin <b>revascularizare eficientă</b>.</li></ul>\n </div></div>\n <div class=\"card\"><h3><span class=\"k\">5</span>Diagnosticul ICA: investigațiile inițiale în UPU<span class=\"bk\">carte p. 1077</span></h3><div class=\"b\">\n  <ol class=\"n\">\n   <li><b>ECG cu 12 derivații</b>: SCA, HVS, FA, valvulopatii, bloc de ramură stâng.</li>\n   <li><b>Radiografie toracică</b>: cardiomegalie, edem pulmonar, revărsate pleurale, boală non-cardiacă.</li>\n   <li><b>Analize</b>: creatinină, electroliți, hemoleucogramă, glicemie, enzime cardiace, <b>CRP</b>, <b>D-dimeri</b>.</li>\n   <li><span class=\"r\">BNP &gt;100 pg/ml sau NT-proBNP &gt;300 pg/ml</span> sugerează IC.</li>\n   <li><b>ETT fără întârziere</b>, pentru confirmare și, dacă se poate, cauză.</li>\n  </ol>\n  <p style=\"margin-top:1mm\">Dacă investigațiile de bază confirmă ICA, se inițiază tratamentul.</p>\n </div></div>\n</div>",
+      "cards": 5,
+      "hot": [],
+      "reds": 14,
+      "figs": 0
+    },
+    {
+      "n": "16",
+      "col": [
+        "#2E8B57",
+        "#1F6640",
+        "#B5DCC5",
+        "#EEF8F2"
+      ],
+      "title": "ICA: obiective, algoritmul după TA sistolică, tratamentul",
+      "sub": "Kumar, Cardiologie · carte p. 1077-1078 · Fig. 30.59",
+      "html": "<div class=\"card\"><h3><span class=\"k\">1</span>Obiectivele tratamentului ICA<span class=\"hot\">picat 2026</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1077</span></h3><div class=\"b\">\n <div class=\"cols2 w1\" style=\"gap:4mm\">\n  <ol class=\"n\"><li><span class=\"r\">ameliorarea imediată a simptomelor și stabilizarea hemodinamică (cu beneficii pe termen scurt)</span></li><li><span class=\"r\">scăderea duratei de spitalizare și a respitalizărilor</span></li><li><span class=\"r\">reducerea mortalității prin insuficiență cardiacă</span></li></ol>\n  <div class=\"trap\" style=\"margin-top:0\"><b class=\"t\">Grila 2026</b>Fals: stabilizarea hemodinamică cu beneficii pe termen <u>lung</u>. În carte: pe termen <b>scurt</b>.</div>\n </div>\n</div></div>\n<div class=\"card grow\"><h3><span class=\"k\">2</span>Fig. 30.59 · Algoritm pentru ICA cu disfuncție sistolică<span class=\"hot\">picat 2022</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1077</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"grid-template-columns:1.85fr 1fr;gap:4mm\">\n  <div>\n  <svg class=\"fig\" viewBox=\"0 0 470 420\" font-family=\"Carlito\">\n   <defs><marker id=\"pl16-a16\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1F6640\"/></marker></defs>\n   <g fill=\"none\" stroke=\"#1F6640\" stroke-width=\"1.8\">\n    <path d=\"M235,30 L235,46\" marker-end=\"url(#pl16-a16)\"/>\n    <path d=\"M235,106 L235,118 L75,118 L75,130\" marker-end=\"url(#pl16-a16)\"/><path d=\"M235,118 L235,130\" marker-end=\"url(#pl16-a16)\"/><path d=\"M235,118 L395,118 L395,130\" marker-end=\"url(#pl16-a16)\"/>\n    <path d=\"M75,160 L75,172\" marker-end=\"url(#pl16-a16)\"/><path d=\"M235,160 L235,172\" marker-end=\"url(#pl16-a16)\"/><path d=\"M395,160 L395,172\" marker-end=\"url(#pl16-a16)\"/>\n    <path d=\"M235,250 L235,272\" marker-end=\"url(#pl16-a16)\"/>\n    <path d=\"M75,250 L75,342\" marker-end=\"url(#pl16-a16)\"/>\n    <path d=\"M75,300 L158,300\" marker-end=\"url(#pl16-a16)\"/>\n    <path d=\"M395,262 L395,300 L314,300\" marker-end=\"url(#pl16-a16)\"/>\n    <path d=\"M235,350 L235,375 L152,375\" marker-end=\"url(#pl16-a16)\"/>\n   </g>\n   <g font-size=\"13\" text-anchor=\"middle\">\n    <rect x=\"100\" y=\"0\" width=\"270\" height=\"30\" fill=\"#F4F4F4\" stroke=\"#555\"/><text x=\"235\" y=\"20\" font-weight=\"bold\">ICA cu disfuncție sistolică</text>\n    <rect x=\"100\" y=\"48\" width=\"270\" height=\"58\" fill=\"#D6E4F2\" stroke=\"#2E5C8A\"/><text x=\"235\" y=\"66\" class=\"r\" fill=\"#C01E1E\" font-weight=\"bold\">Oxigen / CPAP</text><text x=\"235\" y=\"82\" fill=\"#C01E1E\" font-weight=\"bold\">Furosemid ± vasodilatator</text><text x=\"235\" y=\"98\">Evaluare clinică (în vederea terapiei)</text>\n    <rect x=\"10\" y=\"132\" width=\"130\" height=\"28\" fill=\"#EEF8F2\" stroke=\"#2E8B57\"/><text x=\"75\" y=\"151\" font-weight=\"bold\">TAS &gt;100 mmHg</text>\n    <rect x=\"170\" y=\"132\" width=\"130\" height=\"28\" fill=\"#EEF8F2\" stroke=\"#2E8B57\"/><text x=\"235\" y=\"151\" font-weight=\"bold\">TAS 85-100 mmHg</text>\n    <rect x=\"330\" y=\"132\" width=\"130\" height=\"28\" fill=\"#FFF1F1\" stroke=\"#C01E1E\"/><text x=\"395\" y=\"151\" font-weight=\"bold\" fill=\"#C01E1E\">TAS &lt;85 mmHg</text>\n    <rect x=\"10\" y=\"174\" width=\"130\" height=\"76\" fill=\"#FFF8DC\" stroke=\"#C97A12\"/><text x=\"75\" y=\"192\" font-weight=\"bold\">Vasodilatatoare</text><text x=\"75\" y=\"208\">(NTG/nitrați,</text><text x=\"75\" y=\"224\">nitroprusiat,</text><text x=\"75\" y=\"240\">BNP)</text>\n    <rect x=\"170\" y=\"174\" width=\"130\" height=\"76\" fill=\"#FFF8DC\" stroke=\"#C97A12\"/><text x=\"235\" y=\"192\" font-weight=\"bold\">Vasodilatatoare</text><text x=\"235\" y=\"208\">și/sau inotrope</text><text x=\"235\" y=\"224\">(dobutamină, PDEI</text><text x=\"235\" y=\"240\">sau levosimendan)</text>\n    <rect x=\"330\" y=\"174\" width=\"130\" height=\"88\" fill=\"#FFF1F1\" stroke=\"#C01E1E\"/><text x=\"395\" y=\"191\">Încărcare de volum?</text><text x=\"395\" y=\"207\" fill=\"#C01E1E\" font-weight=\"bold\">Inotrope și/sau</text><text x=\"395\" y=\"223\" fill=\"#C01E1E\" font-weight=\"bold\">vasopresoare:</text><text x=\"395\" y=\"239\" fill=\"#C01E1E\" font-weight=\"bold\">dopamină și/sau</text><text x=\"395\" y=\"255\" fill=\"#C01E1E\" font-weight=\"bold\">noradrenalină</text>\n    <rect x=\"160\" y=\"274\" width=\"152\" height=\"76\" fill=\"#FCE9DD\" stroke=\"#C97A12\"/><text x=\"236\" y=\"292\" font-weight=\"bold\">Fără răspuns:</text><text x=\"236\" y=\"308\">intensificarea</text><text x=\"236\" y=\"324\">suportului inotrop · suport</text><text x=\"236\" y=\"340\">mecanic circulator</text>\n    <rect x=\"10\" y=\"344\" width=\"140\" height=\"62\" fill=\"#FCE9DD\" stroke=\"#C97A12\"/><text x=\"80\" y=\"362\" font-weight=\"bold\">Răspuns favorabil:</text><text x=\"80\" y=\"378\">tratament oral,</text><text x=\"80\" y=\"394\">furosemid, IECA</text>\n   </g>\n  </svg>\n  <p class=\"cap\">Redesenat după Fig. 30.59 (după ESC 2005). Cheie: NTG = nitroglicerină · PDEI = inhibitor de fosfodiesterază · BNP = peptid natriuretic tip B (ex. nesiritidă) · CPAP = presiune pozitivă continuă · TAS = TA sistolică.</p>\n  </div>\n  <div>\n   <div class=\"why\" style=\"margin-top:0\"><b class=\"t\">Ce înseamnă și de ce</b>Toți primesc <b>oxigen și furosemid</b>. Apoi decide <b>tensiunea</b>:\n    <ul class=\"sub\" style=\"margin-left:0\"><li>TA bună (&gt;100) suportă <b>vasodilatatoare</b>, care descarcă inima</li><li>TA la limită (85-100): vasodilatatoare și/sau inotrope</li><li>TA mică (&lt;85): nu mai poți dilata, trebuie crescută presiunea: <b>volum?</b>, apoi <b>dopamină și/sau noradrenalină</b></li><li>fără răspuns: mai mult inotrop și suport mecanic</li></ul></div>\n   <div class=\"trap\"><b class=\"t\">Grila 2022 (TAS &lt;85)</b>Corecte: oxigen/CPAP, furosemid, încărcare de volum, dopamină și/sau noradrenalină. Fals: <u>nitrați</u> (coloana cu TA mare, iar GTN cere TA &gt;85-90).</div>\n  </div>\n </div>\n</div></div>\n<div class=\"card\"><h3><span class=\"k\">3</span>Cum se tratează ICA (textul cărții)<span class=\"bk\">carte p. 1077-1078</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"gap:4mm\">\n  <ol class=\"n\">\n   <li><b>Zonă de supraveghere intensivă</b>: temperatură, FC, TA repetat, monitorizare cardiacă.</li>\n   <li><span class=\"r\">Toți pacienții necesită anticoagulare profilactică cu HGMM.</span></li>\n   <li>Deteriorare hemodinamică ➜ linie arterială (TA invazivă, gaze), cateter venos central (medicație i.v., inotrop, PVC), cateterizarea arterei pulmonare (debit/index cardiac, vasoconstricție, presiune capilară blocată).</li>\n   <li><b>Terapia inițială</b>: <span class=\"r\">oxigen și diuretice (ex. furosemid 50 mg i.v.)</span>.</li>\n  </ol>\n  <ol class=\"n\" start=\"5\" style=\"counter-reset:n 4\">\n   <li><b>Nitrați i.v.</b> (ischemie concomitentă sau HTA severă) ➜ monitorizare atentă obligatorie a TA (ex. GTN 10-200 µg/min).</li>\n   <li><b>Inotrop</b> (dobutamină, inhibitori de PDE, levosimendan) se adaugă celor care nu răspund la terapia inițială. <b>Nesiritida</b> (BNP uman recombinant) se poate folosi, bolus i.v. apoi perfuzie.</li>\n   <li>Hipotensiune severă ➜ inotrope și vasopresoare, dar <span class=\"r\">nu s-a demonstrat că scad mortalitatea</span>.</li>\n   <li><b>CPAP/NIPPV</b> ameliorează precoce dispneea și detresa față de oxigenul pe mască, dar <span class=\"r\">mortalitatea nu este afectată</span>.</li>\n  </ol>\n </div>\n</div></div>",
+      "cards": 3,
+      "hot": [
+        "picat 2026",
+        "picat 2022"
+      ],
+      "reds": 8,
+      "figs": 1
+    },
+    {
+      "n": "17",
+      "col": [
+        "#C97A12",
+        "#94590B",
+        "#EED3AA",
+        "#FDF6EB"
+      ],
+      "title": "Cadranul 30.29 · Terapia farmacologică în ICA",
+      "sub": "Kumar, Cardiologie · carte p. 1078 · tabel refăcut complet · cel mai picat element",
+      "html": "<div class=\"card grow\"><h3><span class=\"k\">1</span>Cadranul 30.29 · Medicament, doză, indicații și mecanism<span class=\"hot\">picat ×4 (2022, 2023 ×2, 2025)</span><span class=\"bk\" style=\"margin-left:2mm\">carte p. 1078</span></h3><div class=\"b\" style=\"--fs:8.9pt\">\n <div class=\"tw\"><table style=\"--ts:8.65pt;line-height:1.26\">\n  <tr><th style=\"width:17%\">Medicament</th><th style=\"width:24%\">Doză</th><th>Indicații / mecanism de acțiune</th></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Oxigenarea miocardică</td></tr>\n  <tr><td>Oxigen</td><td>FiO₂ 35-50%</td><td>permeabilitatea căilor aeriene, <span class=\"r\">saturația arterială între 95-98%</span></td></tr>\n  <tr><td>NIPPV, ex. CPAP</td><td></td><td>când nu se poate menține saturația · redeschide alveolele colabate și crește capacitatea reziduală funcțională, reduce efortul respirator</td></tr>\n  <tr><td>Intubație / VM</td><td></td><td>saturația nu se poate menține <b>și</b> pacientul e epuizat (frecvență respiratorie scăzută, CO₂ crescut, confuzie)</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Opiacee</td></tr>\n  <tr><td>Morfină</td><td>2,5-5,0 mg i.v. (+ metoclopramid 10 mg i.v.)</td><td>la <span class=\"r\">pacienții agitați</span> · ameliorează dispneea, vasodilatație venoasă și arterială</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Antitrombinice</td></tr>\n  <tr><td>HGMM</td><td>ex. enoxaparină 1 mg/kg s.c. × 2 în SCA sau 40 mg s.c. profilactic</td><td>ICA, SCA, FA sau profilaxia TVP · prudență la clearance de creatinină &lt;30 mL/min</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Vasodilatatoare</td></tr>\n  <tr><td><b>Gliceril trinitrat</b></td><td>10-200 µg/min i.v. în perfuzie</td><td>reduce congestia · <span class=\"r\">doze mici: venodilatație, ↓ presarcina</span> · <span class=\"r\">doze mari: vasodilatație arterială, ↓ postsarcina</span> · <span class=\"r\">se asigură TA &gt;85-90 mmHg</span></td></tr>\n  <tr><td><b>Nitroprusiat de sodiu</b></td><td>0,3-5 µg/kg/min i.v.</td><td>ICA severă cu <span class=\"r\">postsarcină crescută predominant, ex. ICA hipertensivă</span> · monitorizarea TA (hipotensiune severă)</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Diuretic</td></tr>\n  <tr><td>Furosemid</td><td>bolus 40-100 mg i.v. sau 5-40 mg/h</td><td>dozele mici produc vasodilatație, reduc presiunea în AD și PCWP prin diureză · monitorizarea Na, K, creatininei</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Agenți inotropi</td></tr>\n  <tr><td rowspan=\"3\"><b>Dopamină</b></td><td>doză mică <span class=\"r\">&lt;2</span> µg/kg/min</td><td>receptorii periferici ai dopaminei ➜ <span class=\"r\">vasodilatație</span> (renală, splanhnică, coronariană, cerebrală), <span class=\"r\">poate ameliora diureza</span>, fără dovezi de prognostic mai bun</td></tr>\n  <tr><td>doză medie <span class=\"r\">&gt;2</span></td><td><span class=\"r\">receptorii β</span> ➜ ↑ contractilitatea și debitul cardiac</td></tr>\n  <tr><td>doză mare <span class=\"r\">&gt;5</span></td><td><span class=\"r\">receptorii α</span> ➜ <span class=\"r\">vasoconstricție</span>, ↑ RPT (<span class=\"r\">crește postsarcina și PAP</span>)</td></tr>\n  <tr><td><b>Dobutamină</b></td><td>2-20 µg/kg/min (pe BB pot fi necesare doze mari)</td><td><span class=\"r\">stimulează β1 și β2, producând vasodilatație · crește FC și DC · crește diureza prin ameliorarea hemodinamică</span></td></tr>\n  <tr><td><b>Milrinonă</b></td><td>bolus 25-75 µg/kg în 10-20 min, apoi 0,375-0,75</td><td><span class=\"r\">inhibă fosfodiesteraza</span> și menține AMPc · ↑ DC și volumul-bătaie · ↓ PAP, PCWP, RPT, TA</td></tr>\n  <tr><td><b>Levosimendan</b></td><td>bolus 12-24 µg/kg în 10 min, apoi 0,05-2</td><td><span class=\"r\">inotrop pozitiv cu efecte vasodilatatoare</span>: sensibilizează proteinele contractile la calciu și deschide canalele de potasiu · ↑ DC, ↓ PCWP</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Vasopresoare</td></tr>\n  <tr><td><b>Noradrenalină</b></td><td>0,2-1,0 µg/kg/min</td><td><span class=\"r\">receptori α</span> · <span class=\"r\">↑ RPT și TA</span></td></tr>\n  <tr><td><b>Adrenalină</b></td><td>bolus 1 mg în resuscitare, apoi 0,05-0,5</td><td>receptori α, β1 și β2 · ↑ DC, FC, RPT și TA</td></tr>\n  <tr><td class=\"sec\" colspan=\"3\">Glicozide cardiace</td></tr>\n  <tr><td>Digoxin</td><td>0,5 mg i.v., repetat după 2-6 h</td><td>inhibă ATP-aza Na/K ➜ ↑ schimbul Ca-Na · ↑ DC, încetinește conducerea AV · <span class=\"r\">de utilizat în FA, de evitat în SCA</span></td></tr>\n </table></div>\n <p class=\"g\" style=\"font-size:7.4pt;margin-top:.8mm\">Dozele fără unitate continuă unitatea rândului (µg/kg pe min). RPT = rezistențe periferice totale · PAP = presiunea în artera pulmonară · PCWP = presiunea capilară pulmonară blocată · HGMM = heparină cu greutate moleculară mică · NIPPV = ventilație non-invazivă cu presiune pozitivă.</p>\n <div class=\"cols2\" style=\"gap:4mm\">\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>Dopamina urcă pe „scară” de receptori odată cu doza: <b>D</b> (&lt;2, dilată) ➜ <b>β</b> (&gt;2, inotrop) ➜ <b>α</b> (&gt;5, strânge). Dobutamina e β pur ➜ inimă mai tare și vase dilatate. Milrinona ocolește receptorii (PDE ➜ AMPc). Noradrenalina e α ➜ doar presiune.</div>\n  <div class=\"trap\"><b class=\"t\">Ce a picat aici</b>Inotropi = <b>dopamină, dobutamină, milrinonă, levosimendan</b> (fals: un vasodilatator și eplerenona, antagonist de aldosteron din Cadranul 30.25) · cu efect vasodilatator: <b>levosimendan, nitroprusiat, dobutamina</b> (fals: noradrenalina, dopamina &gt;5) · dobutamina <u>nu</u> scade FC și <u>nu</u> inhibă PDE · dopamina &gt;5 <u>crește</u> postsarcina.</div>\n </div>\n</div></div>",
+      "cards": 1,
+      "hot": [
+        "picat ×4 (2022, 2023 ×2, 2025)"
+      ],
+      "reds": 21,
+      "figs": 0
+    },
+    {
+      "n": "18",
+      "col": [
+        "#3D6F6B",
+        "#2A4F4C",
+        "#B9D2CF",
+        "#EFF6F5"
+      ],
+      "title": "Dispozitivele de asistare mecanică (VAD)",
+      "sub": "Kumar, Cardiologie · carte p. 1078-1079 · Fig. 30.60",
+      "html": "<div class=\"card\"><h3><span class=\"k\">1</span>Dispozitivele de asistare mecanică: când<span class=\"bk\">carte p. 1078-1079</span></h3><div class=\"b\">\n <p>Se folosesc la pacienții care <span class=\"r\">nu răspund la terapia medicamentoasă standard</span>, în două situații:</p>\n <ol class=\"n\"><li>disfuncție miocardică <b>tranzitorie</b>, cu probabilitate de recuperare (ex. infarct anterior după angioplastie coronariană)</li><li>ca <b>punte către chirurgia cardiacă</b>, inclusiv transplant</li></ol>\n</div></div>\n<div class=\"card grow\" style=\"--fs:9.8pt\"><h3><span class=\"k\">2</span>Dispozitive de asistare ventriculară (VAD) · Fig. 30.60<span class=\"bk\">carte p. 1079</span></h3><div class=\"b\">\n <div class=\"cols2\" style=\"grid-template-columns:1fr 1.25fr;gap:4mm\">\n  <div>\n   <svg class=\"fig\" viewBox=\"0 0 260 300\" font-family=\"Carlito\">\n    <defs><marker id=\"pl18-a18\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#C01E1E\"/></marker></defs>\n    <path d=\"M90,40 Q60,110 100,170 Q140,205 180,165 Q215,110 180,45 Q140,15 90,40 z\" fill=\"#F6D9E6\" stroke=\"#8b1313\" stroke-width=\"2\"/>\n    <text x=\"150\" y=\"125\" font-size=\"14\" font-weight=\"bold\" fill=\"#8b1313\">VS</text><text x=\"100\" y=\"110\" font-size=\"13\" fill=\"#8b1313\">VD</text>\n    <path d=\"M150,30 Q150,5 120,5 L100,5\" fill=\"none\" stroke=\"#C01E1E\" stroke-width=\"7\"/><text x=\"64\" y=\"10\" font-size=\"12\" fill=\"#333\">aortă</text>\n    <path d=\"M165,175 L175,225\" stroke=\"#888\" stroke-width=\"7\"/>\n    <circle cx=\"190\" cy=\"250\" r=\"30\" fill=\"#ddd\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"190\" y=\"254\" font-size=\"11.5\" text-anchor=\"middle\">pompă</text>\n    <path d=\"M215,235 Q245,150 205,30 L160,28\" fill=\"none\" stroke=\"#888\" stroke-width=\"7\"/>\n    <path d=\"M170,200 L174,220\" stroke=\"#C01E1E\" stroke-width=\"2\" marker-end=\"url(#pl18-a18)\"/>\n    <path d=\"M238,160 L234,130\" stroke=\"#C01E1E\" stroke-width=\"2\" marker-end=\"url(#pl18-a18)\"/>\n    <path d=\"M160,262 Q100,285 40,270\" fill=\"none\" stroke=\"#6b9\" stroke-width=\"2.5\"/><rect x=\"5\" y=\"255\" width=\"40\" height=\"28\" rx=\"4\" fill=\"#cfd8dc\" stroke=\"#777\"/><text x=\"25\" y=\"296\" font-size=\"10.5\" text-anchor=\"middle\">controler</text>\n    <text x=\"10\" y=\"200\" font-size=\"11\" fill=\"#333\">LVAD: VS ➜ pompă ➜ aortă</text>\n   </svg>\n   <p class=\"cap\">Schemă după Fig. 30.60 (LVAD). În carte bateria din stânga e omisă pentru claritate.</p>\n  </div>\n  <div>\n   <p><b>VAD</b> = sisteme mecanice care <span class=\"r\">înlocuiesc sau ajută ventriculii ineficienți</span> în distribuirea sângelui.</p>\n   <div class=\"tw\"><table style=\"--ts:9.6pt;margin-top:1.6mm\">\n    <tr><th></th><th>Primește sânge din</th><th>Îl trimite în</th></tr>\n    <tr><td><b>LVAD</b></td><td><span class=\"r\">ventriculul stâng</span></td><td><span class=\"r\">aortă</span></td></tr>\n    <tr><td><b>RVAD</b></td><td><span class=\"r\">ventriculul drept</span></td><td><span class=\"r\">artera pulmonară</span></td></tr>\n   </table></div>\n   <div class=\"grp\">Tipuri</div>\n   <ul class=\"sub\"><li><b>extracorporale</b> ➜ asistare de <span class=\"r\">scurtă durată</span></li><li><b>intracorporale</b> ➜ suport <span class=\"r\">pe termen lung</span>:\n     <ul class=\"sub\"><li>punte către transplant</li><li><b>terapie de destinație</b> în IC în stadiu final, la cei care nu sunt candidați pentru transplant</li></ul></li></ul>\n   <div class=\"grp\">Principalele complicații (4)</div>\n   <ul class=\"sub\"><li class=\"r\">tromboembolismul</li><li class=\"r\">sângerările</li><li class=\"r\">infecțiile</li><li class=\"r\">defecțiunile dispozitivului</li></ul>\n  </div>\n </div>\n <div class=\"cols2\" style=\"gap:4mm\">\n  <div class=\"why\"><b class=\"t\">Ce înseamnă și de ce</b>VAD-ul e o pompă pusă „în paralel” cu ventriculul. Sângele trece prin material străin (➜ trombi, deci anticoagulare ➜ sângerări), cablul iese prin piele (➜ infecții) și e o mașină (➜ defecțiuni). Așa ții minte cele 4 complicații.</div>\n  <div class=\"trap\"><b class=\"t\">Legături cu alte planșe</b>VAD e în <b>stadiul D</b> (Fig. 30.57), nu în C: a fost distractor în 2024 și 2025. Inversare posibilă: LVAD ➜ „artera pulmonară”.</div>\n </div>\n</div></div>\n<div class=\"tot\">\n <div class=\"tile\"><b>Când</b>nu răspunde la tratament · disfuncție <span class=\"r\">tranzitorie</span> sau <span class=\"r\">punte</span> spre chirurgie, transplant</div>\n <div class=\"tile\"><b>LVAD / RVAD</b>VS ➜ <span class=\"r\">aortă</span> · VD ➜ <span class=\"r\">artera pulmonară</span></div>\n <div class=\"tile\"><b>Durată</b>extracorporal = <span class=\"r\">scurt</span> · intracorporal = <span class=\"r\">lung</span> (punte sau destinație)</div>\n <div class=\"tile\"><b>Complicații</b><span class=\"r\">tromboembolism, sângerări, infecții, defecțiuni</span></div>\n</div>\n<div class=\"gray\"><b class=\"t\">Nu trebuie tocit</b>Bibliografia subcapitolului (p. 1079): Ellison DH, Felker GM. Diuretic treatment in heart failure. N Engl J Med 2017 · Ponikowski P et al. 2016 ESC Guidelines for acute and chronic heart failure. Eur J Heart Failure 2016. Restul paginii 1079 (de la „Boala coronariană” încolo, inclusiv placa aterosclerotică din grila 2024) aparține subcapitolului următor.</div>",
+      "cards": 2,
+      "hot": [],
+      "reds": 19,
+      "figs": 1
+    },
+    {
+      "n": "✓",
+      "col": [
+        "#6B4C9A",
+        "#4E3474",
+        "#C7B8DE",
+        "#F3EFF9"
+      ],
+      "title": "Inventar: tot ce e în carte",
+      "sub": "Verificare că nimic nu lipsește · IC · Kumar p. 1069-1079 · 42 elemente",
+      "html": "<div class=\"card\"><h3><span class=\"k\">1</span>Fiecare element din subcapitol, bifat<span class=\"bk\">carte p. 1069-1079</span></h3><div class=\"b\">\n <div class=\"tw\"><table class=\"inv\" style=\"--ts:7.9pt;line-height:1.12\">\n  <tr><th style=\"width:13%\">Pagina</th><th>Element din carte</th><th style=\"width:9%\">Planșa</th><th style=\"width:7%\">Acoperit</th></tr>\n  <tr><td>p. 1069</td><td>Definiție, epidemiologie (zona gri), cea mai frecventă cauză</td><td style=\"text-align:center\">1</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1069</td><td>Cadranul 30.20 Cauzele IC (cauze principale + 9 alte cauze, cu explicație)</td><td style=\"text-align:center\">1</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1069</td><td>Fig. 30.53 ICD și bibliografia ICD (subcapitolul anterior, notat în gri)</td><td style=\"text-align:center\">1</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1069</td><td>Fiziopatologie: compensare ➜ decompensare, cei 4 factori</td><td style=\"text-align:center\">2</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1070</td><td>Cadranul 30.21 Modificări fiziopatologice (cu explicație)</td><td style=\"text-align:center\">2</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1070</td><td>Întoarcerea venoasă (presarcina), legea Starling (schemă)</td><td style=\"text-align:center\">2</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1070</td><td>Rezistența la ieșire (postsarcina), legea Laplace</td><td style=\"text-align:center\">3</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1070</td><td>Contractilitatea miocardică (inotropismul)</td><td style=\"text-align:center\">3</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1070</td><td>Fig. 30.54 Răspunsul compensator, cercul vicios (redesenat, explicat)</td><td style=\"text-align:center\">3</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1070</td><td>Activarea neurohormonală și simpatică: retenția de sare și apă</td><td style=\"text-align:center\">3</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1070</td><td>Remodelarea miocardică</td><td style=\"text-align:center\">4</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1071</td><td>Fig. 30.55 Remodelarea ventriculară A și B (redesenat, explicat)</td><td style=\"text-align:center\">4</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1070-1071</td><td>Homeostazia anormală a calciului</td><td style=\"text-align:center\">4</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1071</td><td>Peptidele natriuretice ANP, BNP, CNP (tabel explicat)</td><td style=\"text-align:center\">5</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1071</td><td>Funcția endotelială, endotelina</td><td style=\"text-align:center\">5</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1071</td><td>Hormonul antidiuretic (vasopresina)</td><td style=\"text-align:center\">5</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1071-1072</td><td>Sindroame clinice: HFREF, HFPEF, HFmrEF, DSVD</td><td style=\"text-align:center\">6</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1072</td><td>Cadranul 30.22 Tabloul clinic (cu explicație)</td><td style=\"text-align:center\">6</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1072</td><td>Cadranul 30.23 Clasificarea NYHA (cu explicație)</td><td style=\"text-align:center\">6</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1072</td><td>Diagnosticul IC (text) și Cadranul 30.24, ghid ESC (cu explicație)</td><td style=\"text-align:center\">7</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1072</td><td>Fig. 30.56 Algoritm de diagnostic (redesenat, explicat)</td><td style=\"text-align:center\">7</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1072-1073</td><td>Investigațiile (11 rânduri, inclusiv test de efort și Holter)</td><td style=\"text-align:center\">8</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1073</td><td>Tratament: scop, prevenție, principii, monitorizare, echipa multidisciplinară</td><td style=\"text-align:center\">9</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1073</td><td>Recomandări generale privind stilul de viață (7 puncte)</td><td style=\"text-align:center\">9</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1073</td><td>Diuretice, IECA, ARA</td><td style=\"text-align:center\">10</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1074</td><td>Beta-blocante, antagoniști de aldosteron, ARNI</td><td style=\"text-align:center\">10</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1074</td><td>Cadranul 30.25 Medicația în IC (complet, cu explicație și abrevieri)</td><td style=\"text-align:center\">11</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1075</td><td>Fig. 30.57 Stadiile IC A-D și opțiunile de tratament (citit din imagine, redesenat)</td><td style=\"text-align:center\">12</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1075</td><td>Glicozide, vasodilatatoare și nitrați, inotrope și vasopresoare</td><td style=\"text-align:center\">12</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1075</td><td>Alte medicamente, SCD-HeFT, ivabradina</td><td style=\"text-align:center\">13</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1075-1076</td><td>Revascularizarea, miocardul hibernant și siderat</td><td style=\"text-align:center\">13</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1076</td><td>CRT / ICD și Fig. 30.58 (schemă)</td><td style=\"text-align:center\">14</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1076</td><td>Transplantul cardiac, Cadranul 30.26 și Cadranul 30.27</td><td style=\"text-align:center\">14</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1076</td><td>ICA: definiție, prognostic, etiologie</td><td style=\"text-align:center\">15</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1077</td><td>Cadranul 30.28 Sindroame clinice în ICA, Killip, Forrester</td><td style=\"text-align:center\">15</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1077</td><td>ICA: fiziopatologie, diagnostic</td><td style=\"text-align:center\">15</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1077</td><td>ICA: obiectivele tratamentului</td><td style=\"text-align:center\">16</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1077</td><td>Fig. 30.59 Algoritm ICA cu disfuncție sistolică, cheia figurii (redesenat)</td><td style=\"text-align:center\">16</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1077-1078</td><td>Tratamentul ICA (text: monitorizare, HGMM, nitrați, inotrop, CPAP)</td><td style=\"text-align:center\">16</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1078</td><td>Cadranul 30.29 Terapia farmacologică în ICA (complet, cu abrevieri)</td><td style=\"text-align:center\">17</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1078-1079</td><td>Dispozitive de asistare mecanică, VAD, Fig. 30.60</td><td style=\"text-align:center\">18</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n<tr><td>p. 1079</td><td>Bibliografia (gri) · restul paginii = Boala coronariană, nu IC</td><td style=\"text-align:center\">18</td><td style=\"text-align:center;color:#2E8B57;font-weight:bold\" class=\"mono\">✓</td></tr>\n </table></div>\n</div></div>\n<div class=\"card grow\"><h3><span class=\"k\">2</span>Note: ce am citit din imagine și ce e nesigur în carte</h3><div class=\"b\" style=\"--fs:8.1pt;padding-top:2mm;padding-bottom:2mm\">\n <ul class=\"a\">\n  <li>Toate figurile și cadranele au fost citite din <b>imaginea paginii</b>, nu doar din text. Fig. 30.57 (stadiile A-D cu toate treptele) și Fig. 30.59 (coloana TAS &gt;100) erau ilizibile în text și sunt complete pe planșe.</li>\n  <li><b>Nesigur în carte</b>, marcat pe planșe: doza maximă ARNI „97/103 mg × _ zilnic” (cifra lipsește) · la furosemid cadranul scrie „hiperpotasemie”, textul „hipokaliemie” · la șocul cardiogen „TA medie &gt;30 mmHg” (probabil scădere cu &gt;30 mmHg) · coloanele Cadranului 30.21 nu au titlu în carte.</li>\n  <li>Nu au rămas note de subsol ilizibile. Desenele (Fig. 30.54, 30.55, 30.58, 30.60) sunt redesenate schematic, iar Fig. 30.53 și placa aterosclerotică (p. 1079) nu țin de IC.</li>\n </ul>\n</div></div>",
+      "cards": 2,
+      "hot": [],
+      "reds": 0,
+      "figs": 0
+    }
+  ],
+  "grile": [
+    {
+      "id": "g0",
+      "an": "2025",
+      "tip": "CS",
+      "sigur": false,
+      "q": "Reprezintă cauză principală a insuficienței cardiace:",
+      "o": [
+        {
+          "t": "fibrilația atrială",
+          "ok": false
+        },
+        {
+          "t": "cardiomiopatia hipertrofică",
+          "ok": false
+        },
+        {
+          "t": "embolia pulmonară",
+          "ok": false
+        },
+        {
+          "t": "hipertensiunea",
+          "ok": true
+        },
+        {
+          "t": "valvulopatiile mitrale",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "an": "2024",
+      "tip": "CS",
+      "sigur": true,
+      "q": "Alegeți afirmația falsă referitoare la peptidele natriuretice:",
+      "o": [
+        {
+          "t": "BNP (peptid natriuretic tip B) și NT-proBNP (N-terminal-proBNP) se corelează cu severitatea insuficienței cardiace",
+          "ok": false
+        },
+        {
+          "t": "peptidul natriuretic atrial induce vasoconstricție",
+          "ok": true
+        },
+        {
+          "t": "NT-proBNP este o proteină inactivă",
+          "ok": false
+        },
+        {
+          "t": "peptidul natriuretic atrial suprimă sistemul renină-angiotensină",
+          "ok": false
+        },
+        {
+          "t": "peptidul natriuretic atrial induce natriureză",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "an": "2023-toamnă",
+      "tip": "CS",
+      "sigur": true,
+      "q": "Care dintre următoarele afirmații referitoare la insuficiența cardiacă cu fracție de ejecție păstrată este adevărată?",
+      "o": [
+        {
+          "t": "Debitul cardiac este crescut",
+          "ok": false
+        },
+        {
+          "t": "Apare scăderea dimensiunii atriului stâng",
+          "ok": false
+        },
+        {
+          "t": "Poate să fie cauzată de hipertensiunea pulmonară primară",
+          "ok": false
+        },
+        {
+          "t": "Apare rigiditate crescută a peretelui ventricular și scăderea complianței ventriculului stâng",
+          "ok": true
+        },
+        {
+          "t": "Tratamentul implică utilizarea inhibitorilor de angiotensină și de neprilizină (ARNI)",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "an": "2023-primăvară",
+      "tip": "CS",
+      "sigur": false,
+      "q": "Care dintre următoarele cauze și asocieri poate determina regurgitare aortică acută?",
+      "o": [
+        {
+          "t": "sindromul Marfan",
+          "ok": false
+        },
+        {
+          "t": "bicuspidia aortică",
+          "ok": false
+        },
+        {
+          "t": "spondilita ankilopoetică",
+          "ok": false
+        },
+        {
+          "t": "hipertensiunea arterială",
+          "ok": false
+        },
+        {
+          "t": "disecția de aortă",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "an": "2023-primăvară",
+      "tip": "CS",
+      "sigur": true,
+      "q": "Una dintre următoarele opțiuni de tratament pentru insuficiență cardiacă sistolică stadiul B (boli cardiace structurale, fără simptome) este adevărată:",
+      "o": [
+        {
+          "t": "resincronizare cardiacă dacă este prezent blocul de ramură",
+          "ok": false
+        },
+        {
+          "t": "inhibitor de enzimă de conversie a angiotensinei (IECA) sau antagoniști ai receptorului de angiotensină II (ARA) la toți pacienții",
+          "ok": true
+        },
+        {
+          "t": "antagoniști de aldosteron",
+          "ok": false
+        },
+        {
+          "t": "agenți inotropi",
+          "ok": false
+        },
+        {
+          "t": "chirurgie de valvă mitrală",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "an": "2025",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Opțiunile de tratament în stadiul C de insuficiență cardiacă sistolică cuprind:",
+      "o": [
+        {
+          "t": "resincronizarea cardiacă dacă este prezent blocul de ramură",
+          "ok": true
+        },
+        {
+          "t": "antagoniștii de aldosteron",
+          "ok": true
+        },
+        {
+          "t": "beta-blocantele",
+          "ok": true
+        },
+        {
+          "t": "revascularizarea",
+          "ok": true
+        },
+        {
+          "t": "dispozitivele de asistare ventriculară (VAD)",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "an": "2025",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Următoarele medicamente utilizate în terapia farmacologică a insuficienței cardiace acute au efect vasodilatator:",
+      "o": [
+        {
+          "t": "levosimendanul",
+          "ok": true
+        },
+        {
+          "t": "noradrenalina",
+          "ok": false
+        },
+        {
+          "t": "nitroprusatul de sodiu",
+          "ok": true
+        },
+        {
+          "t": "dobutamina",
+          "ok": true
+        },
+        {
+          "t": "dopamina în doză > 5 micrograme/kg pe min",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "an": "2025",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Referitor la diureticele utilizate în tratamentul insuficienței cardiace, sunt adevărate:",
+      "o": [
+        {
+          "t": "blochează secreția tubulară de sodiu și clor",
+          "ok": false
+        },
+        {
+          "t": "bumetanidul este un diuretic tiazidic",
+          "ok": false
+        },
+        {
+          "t": "pot asocia risc de hipomagneziemie",
+          "ok": true
+        },
+        {
+          "t": "combinația diuretic de ansă - diuretic tiazidic este interzisă",
+          "ok": false
+        },
+        {
+          "t": "dovezile privind efectul asupra supraviețuirii sunt limitate",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g8",
+      "an": "2024",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Placa aterosclerotică avansată:",
+      "o": [
+        {
+          "t": "poate deveni instabilă prin ulcerare sau tromboză, generând placa complicată",
+          "ok": true
+        },
+        {
+          "t": "poate crește progresiv până la obstrucția lumenului vascular",
+          "ok": true
+        },
+        {
+          "t": "este dispusă sub forma unor \"strii lipidice\"",
+          "ok": false
+        },
+        {
+          "t": "este precursor al plăcii de tranziție",
+          "ok": false
+        },
+        {
+          "t": "este formată din colagen, celule inflamatorii și lipide extracelulare",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g9",
+      "an": "2024",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Care sunt opțiunile de tratament pentru insuficiența cardiacă sistolică stadiul C?",
+      "o": [
+        {
+          "t": "restricția alimentară de sodiu",
+          "ok": true
+        },
+        {
+          "t": "resincronizare cardiacă la toți pacienții",
+          "ok": false
+        },
+        {
+          "t": "antagoniști de aldosteron",
+          "ok": true
+        },
+        {
+          "t": "dispozitiv de asistare ventriculară",
+          "ok": false
+        },
+        {
+          "t": "tratamentul cu betablocante recomandat la toți pacienții",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "an": "2023-toamnă",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Terapia de resincronizare cardiacă în insuficiența cardiacă:",
+      "o": [
+        {
+          "t": "Presupune stimularea simultană în atriul drept și ventriculul drept",
+          "ok": false
+        },
+        {
+          "t": "Scade mortalitatea în clasele III și IV NYHA",
+          "ok": true
+        },
+        {
+          "t": "Poate reversa procesul de remodelare ventriculară",
+          "ok": true
+        },
+        {
+          "t": "Nu influențează regurgitarea mitrală funcțională",
+          "ok": false
+        },
+        {
+          "t": "Se indică în blocul de ramură dreaptă",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "an": "2023-toamnă",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Următoarele modificări fiziopatologice sunt prezente în insuficiența cardiacă:",
+      "o": [
+        {
+          "t": "Retenție de Na în decompensarea cardiacă",
+          "ok": true
+        },
+        {
+          "t": "Vasodilatație periferică în decompensarea cardiacă",
+          "ok": false
+        },
+        {
+          "t": "Debitul cardiac se poate menține numai prin creșterea importantă a presiunii venoase și/sau prin tahicardie sinusală marcată",
+          "ok": true
+        },
+        {
+          "t": "Scăderea debitului cardiac inhibă sistemul renină angiotensină",
+          "ok": false
+        },
+        {
+          "t": "Hormonul antidiuretic (ADH) crește în insuficiența cardiacă cronică severă",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "an": "2023-toamnă",
+      "tip": "CM",
+      "sigur": false,
+      "q": "Terapia farmacologică cu agenți inotropi în insuficiența cardiacă acută cuprinde următoarele medicamente:",
+      "o": [
+        {
+          "t": "Nitroprusiatul de sodiu",
+          "ok": false
+        },
+        {
+          "t": "Dopamina",
+          "ok": true
+        },
+        {
+          "t": "Dobutamina",
+          "ok": true
+        },
+        {
+          "t": "Levosimendanul",
+          "ok": true
+        },
+        {
+          "t": "Eplerenona",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g13",
+      "an": "2023-primăvară",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Simptome și semne în insuficiența cardiacă sunt:",
+      "o": [
+        {
+          "t": "Dispnee de efort.",
+          "ok": true
+        },
+        {
+          "t": "Edeme periferice gambiere.",
+          "ok": true
+        },
+        {
+          "t": "Bradicardie.",
+          "ok": false
+        },
+        {
+          "t": "Raluri pulmonare subcrepitante bazale, bilaterale.",
+          "ok": true
+        },
+        {
+          "t": "Hepatomegalie nedureroasă.",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g14",
+      "an": "2023-primăvară",
+      "tip": "CM",
+      "sigur": true,
+      "q": "La pacienții cu insuficiență cardiacă, următoarele recomandări privind stilul de viață sunt adevărate:",
+      "o": [
+        {
+          "t": "trebuie încurajați în mod activ să facă exerciții de anduranță la nivel intens",
+          "ok": false
+        },
+        {
+          "t": "se recomandă cântărirea zilnică la pacienții cu insuficiență cardiacă severă",
+          "ok": true
+        },
+        {
+          "t": "se recomandă vaccinarea împotriva infecției pneumococice și a gripei",
+          "ok": true
+        },
+        {
+          "t": "este necesară restricție de sare",
+          "ok": true
+        },
+        {
+          "t": "trebuie întrerupt fumatul",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g15",
+      "an": "2023-primăvară",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Tratamentul cu Dobutamină în insuficiența cardiacă acută:",
+      "o": [
+        {
+          "t": "Stimulează receptorii β1 și β2, producând vasodilatație.",
+          "ok": true
+        },
+        {
+          "t": "Scade frecvența cardiacă.",
+          "ok": false
+        },
+        {
+          "t": "Scade debitul cardiac.",
+          "ok": false
+        },
+        {
+          "t": "Crește diureza prin ameliorarea hemodinamică.",
+          "ok": true
+        },
+        {
+          "t": "Inhibă fosfodiesteraza.",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g16",
+      "an": "2022",
+      "tip": "CM",
+      "sigur": true,
+      "q": "În insuficiența cardiacă acută cu disfuncție sistolică și TA (tensiune arterială) <85 mmHg se indică:",
+      "o": [
+        {
+          "t": "Noradrenalină",
+          "ok": true
+        },
+        {
+          "t": "Furosemide",
+          "ok": true
+        },
+        {
+          "t": "Oxigen",
+          "ok": true
+        },
+        {
+          "t": "Nitrați",
+          "ok": false
+        },
+        {
+          "t": "Dopamină",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g17",
+      "an": "2022",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Privind agenții inotropi utilizați în terapia farmacologică a insuficienței cardiace acute, sunt adevărate:",
+      "o": [
+        {
+          "t": "Dopamină în doză mică (<2 μg/kg pe minut) poate ameliora diureza",
+          "ok": true
+        },
+        {
+          "t": "Levosimendanul are efecte vasodilatatoare",
+          "ok": true
+        },
+        {
+          "t": "Dobutamina produce vasoconstricție",
+          "ok": false
+        },
+        {
+          "t": "Dopamină în doză mare (>5 μg/kg pe minut) scade postsarcina",
+          "ok": false
+        },
+        {
+          "t": "Dobutamina crește diureza prin ameliorare hemodinamică",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g18",
+      "an": "2021",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Ecocardiografia în insuficiența cardiacă evaluează:",
+      "o": [
+        {
+          "t": "dimensiunea cavităților cardiace",
+          "ok": true
+        },
+        {
+          "t": "tulburările cineticii parietale regionale",
+          "ok": true
+        },
+        {
+          "t": "viabilitatea, folosind captarea tardivă de gadoliniu",
+          "ok": false
+        },
+        {
+          "t": "funcția sistolică și diastolică",
+          "ok": true
+        },
+        {
+          "t": "bolile valvulare și cardiomiopatiile",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g19",
+      "an": "2021",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Contraindicatiile transplantului cardiac sunt:",
+      "o": [
+        {
+          "t": "insuficiență renală/hepatică severe",
+          "ok": true
+        },
+        {
+          "t": "boala sistemică cu afectare multiorganică",
+          "ok": true
+        },
+        {
+          "t": "tromboembolism recent",
+          "ok": true
+        },
+        {
+          "t": "boala psihică controlată",
+          "ok": false
+        },
+        {
+          "t": "infecție necontrolată",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g20",
+      "an": "2021",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Terapia de resincronizare cardiaca în insuficiența cardiacă:",
+      "o": [
+        {
+          "t": "presupune stimulare simultana in ambii ventriculi",
+          "ok": true
+        },
+        {
+          "t": "este o terapie eficienta care se asociază tratamentului medical optim la pacienții cu disfuncție ventriculară stângă semnificativă și interval QRS prelungit (bloc de ramura stângă)",
+          "ok": true
+        },
+        {
+          "t": "poate agrava procesul de remodelare ventriculară",
+          "ok": false
+        },
+        {
+          "t": "poate reduce regurgitarea mitrală funcțională",
+          "ok": true
+        },
+        {
+          "t": "poate îmbunătăți funcția ventriculului stang",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g21",
+      "an": "2021",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Principalele efecte adverse ale inhibitorilor enzimei de conversie a angiotensinei (IECA) sunt:",
+      "o": [
+        {
+          "t": "tusea",
+          "ok": true
+        },
+        {
+          "t": "ginecomastia",
+          "ok": false
+        },
+        {
+          "t": "disfuncția renala",
+          "ok": true
+        },
+        {
+          "t": "hipokaliemia",
+          "ok": false
+        },
+        {
+          "t": "hipotensiunea arterială",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "g22",
+      "an": "2026",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Endotelina poate contribui potențial la fiziopatologia insuficienței cardiace prin următoarele mecanisme:",
+      "o": [
+        {
+          "t": "hipertrofie ventriculară stângă",
+          "ok": true
+        },
+        {
+          "t": "vasoconstricție",
+          "ok": true
+        },
+        {
+          "t": "suprimarea sistemului renină-angiotensină",
+          "ok": false
+        },
+        {
+          "t": "stimulare simpatică",
+          "ok": true
+        },
+        {
+          "t": "creșterea toleranței la efort fizic",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "g23",
+      "an": "2026",
+      "tip": "CM",
+      "sigur": true,
+      "q": "Obiectivele tratamentului în insuficiența cardiacă acută vizează:",
+      "o": [
+        {
+          "t": "scăderea mortalității prin insuficiență cardiacă",
+          "ok": true
+        },
+        {
+          "t": "scăderea duratei spitalizării",
+          "ok": true
+        },
+        {
+          "t": "ameliorarea simptomatologiei",
+          "ok": true
+        },
+        {
+          "t": "stabilizare hemodinamică pe termen lung",
+          "ok": false
+        },
+        {
+          "t": "prevenirea respitalizărilor",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

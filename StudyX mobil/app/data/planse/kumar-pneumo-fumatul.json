@@ -1,0 +1,24 @@
+{
+  "id": "kumar-pneumo-fumatul",
+  "title": "Fumatul",
+  "sub": "Kumar · Pneumologie",
+  "pages": [
+    {
+      "n": "1",
+      "col": [
+        "#C97A12",
+        "#94590B",
+        "#EACCA5",
+        "#FBF4EC"
+      ],
+      "title": "Fumatul: efecte toxice, riscuri (cadranul 28.32), oprirea fumatului",
+      "sub": "Kumar, Pneumologie · carte p. 963",
+      "html": "<div class=\"cols2\"><div class=\"card\"><h3><span class=\"k\">1</span>Prevalență și efecte toxice<span class=\"bk\">carte p. 963</span></h3><div class=\"b\"><div class=\"gray\"><b class=\"t\">Fără de tocit</b>OMS: tutunul = <span class=\"r\">7 milioane de decese</span> anual. În UK prevalența a scăzut de la 51% (bărbați) și 41% (femei) în 1974 la 17,2% în 2015.</div><ul class=\"a\"><li>Fumul conține <span class=\"r\">hidrocarburi aromatice policiclice și nitrozamine</span> = carcinogeni puternici</li><li>Fumătorii au <span class=\"r\">neutrofile și macrofage</span> crescute în căile aeriene, care eliberează <span class=\"r\">proteaze</span> ce distrug <span class=\"r\">elastina</span> ➜ leziuni de parenchim</li><li><span class=\"r\">Permeabilitatea epiteliului pulmonar</span> crește (corelată cu <span class=\"r\">carboxihemoglobina</span>) și poate facilita accesul carcinogenilor în sânge</li></ul></div></div><div class=\"card alt\"><h3><span class=\"k\">2</span>Riscuri<span class=\"bk\">carte p. 963</span></h3><div class=\"b\"><ul class=\"a\"><li>20 țigări/zi timp de 20 ani ➜ risc de cancer pulmonar <span class=\"r\">≈ 10 ori</span> mai mare</li><li><span class=\"r\">Fumat + azbest</span> = factori <span class=\"r\">sinergici</span>: risc combinat <span class=\"r\">&gt; 90 de ori</span></li><li><span class=\"r\">Fumatul pasiv</span>: ↑ frecvența și severitatea exacerbărilor de <span class=\"r\">astm la copii</span>, posibil ↑ incidența astmului, creștere mică dar certă a riscului de <span class=\"r\">cancer pulmonar</span>. În 2004 afecta <span class=\"r\">40% dintre copii</span>, 33% bărbați nefumători, 35% femei nefumătoare. 1% din decese globale</li></ul></div></div><div class=\"card\"><h3><span class=\"k\">3</span>Cadranul 28.32 · riscurile fumatului de țigarete<span class=\"bk\">carte p. 963</span></h3><div class=\"b\"><div class=\"tw\"><table style=\"margin-top:1mm;--ts:8.1pt\"><tr><th>Grupa</th><th>Ce intră</th></tr><tr><td><span class=\"r\">Generale</span></td><td><span class=\"r\">cancer pulmonar, BPOC, carcinom esofagian, boală cardiacă ischemică, boală vasculară periferică, cancer de vezică urinară</span>, ↑ proporția de spermatozoizi anormali, dificultăți de memorie</td></tr><tr><td><span class=\"r\">Fumatul matern</span></td><td>greutate scăzută la naștere, ↑ mortalitatea fetală și neonatală, ↑ incidența astmului</td></tr><tr><td><span class=\"r\">Fumatul pasiv</span></td><td>risc de astm, pneumonie și bronșită la sugarii cu părinți fumători · accentuarea tusei și dispneei la cei cu BPOC sau astm · ↑ risc de cancer</td></tr></table></div></div></div><div class=\"card alt\"><h3><span class=\"k\">4</span>Oprirea fumatului<span class=\"bk\">carte p. 963</span></h3><div class=\"b\"><ul class=\"a\"><li>La nivel de populație: <span class=\"r\">campanii naționale</span>, <span class=\"r\">interzicerea promovării și reclamelor</span>, <span class=\"r\">creșterea costului țigărilor</span>, interzicere în locuri de muncă și spații publice. La nivel individual: <span class=\"r\">încurajare activă</span> și acces la <span class=\"r\">clinici de sevraj</span> (terapie comportamentală)</li><li><span class=\"r\">Terapia de substituție nicotinică</span> și <span class=\"r\">bupropion</span>: adjuvante eficiente la cei ce fumează <span class=\"r\">&gt; 10 țigări/zi</span>, doar la cei care se angajează la o <span class=\"r\">dată țintă</span>. Prima prescripție până la <span class=\"r\">2 săptămâni</span> după data țintă. <span class=\"r\">Substituția nicotinică</span> = alternativa preferată, fără avantaj al terapiei combinate. Se schimbă tratamentul după <span class=\"r\">3 luni</span> dacă nu s-a obținut abstinență</li><li><span class=\"r\">Vareniclina</span>: <span class=\"r\">agonist parțial</span> al receptorului nicotinic α4β2. Reduce <span class=\"r\">simptomele de sevraj și pofta</span>. Cură de <span class=\"r\">12 săptămâni</span> = <span class=\"r\">dublează șansele</span></li><li><span class=\"r\">Țigările electronice</span>: alternative utile, posibil utile la sevraj, dar fără dovezi de siguranță pe termen lung</li></ul></div></div></div>",
+      "cards": 4,
+      "hot": [],
+      "reds": 37,
+      "figs": 0
+    }
+  ],
+  "grile": []
+}

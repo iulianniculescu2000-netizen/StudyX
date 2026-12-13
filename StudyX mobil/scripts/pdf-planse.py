@@ -170,7 +170,7 @@ pending_title = [None]
 last_y = [0]
 
 
-ACR = set()
+ACR = {'AR', 'LES', 'SAFL', 'APS', 'SPA', 'SA', 'HLA', 'ACR', 'EULAR', 'DAS28', 'T2T', 'AINS', 'CSDMARD', 'BDMARD', 'DMARD', 'HCQ', 'MTX', 'JAK', 'NLRP3', 'PFCD', 'FCB', 'TB', 'HIV', 'BASDAI', 'ACPA', 'FR', 'IRM', 'RX', 'CT', 'VSH', 'PCR', 'ANA', 'MHC', 'TNF', 'IL', 'BII', 'SN', 'GI'}
 PROP = set()
 STOP = {'CE', 'DE', 'LA', 'ȘI', 'SAU', 'ÎN', 'CU', 'NU', 'UN', 'PE', 'CEL', 'CEA', 'ALE', 'AL', 'DIN', 'FĂRĂ', 'PENTRU'}
 
@@ -206,7 +206,7 @@ def convert_page(page, idx):
     hr = head[0]['rect'] if head else fitz.Rect(28, 23, 567, 95)
     hsp = [s for s in sp if inside(s, hr)]
     num = [s for s in hsp if s['sz'] >= 14.5 and re.fullmatch(r'\d+', s['t'].strip())]
-    title_sp = [s for s in hsp if s['sz'] >= 14 and s['col'] == 0xffffff and not re.fullmatch(r'\d+', s['t'].strip())]
+    title_sp = [s for s in hsp if s['sz'] >= 12.5 and s['col'] == 0xffffff and s['t'].strip() != '✓' and not re.fullmatch(r'\d+', s['t'].strip())]
     title = re.sub(r'\s+', ' ', ' '.join(s['t'].strip() for s in sorted(title_sp, key=lambda s: (round(s['yc'] / 3), s['x0'])))).strip()
     sub_sp = [s for s in hsp if 8 <= s['sz'] <= 9 and s['col'] == 0xffffff and s['x0'] > 80]
     sub = re.sub(r'\s+', ' ', ' '.join(s['t'].strip() for s in sorted(sub_sp, key=lambda s: (round(s['yc'] / 3), s['x0'])))).strip()
@@ -267,7 +267,8 @@ def convert_page(page, idx):
         sections[0]['blocks'].insert(0, {'t': 'note', 'md': ((lt + ': ') if lt else '') + md})
     # recap
     recap = []
-    tiles = [d['rect'] for d in dr if d['fill'] and d['fill'] != (1.0, 1.0, 1.0) and d['rect'].y0 > 700 and 35 < d['rect'].height < 60 and 90 < d['rect'].width < 160
+    last_card_y = max((c.y1 for c in cards), default=400)
+    tiles = [d['rect'] for d in dr if d['fill'] and d['fill'] != (1.0, 1.0, 1.0) and d['rect'].y0 >= last_card_y - 4 and 35 < d['rect'].height < 65 and 85 < d['rect'].width < 165
              and not any(c.contains(d['rect']) for c in cards)]
     seen = set()
     for r in sorted(tiles, key=lambda r: r.x0):
@@ -511,8 +512,9 @@ def main():
             for m in re.finditer(r'(?<=[a-zăâîșț,] )([A-ZĂÂÎȘȚ][a-zăâîșț]{3,})', ln): PROP.add(m.group(1).lower())
     plates = []
     for i, p in enumerate(d):
+        if 'INVENTAR' in p.get_text().upper(): continue
         pl = convert_page(p, len(plates))
-        if pl['title'].upper().startswith('INVENTAR'): continue
+        if 'INVENTAR' in pl['title'].upper(): continue
         pl['title'] = sentence(pl['title'])
         for sec in pl['sections']: sec['title'] = sentence(sec['title'])
         plates.append(pl)

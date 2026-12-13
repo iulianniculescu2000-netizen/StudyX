@@ -1,0 +1,362 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-reum-artrita-psoriazica-reactiva-enteropatica",
+ "theme": "Artrita psoriazică, reactivă și enteropatică",
+ "book": "Kumar",
+ "chapter": "Reumatologie",
+ "source": "Kumar",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Artrita psoriazică (APS): forme clinice, radiologie și tratament",
+   "sub": "Kumar, Reumatologie · carte p. 450 · Fig. 18.30 și 18.31",
+   "pages": "450",
+   "color": "#6B4C9A",
+   "dark": "#4A3270",
+   "sections": [
+    {
+     "title": "Epidemiologie și cele 5 forme clinice",
+     "page": "450",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Psoriazis = **2–3%** global · **~10%** dezvoltă APs · precede pielea în **~15%** din cazuri (istoric familial util!)"
+      },
+      {
+       "t": "p",
+       "md": "**1. Mono- sau oligo-artrită** (asimetrică)"
+      },
+      {
+       "t": "p",
+       "md": "**2. Poliartrita:** începe asimetric → progresează simetric, imposibil de distins de AR"
+      },
+      {
+       "t": "p",
+       "md": "**3. Spondilita:** sacroiliită uni/bilaterală, afectare precoce coloană cervicală · doar **50% HLA-B27+**"
+      },
+      {
+       "t": "p",
+       "md": "**4. Artrita IFD: modelul cel mai tipic în psoriazis**, adesea cu distrofie unghială adiacentă"
+      },
+      {
+       "t": "p",
+       "md": "**5. Artrita mutilantă (~5%):** osteoliză periarticulară marcată → **„degete telescopate”** (Fig. 18.30)"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Dactilita:** umflarea întregului deget (articulație + teacă"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "tendon)"
+      }
+     ]
+    },
+    {
+     "title": "Radiologie (fig. 18.31) și capcana din grilă",
+     "page": "450",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**AR (juxta-articular)** Eroziuni marginale"
+      },
+      {
+       "t": "imp",
+       "md": "**APs („Toc în călimară”)** Eroziune CENTRALĂ (Fig. 18.31)"
+      },
+      {
+       "t": "imp",
+       "md": "• Modelul cel mai tipic: **IFD** (nu monoartrita, poliartrita sau IFP!). • Fig. 18.31: antepicioare cu osteoliză metatarsiene, falange „toc în călimară”, toate degetele subluxate **cu excepția halucelui**!"
+      }
+     ]
+    },
+    {
+     "title": "Tratamentul APS: ce ajută și ce trebuie evitat",
+     "page": "450",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Clasă",
+        "Indicație & Agenți",
+        "Atenționări & Contraindicații"
+       ],
+       "rows": [
+        [
+         "**AINS & Analgezice**",
+         "Ameliorează durerea articulară",
+         "Pot agrava ocazional leziunile pielii"
+        ],
+        [
+         "**Glucocorticoizi**",
+         "**Intra-articular** valoroși pt o articulație inflamată",
+         "**Oral: de evitat!** Pot destabiliza psoriazisul"
+        ],
+        [
+         "**csDMARDs**",
+         "**Metotrexat, Leflunomidă, Sulfasalazină** pt sinovită periferică",
+         "Nu opresc dovedit leziunile Rx · **Se evită Hidroxiclorochina** (reacții cutanate psoriazice acute)"
+        ],
+        [
+         "**bDMARDs**",
+         "**Anti-TNF-α** (etanercept, golimumab) · **anti-IL-17** (secukinumab, ixekizumab) · **anti-IL-12/23** (ustekinumab)",
+         "Foarte eficiente pe piele + articulații după eșec MTX"
+        ],
+        [
+         "**tsDMARDs (oral)**",
+         "**Apremilast** (inhibitor PDE4) · **Tofacitinib** (inhibitor JAK)",
+         "Opțiuni orale după eșec csDMARD"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "APS",
+     "md": "10% din psoriazis · precede pielea în 15%"
+    },
+    {
+     "t": "Semne cheie",
+     "md": "Artrită IFD + unghii, dactilită, „degete telescopate”"
+    },
+    {
+     "t": "Radiologie",
+     "md": "Eroziuni CENTRALE „toc în călimară” (fără haluce)"
+    },
+    {
+     "t": "Evită!",
+     "md": "Hidroxiclorochina și corticoizii orali"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Artrita reactivă: declanșatori, HLA-B27 și manifestări",
+   "sub": "Kumar, Reumatologie · carte p. 450–451 · Fig. 18.32",
+   "pages": "450-451",
+   "color": "#C97A12",
+   "dark": "#8F5408",
+   "sections": [
+    {
+     "title": "Definiție, declanșatori și HLA-B27",
+     "page": "450–451",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Definiție:** sinovită **sterilă** apărută la zile–săptămâni după o infecție (**1–2%** după dizenterie sau infecție sexuală) · antigene/ADN bacterian găsite în sinovială"
+      },
+      {
+       "t": "p",
+       "md": "**Uretrită/cervicită nespecifică:** Chlamydia trachomatis, Ureaplasma urealyticum"
+      },
+      {
+       "t": "p",
+       "md": "**Dizenterie / diaree:** Salmonella, Shigella, Yersinia enterocolitica (de diferențiat de artrita septică: poststreptococică, gonococică, bruceloză)"
+      },
+      {
+       "t": "p",
+       "md": "**HLA-B27:** crește riscul la bărbați de **30–50×** prin: 1) selecția LT, 2) imitare moleculară, 3) prezentarea peptidelor bacteriene către LT"
+      }
+     ]
+    },
+    {
+     "title": "Fig. 18.32 · manifestări clinice (schemă)",
+     "page": "451",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**Articular & Enteze** • Artrită acută asimetrică MI • Entezită (ahiliană, plantară) • Dactilită, sacroiliită/spondilită"
+      },
+      {
+       "t": "imp",
+       "md": "**Ochi & Tract genito-urinar** • Uretrită / cervicită **• Conjunctivită sterilă (30%)** • Uveită anterioară (non-sincronă)"
+      },
+      {
+       "t": "imp",
+       "md": "•"
+      },
+      {
+       "t": "p",
+       "md": "**Balanita circinată:** ulcerații nedureroase (necircumciși) / plăci scuamoase (circumciși) • **Keratoderma blennorrhagică:** plăci/pustule palme & plante (psoriazis pustular) + distrofie unghială"
+      }
+     ]
+    },
+    {
+     "title": "Evoluție și tratament în artrita reactivă",
+     "page": "451",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Evoluție: 70%** își revin complet în **6 luni** (dar mulți recad · minoritate cu artrită severă persistentă)"
+      },
+      {
+       "t": "p",
+       "md": "**Antibiotice:** tratarea infecției persistente modifică cursul artritei odată apărută → culturi + tratament infecție + **testarea partenerilor**"
+      },
+      {
+       "t": "p",
+       "md": "**sexuali!**"
+      },
+      {
+       "t": "p",
+       "md": "**Simptomatic & Fond:** durerea răspunde eficient la **AINS** și **glucocorticoizi** (local sau oral) · cazurile recurente: **sulfasalazină** sau **metotrexat**"
+      },
+      {
+       "t": "imp",
+       "md": "Chlamydia persistă adesea asimptomatic. Dacă tratezi doar pacientul, reinfecția de la partener va declanșa o nouă recădere articulară."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Sinovită sterilă",
+     "md": "1–2% post-infecție · HLA-B27 crește riscul de 30–50×"
+    },
+    {
+     "t": "Ocular",
+     "md": "Conjunctivită sterilă 30% · uveită în formele severe"
+    },
+    {
+     "t": "Cutanat",
+     "md": "Balanită circinată + Keratodermă (fără cicatrici)"
+    },
+    {
+     "t": "Evoluție",
+     "md": "70% remisie în 6 luni · testează partenerii sexuali!"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Artrita enteropatică asociată bolilor inflamatorii intestinale",
+   "sub": "Kumar, Reumatologie · carte p. 451",
+   "pages": "451",
+   "color": "#3D6F6B",
+   "dark": "#274A47",
+   "sections": [
+    {
+     "title": "Tabloul clinic și legătura cu BII",
+     "page": "451",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Sinovita enteropatică apare la până la **10–15%** dintre pacienții cu **colită ulcerativă (RCUH)** sau **boala Crohn**"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Artrita este **asimetrică**, afectând predominant **membrele**"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "**inferioare** · poate exista sacroiliită/spondilită pe teren **HLA- B27**"
+      },
+      {
+       "t": "p",
+       "md": "Simptomele articulare **pot preceda** boala intestinală și pot duce la diagnosticarea ei"
+      },
+      {
+       "t": "imp",
+       "md": "Remisiunea colitei ulcerative și **colectomia totală** duc de obicei la remisiunea bolii articulare, DAR artrita **poate persista chiar și în boala Crohn bine controlată**!"
+      }
+     ]
+    },
+    {
+     "title": "Tratamentul artritei enteropatice",
+     "page": "451",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Baza:** tratarea corespunzătoare a bolii inflamatorii intestinale"
+      },
+      {
+       "t": "p",
+       "md": "**AINS:** ameliorează simptomele în toate cazurile, dar **pot**"
+      },
+      {
+       "t": "p",
+       "md": "**agrava diareea**"
+      },
+      {
+       "t": "p",
+       "md": "**Mono-artrita:** tratată optim cu **glucocorticoizi intra-articulari**"
+      },
+      {
+       "t": "p",
+       "md": "**Sulfasalazina** este prescrisă mai frecvent decât mesalazina (ajută **atât** afectării intestinale, **cât și** celei articulare)"
+      },
+      {
+       "t": "p",
+       "md": "**bDMARDs** (pentru ambele afectări): blocanți TNF-α (**infliximab, adalimumab, certolizumab**) și **ustekinumab** (inhibitor IL-12/23)"
+      }
+     ]
+    },
+    {
+     "title": "Sinteză comparativă: cele 3 artropatii seronegative",
+     "page": "450–451",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Caracteristică",
+        "Artrita psoriazică",
+        "Artrita reactivă",
+        "Artrita enteropatică"
+       ],
+       "rows": [
+        [
+         "**Context / Trigger**",
+         "Psoriazis (10%, precede pielea 15%)",
+         "Chlamydia / Salmonella / Shigella / Yersinia",
+         "RCUH / Boala Crohn (10–15%)"
+        ],
+        [
+         "**Tipar articular**",
+         "IFD + unghii, dactilită, mutilantă",
+         "Ac. asimetrică membre inferioare, entezită",
+         "Asimetrică membre inferioare ± spondilită"
+        ],
+        [
+         "**Particularitate**",
+         "„Toc în călimară” (eroziuni centrale)",
+         "Conjunctivită 30%, balanită, keratodermă",
+         "Colectomia remite în RCUH, NU în Crohn"
+        ],
+        [
+         "**Tratament de reținut**",
+         "MTX, anti-TNF, IL-17 · **NU HCQ!**",
+         "Antibiotice + parteneri · AINS · SSZ/MTX",
+         "Sulfasalazină (>mesalazină), IFX/ADA/CZP, ustekinumab"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Prevalență",
+     "md": "10–15% din pacienții cu RCUH sau Crohn"
+    },
+    {
+     "t": "RCUH vs Crohn",
+     "md": "Colectomia remite artrita în RCUH, nu și în Crohn"
+    },
+    {
+     "t": "AINS & SSZ",
+     "md": "AINS pot agrava diareea · SSZ > mesalazină"
+    },
+    {
+     "t": "Biologice",
+     "md": "Infliximab, Adalimumab, Certolizumab, Ustekinumab"
+    }
+   ]
+  }
+ ]
+}

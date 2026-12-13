@@ -1,0 +1,492 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-reum-guta-artropatii-microcristaline",
+ "theme": "Guta și artropatiile microcristaline",
+ "book": "Kumar",
+ "chapter": "Reumatologie",
+ "source": "Kumar",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Artrita microcristalină, epidemiologia gutei și parcursul renal al uratului",
+   "sub": "Kumar, Reumatologie · carte p. 451–452 · Fig. 18.33 și 18.34",
+   "pages": "451-452",
+   "color": "#2E5C8A",
+   "dark": "#1E3F60",
+   "sections": [
+    {
+     "title": "Cristalele articulare (fig. 18.33)",
+     "page": "451",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Două tipuri principale: uratul de sodiu** (formă de **ac**) și **pirofosfatul de calciu** (cristale mici intracelulare)"
+      },
+      {
+       "t": "p",
+       "md": "Se disting prin **formă diferită** și **proprietăți de refringență** la **lumină polarizată cu filtru roșu**"
+      },
+      {
+       "t": "p",
+       "md": "Rareori: cristale de **apatită de calciu** sau de **colesterol** pot cauza sinovită acută"
+      },
+      {
+       "t": "skip",
+       "md": "(A) Cristale de urat în formă de ac · (B) Mic cristal de pirofosfat de calciu intracelular. Fotografia nu se redesenează.",
+       "title": "Fig. 18.33 · microscopie în lumină polarizată cu filtru roșu"
+      }
+     ]
+    },
+    {
+     "title": "Epidemiologia gutei și hiperuricemia",
+     "page": "452",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**2,5% / 3,9%** prevalență UK / SUA"
+      },
+      {
+       "t": "imp",
+       "md": "**5 : 1** raport bărbați : femei"
+      },
+      {
+       "t": "imp",
+       "md": "**85–90%** cazuri idiopatice"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Factori dietetici în creștere:** purine, grăsimi saturate, băuturi"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "cu **fructoză**, alcool (creștere și la asiatici · frecventă la populația **Maori**)"
+      },
+      {
+       "t": "p",
+       "md": "Rară înainte de vârsta adultă tânără (caută defect genetic) și rară la femei pre-menopauză · adesea familială"
+      },
+      {
+       "t": "p",
+       "md": "**Hiperuricemie patologică:** AUS **>408 µmol/L (6,86 mg/dl)** la pH/temp fiziologică (360 µmol/L la 35°C, 300 µmol/L la 30°C în artic. periferice reci) · cel mai des asimptomatică"
+      }
+     ]
+    },
+    {
+     "title": "Fig. 18.34 · parcursul renal al uratului și transportorii (schemă)",
+     "page": "452",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **Filtrare glomerulară** · **Reabsorbție pre-secretorie & activă** · **Secreție tubulară** · **Excreție urinară netă** · **98%** · URAT1 (SLC22A12), GLUT9 (SLC2A9), OAT4/10 · **40–45% (OAT1–3, MRP4)** · **5 – 10%** · **Eliminare globală: 66% rinichi · 33% intestin (ABCG2 este transportor secretor intestinal!)** · Loci GWAS principali: în primul rând SLC2A9 (GLUT9) și ABCG2 · apoi SLC22A11, SLC22A12 (URAT1), SLC17A1, SLC17A3"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Epidemiologie",
+     "md": "2,5% UK / 3,9% SUA · B:F 5:1 · 85–90% idiopatică"
+    },
+    {
+     "t": "Saturație AUS",
+     "md": ">408 µmol/L (360 la 35°C) · asimptomatică de obicei"
+    },
+    {
+     "t": "Rinichi vs intestin",
+     "md": "66% renal (excreție 5–10%) · 33% intestinal (ABCG2)"
+    },
+    {
+     "t": "GWAS",
+     "md": "Primii loci: SLC2A9 (GLUT9) și ABCG2"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Patogeneza hiperuricemiei, cauze și mecanism autoinflamator",
+   "sub": "Kumar, Reumatologie · carte p. 452 · excreție 90% vs producție 10% · NLRP3",
+   "pages": "452",
+   "color": "#C97A12",
+   "dark": "#8F5408",
+   "sections": [
+    {
+     "title": "Afectarea excreției acidului uric (90% din gută)",
+     "page": "452",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Boală renală cronică** (guta clinic manifestă este rară)"
+      },
+      {
+       "t": "p",
+       "md": "**Medicamente: diuretice tiazidice**, **aspirină în doze mici**"
+      },
+      {
+       "t": "p",
+       "md": "**Endocrine: hiperparatiroidism primar** sau **hipotiroidism**"
+      },
+      {
+       "t": "p",
+       "md": "**Acid lactic ↑:** consum alcool, exerciții fizice intense, înfometare"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Deficit de glucozo-6-fosfatază** (interferă cu excreția renală)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Creșterea producției de acid uric (10% · <1% enzimatic)",
+     "page": "452",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Sinteză de novo ↑:** · **Deficit HGPRT** (X-linkat → **sindrom Lesch-Nyhan**) · Hiperactivitatea **PRPP-sintazei** · Deficit glucozo-6-fosfatază cu glicogenoză tip 1"
+      },
+      {
+       "t": "p",
+       "md": "**Metabolism purinic ↑:** boli mieloproliferative (**policitemia vera**), limfoproliferative (**leucemie**), carcinoame, **psoriazis sever**"
+      }
+     ]
+    },
+    {
+     "title": "Guta ca boală autoinflamatorie: inflamazomul NLRP3 și COLCHICINA",
+     "page": "452",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **1. Cristale + Macrofag** · **2. Caspaza 1** ➜ **IL-1β** · **3. Fagocitoză PMN** · **Țintă: COLCHICINA** · Urat monosodic · Recrutare Caspaza 1 · Eliberare IL-1β și · Inhibă formarea · **Inflamazom NLRP3** · Activare IL-1β · complement · **microtubulilor** · similar febrelor periodice · **Influx PMN mediat de IL-8** · **Inflamație acută intensă** · necesari fagocitozei · **MANIFESTĂRI CLINICE DIN HIPERURICEMIE (4 FORME)**"
+      },
+      {
+       "t": "imp",
+       "md": "Atac acut (fază intercritică → al doilea atac probabil în 2 ani) · Gută cronică · Gută cronică tofacee poliarticulară (rară) · Litiază renală urică."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "90% din gută",
+     "md": "Scăderea excreției renale (BRC, tiazide, aspirină mică)"
+    },
+    {
+     "t": "10% din gută",
+     "md": "Producție ↑ (HGPRT / Lesch- Nyhan, policitemie, leucemie)"
+    },
+    {
+     "t": "Xantin-oxidaza",
+     "md": "Hipoxantină → Xantină → Acid uric"
+    },
+    {
+     "t": "Autoinflamație",
+     "md": "NLRP3 → Caspaza 1 → IL-1β → IL-8 · blocată de colchicină"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Clinica gutei, diagnosticul și tratamentul atacului acut",
+   "sub": "Kumar, Reumatologie · carte p. 452–454 · Fig. 18.35",
+   "pages": "452-454",
+   "color": "#C01E1E",
+   "dark": "#8B1313",
+   "sections": [
+    {
+     "title": "Atacul acut de gută și guta tofacee",
+     "page": "452–454",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Atac tipic:** bărbat de vârstă mijlocie, debut brusc intens la **MTF1** (25% altă articulație) · precipitat de alcool, purine, deshidratare, diuretice, boli acute · netratat durează **~7 zile**, urmat de **descuamarea pielii**"
+      },
+      {
+       "t": "p",
+       "md": "**Celulita supraiacentă** indusă de microcristale imită celulita infecțioasă (în caz de dubiu → hemoculturi + culturi sinoviale!)"
+      },
+      {
+       "t": "p",
+       "md": "**Gută cronică tofacee (Fig. 18.35):** tofi albi netezi (ureche, degete, tendon Ahile, pot ulcera) · asociată cu IR și diuretice · Rx: halou radioopac + **chisturi „perforate”** · nefropatie urică și litiază"
+      }
+     ]
+    },
+    {
+     "title": "Diagnostic: ce test alegi",
+     "page": "453",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "**Microscopia lichidului articular = testul cel mai specific** (dar"
+      },
+      {
+       "t": "p",
+       "md": "dificil tehnic) · tablou clinic + răspuns rapid la colchicină/AINS adesea diagnostic"
+      },
+      {
+       "t": "p",
+       "md": "**AUS:** de obicei crescut (**>600 µmol/L**, 10,09 mg/dl) · **dacă e**"
+      },
+      {
+       "t": "note",
+       "md": "**normal, se reverifică după câteva săptămâni** (uricemia scade"
+      },
+      {
+       "t": "p",
+       "md": "imediat după atac!) · atacul apare rar sub 360 µmol/L"
+      },
+      {
+       "t": "p",
+       "md": "**Monitorizare renală:** uree, creatinină, eGFR"
+      },
+      {
+       "t": "imp",
+       "md": "AUS normal în timpul atacului acut NU exclude guta! Uricemia scade acut în timpul atacului și trebuie repetată la câteva săptămâni."
+      }
+     ]
+    },
+    {
+     "title": "Tratamentul atacului acut și regimul alimentar",
+     "page": "453",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Opțiune",
+        "Doză & Schemă",
+        "Atenționări & Indicații"
+       ],
+       "rows": [
+        [
+         "**AINS / Coxibi doze mari** (primul semn al atacului!)",
+         "**Naproxen:** 750 mg imediat, apoi 500 mg la 8–12 h **Diclofenac:** 75–100 mg imediat, apoi 50 mg la 6–8 h",
+         "După 24–48 h se reduc dozele pentru încă 1 săpt · **Atenție: pot provoca insuficiență renală!**"
+        ],
+        [
+         "**Colchicină** (alternativă în IR / ulcer)",
+         "**500 µg de 2–3 ori/zi**",
+         "Suficient fără doze de încărcare (dozele de încărcare dau diaree și colici abdominale)"
+        ],
+        [
+         "**Corticosteroizi** (alternativă în IR / ulcer)",
+         "**Prednisolon oral** sau **metilprednisolon** depot i.m. sau intra- articular",
+         "Utili când AINS sunt contraindicate"
+        ],
+        [
+         "**Sfaturi dietetice**",
+         "Reducere alcool (mai ales **bere**: purine + fructoză), băuturi cu fructoză, organe, carne roșie, crustacee, spanac",
+         "**Scad AUS cu 15%** și întârzie nevoia de hipouricemiante"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Atac acut",
+     "md": "MTF1 · ~7 zile netratat · descuamare la remisie"
+    },
+    {
+     "t": "Diagnostic",
+     "md": "Microscopie = cel mai specific · AUS scade în atac!"
+    },
+    {
+     "t": "Colchicină",
+     "md": "500 µg x2–3/zi (fără doză de încărcare)"
+    },
+    {
+     "t": "Dietă",
+     "md": "Reduce AUS cu 15% (fără bere, fructoză, organe)"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Terapia hipouricemiantă în gută: ținte, alopurinol și alternative",
+   "sub": "Kumar, Reumatologie · carte p. 453–454 · Cadranul / tratamentul de fond",
+   "pages": "453-454",
+   "color": "#2E8B57",
+   "dark": "#1D5C38",
+   "sections": [
+    {
+     "title": "Țintele AUS și medicamentele hipouricemiante",
+     "page": "453–454",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**< 360 µmol/L** țintă generală (6,05 mg/dl)"
+      },
+      {
+       "t": "imp",
+       "md": "**> 1 lună** așteptare post-atac pt alopurinol"
+      },
+      {
+       "t": "imp",
+       "md": "**< 300 µmol/L** gută severă / tofi (5,04 mg/dl)"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Medicament",
+        "Mecanism & Doză",
+        "Reguli clinice și efecte adverse"
+       ],
+       "rows": [
+        [
+         "**Alopurinol** (prima alegere)",
+         "Inhibitor **xantin-oxidază** · start 100 mg, creștere treptată · în IR: **50–100 mg**",
+         "Indicat la atacuri frecvente/severe, IR sau tofi · **NU în termen de 1 lună de la atac** + mereu cu AINS/colchicină (2–4 săpt înainte și 4 săpt după) · RA: erupții, GI, rar hipersensibilitate/supresie medulară"
+        ],
+        [
+         "**Febuxostat**",
+         "Inhibitor non-purinic xantin-oxidază · **80–120 mg/zi**",
+         "Metabolizare hepatică (mai sigur în IR, util la intoleranță alopurinol) · dar **mortalitate CV și totală mai mare** decât alopurinol"
+        ],
+        [
+         "**Pegloticază**",
+         "Uricază recombinantă pegilată **i.v.**",
+         "Scade dramatic AUS · rezervată gutei severe refractare și prevenirii **sindromului de liză tumorală** în chimioterapie"
+        ],
+        [
+         "**Urikozurice**",
+         "**Benzbromaronă** (URAT1), **Sulfinpirazonă, Probenecid, Lesinurad** (URAT1)",
+         "Limitate în Europa (hepatotoxicitate rară) · sulfinpirazona/probenecidul evitate în IR · lesinurad limitat de cost-eficacitate"
+        ],
+        [
+         "**Losartan & Anti-IL-1**",
+         "**Losartan** (antagonist AT1, uricozuric) · **Anakinra, Canakinumab, Rilonacept**",
+         "Losartan scade riscul în sd. metabolic · anti-IL-1 eficiente, dar cost ridicat (doar rezistenți)"
+        ]
+       ]
+      },
+      {
+       "t": "imp",
+       "md": "2025 (CM): Alopurinolul = inhibitor xantin-oxidază (NU uricozuric, NU URAT1), scade rapid AUS, NU se începe în prima lună de la atac. În guta tofacee, diureticele se opresc sau se schimbă cu **bumetanidă**!"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Alopurinol",
+     "md": "Inhibă xantin-oxidaza · start la >1 lună + profilaxie"
+    },
+    {
+     "t": "Febuxostat",
+     "md": "Hepatic (sigur în IR) · dar mortalitate CV mai mare"
+    },
+    {
+     "t": "Pegloticază",
+     "md": "i.v., gută refractară și sindrom de liză tumorală"
+    },
+    {
+     "t": "Diuretic preferat",
+     "md": "Bumetanida (reținere mai mică de urat)"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Artropatia cu PFCD (pseudogută) și boala cu FCB",
+   "sub": "Kumar, Reumatologie · carte p. 454",
+   "pages": "454",
+   "color": "#6B4C9A",
+   "dark": "#4A3270",
+   "sections": [
+    {
+     "title": "Artropatia prin depunere de PFCD",
+     "page": "454",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Definiție:** depunere în cartilajul hialin și fibrocartilaj = **cea mai frecventă cauză a calcificării cartilajului** · a 3-a cea mai frecventă artrită inflamatorie"
+      },
+      {
+       "t": "p",
+       "md": "**Factori asociați:** vârstă, artroză, traumatisme, **hiperparatiroidism, hemocromatoză, hipomagneziemie**, **predispoziție familială**"
+      },
+      {
+       "t": "p",
+       "md": "**Clinică:** sinovită acută ca guta, dar mai frecventă la **femeile în vârstă** și afectează tipic **genunchiul sau carpul**"
+      },
+      {
+       "t": "p",
+       "md": "**Diagnostic:** cristale **romboidale cu birefringență pozitivă slabă** + calcificare Rx · **lichidul pare purulent** (+ febră/leucocitoză) → cultură obligatorie!"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Tratament: NU există tratament specific de eliminare a**"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "**cristalelor** · evacuare articulație, AINS, colchicină, corticoizi i.a. (anakinra nu e superioară prednisolonului)"
+      }
+     ]
+    },
+    {
+     "title": "Boala prin depunere de FCB (hidroxiapatită)",
+     "page": "454",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Cristale:** hidroxiapatită, fosfat tricalcic, fosfat octacalcic → leziuni prin fibroblaste, IL-1β, TNF-α, NO, MMP"
+      },
+      {
+       "t": "p",
+       "md": "**Ac. peri-articular: periartrită calcifiantă acută** (mai ales **tendonul supraspinos**), tendinită, bursită, entezită (imită celulita, guta, PFCD, artrita septică)"
+      },
+      {
+       "t": "p",
+       "md": "**Cronic distructiv:** la vârstnici, cel mai adesea la umeri (**„umărul Milwaukee”**), șolduri, genunchi, artroză erozivă a mâinii"
+      },
+      {
+       "t": "p",
+       "md": "**Diagnostic & Tratament:** clinic (exclude artrita septică) · neutrofilie + VSH/PCR ↑ · calcificări Rx · **colorația alizarin roșu**"
+      },
+      {
+       "t": "note",
+       "md": "**S NU este specifică** · AINS, colchicină, aspirație, corticoizi ·"
+      },
+      {
+       "t": "p",
+       "md": "artroplastie în formele severe"
+      }
+     ]
+    },
+    {
+     "title": "Capcana din grila 2023 și comparația rapidă",
+     "page": "454",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "Corecte: cea mai frecventă cauză a calcificării cartilajului · are predispoziție familială · precipită sinovita acută · nu există tratament specific pentru eliminarea cristalelor. Fals: „lichidul articular este clar, serocitrin” (în carte: **lichidul articular pare purulent**!)."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "PFCD",
+     "md": "Romboidale, slab pozitiv · femei vârstnice, genunchi/carp"
+    },
+    {
+     "t": "PFCD lichid",
+     "md": "Pare purulent → trimite la cultură pt sepsis"
+    },
+    {
+     "t": "FCB",
+     "md": "Supraspinos, umăr Milwaukee · artroplastie sever"
+    },
+    {
+     "t": "Alizarin roșu S",
+     "md": "Nespecifică (colorează și alte particule cu Ca)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "studyx-mobile",
   "private": true,
-  "version": "0.3.3",
+  "version": "0.3.5",
   "type": "module",
   "description": "StudyX mobil (Capacitor, Android Ä‚Â®ntÄ‚Ëi)",
   "scripts": {
@@ -20,6 +20,7 @@
     "@capacitor/share": "^8.0.3",
     "@capacitor/status-bar": "^8.0.0",
     "@fontsource-variable/inter": "^5.2.0",
+    "jsonfile": "^6.2.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zustand": "^5.1.0"

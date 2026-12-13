@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#5B5CF0</color>
+    <color name="colorPrimaryDark">#4338CA</color>
+    <color name="colorAccent">#5B5CF0</color>
+    <color name="sx_bg_light">#ECEAF4</color>
+    <color name="sx_bg_dark">#07090F</color>
+    <color name="sx_splash_bg">#ECEAF4</color>
+</resources>

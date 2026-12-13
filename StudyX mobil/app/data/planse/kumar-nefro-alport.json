@@ -1,0 +1,26 @@
+{
+  "id": "kumar-nefro-alport",
+  "title": "Sindromul Alport și boala membranei bazale subțiri",
+  "sub": "Kumar · Nefrologie",
+  "pages": [
+    {
+      "n": "1",
+      "col": [
+        "#6B4C9A",
+        "#4E3577",
+        "#C7BBD9",
+        "#F3F1F7"
+      ],
+      "title": "Sindromul Alport și boala membranei bazale subțiri",
+      "sub": "Kumar, cap. 36 · carte p. 1362",
+      "html": "<div class=\"cols2\"><div class=\"card\"><h3><span class=\"k\">1</span>Sindromul Alport: ce este<span class=\"bk\">carte p. 1362</span></h3><div class=\"b\"><ul class=\"a\"><li>Nefrită ereditară rară, cu patru elemente: <span class=\"r\">hematurie</span>, <span class=\"r\">proteinurie</span> (&lt; 1-2 g/zi), <span class=\"r\">boală renală progresivă</span> și <span class=\"r\">surditate neurologică</span></li><li>Aproximativ <span class=\"r\">15%</span> din cazuri au anomalii oculare: <span class=\"r\">lenticonus anterior bilateral</span> și pete retiniene maculare și perimaculare</li><li>La aproximativ <span class=\"r\">85%</span> există o mutație moștenită, <span class=\"r\">legată de cromozomul X</span>, în gena <span class=\"r\">COL4A5</span>, care codifică lanțul de colagen COL4a5, o componentă critică a MBG</li><li>La purtătoarele de sex feminin, penetranța e variabilă și depinde de tipul de mutație sau de gradul de mozaicism după hibridizarea cromozomului X</li></ul></div></div><div class=\"card alt\"><h3><span class=\"k\">2</span>Mecanismul: de la mutație la rinichiul bolnav<span class=\"hot\">picat 2022, 2025</span><span class=\"bk\">carte p. 1362</span></h3><div class=\"b\"><ol class=\"n\"><li>Mutațiile se văd ca defecte post-translaționale în lanțurile <span class=\"r\">α3, α4 și α5</span> ale colagenului IV</li><li>Monomerii se asamblează sau se pliază greșit, iar monomerii defecți se degradează rapid</li><li>În timp, MBG suferă procese proteolitice selective</li><li>Membranele glomerulare se îngroașă inegal, se despart și se deteriorează în final</li><li>Boala e progresivă și reprezintă aproximativ 5% din cazurile cu progresie spre BRT în copilărie sau adolescență</li></ol><p>De ce proteinuria e ușoară: MBG e anormală, dar funcția podocitară și fanta de filtrare nu sunt afectate. Proteinuria apare prin scleroză glomerulară, nu prin pierdere primară de pori.</p><div class=\"why\"><b class=\"t\">Logica</b>Colagenul IV α3-α4-α5 e „cărămida” MBG. Fără el, membrana se strică, dar filtrul podocitar rămâne întreg ➜ hematurie înainte de proteinurie mare.</div><div class=\"trap\"><b class=\"t\">Grila 2025 (anti-MBG, C, E)</b>Anti-MBG nu apare la Alport, doar după transplant (aloanticorpi). „Dedublarea MBG” e imaginea Alport, nu anti-MBG. Grila 2022 despre NTI cronică: Alport = cauză.</div><div class=\"why\"><b class=\"t\">Graniță vagă</b>La unii pacienți cu Alport și la purtători, singura anomalie histologică e o membrană bazală subțire, ca în hematuria familială benignă. Granița dintre cele două a devenit tot mai vagă.</div></div></div><div class=\"card\"><h3><span class=\"k\">3</span>Tratamentul sindromului Alport<span class=\"bk\">carte p. 1362</span></h3><div class=\"b\"><ul class=\"a\"><li>Pacienții cu BCR ușoară: <span class=\"r\">inhibitori ai ECA</span>, pentru a atenua proteinuria</li><li>Dovezi experimentale: celulele stem mezenchimale se pot diferenția în podocite, pot repara anomaliile MBG și pot încetini progresia</li></ul></div></div><div class=\"card alt\"><h3><span class=\"k\">4</span>Boala membranei bazale glomerulare subțiri<span class=\"bk\">carte p. 1362</span></h3><div class=\"b\"><ul class=\"a\"><li>Transmitere <span class=\"r\">autosomal dominantă</span></li><li>Prezentare: <span class=\"r\">hematurie glomerulară microscopică persistentă</span> (cilindri hematici sau hematii dismorfe)</li><li>Diagnostic: biopsie renală, cu <span class=\"r\">subțierea MBG la microscopia electronică</span></li><li>Subdiagnosticată, mult mai frecventă decât se credea</li><li>Prognostic al funcției renale de obicei foarte bun, dar unii pacienți dezvoltă insuficiență renală în decurs de decenii. Niciun tratament nu are beneficiu cunoscut</li></ul></div></div><div class=\"card alt\"><h3><span class=\"k\">★</span>De reținut</h3><div class=\"b\"><div class=\"stack\"><div class=\"tile\"><b>Alport</b> · X-linked COL4A5 · hematurie + surditate + ochi</div><div class=\"tile\"><b>Colagen IV</b> · α3-α4-α5</div><div class=\"tile\"><b>Tratament</b> · IECA</div><div class=\"tile\"><b>MBG subțire</b> · AD · hematurie · prognostic bun</div></div></div></div></div>",
+      "cards": 5,
+      "hot": [
+        "picat 2022, 2025"
+      ],
+      "reds": 14,
+      "figs": 0
+    }
+  ],
+  "grile": []
+}

@@ -81,3 +81,8 @@ build/books/
 
 # Rust / Tauri build artifacts
 src-tauri/target/
+
+# StudyX mobil release APKs / build outputs
+StudyX mobil/release-*/
+*.apk
+*.aab

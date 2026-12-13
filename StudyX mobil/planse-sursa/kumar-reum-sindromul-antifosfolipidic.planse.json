@@ -1,0 +1,108 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-reum-sindromul-antifosfolipidic",
+ "theme": "Sindromul antifosfolipidic",
+ "book": "Kumar",
+ "chapter": "Reumatologie",
+ "source": "Kumar",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Sindromul antifosfolipidic (SAFL): criterii și teste",
+   "sub": "Kumar, Reumatologie · carte p. 459 · clinică, laborator, paradoxul anticoagulantului",
+   "pages": "459",
+   "color": "#2E8B57",
+   "dark": "#1D5C38",
+   "sections": [
+    {
+     "title": "Definiție și criterii diagnostice",
+     "page": "459",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**≥ 2** determinări pozitive"
+      },
+      {
+       "t": "imp",
+       "md": "**≥ 12 săpt** distanță între teste"
+      },
+      {
+       "t": "imp",
+       "md": "**25–40%** aFL pozitivi în LES"
+      },
+      {
+       "t": "p",
+       "md": "**Tablou clinic:** pacienți cu **tromboză (arterială sau venoasă)** și/sau **avorturi recurente**"
+      },
+      {
+       "t": "p",
+       "md": "**Criteriu serologic:** rezultat **persistent pozitiv** (la ≥2 determinări la distanță de ≥12 săptămâni) la cel puțin unul dintre cele 3 teste aFL"
+      },
+      {
+       "t": "p",
+       "md": "**Asociere:** SAFL poate apărea primar sau secundar (cel mai des în LES · nu toți cei cu aFL dezvoltă SAFL, nu toți aFL sunt nocivi)"
+      }
+     ]
+    },
+    {
+     "title": "Cele 3 teste de laborator pentru afl",
+     "page": "459",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**1. Testul anticardiolipinic:** detectează anticorpii (**IgG sau IgM**) care leagă fosfolipidul încărcat negativ, **cardiolipina**"
+      },
+      {
+       "t": "p",
+       "md": "**2. Testul anticoagulantului lupic:** detectează modificările coagulării în eprubetă · **în ciuda numelui, NU este un test pentru**"
+      },
+      {
+       "t": "p",
+       "md": "**lupus, ci pentru SAFL!**"
+      },
+      {
+       "t": "p",
+       "md": "**3. Testul anti-β2-glicoproteina I:** depistează anticorpii ce leagă β2-glicoproteina I (moleculă ce interacționează strâns cu fosfolipidele)"
+      },
+      {
+       "t": "imp",
+       "md": "În eprubetă (in vitro) alungește coagularea (efect anticoagulant). În organism (in vivo) provoacă un **efect PROCOAGULANT** (tromboze), deoarece balanța factorilor pro-trombotici este diferită la acest nivel!"
+      }
+     ]
+    },
+    {
+     "title": "Fluxul de diagnostic în SAFL (schemă construită din text)",
+     "page": "459",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **1. Criteriu clinic** · • Tromboză arterială · • Tromboză venoasă · • Avorturi recurente · **± LES asociat (25–40% au aFL)** · **Diagnostic SAFL** · ✓ Clinic + Persistență · Atenție: aFL pozitivi · izolați fără manifestări · clinice ≠ SAFL!"
+      },
+      {
+       "t": "imp",
+       "md": "1. Anticardiolipinic (IgG / IgM) 2. Anticoagulant lupic 3. Anti-β2-glicoproteina I **Persistent pozitiv (≥2 determinări)**"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Clinică",
+     "md": "Tromboze (arteriale/venoase) ± avorturi recurente"
+    },
+    {
+     "t": "3 teste afl",
+     "md": "Anticardiolipinic IgG/IgM · Anticoagulant lupic · Anti- β2GPI"
+    },
+    {
+     "t": "Persistență",
+     "md": "≥2 teste pozitive la distanță de ≥12 săptămâni"
+    },
+    {
+     "t": "Capcană",
+     "md": "Anticoagulant lupic = pt SAFL, procoagulant in vivo"
+    }
+   ]
+  }
+ ]
+}

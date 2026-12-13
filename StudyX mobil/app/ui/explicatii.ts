@@ -1,7 +1,7 @@
 /* Sistemul de explicații interactive pe 3 straturi (Roast/Hook + De ce e greșit + Cum era corect),
    compatibil și cu formatul intermediar („Greșit [pentru X]: ... Corect [pentru X]: ...”) și cu formatul clasic. */
 
-import { TOT_GRESIT as GLUME_GRESIT, TOT_PARTIAL as GLUME_PARTIAL, TOT_BINE as GLUME_BINE } from './glume2';
+import { roastForMistake, TOT_PARTIAL as GLUME_PARTIAL, TOT_BINE as GLUME_BINE } from './glume2';
 
 const LET = 'ABCDEFGHIJ';
 
@@ -527,7 +527,7 @@ export function renderSmartExpl(opts: RenderSmartExplOpts): string {
   } else if (hooks.length) {
     bubLines.push(...hooks.slice(0, 2));
   } else if (wrongL.length > 0) {
-    bubLines.push(GLUME_GRESIT[(gh >>> 3) % GLUME_GRESIT.length]);
+    bubLines.push(roastForMistake({ id: q.id, qText: q.text, sel, cor, isPartial: false }));
     bubLines.push(fallbackWrongHook(q.id, wrongL, corL));
   } else if (isAllOk && gh % 3 === 0) {
     bubLines.push(GLUME_BINE[(gh >>> 3) % GLUME_BINE.length]);

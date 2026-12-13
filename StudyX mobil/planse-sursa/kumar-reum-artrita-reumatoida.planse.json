@@ -1,0 +1,1059 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-reum-artrita-reumatoida",
+ "theme": "Artrita reumatoidă",
+ "book": "Kumar",
+ "chapter": "Reumatologie",
+ "source": "Kumar",
+ "plates": [
+  {
+   "n": 1,
+   "title": "Afecțiuni articulare inflamatorii și epidemiologia AR",
+   "sub": "Kumar, Reumatologie · carte p. 437 · Cadranele 18.24–18.25 · poliartrita precoce",
+   "pages": "437",
+   "color": "#2E5C8A",
+   "dark": "#1E3F60",
+   "sections": [
+    {
+     "title": "Afecțiuni articulare inflamatorii (cadran 18.24–18.25)",
+     "page": "437",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Caracterizate prin **inflamație sinovială** · 3 subtipuri principale: **artrita reumatoidă (AR)**, **spondilartrita** și **artrita microcristalină**"
+      },
+      {
+       "t": "p",
+       "md": "**Evaluare diagnostică:** număr/tip articulații (simetric vs asimetric, mari vs mici), boli non-articulare (psoriazis, iridociclită, BII, uretrită, dizenterie → SpA · rubeolă, VHB, B19, Lyme), AHC, periodicitate"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Separare genetică:** AR = **MHC clasa II** · SpA = **MHC clasa I**"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "**(HLA-B27)**"
+      },
+      {
+       "t": "p",
+       "md": "Durere și redoare matinală **câteva ore**, ameliorate de activitate · **VSH și PCR ↑**"
+      }
+     ]
+    },
+    {
+     "title": "Poliartrita inflamatorie precoce nediferențiată",
+     "page": "437",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Necesită **trimitere urgentă la reumatolog** pentru diagnostic și inițierea precoce a DMARD (remisiunea susținută depinde de tratamentul rapid și intensiv!)"
+      },
+      {
+       "t": "box-list",
+       "kind": "imp",
+       "label": "",
+       "blocks": [
+        {
+         "t": "list",
+         "items": [
+          "**ACPA pozitivi**",
+          "**Factor reumatoid (FR) pozitiv**",
+          "**Eroziuni articulare** pe radiografie la prezentare",
+          "**Durată a bolii > 3–6 luni**"
+         ],
+         "title": "Prognostic negativ în poliartrita nediferențiată (4)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Artrita reumatoidă (AR): definiție și epidemiologie",
+     "page": "437",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**0,5–1%** prevalență globală"
+      },
+      {
+       "t": "imp",
+       "md": "**30–50 ani** vârsta cea mai frecventă"
+      },
+      {
+       "t": "imp",
+       "md": "**3 : 1** preponderență feminină"
+      },
+      {
+       "t": "p",
+       "md": "Boală reumatică inflamatorie cronică, multifactorială, cu **poliartrită simetrică cronică** și inflamație sistemică"
+      },
+      {
+       "t": "p",
+       "md": "Prevalență scăzută la negrii din Africa și la chinezi · se remarcă o scădere a incidenței bolii"
+      },
+      {
+       "t": "p",
+       "md": "Pe lista cauzelor de handicap global: **locul 42** (sub malarie, deasupra deficitului de iod) · poate apărea din copilărie până la vârste înaintate"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Genetică separată",
+     "md": "AR = MHC clasa II · SpA = MHC clasa I (HLA-B27)"
+    },
+    {
+     "t": "Prognostic precoce",
+     "md": "ACPA+, FR+, eroziuni Rx, durată >3–6 luni"
+    },
+    {
+     "t": "Epidemiologie AR",
+     "md": "0,5–1%, F:B 3:1, debut tipic 30– 50 ani"
+    },
+    {
+     "t": "Handicap global",
+     "md": "Locul 42 (sub malarie, peste deficit iod)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Etiopatogeneza AR: genetică, mediu și fig. 18.19",
+   "sub": "Kumar, Reumatologie · carte p. 437–438 · Fig. 18.19 (redesenată)",
+   "pages": "437-438",
+   "color": "#2E8B57",
+   "dark": "#1D5C38",
+   "sections": [
+    {
+     "title": "Factorii genetici (peste 100 locusuri)",
+     "page": "437",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Incidență crescută la rudele de gradul I · concordanță gemeni monozigoți până la **15%**"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**HLA-DR4:** prezent la **50–75%** din pacienți (se corelează cu"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "prognostic slab)"
+      },
+      {
+       "t": "p",
+       "md": "**HLA-DRB1*04** (epitopul comun S2, S3P): predispune la dezvoltarea **ACPA** · **citrulinarea** modifică antigenele pentru a se potrivi în epitopul comun"
+      },
+      {
+       "t": "p",
+       "md": "**GWAS (AR ACPA+): HLA-DRB1** (prezentare autoantigene), **PTPN22** (semnalizare receptor LT), **PADI4** (ținte ACPA)"
+      }
+     ]
+    },
+    {
+     "title": "Factorii de mediu și microbiomul",
+     "page": "437–438",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Fumatul și stresul bronșic:** cresc riscul de AR în prezența HLA- DR4 și acționează **sinergic cu HLA-DRB1** pentru a crește riscul de ACPA"
+      },
+      {
+       "t": "p",
+       "md": "**Microbiomul** (cavitate bucală, tract respirator superior, intestin): modificările sale (ex. **boala parodontală**, microbiomul intestinal) facilitează imunitatea care predispune la AR"
+      },
+      {
+       "t": "imp",
+       "md": "În plămânul fumătorului și în gingia inflamată proteinele se citrulinează. Dacă ai HLA-DRB1 (epitop comun), sistemul imun prezintă acele proteine citrulinate și apar anticorpii ACPA!"
+      }
+     ]
+    },
+    {
+     "title": "Fig. 18.19 · patogenia AR și țintele terapeutice",
+     "page": "438",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **Mediu + Genetică** · **CPA** ➜ **LT & LB** · **Citokine & Th17** · Boală parodontală, plămân, · Plasmocit → FR, ACPA · TNF-α, IL-6, IL-1, IL-17, RANKL · intestin → Citrulinare Ag · **Rituximab · Abatacept** · **Anti-TNF · Anti-IL-6R · JAKi**"
+      },
+      {
+       "t": "imp",
+       "md": "Distrugere cartilaj + **Eroziune osoasă (osteoclaste)**"
+      },
+      {
+       "t": "imp",
+       "md": ""
+      },
+      {
+       "t": "p",
+       "md": "**Mecanism cheie:** Macrofage + LT + LB → exces **TNF-α** (stimulează IL-6 și alte citokine) → sinovită și distrucție FR = autoanticorpi anti-Fc IgG (75–80% în AR, valoare predictivă mică în populația generală) · ACPA = mai specifici și mai sensibili"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "HLA-DR4",
+     "md": "50–75% din pacienți · asociat cu prognostic slab"
+    },
+    {
+     "t": "Gene GWAS",
+     "md": "HLA-DRB1, PTPN22, PADI4 · MZ 15%"
+    },
+    {
+     "t": "Fumat",
+     "md": "Sinergic cu HLA-DRB1 → risc mare de ACPA"
+    },
+    {
+     "t": "TNF-Α",
+     "md": "Motorul central: stimulează IL- 6 și distrucția"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Imunologie, histopatologie, pannus și fereastra terapeutică",
+   "sub": "Kumar, Reumatologie · carte p. 438–439 · Fig. 18.20 și 18.21",
+   "pages": "438-439",
+   "color": "#6B4C9A",
+   "dark": "#4A3270",
+   "sections": [
+    {
+     "title": "Celulele imunopatogeniei AR",
+     "page": "438–439",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Sinoviocite:** asemănătoare fibroblastelor și macrofagelor → citokine pro-inflamatorii"
+      },
+      {
+       "t": "p",
+       "md": "**Osteoclaste:** distrug osul și cartilajul"
+      },
+      {
+       "t": "p",
+       "md": "**Limfocite B sinoviale:** produc FR (tip **IgM și IgA**) → complexe imune → stimulează macrofage (IL-1, IL-8, TNF-α, GM-CSF) și fibroblaste (IL-6)"
+      },
+      {
+       "t": "p",
+       "md": "**Fibroblaste sinoviale:** niveluri ↑ de **VCAM-1** (supraviețuire LB), **DAF** (previne liza prin complement), **caderina II** → țesut limfoid ectopic"
+      },
+      {
+       "t": "p",
+       "md": "**Limfocite Th17:** produc IL-17, 21, 22, TNF-α (LTreg suprimate de TGF-β și IL)"
+      },
+      {
+       "t": "p",
+       "md": "**Ținte ACPA posibile:** filagrina, colagenul tip II, vimentina"
+      }
+     ]
+    },
+    {
+     "title": "Patologie: pannus, fig. 18.20 și 18.21",
+     "page": "439",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Sinovita AR (Fig. 18.20):** membrană foarte îngroșată, falduri/ramificații, infiltrat PMN, limfocite, plasmocite, neoangiogeneză"
+      },
+      {
+       "t": "p",
+       "md": "**„Pannus” sinovial:** se extinde peste cartilaj, blochează nutriția lui și îl distruge prin citokine → os subcondral expus + osteoporoză juxta-articulară"
+      },
+      {
+       "t": "p",
+       "md": "**Fig. 18.21 (IRM):** eroziunile apar în **primele 3–6 luni**, ÎNAINTE să fie vizibile pe radiografi !"
+      },
+      {
+       "t": "imp",
+       "md": "**Leziunile precoce justifică DMARD încă din primele 3 luni pentru inducerea remisiunii și prevenirea eroziunilor!**"
+      }
+     ]
+    },
+    {
+     "title": "Factor reumatoid (FR) vs ACPA: comparație practică",
+     "page": "439",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Marker",
+        "Ce detectează",
+        "Semnificație clinică"
+       ],
+       "rows": [
+        [
+         "**Factor reumatoid (FR)**",
+         "IgM, IgG sau IgA anti-Fc IgG (testele clinice măsoară **FR IgM**) · pozitiv la **75–80%**",
+         "Nu e diagnostic singur, absența nu exclude AR · titrul persistent mare prezice leziuni și dizabilitate · **AR seronegativă** = sinovită mai limitată"
+        ],
+        [
+         "**ACPA**",
+         "Anticorpi anti-peptide ciclice citrulinate (de obicei asociați cu FR)",
+         "**Mai specifici și mai sensibili** · pot preceda boala cu mulți ani · prezic tranziția la sinovită persistentă · **FR + ACPA împreună = specificitate maximă**"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Fibroblaste",
+     "md": "VCAM-1, DAF, caderina II → țesut limfoid ectopic"
+    },
+    {
+     "t": "Pannus",
+     "md": "Blochează nutriția cartilajului → eroziuni + osteopenie"
+    },
+    {
+     "t": "Fereastră <3 luni",
+     "md": "IRM vede eroziunile la 3–6 luni, înaintea Rx"
+    },
+    {
+     "t": "FR vs ACPA",
+     "md": "ACPA mai specifici și predictivi · FR+ACPA optim"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Debutul clinic, criteriile acr/eular 2010 și diagnosticul diferențial",
+   "sub": "Kumar, Reumatologie · carte p. 440 · Cadranele 18.26–18.28 · Fig. 18.22",
+   "pages": "440",
+   "color": "#C97A12",
+   "dark": "#8F5408",
+   "sections": [
+    {
+     "title": "Cadranul 18.28 · criteriile de clasificare acr/eular 2010",
+     "page": "440",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Domeniu",
+        "Criteriu",
+        "Puncte"
+       ],
+       "rows": [
+        [
+         "**Afectare articulară** (0–5 p)",
+         "1 articulație medie/mare",
+         "**0**"
+        ],
+        [
+         "",
+         "2–10 articulații medii/mari",
+         "**1**"
+        ],
+        [
+         "",
+         "1–3 articulații mici (nu se numără articulațiile mari)",
+         "**2**"
+        ],
+        [
+         "",
+         "4–10 articulații mici (nu se numără articulațiile mari)",
+         "**3**"
+        ],
+        [
+         "",
+         ">10 articulații și cel puțin o articulație mică",
+         "**5**"
+        ],
+        [
+         "**Serologie** (0–3 p)",
+         "FR negativ și ACPA negativ",
+         "**0**"
+        ],
+        [
+         "",
+         "FR pozitiv titru scăzut SAU ACPA pozitiv titru scăzut",
+         "**2**"
+        ],
+        [
+         "",
+         "FR pozitiv titru mare SAU ACPA pozitiv titru mare",
+         "**3**"
+        ],
+        [
+         "**Reactanți fază acută** (0–1 p)",
+         "PCR normală și VSH normal",
+         "**0**"
+        ],
+        [
+         "",
+         "PCR anormală SAU VSH anormal",
+         "**1**"
+        ],
+        [
+         "**Durata simptomelor** (0–1 p)",
+         "< 6 săptămâni",
+         "**0**"
+        ],
+        [
+         "",
+         "≥ 6 săptămâni",
+         "**1**"
+        ]
+       ]
+      },
+      {
+       "t": "imp",
+       "md": "Se clasifică drept AR la **≥ 6 puncte**. Nu se bazează pe modificări tardive (eroziuni/noduli), deci prind boala precoce!"
+      }
+     ]
+    },
+    {
+     "title": "Debutul tipic și fig. 18.22",
+     "page": "440",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "**~70%:** poliartrită periferică progresivă, simetrică (săpt/luni) la"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "30–50 ani · **~15%:** debut rapid în zile (exploziv, mai ales vârstnici · poate imita polimialgia reumatică!) · **10%:** monoartrită (genunchi/umăr) sau tunel carpian"
+      },
+      {
+       "t": "p",
+       "md": "**Sediu: MCF, IFP, MTF**, carp, coate, umeri, genunchi, glezne ·"
+      },
+      {
+       "t": "p",
+       "md": "**IFD de obicei cruțate**"
+      },
+      {
+       "t": "p",
+       "md": "**Fig. 18.22 (Rx mână precoce):** eroziuni tipice la **police, MCF 3 și stiloida ulnară**"
+      }
+     ]
+    },
+    {
+     "title": "Cadranele 18.26 (prognostic) & 18.27 (diferențial)",
+     "page": "440",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Prognostic negativ (18.26):** afectare simetrică artic. mici · redoare matinală >30 min · >4 artic. tumefiate · comorbidități · PCR >20 g/dl · FR și ACPA pozitivi"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Diagnostic diferențial (18.27):** artrite postvirale (rubeolă, VHB,"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "eritrovirus) · acutizarea artrozei nodulare (IFP și IFD)"
+      },
+      {
+       "t": "p",
+       "md": "**Best practice precoce:** ≥1 artic. tumefiată >6 săpt + fără istoric SpA/psoriazis + ACPA+ → tratament precoce"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Acr/eular 2010",
+     "md": "≥6 puncte din 10 · fără să aștepți eroziuni"
+    },
+    {
+     "t": "Articulații",
+     "md": "MCF, IFP, MTF · IFD sunt cruțate"
+    },
+    {
+     "t": "Fig. 18.22",
+     "md": "Eroziuni precoce: police, MCF 3, stiloidă ulnară"
+    },
+    {
+     "t": "Diferențial",
+     "md": "Postvirale (rubeolă/VHB/B19), artroză nodulară"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Formele evolutive de AR, reumatismul palindromic și complicațiile",
+   "sub": "Kumar, Reumatologie · carte p. 441",
+   "pages": "441",
+   "color": "#3D6F6B",
+   "dark": "#274A47",
+   "sections": [
+    {
+     "title": "Tipurile evolutive ale AR (cadranul / tabelul de evoluție)",
+     "page": "441",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Tip evolutiv",
+        "Caracteristici",
+        "Prognostic & Atitudine"
+       ],
+       "rows": [
+        [
+         "**Palindromică**",
+         "Atacuri monoarticulare de **24–48 ore**",
+         "**50%** progresează spre alte tipuri de AR"
+        ],
+        [
+         "**Autolimitată**",
+         "Durează **<12 luni**, fără afectare permanentă · de obicei fără FR și ACPA",
+         "Posibilă artrită post-virală nedetectată"
+        ],
+        [
+         "**Remitentă**",
+         "Câțiva ani de artrită activă, apoi remisiune cu daune minime",
+         "Prognostic bun"
+        ],
+        [
+         "**Recidivant-remitentă**",
+         "**Cea mai tipică formă** · FR IgM+ sau - · evoluție în pusee pe mulți ani",
+         "FR/ACPA+ → handicap mai mare → DMARD precoce"
+        ],
+        [
+         "**Progresivă rapid**",
+         "Progresează în câțiva ani spre leziuni severe și invaliditate · de obicei FR/ACPA+",
+         "Incidență mare complicații sistemice · greu de tratat"
+        ],
+        [
+         "**AR seronegativă**",
+         "Afectează inițial **carpul** mai des decât degetele · mai puțin simetrică",
+         "Prognostic mai bun · de diferențiat de **APs**"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Reumatismul palindromic (5%)",
+     "page": "441",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Rar (**5%**) · episoade de **24–48 h** de monoartrită acută (durere, tumefacție, eritem) cu remisiune completă"
+      },
+      {
+       "t": "p",
+       "md": "**~50%** dezvoltă sinovită reumatoidă cronică tipică după luni/ani (restul se remit sau continuă episodic)"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Detectarea **FR sau ACPA prezice conversia** la sinovită cronică"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "distructivă"
+      }
+     ]
+    },
+    {
+     "title": "Artrita septică & amiloidoza în AR",
+     "page": "441",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Artrita septică:** morbiditate/mortalitate semnificativă · la imunodeprimați poate lipsi febra/semnele tipice → antibiotice sistemice + drenaj local"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Amiloidoza:** AR este **cea mai frecventă cauză a amiloidozei de**"
+       ]
+      },
+      {
+       "t": "note",
+       "md": "**tip AA secundare** (în AR necontrolată)"
+      },
+      {
+       "t": "p",
+       "md": "Diferențial: Amiloidoza **AL** imită AR (poliartrită, tunel carpian, noduli subcutanați)"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Formă tipică",
+     "md": "Recidivant-remitentă · FR și ACPA+ = leziuni mai mari"
+    },
+    {
+     "t": "Palindromic",
+     "md": "5% · atacuri 24–48 h · 50% devin AR cronică"
+    },
+    {
+     "t": "Seronegativă",
+     "md": "Afectează carpul · mai asimetrică · seamănă cu APs"
+    },
+    {
+     "t": "Amiloidoză",
+     "md": "AR = #1 cauză de amiloidoză AA secundară"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Afectarea articulară în AR constituită: de la mână la coloana cervicală",
+   "sub": "Kumar, Reumatologie · carte p. 441–442 · Fig. 18.23 și 18.24",
+   "pages": "441-442",
+   "color": "#2E8B57",
+   "dark": "#1D5C38",
+   "sections": [
+    {
+     "title": "Mâini, carp, umeri și coate (fig. 18.23)",
+     "page": "441",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Mâini (Fig. 18.23):** tenosinovita flexorilor (tunel carpian) · **deviere ulnară + subluxație palmară MCF** · flexie fixă IFP (**„în butonieră”**) · hiperextensie fixă IFP (**„gât de lebădă”**)"
+      },
+      {
+       "t": "p",
+       "md": "Subluxație dorsală stiloidă ulnară → **ruptura extensorilor**"
+      },
+      {
+       "t": "p",
+       "md": "**degetelor 4 și 5 (urgență chirurgicală!)**"
+      },
+      {
+       "t": "p",
+       "md": "**Umeri:** imită tendinoza coafei (arc dureros, durere nocturnă) → ruptură coafă · **Coate:** deformare în flexie fixă"
+      }
+     ]
+    },
+    {
+     "title": "Picioare (fig. 18.24), genunchi și șolduri",
+     "page": "441–442",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Picioare (Fig. 18.24):** MTF precoce, picior lat, **degete „în ciocan”**, **migrare anterioară pernă fibro-adipoasă** (ulcere/calus plantar), prăbușire boltă, **gleznă în valg**"
+      },
+      {
+       "t": "p",
+       "md": "**Genunchi:** revărsat masiv (răspunde la aspirație + GC), **chist popliteal cu risc de ruptură**, deformare varus/valgus, gonartroză"
+      },
+      {
+       "t": "p",
+       "md": "**Șolduri:** mai rar ca genunchii · osteoporoză juxta-articulară → **protrusio acetabulae**"
+      }
+     ]
+    },
+    {
+     "title": "Coloana cervicală — URGENȚĂ neurochirurgicală",
+     "page": "442",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Sinovita articulațiilor cervicale superioare și a bursei procesului odontoid (atlas–axis) → distrucție ligamente → **instabilitate atlanto- axială**"
+      },
+      {
+       "t": "p",
+       "md": "**Imagistică: IRM = de primă intenție** · Rx coloană cervicală în **flexie și extensie** obiectivizează instabilitatea"
+      },
+      {
+       "t": "imp",
+       "md": "**Dificultate de mers neexplicată, slăbiciune picioare sau pierdere control sfincterian = compresie medulară (URGENȚĂ!). Rx flexie- extensie obligatorie ÎNAINTE de chirurgie sau endoscopie digestivă superioară (risc la intubație)!**"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Mâini",
+     "md": "Deviere ulnară, butonieră, gât de lebădă, ruptură ext. 4–5"
+    },
+    {
+     "t": "Picioare",
+     "md": "Degete în ciocan, migrare pernă adipoasă, gleznă valg"
+    },
+    {
+     "t": "Genunchi & șold",
+     "md": "Chist popliteal (ruptură) · protrusio acetabulae"
+    },
+    {
+     "t": "Cervical C1–C2",
+     "md": "IRM prima intenție · Rx flexie- extensie pre-intubație"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Manifestările extra-articulare ale AR (fig. 18.25)",
+   "sub": "Kumar, Reumatologie · carte p. 442–443 · Fig. 18.25",
+   "pages": "442-443",
+   "color": "#3D6F6B",
+   "dark": "#274A47",
+   "sections": [
+    {
+     "title": "Țesuturi moi, plămâni și vasculită",
+     "page": "442–443",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Țesuturi moi: noduli reumatoizi** fermi intradermici (coate, degete, Ahile la erozivi seropozitivi · recidivează după excizie), bursită olecraniană, deget în resort, hipotrofie musculară, osteoporoză"
+      },
+      {
+       "t": "p",
+       "md": "**Plămâni:** bronșiectazii, bronșiolită obliterantă (dispnee progresivă), pleurezie/îngroșare pleurală, **boală pulmonară interstițială bazală**, noduli intrapulmonari (+ pneumoconioză = **sindrom Caplan**), TB la bDMARD"
+      },
+      {
+       "t": "p",
+       "md": "**Vasculită (rară):** risc = FR ↑ + alte manifestări extra-articulare → necroză cutanată, **mononevrită multiplex**"
+      }
+     ]
+    },
+    {
+     "title": "Cord, neuro, ochi, rinichi, sindrom Felty",
+     "page": "443",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Cord & Vase:** PCR ↑ persistent = **factor de risc CV independent** · pericardită (rar simptomatică) · endocardită/miocardită (~**20% postmortem**)"
+      },
+      {
+       "t": "p",
+       "md": "**Neuro:** mononevrită multiplex / neuropatie simetrică (vasa nervorum), compresie (tunel carpian/tarsian), compresie medulară C1–C2"
+      },
+      {
+       "t": "p",
+       "md": "**Ochi:** sindrom sicca/Sjögren (xeroftalmie, xerostomie), **sclerită și episclerită** (ochi roșu dureros la seropozitivi), scleromalacia perforans"
+      },
+      {
+       "t": "p",
+       "md": "**Rinichi: amiloidoză AA** rară (proteinurie, sd. nefrotic, BRC)"
+      },
+      {
+       "t": "p",
+       "md": "**Sânge & Splină: Sindrom Felty** = **splenomegalie + neutropenie** (95% HLA-DR4, ulcere gambe, sepsis) · anemie normocromă normocitară (sau feriprivă AINS, rar hemolitică Coombs+) · trombocitoză în boala activă"
+      }
+     ]
+    },
+    {
+     "title": "Capcană din grila 2021 (afectarea pulmonară în AR)",
+     "page": "443",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "Corecte: bronșiectazii · bronșiolită obliterantă · pleurezie · boală pulmonară interstițială (inflamație + fibroză bazală) · noduli periferici + pneumoconioză (sindrom Caplan). Atenție: fibroza pulmonară în AR este **bazală** (în SA este apicală!)."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Plămân AR",
+     "md": "Bronșiectazii, BPI bazală, sd. Caplan, pleurezie"
+    },
+    {
+     "t": "Ochi",
+     "md": "Sclerită, episclerită, sicca · scleromalacia perforans"
+    },
+    {
+     "t": "Sindrom Felty",
+     "md": "Splenomegalie + neutropenie (95% HLA-DR4)"
+    },
+    {
+     "t": "Cardiovascular",
+     "md": "Risc CV independent · 20% leziuni miocardice postmortem"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Investigații, DAS28, strategie T2T, AINS și Glucocorticoizi",
+   "sub": "Kumar, Reumatologie · carte p. 443–445 · Fig. 18.26–18.27 · Cadran 18.31, 18.33",
+   "pages": "443-445",
+   "color": "#2E5C8A",
+   "dark": "#1E3F60",
+   "sections": [
+    {
+     "title": "Investigații și trimiterea urgentă",
+     "page": "443–444",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Laborator:** anemie normocromă normocitară · VSH/PCR crescute (monitorizare) · FR 75–80% · ANA titru mic 30% · ACPA"
+      },
+      {
+       "t": "p",
+       "md": "**Imagistică:** Rx = tumefacție părți moi precoce · **ecografia musculoscheletală și IRM (Fig. 18.26)** = sinovită, bursită poplitee, eroziuni precoce · puncție = lichid turbid (exclude sepsis!)"
+      },
+      {
+       "t": "p",
+       "md": "**Trimitere urgentă reumatolog:** articulații mici mâini/picioare afectate, >1 articulație afectată sau întârziere >3 luni (**30% își pierd locul de muncă în 2 ani**!)"
+      }
+     ]
+    },
+    {
+     "title": "Scorul DAS28 & remisiunea acr/eular 2011",
+     "page": "444, 447",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**DAS28 (Fig. 18.27):** 28 articulații (membre superioare + genunchi) + VSH + VAS (0–100 mm)"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Praguri: < 2,6 remisiune** · **< 3,2 activitate scăzută** · **> 5,1**"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "**activitate înaltă**"
+      },
+      {
+       "t": "p",
+       "md": "**Remisiune ACR/EULAR 2011 (Cadran 18.33):** NAD ≤1, NAT ≤1 (inclusiv picioare/glezne!), PCR ≤1 mg/L, evaluare globală pacient ≤1 (scală 10 cm)"
+      }
+     ]
+    },
+    {
+     "title": "AINS, coxibi și analgezice",
+     "page": "444",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Calmează durerea nocturnă și redoarea · răspuns individual variabil (testați ≥1 săptămână fiecare)"
+      },
+      {
+       "t": "p",
+       "md": "**IPP asociat** dacă efecte GI pronunțate sau **vârstă >65 ani** · analgezice simple (paracetamol ± codeină)"
+      }
+     ]
+    },
+    {
+     "title": "Glucocorticoizii și cadranul 18.31",
+     "page": "444–445",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Încetinesc eroziunile · **40–120 mg metilprednisolon i.m. depozit** (punte până intră csDMARD) sau i.a. (semicristaline)"
+      },
+      {
+       "t": "p",
+       "md": "**Cadranul 18.31 (efecte adverse):** creștere în greutate, piele subțire, diabet, HTA, cataractă, **osteoporoză în 3 luni la >7,5**"
+      },
+      {
+       "t": "note",
+       "md": "**mg/zi** → DXA + **Ca, Vitamina D și bifosfonați** (dacă tratament"
+      },
+      {
+       "t": "p",
+       "md": ">3 luni)"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "DAS28",
+     "md": "<2,6 remisiune · <3,2 joasă · >5,1 înaltă"
+    },
+    {
+     "t": "Acr/eular 2011",
+     "md": "Toate 4 ≤1 (NAD, NAT, PCR mg/L, VAS cm)"
+    },
+    {
+     "t": "GC punte",
+     "md": "40–120 mg metilprednisolon i.m. · evită oral cronic"
+    },
+    {
+     "t": "Osteoporoză GC",
+     "md": ">7,5 mg/zi >3 luni → Vitamina D + Bifosfonați"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Medicamente CSDMARD în AR (cadranul 18.32)",
+   "sub": "Kumar, Reumatologie · carte p. 445–446 · Metotrexat, Sulfasalazină, HCQ, Leflunomidă",
+   "pages": "445-446",
+   "color": "#C97A12",
+   "dark": "#8F5408",
+   "sections": [
+    {
+     "title": "Principii csdmards și tabelul complet din cadranul 18.32",
+     "page": "445–446",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "Efectul csDMARD necesită **2–3 luni** · în monoterapie obțin 20–50% ameliorare ACR → adesea combinații de până la 4 medicamente (GC + SSZ + MTX + HCQ). Reduc riscul cardiovascular crescut din AR."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Agent",
+        "Doză & Administrare",
+        "Efecte adverse",
+        "Monitorizare & Sarcină"
+       ],
+       "rows": [
+        [
+         "**Metotrexat** (agent de bază)",
+         "**7,5–10 mg/săpt** p.o., creștere T2T până la max **25 mg/săpt** p.o. sau **s.c.** + **acid folic** · efect 1–2 luni",
+         "Greață, ulcere bucale, diaree, biochimie hepatică anormală, neutropenie, trombocitopenie, insuficiență renală, **rar fibroză pulmonară**",
+         "Rx toracic + IGRA (TB) + vaccin pneumococic & antigripal anual · HLG, creatinină, electroliți, ficat la **2, 4, 6, 10 săpt, apoi 3 luni** · **NU în sarcină**"
+        ],
+        [
+         "**Sulfasalazină** (enteric-coated)",
+         "**500 mg/zi** după masă, creștere la **2–3 g/zi** · 50% răspund în 3–6 luni",
+         "Greață, erupții cutanate, ulcere bucale, neutropenie, trombocitopenie, biochimie hepatică anormală",
+         "Idem MTX (2, 4, 6, 10 săpt, apoi 3 luni) · **SIGURĂ în sarcină**"
+        ],
+        [
+         "**Leflunomidă** (inh. DHODH)",
+         "**10–20 mg/zi** (10 mg dacă diaree) · efect după 4 săpt · T½ **4–28 zile**",
+         "Diaree, neutropenie, trombocitopenie, ficat anormal, alopecie, hipertensiune",
+         "Idem MTX · **Se evită la femei ce planifică sarcina** (T½ lung!)"
+        ],
+        [
+         "**Hidroxiclorochină**",
+         "**200–400 mg/zi** · boală ușoară sau adjuvant",
+         "Foarte bine tolerată · risc **retinopatie ireversibilă** (doză/durată)",
+         "Examen oftalmologic formal în primul an, apoi **anual** · sigură în sarcină"
+        ]
+       ]
+      },
+      {
+       "t": "imp",
+       "md": "Mai mulți pacienți rămân pe MTX decât pe orice alt DMARD (eficacitate mare + puține reacții adverse). Dacă dă greață orală, treceți pe **s.c.** și verificați acidul folic!"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Metotrexat",
+     "md": "7,5–25 mg/săpt + acid folic · NU în sarcină"
+    },
+    {
+     "t": "Sulfasalazină",
+     "md": "500 mg → 2–3 g/zi · SIGURĂ în sarcină"
+    },
+    {
+     "t": "Leflunomidă",
+     "md": "Blochează DHODH · T½ 4–28 zile · NU pre-concepție"
+    },
+    {
+     "t": "Hidroxiclorochină",
+     "md": "200–400 mg/zi · control oftalmologic anual"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Terapii biologice (BDMARD), inhibitori JAK, Switch și Chirurgie",
+   "sub": "Kumar, Reumatologie · carte p. 445–447 · Cadranul 18.32 (partea 2)",
+   "pages": "445-447",
+   "color": "#C01E1E",
+   "dark": "#8B1313",
+   "sections": [
+    {
+     "title": "Bdmards și tsdmards: doze, mecanisme și Monitorizare",
+     "page": "446–447",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Agent",
+        "Mecanism & Doză",
+        "Efecte adverse, Monitorizare & Note"
+       ],
+       "rows": [
+        [
+         "**Anti-TNF-α** Etanercept, Adalimumab, Infliximab, Certolizumab, Golimumab",
+         "**ETN:** 25 mg x2/săpt sau 50 mg/săpt s.c. · **ADA:** 40 mg/2 săpt s.c. · **IFX:** 3–10 mg/kg i.v. 4–8 săpt (+MTX) · **CZP:** 400 mg S0,2,4 → 200 mg/săpt s.c. · **GOL:** 50 mg lunar s.c.",
+         "După eșec ≥2 csDMARD · opresc eroziunile la 70% · **CI în IC severă!** · Screening pre-tratament: **Rx toracic + IGRA (TB) + VHB/VHC** · **Certolizumab** (Fab pegilat): transfer minim placentar/lapte · Biosimilare pt ETN, IFX, ADA"
+        ],
+        [
+         "**Rituximab** (anti-CD20)",
+         "Anticorp chimeric anti-CD20 (depleție LB 6–9 luni) · i.v. + MTX",
+         "După eșec anti-TNF · 80% răspuns la FR+ · monitorizare **Ig** (scad la cure repetate) · există biosimilare"
+        ],
+        [
+         "**Abatacept** (CTLA4-IgG1)",
+         "Blochează costimularea LT · **10 mg/kg** i.v. Z1,15,30 apoi lunar (sau s.c.)",
+         "După eșec anti-TNF · HLG, creatinină, ficat la 3–6 luni"
+        ],
+        [
+         "**Tocilizumab · Sarilumab**",
+         "Anti-receptor IL-6 · **TCZ:** 8 mg/kg i.v./s.c. · **SAR:** 200 mg/2 săpt s.c.",
+         "**Dislipidemie**, neutropenie, trombocitopenie · verificare **lipide inițial și la 3 luni**"
+        ],
+        [
+         "**Tofacitinib · Baricitinib** (tsDMARD oral)",
+         "Inhibitori JAK orali · **TOFA:** 5 mg x2/zi · **BARI:** 4 mg/zi (2 mg ≥75 ani)",
+         "**Herpes zoster**, dislipidemie, infecții, trombocitoză · HLG, ficat la 4 și 8 săpt, lipide la 8 săpt, apoi 3 luni"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Switch, tapering & non-farmacologic",
+     "page": "447",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Pierdere răspuns anti-TNF:** măsoară nivel medicament + anticorpi anti-medicament (AMA) → nivel terapeutic = altă clasă · nivel sub-terapeutic = alt anti-TNF sau altă clasă"
+      },
+      {
+       "t": "p",
+       "md": "**Tapering:** la remisiune susținută **>1 an** (scădere doză sau mărire interval)"
+      },
+      {
+       "t": "p",
+       "md": "**Multidisciplinar:** fizioterapie, hidroterapie, terapie ocupațională, podiatrie, psihologie"
+      }
+     ]
+    },
+    {
+     "title": "Chirurgie & Prognostic negativ",
+     "page": "447",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Chirurgie:** sinovectomie, refacere tendoane, osteotomie, artrodeză, implant MCF, excizie capete MTF, proteză totală articulații mari"
+      },
+      {
+       "t": "p",
+       "md": "**Prognostic negativ:** debut insidios, sex feminin, multe articulații, invaliditate inițială, PCR/VSH ↑, anemie, ACPA/FR ↑, eroziuni precoce · **modificat prin DMARD precoce + T2T!**"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Pre-BDMARD",
+     "md": "Rx toracic + IGRA (TB latentă) + VHB/VHC"
+    },
+    {
+     "t": "Certolizumab",
+     "md": "Fab pegilat fără Fc → transfer placentar minim"
+    },
+    {
+     "t": "Anti-IL-6R & JAK",
+     "md": "Monitorizează lipidele! · JAKi = oral + zoster"
+    },
+    {
+     "t": "Tapering",
+     "md": "După remisiune susținută > 1 an"
+    }
+   ]
+  }
+ ]
+}

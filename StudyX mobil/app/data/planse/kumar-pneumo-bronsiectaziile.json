@@ -1,0 +1,24 @@
+{
+  "id": "kumar-pneumo-bronsiectaziile",
+  "title": "Bronșiectaziile",
+  "sub": "Kumar · Pneumologie",
+  "pages": [
+    {
+      "n": "1",
+      "col": [
+        "#34495E",
+        "#22313F",
+        "#B2BAC2",
+        "#EFF0F2"
+      ],
+      "title": "Bronșiectaziile: definiție, etiologie, investigații, începutul tratamentului",
+      "sub": "Kumar, Pneumologie · carte p. 982",
+      "html": "<div class=\"cols2\"><div class=\"card\"><h3><span class=\"k\">1</span>Definiție și patogenie<span class=\"bk\">carte p. 982</span></h3><div class=\"b\"><p class=\"cap\" style=\"text-align:left\">[Schemă, etichetele în ordinea citirii] cerc vicios, schemă a descrierii din text · <span class=\"r\">Inflamație neutrofilică</span> · <span class=\"r\">Infecție recurentă</span> · <span class=\"r\">Lezarea căilor aeriene</span> · <span class=\"r\">Bronșiectaziile</span> = <span class=\"r\">dilatări anormale și permanente ale căilor aeriene</span> · <span class=\"r\">Cerc vicios</span>: inflamație neutrofilică ➜ infecție recurentă ➜ lezarea căilor aeriene. Aceasta afectează <span class=\"r\">clearance-ul mucociliar</span>, iar inflamația</p><p>persistentă scade <span class=\"r\">imunitatea</span></p><ul class=\"a\"><li>Cauza se găsește doar în ≈ <span class=\"r\">50%</span> din cazuri. Epidemiologia e puțin cunoscută, incidența variază mult. Cele din <span class=\"r\">fibroza chistică</span> (p. 983) sunt o entitate separată</li></ul></div></div><div class=\"card alt\"><h3><span class=\"k\">2</span>Etiologie și clinic<span class=\"bk\">carte p. 982</span></h3><div class=\"b\"><ul class=\"a\"><li>Cauzele sunt în <span class=\"r\">Cadranul 28.57</span> (pe p. 983, lipsește din PDF)</li><li><span class=\"r\">La nivel global, principala cauză = tuberculoza</span></li><li>Cresc cele asociate altor boli pulmonare, mai ales <span class=\"r\">BPOC</span></li><li>Caracteristicile clinice sunt în <span class=\"r\">Cadranul 28.58</span> (p. 983, lipsește din PDF)</li></ul></div></div><div class=\"card\"><h3><span class=\"k\">3</span>Investigații<span class=\"bk\">carte p. 982</span></h3><div class=\"b\"><p><span class=\"r\">Scop: confirmi diagnosticul, excluzi cauza subiacentă, identifici factori reversibili, excluzi complicațiile</span></p><div class=\"tw\"><table style=\"margin-top:1mm;--ts:8.1pt\"><tr><th>Test</th><th>Ce urmărești</th></tr><tr><td><span class=\"r\">HRCT</span> (CT de înaltă rezoluție)</td><td><span class=\"r\">investigația de elecție</span>. Căi aeriene în <span class=\"r\">„șină de tramvai”</span> și <span class=\"r\">raport bronho-arterial crescut</span> = semnul <span class=\"r\">„inelului cu pecete”</span> (Fig. 28.35)</td></tr><tr><td><span class=\"r\">Rx toracic</span></td><td>adesea normală. Pot fi „șină de tramvai”, opacități inelare, chisturi</td></tr><tr><td><span class=\"r\">Examenul sputei</span></td><td>plan de antibiotice și <span class=\"r\">excluderea micobacteriilor non-tuberculoase</span>. Cultură extinsă solicitată special</td></tr><tr><td><span class=\"r\">Evaluare imunologică</span></td><td>imunoglobuline, răspunsul imun la vaccinurile <span class=\"r\">Hib, tetanos, pneumococic</span>. Teste de linia a doua la imunolog</td></tr><tr><td><span class=\"r\">Testul sudorii + genetica FC</span></td><td>la toți cei <span class=\"r\">&lt; 40 de ani</span> și la cei cu suspiciune mare, la orice vârstă (vezi p. 984)</td></tr><tr><td><span class=\"r\">Oxid nitric nazal</span></td><td>screening pentru <span class=\"r\">dischinezia ciliară primară (PCD)</span>: <span class=\"r\">foarte scăzut în PCD</span></td></tr><tr><td><span class=\"r\">IgE total, IgE specific la Aspergillus sau prick test</span></td><td>exclud <span class=\"r\">aspergiloza bronhopulmonară alergică</span></td></tr></table></div></div></div><div class=\"card alt\"><h3><span class=\"k\">4</span>Tratament: clearance-ul căilor aeriene<span class=\"bk\">carte p. 982</span></h3><div class=\"b\"><ul class=\"a\"><li>Țelurile: <span class=\"r\">clearance al căilor aeriene</span>, medicație <span class=\"r\">antiinflamatoare</span>, tratamentul <span class=\"r\">infecțiilor și complicațiilor</span></li><li><span class=\"r\">Terapii zilnice de clearance</span>: ciclul activ al tehnicilor de respirație, <span class=\"r\">drenajul autogen</span>, <span class=\"r\">drenajul postural</span>. Dispozitive cu presiune expiratorie pozitivă, cu sau fără oscilații: <span class=\"r\">Flutter, Acapella</span></li><li><span class=\"r\">Soluție salină hipertonă nebulizată</span>: aprobată, acționează ca agent <span class=\"r\">mucoactiv</span></li></ul><div class=\"gray\"><b class=\"t\">Lipsește din PDF</b>Textul se întrerupe la „Antiinflamatoarele”. Restul (antiinflamatoare, antibiotice, complicații, Cadranele 28.57-28.58) e pe p. 983-984, lipsă din fișierul Bronșiectaziile.</div></div></div></div>",
+      "cards": 4,
+      "hot": [],
+      "reds": 41,
+      "figs": 0
+    }
+  ],
+  "grile": []
+}

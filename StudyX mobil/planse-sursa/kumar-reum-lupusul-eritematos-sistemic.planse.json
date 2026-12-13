@@ -1,0 +1,513 @@
+{
+ "format": "studyx-planse",
+ "themeId": "kumar-reum-lupusul-eritematos-sistemic",
+ "theme": "Lupusul eritematos sistemic",
+ "book": "Kumar",
+ "chapter": "Reumatologie",
+ "source": "Kumar",
+ "plates": [
+  {
+   "n": 1,
+   "title": "LES: epidemiologie, genetică, factori declanșatori și patogeneză",
+   "sub": "Kumar, Reumatologie · carte p. 456–457",
+   "pages": "456-457",
+   "color": "#2E5C8A",
+   "dark": "#1E3F60",
+   "sections": [
+    {
+     "title": "Epidemiologie, genetică și triggeri",
+     "page": "456–457",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**9 : 1** raport femei : bărbați"
+      },
+      {
+       "t": "imp",
+       "md": "**20–40 ani** vârsta maximă de debut"
+      },
+      {
+       "t": "imp",
+       "md": "**1 : 250** femei africane/caraibiene"
+      },
+      {
+       "t": "p",
+       "md": "**Genetică:** MZ **25%** vs DZ **3%** · rude gr. I = 3% boală (20% autoanticorpi) · ~**20 gene** (HLA, LT/LB, autofagie, IFN) · deficit homozigot **C1q, C2, C4** (rar, risc mare)"
+      },
+      {
+       "t": "p",
+       "md": "**Femei pre-menopauză** afectate cel mai frecvent · alte populații: 1:1.000–1:10.000"
+      },
+      {
+       "t": "p",
+       "md": "**Medicamente: hidralazină, izoniazidă, procainamidă, penicilamină** → forme **ușoare, fără afectare renală sau SNC**"
+      },
+      {
+       "t": "p",
+       "md": "**Mediu:** infecția cu **virus Epstein-Barr (EBV)** (factor declanșator) · **raze UV** (acutizări cutanate)"
+      }
+     ]
+    },
+    {
+     "title": "Patogeneză și Histologie",
+     "page": "457",
+     "blocks": [
+      {
+       "t": "note",
+       "md": "[Schemă, etichetele în ordinea citirii] **Apoptoză → Vezicule self** · **CPA → LT & LB** · ADN, histone (clearance ineficient) · Prăbușirea toleranței → AutoAc · **Complexe imune + Complement + PMN → Inflamație** · IL-10 ↑ și IFN-α ↑ · Celule NKTi reduse · Celule dendritice activate"
+      },
+      {
+       "t": "imp",
+       "md": "IL-10 ↑ și IFN-α ↑ · Celule NKTi reduse · Celule dendritice activate"
+      },
+      {
+       "t": "p",
+       "md": "**Histologie:** depozite IgG + C (piele/rinichi) · **Corpi hematoxilinici**"
+      },
+      {
+       "t": "imp",
+       "md": "False: MZ < DZ · postmenopauză · deficit C1q/C2/C4 frecvent · hidralazina dă forme grave cu afectare renală!"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Epidemiologie",
+     "md": "F:B 9:1 · 20–40 ani · 1:250 afro- caraibiene"
+    },
+    {
+     "t": "Genetică",
+     "md": "MZ 25% vs DZ 3% · deficit C1q/C2/C4 rar dar risc mare"
+    },
+    {
+     "t": "Triggeri",
+     "md": "EBV, UV, hidralazină/izoniazidă (forme ușoare)"
+    },
+    {
+     "t": "Patogeneză",
+     "md": "Clearance slab corpi apoptotici · IL-10, IFN-α ↑"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Cadranul 18.38 · autoanticorpii specifici în bolile reumatice",
+   "sub": "Kumar, Reumatologie · carte p. 456 · tabel complet cu prevalențe",
+   "pages": "456",
+   "color": "#6B4C9A",
+   "dark": "#4A3270",
+   "sections": [
+    {
+     "title": "Cadranul 18.38 · autoanticorpii și bolile asociate",
+     "page": "456",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Anticorp",
+        "Boli asociate",
+        "Prevalență"
+       ],
+       "rows": [
+        [
+         "**Anti-ADN-dc** (dublu catenar)",
+         "**LES**",
+         "**70%**"
+        ],
+        [
+         "**Anti-histone**",
+         "**Lupus indus medicamentos**",
+         "caracteristic"
+        ],
+        [
+         "**Anti-centromer**",
+         "**Sclerodermia forma limitată**",
+         "**70%**"
+        ],
+        [
+         "**Anti-Ro (SS-A)**",
+         "LES · Sindrom Sjögren primar",
+         "**40–60%** (LES) · **60–90%** (Sjögren)"
+        ],
+        [
+         "**Anti-La (SS-B)**",
+         "LES · Sindrom Sjögren primar",
+         "**15%** (LES) · **35–85%** (Sjögren)"
+        ],
+        [
+         "**Anti-Sm** (Smith)",
+         "**LES**",
+         "**10–25%** (caucazian) · **30–50%** (african)"
+        ],
+        [
+         "**Anti-U1-RNP**",
+         "LES · Sindrom overlap",
+         "**30%**"
+        ],
+        [
+         "**Anti-Jo-1** (antisintetază)",
+         "Polimiozită · Dermatomiozită",
+         "**30%**"
+        ],
+        [
+         "**Anti-topoizomerază-1 (Scl-70)**",
+         "Sclerodermia cutanat difuză",
+         "**30%**"
+        ]
+       ]
+      },
+      {
+       "t": "imp",
+       "md": "**Ro, La:** primele două litere ale numelor pacienților · **Sm:** Smith, numele pacientului · **SS-A, SS-B:** sindrom Sjögren A și B · **Utilitate:** utile, dar nu esențiale în diagnosticarea tuturor BRA."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Anti-adndc",
+     "md": "70% în LES · se corelează cu nefrita și puseul"
+    },
+    {
+     "t": "Anti-sm",
+     "md": "Înalt specific LES (10–25% cauc., 30–50% afr.)"
+    },
+    {
+     "t": "Anti-histone",
+     "md": "Lupus indus medicamentos"
+    },
+    {
+     "t": "Sclerodermie",
+     "md": "Anti-centromer (limitată 70%) · Scl-70 (difuză 30%)"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "LES: manifestări generale, articulare, musculare și cutanate",
+   "sub": "Kumar, Reumatologie · carte p. 457–458 · Fig. 18.36",
+   "pages": "457-458",
+   "color": "#3D6F6B",
+   "dark": "#274A47",
+   "sections": [
+    {
+     "title": "Fig. 18.36 · frecvențele manifestărilor sistemice din LES",
+     "page": "458",
+     "blocks": [
+      {
+       "t": "imp",
+       "md": "**90% Articulații** fără eroziuni (Jaccoud rar)"
+      },
+      {
+       "t": "imp",
+       "md": "**85% Tegument** fluture, purpură fotosensib. 40–50%"
+      },
+      {
+       "t": "imp",
+       "md": "**75% / 50% General** Fatigabilitate 75% Febră / ↓G 50%"
+      },
+      {
+       "t": "imp",
+       "md": "**60% Sistem nervos** epilepsie, psihoză AVC, neuropatii"
+      },
+      {
+       "t": "imp",
+       "md": "**50% / 30% Plămân / Rinichi** Plămân 50% Rinichi 30% clinic"
+      },
+      {
+       "t": "imp",
+       "md": "**25% / 20% Cord / Raynaud** Cord 25% · GI 20% Sjögren sec. 15%"
+      }
+     ]
+    },
+    {
+     "title": "Generale, articulații & mușchi",
+     "page": "457–458",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Generale:** febră în exacerbări · stare alterată și fatigabilitate (nu se corelează cu activitatea bolii!)"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Articulații (>90%):** cea mai frecventă manifestare · artralgii"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "simetrice articulații mici (ca AR), dar **articulațiile sunt**"
+      },
+      {
+       "t": "note",
+       "md": "**dureroase cu aspect clinic normal** (uneori discretă tumefacție"
+      },
+      {
+       "t": "p",
+       "md": "periarticulară) · deformările și eroziunile sunt rare (**artropatia Jaccoud** = rară)"
+      },
+      {
+       "t": "list",
+       "items": [
+        "**Necroză avasculară** (șold/genunchi): complicație rară a bolii"
+       ]
+      },
+      {
+       "t": "p",
+       "md": "sau corticoizilor"
+      },
+      {
+       "t": "p",
+       "md": "**Mușchi:** mialgie **50%**, miozită adevărată **<5%**"
+      }
+     ]
+    },
+    {
+     "title": "Tegumentul și lupusul discoid",
+     "page": "458",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Afectare cutanată (85%): eritem „în fluture”** (obraji + piramida nazală), vasculită digitală/periunghială, purpură, urticarie, livedo reticularis, alopecie (cicatricială ireversibilă)"
+      },
+      {
+       "t": "p",
+       "md": "**Fotosensibilitate (40–50%):** mai ales la **anti-Ro+** · expunerea solară dă acutizări"
+      },
+      {
+       "t": "p",
+       "md": "**Fenomen Raynaud (20%):** comun, poate preceda cu ani alte manifestări"
+      },
+      {
+       "t": "note",
+       "md": "**Lupus discoid:** formă benignă în care **DOAR tegumentul este**"
+      },
+      {
+       "t": "p",
+       "md": "**afectat** (plăci eritematoase pe față → cicatrizare/pigmentare)"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Articulații",
+     "md": ">90%, aspect normal, fără eroziuni · Jaccoud rar"
+    },
+    {
+     "t": "Tegument 85%",
+     "md": "Eritem fluture · fotosensibilitate 40–50% (anti- Ro)"
+    },
+    {
+     "t": "Raynaud",
+     "md": "Comun, poate preceda cu ani alte manifestări"
+    },
+    {
+     "t": "Lupus discoid",
+     "md": "Formă benignă: DOAR tegumentul este afectat"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "LES: afectare viscerală (plămân, cord, rinichi, SN, ochi, GI, sânge)",
+   "sub": "Kumar, Reumatologie · carte p. 458–459",
+   "pages": "458-459",
+   "color": "#2E8B57",
+   "dark": "#1D5C38",
+   "sections": [
+    {
+     "title": "Plămâni (50%) și cord (25%)",
+     "page": "458",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Plămâni:** pleurezii recurente și revărsate pleurale (**exsudate**, adesea bilaterale) = cele mai frecvente · pneumonită, atelectazie · **„sindrom de plămân micșorat”** (disfuncție restrictivă, bază neuromusculară) · fibroză rară · hemoragie intrapulmonară rară dar gravă"
+      },
+      {
+       "t": "p",
+       "md": "**Cord:** pericardită frecventă · miocardită ușoară (aritmii) · valve aortice/cardiomiopatie rare · **endocardită Libman-Sacks** (mitrală, non-infecțioasă, foarte rară) · risc crescut de BCI și AVC"
+      }
+     ]
+    },
+    {
+     "title": "Rinichi (30% clinic) și sistem nervos (60%)",
+     "page": "458",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Rinichi:** modificări histologice foarte frecvente postmortem, dar afectare clinică **doar 30%** · sumar urină periodic (proteinurie, hematurie, cilindri, hematii fragmentate) → **biopsie renală** · tromboză venă renală (sd. nefrotic / aFL)"
+      },
+      {
+       "t": "p",
+       "md": "**Sistem nervos (60%):** simptome fluctuante · depresie, psihoză, epilepsie, migrene, ataxie, meningită aseptică, nervi cranieni, AVC, polineuropatii · **infecțiile se exclud/tratează în paralel cu**"
+      },
+      {
+       "t": "p",
+       "md": "**corticoizii!**"
+      }
+     ]
+    },
+    {
+     "title": "Ochi și sistem gastrointestinal",
+     "page": "458–459",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Ochi:** vasculită retiniană (infarcte, exsudate dure, hemoragii), episclerită, conjunctivită, nevrită optică (cecitate rară) · **Sjögren secundar 15%**"
+      },
+      {
+       "t": "p",
+       "md": "**GI: ulcerații bucale** frecvente (caracteristică de debut, nedureroase sau suprainfectate) · vasculită mezenterică (infarct/perforație intestin subțire) · ficat/pancreas rar"
+      }
+     ]
+    },
+    {
+     "title": "Modificări hematologice",
+     "page": "459",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**HLG:** leucopenie, limfopenie și/sau trombocitopenie"
+      },
+      {
+       "t": "p",
+       "md": "Anemia din boala cronică sau **anemie hemolitică autoimună** (test Coombs pozitiv)"
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Plămâni 50%",
+     "md": "Pleurezie exsudativă · „plămân micșorat”"
+    },
+    {
+     "t": "Cord 25%",
+     "md": "Pericardită · Libman-Sacks (mitrală) · BCI/AVC"
+    },
+    {
+     "t": "Rinichi 30%",
+     "md": "Sumar urină periodic → biopsie · tromboză venă renală"
+    },
+    {
+     "t": "GI & ochi",
+     "md": "Ulcerații bucale (debut) · Sjögren 15%"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "LES: investigații, tratament, prognostic și sarcină",
+   "sub": "Kumar, Reumatologie · carte p. 459",
+   "pages": "459",
+   "color": "#C01E1E",
+   "dark": "#8B1313",
+   "sections": [
+    {
+     "title": "Investigații paraclinice",
+     "page": "459",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**VSH ↑** cu activitatea bolii, dar **PCR de obicei NORMALĂ** (crește în pleurezie, peritonită, artrită sau infecție)"
+      },
+      {
+       "t": "p",
+       "md": "**Puseu anunțat de: VSH ↑ + anti-ADNdc ↑ + C3 scăzut** (anti- ADNdc poate rămâne ↑ și în remisiune)"
+      },
+      {
+       "t": "p",
+       "md": "**Nefrită precoce: albumină serică ↓** / raport albumină/creatinină urinară ↑ (ureea/creatinina cresc tardiv!)"
+      },
+      {
+       "t": "p",
+       "md": "**Imagistică cerebrală:** CT (infarcte/atrofie) vs **IRM** (leziuni substanță albă nedecelate pe CT)"
+      }
+     ]
+    },
+    {
+     "title": "Prognostic și sarcină în LES",
+     "page": "459",
+     "blocks": [
+      {
+       "t": "p",
+       "md": "**Supraviețuire 10 ani = 90%** · decese **timpurii**: renal, neurologic, infecții · **tardive**: BCI, AVC · risc ↑ neoplasme (**limfom**)"
+      },
+      {
+       "t": "p",
+       "md": "**Sarcină:** fertilitate păstrată · exacerbări în sarcină și **frecvent postpartum** · avorturi recurente (cu aFL+) · control HTA"
+      },
+      {
+       "t": "note",
+       "md": "**Medicație sarcină: STOP micofenolat!** · **SIGURE:** azatioprină,"
+      },
+      {
+       "t": "p",
+       "md": "HCQ, corticoizi doze mici"
+      },
+      {
+       "t": "p",
+       "md": "Anti-Ro/La+: **risc 2% lupus neonatal** (erupții, hepatită, **bloc cardiac fetal**)"
+      }
+     ]
+    },
+    {
+     "title": "Treptele de tratament în LES",
+     "page": "459",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Formă",
+        "Tratament",
+        "Monitorizare & Note"
+       ],
+       "rows": [
+        [
+         "**General & Simptomatic**",
+         "Evitare soare, risc CV · **AINS** (artralgii, febră, serozită) · **corticoizi topici** (cutanat)",
+         "Discutare impact oboseală"
+        ],
+        [
+         "**Forme ușoare**",
+         "**Hidroxiclorochină** sau clorochină (cutanat, fatigabilitate, artralgii)",
+         "Toxicitate retiniană până la **7,5%** (>5 mg/kg/zi) → **consult oftalmo periodic**"
+        ],
+        [
+         "**Pusee severe** (artrită, serozită)",
+         "Corticoizi i.m. doză unică sau cure scurte orale",
+         "Uneori corticoizi orali pe termen lung"
+        ],
+        [
+         "**Forme majore** (renală, SNC, AHAI/trombocitopenie)",
+         "**Doze mari corticoizi orali** + imunosupresor (pt renală/SNC): **Micofenolat de mofetil** (a înlocuit ciclofosfamida) sau **Azatioprină**",
+         "Refractare: **Rituximab** (anti-CD20), **Belimumab** (anti-LB)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "t": "Puseu LES",
+     "md": "VSH ↑ + anti-ADNdc ↑ + C3 ↓ (PCR normală)"
+    },
+    {
+     "t": "Decese",
+     "md": "Timpurii: renal/SNC/infecții · Tardive: BCI/AVC"
+    },
+    {
+     "t": "Micofenolat",
+     "md": "A înlocuit ciclofosfamida · OPRIT în sarcină!"
+    },
+    {
+     "t": "Anti-ro/la",
+     "md": "2% risc lupus neonatal (bloc cardiac fetal)"
+    }
+   ]
+  }
+ ]
+}
