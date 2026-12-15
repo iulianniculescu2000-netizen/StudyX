@@ -15,6 +15,7 @@ interface CopilotStatusSectionProps {
  */
 const ACCOUNT_SOURCE: Record<string, string> = {
   'gh-cli': 'GitHub CLI',
+  oauth: 'conectare GitHub',
   user: 'Copilot CLI',
   env: 'un token din variabilele de mediu',
   token: 'un token GitHub',
@@ -345,11 +346,14 @@ export default function CopilotStatusSection({ onStatusChanged }: CopilotStatusS
         </span>
       </div>
 
-      {state === 'disconnected' && (
+      {login.kind === 'waiting' && (
         <div className="space-y-3">
-          {login.kind === 'waiting' ? (
-            loginPanel
-          ) : (
+          {loginPanel}
+        </div>
+      )}
+
+      {login.kind !== 'waiting' && state === 'disconnected' && (
+        <div className="space-y-3">
             <>
               <p className="text-[12px] leading-relaxed" style={{ color: theme.text2 }}>
                 Te conectezi direct de aici, fără terminal. Dacă ești deja conectat la GitHub pe calculator (GitHub CLI), contul e preluat fără cod; altfel apeși butonul și introduci un cod pe github.com. StudyX nu îți cere și nu vede parola. Ai nevoie de acces la GitHub Copilot (merge și planul gratuit, cu cotă limitată). Motorul pornește fără unelte și fără acces la fișiere.
@@ -386,13 +390,11 @@ export default function CopilotStatusSection({ onStatusChanged }: CopilotStatusS
                 )}
               </div>
             </>
-          )}
         </div>
       )}
 
-      {state === 'connected' && (
+      {login.kind !== 'waiting' && state === 'connected' && (
         <div className="space-y-3">
-          {login.kind === 'waiting' ? loginPanel : null}
           <div className="flex flex-wrap items-center gap-2 text-[12px]" style={{ color: theme.text2 }}>
             {copilotStatusInfo.login && (
               <span
@@ -429,7 +431,7 @@ export default function CopilotStatusSection({ onStatusChanged }: CopilotStatusS
             </span>
           </p>
 
-          {login.kind !== 'waiting' && accounts.length > 1 && (
+          {accounts.length > 1 && (
             <div role="radiogroup" aria-label="Contul GitHub folosit" className="space-y-1.5">
               <p className="text-[10.5px] font-black uppercase tracking-[0.12em]" style={{ color: theme.text2 }}>Contul folosit</p>
               {accounts.map((account) => (
@@ -462,7 +464,6 @@ export default function CopilotStatusSection({ onStatusChanged }: CopilotStatusS
             <p role="alert" className="text-[11.5px] font-medium" style={{ color: theme.danger }}>{login.message}</p>
           )}
 
-          {login.kind !== 'waiting' && (
           <div className="flex flex-wrap items-center gap-2">
             {isUsingCopilot ? (
               <span
@@ -497,17 +498,14 @@ export default function CopilotStatusSection({ onStatusChanged }: CopilotStatusS
             )}
             {disconnectButton}
           </div>
-          )}
-          {login.kind !== 'waiting' && (
-            <p className="text-[11px] leading-relaxed" style={{ color: theme.text3 }}>
-              Ai mai multe conturi GitHub (de exemplu unul plătit și unul gratuit)? Cu „Alt cont GitHub” alegi în browser contul pe care vrei să-l folosești; cota depinde de planul lui.
-            </p>
-          )}
+          <p className="text-[11px] leading-relaxed" style={{ color: theme.text3 }}>
+            Ai mai multe conturi GitHub (de exemplu unul plătit și unul gratuit)? Cu „Alt cont GitHub” alegi în browser contul pe care vrei să-l folosești; cota depinde de planul lui.
+          </p>
           {disconnectNote}
         </div>
       )}
 
-      {state === 'quota_exhausted' && (
+      {login.kind !== 'waiting' && state === 'quota_exhausted' && (
         <div className="space-y-3">
           <p className="text-[12px] font-medium leading-relaxed" style={{ color: theme.text2 }}>
             {copilotStatusInfo.statusMessage || 'Cota GitHub Copilot pentru chat a fost atinsă.'}
@@ -523,12 +521,28 @@ export default function CopilotStatusSection({ onStatusChanged }: CopilotStatusS
         </div>
       )}
 
-      {state === 'error' && (
+      {login.kind !== 'waiting' && state === 'error' && (
         <div className="space-y-3">
           <p className="text-[12px] font-medium leading-relaxed" style={{ color: theme.danger }}>
             {copilotStatusInfo.statusMessage || 'Nu s-a putut porni sau verifica motorul GitHub Copilot.'}
           </p>
+          {login.kind === 'failed' && (
+            <p role="alert" className="text-[11.5px] font-medium" style={{ color: theme.danger }}>{login.message}</p>
+          )}
           <div className="flex flex-wrap items-center gap-2">
+            {canLogin && (
+              <motion.button
+                type="button"
+                whileTap={calmMotion || !isElectron ? undefined : { scale: 0.97 }}
+                disabled={!isElectron || busyAction !== null}
+                onClick={() => void handleConnect()}
+                className="elev-1 inline-flex items-center gap-1.5 rounded-[var(--r-md)] px-3.5 py-2 text-[12px] font-black text-white focus-visible:outline-none focus-visible:shadow-[var(--ring-focus)] disabled:opacity-45"
+                style={{ background: theme.accent }}
+              >
+                {busyAction === 'connect' ? <Loader2 size={13} className="animate-spin" aria-hidden /> : <Bot size={13} aria-hidden />}
+                Conectează GitHub Copilot
+              </motion.button>
+            )}
             {retryButton('Reîncearcă')}
             {disconnectButton}
           </div>

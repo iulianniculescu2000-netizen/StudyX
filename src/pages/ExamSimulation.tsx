@@ -76,7 +76,7 @@ export default function ExamSimulation() {
               <SectionLabel>Lungime</SectionLabel>
               <HelpTip id="sim-length" size={16} />
             </div>
-            <ul data-tutorial="simulation-lengths" className={`grid gap-3${lengthOptions.length >= 3 ? 'sm:grid-cols-3' : lengthOptions.length === 2 ? 'sm:grid-cols-2' : 'max-w-sm'}`}>
+            <ul data-tutorial="simulation-lengths" className={`grid gap-3 ${lengthOptions.length >= 3 ? 'sm:grid-cols-3' : lengthOptions.length === 2 ? 'sm:grid-cols-2' : 'max-w-sm'}`}>
               {lengthOptions.map(({ count, size, partial }) => (
                 <li key={size}>
                   <button

@@ -18,14 +18,11 @@ type Dialog = 'ai' | 'folder' | 'import-folder' | null;
 
 interface MenuItem { id: string; label: string; hint: string; icon: ReactNode; run: () => void }
 
-interface Props {
-}
-
 /**
  * Butonul „+” din antetul paginii Rezidențiat: grile cu AI, import de grile, folder nou, grilă scrisă de mână și cartea nouă.
  * Grilele aterizează în Rezidențiat › Grile, în folderul ales.
  */
-export default function RezidentiatQuizActions(_props: Props = {}) {
+export default function RezidentiatQuizActions() {
   const theme = useTheme();
   const navigate = useNavigate();
   const { calmMotion, t } = useAdaptiveMotion();

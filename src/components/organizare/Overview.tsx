@@ -1,17 +1,19 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { AlertCircle, ChevronRight, Moon, Target } from 'lucide-react';
+import { AlertCircle, ChevronRight } from 'lucide-react';
 import { useTheme } from '../../theme/ThemeContext';
 import { useAdaptiveMotion } from '../../hooks/useAdaptiveMotion';
 import { dur, ease } from '../../theme/motion';
 import { useCountUp } from '../../hooks/useCountUp';
 import { useToastStore } from '../../store/toastStore';
 import {
-  activePhase, addDays, countStatus, daysBetween, donePages, focusNow, isOverdueStart, overdueTopics, parseDay, passesCutByExam, statusOf, totalPages, upNext, weekProgress,
+  activePhase, addDays, countStatus, daysBetween, donePages, focusNow, heatGrid, isOverdueStart, overdueTopics, parseDay, passesCutByExam, statusOf, totalPages, upNext, weekProgress,
 } from '../../lib/organizare/engine';
 import { dayRange, longDay, shortDay, weekdayDay, withoutNumber } from '../../lib/organizare/format';
 import { onFillText } from '../../theme/contrastText';
 import ProgressRing from '../fx/ProgressRing';
 import TopicActions from './TopicActions';
+import { Heatmap } from './charts';
+import { MaintenanceIllustration, SimulationsIllustration } from './OrganizareIllustrations';
 import { useOrganizare } from './context';
 import { number, pages, usePassColors } from './helpers';
 import { Bar, Card, GhostButton } from './ui';
@@ -30,9 +32,7 @@ function FocusCard() {
     const final = focus.kind === 'maintenance';
     body = (
       <div className="relative flex items-center gap-4">
-        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[var(--r-md)]" style={{ background: 'var(--accent-soft)', color: theme.accentText }}>
-          {final ? <Moon size={22} /> : <Target size={22} />}
-        </div>
+        {final ? <MaintenanceIllustration /> : <SimulationsIllustration />}
         <div>
           <div className="text-[12px] font-medium uppercase tracking-wide" style={{ color: theme.text3 }}>Acum</div>
           <div className="display text-[22px] font-bold leading-tight" style={{ color: theme.text }}>
@@ -351,6 +351,21 @@ function ThisWeekCard() {
   );
 }
 
+function RhythmPreviewCard() {
+  const theme = useTheme();
+  const { state, today, goTo } = useOrganizare();
+  const grid = heatGrid(state, today, 4);
+  return (
+    <Card index={8}>
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h2 className="text-[15px] font-semibold" style={{ color: theme.text }}>Ultimele 4 săptămâni</h2>
+        <GhostButton onClick={() => goTo('ritm')}>Vezi tot ritmul</GhostButton>
+      </div>
+      <Heatmap grid={grid} />
+    </Card>
+  );
+}
+
 export default function Overview() {
   return (
     <div className="space-y-4">
@@ -361,6 +376,7 @@ export default function Overview() {
         <UpNextCard />
         <ThisWeekCard />
       </div>
+      <RhythmPreviewCard />
     </div>
   );
 }

@@ -4,6 +4,8 @@ import { BookOpen, BookOpenCheck, ExternalLink, FileText, Layers, ListChecks, Me
 import { askAboutTopic, openStudyFile, fileForTopic } from '../../lib/organizare/actions';
 import { chapterBookHref, chapterCardCount, chapterFlashcardsHref } from '../../lib/organizare/appLinks';
 import { curriculumChapters } from '../../lib/curriculum';
+import { buildBankTree } from '../../lib/rezidentiatBankTree';
+import { useRezidentiatOverview } from '../residency/useResidencyData';
 import { useQuizStore } from '../../store/quizStore';
 import { canReadBookPdf } from '../pdf/bridge';
 import { dispatchOpenBook } from '../pdf/bookRequest';
@@ -22,7 +24,13 @@ export default function TopicActions({ topic, compact = false }: { topic: Topic;
   const inApp = canReadBookPdf();
   const chapter = curriculumChapters()[topic.group];
   const quizzes = useQuizStore((state) => state.quizzes);
+  const overview = useRezidentiatOverview();
   const cardCount = useMemo(() => (chapter ? chapterCardCount(quizzes, chapter) : 0), [chapter, quizzes]);
+  const bankChapter = useMemo(() => {
+    if (!chapter) return null;
+    const tree = buildBankTree(overview);
+    return tree.books.flatMap((b) => b.chapters).find((c) => c.chapter.book === chapter.book && c.chapter.index === chapter.index) ?? null;
+  }, [chapter, overview]);
   return (
     <div className="flex flex-wrap gap-2">
       {inApp ? (
@@ -64,7 +72,8 @@ export default function TopicActions({ topic, compact = false }: { topic: Topic;
       )}
       {href && (
         <GhostButton onClick={() => navigate(href)}>
-          <BookOpenCheck size={14} /> Grilele din aplicație
+          <BookOpenCheck size={14} />{' '}
+          {bankChapter ? `Grilele capitolului · ${bankChapter.questionCount} (${bankChapter.progress}%)` : 'Grilele din aplicație'}
         </GhostButton>
       )}
     </div>

@@ -21,8 +21,8 @@ import { isFolderSessionQuiz } from './rezidentiatOverview';
 /** Generic marker on ANY rezidențiat-scoped quiz — every real bank, and AI packs generated in exam style from Residency chapters. */
 export const REZIDENTIAT_TAG = 'rezidentiat';
 
-export const CURRENT_BANK_ID = 'banca-rez-v2';
-export const CURRENT_BANK_TAG = 'rezidentiat-bank:banca-rez-v2';
+export const CURRENT_BANK_ID = 'banca-rez-v7';
+export const CURRENT_BANK_TAG = 'rezidentiat-bank:banca-rez-v7';
 
 interface BankSpecialty {
   specialty: string;
@@ -48,7 +48,7 @@ export const REZIDENTIAT_BANKS: RezidentiatBankInfo[] = [
     tag: CURRENT_BANK_TAG,
     label: 'Banca de grile — Kumar',
     sourceLabel: 'Kumar și Clark — Medicină Clinică',
-    description: '2.082 de grile de rezidențiat, organizate pe capitole (118 seturi)',
+    description: '6.495 grile de rezidențiat, organizate pe capitole și subcapitole (174 seturi)',
     load: async () => (await import('../data/rezidentiat/banca-rez.json')).default as unknown as BankDiscipline[],
   },
 ];

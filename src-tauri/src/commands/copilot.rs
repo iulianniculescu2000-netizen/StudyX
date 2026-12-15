@@ -336,7 +336,7 @@ async fn exchange_copilot_token(
 
 fn unauthenticated_status(message: &str) -> Value {
     json!({
-        "state": "unauthenticated",
+        "state": "disconnected",
         "isAuthenticated": false,
         "login": null,
         "authType": null,
@@ -402,7 +402,7 @@ pub async fn copilot_status(
     };
 
     Ok(json!({
-        "state": "authenticated",
+        "state": "connected",
         "isAuthenticated": true,
         "login": login,
         "authType": resolved.auth_type,
@@ -1064,4 +1064,20 @@ pub async fn copilot_disconnect(state: State<'_, AppState>) -> Result<Value, Str
         "activeAccountKey": null,
         "statusMessage": "Deconectat în StudyX"
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn status_payloads_use_frontend_contract_states() {
+        let unauth = unauthenticated_status("Lipsă cont");
+        assert_eq!(unauth.get("state").and_then(|v| v.as_str()), Some("disconnected"));
+        assert_eq!(unauth.get("isAuthenticated").and_then(|v| v.as_bool()), Some(false));
+
+        let disconn = disconnected_status();
+        assert_eq!(disconn.get("state").and_then(|v| v.as_str()), Some("disconnected"));
+        assert_eq!(disconn.get("isAuthenticated").and_then(|v| v.as_bool()), Some(false));
+    }
 }

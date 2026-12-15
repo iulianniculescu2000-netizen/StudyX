@@ -79,8 +79,9 @@ describe('syncRezidentiatBankMigration', () => {
     const result = await syncRezidentiatBankMigration('prof-test');
     expect(result.removedQuizzes).toBe(2);
     expect(result.removedFolders).toBe(2); // oldSpec + oldDisc
-    expect(result.imported?.quizzes).toBe(118);
-    expect(result.imported?.questions).toBe(2082);
+    expect(result.imported?.quizzes).toBe(174);
+    expect(result.imported?.questions).toBe(6495);
+    // Keep end of test timeout at 15s for 6495-question import
 
     const remaining = useQuizStore.getState().quizzes;
     expect(remaining.some((q) => q.id === 'old-1' || q.id === 'old-2' || q.id === 'mix-old')).toBe(false);
@@ -92,5 +93,5 @@ describe('syncRezidentiatBankMigration', () => {
     const second = await syncRezidentiatBankMigration('prof-test');
     expect(second.removedQuizzes).toBe(0);
     expect(second.imported).toBeUndefined();
-  });
+  }, 15_000);
 });

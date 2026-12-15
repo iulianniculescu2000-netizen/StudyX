@@ -24,16 +24,16 @@ const queryOf = (question: RawQuestion): PassageQuery => ({
 
 /** [indice, începutul enunțului (garanție că indicele e cel bun), tema care trebuie să apară în pasaj]. */
 const SAMPLE: Array<[number, string, RegExp]> = [
-  [0, 'Coagulii arteriali se caracterizeaz', /tromb|coagul/],
-  [150, 'Referitor la antiaritmicele de clas', /antiaritmic|beta|blocant|aritmi/],
-  [350, 'Referitor la funcționarea dispozitivelor', /ventricular|insuficient|asistare/],
-  [650, 'Despre monitorizarea și prognosticul cancerelor', /tiroid/],
-  [850, 'Cauzele secundare ale anemiei hemolitice', /anemi|hemolitic/],
-  [1050, 'Manifestările clinice și complicațiile posibile', /hemolitic|nou-nascut|bilirubin|icter/],
-  [1250, 'Anemia normocromă normocitară din boala cronic', /rinichi|renal|anemi|eritropoietin/],
-  [1450, 'Care procent din forța de muncă ar putea deveni astmatic', /astm/],
-  [1750, 'Simptomele asociate răspunsului inflamator în sepsis', /sepsis|inflamat/],
-  [1950, 'Lipopeptidul cu timp de eliminare prelungit', /daptomicin|lipopeptid|antibiotic|sepsis/],
+  [44, 'Coagulii arteriali se caracterizeaz', /tromb|coagul/],
+  [556, 'Referitor la antiaritmicele de clas', /antiaritmic|beta|blocant|aritmi/],
+  [959, 'Referitor la funcționarea dispozitivelor', /ventricular|insuficient|asistare/],
+  [2525, 'Despre monitorizarea și prognosticul cancerelor', /tiroid/],
+  [3116, 'Cauzele secundare ale anemiei hemolitice', /anemi|hemolitic/],
+  [3450, 'Manifestările clinice și complicațiile posibile', /hemolitic|nou-nascut|bilirubin|icter/],
+  [4178, 'Anemia normocromă normocitară din boala cronic', /rinichi|renal|anemi|eritropoietin/],
+  [5061, 'Care procent din forța de muncă ar putea deveni astmatic', /astm/],
+  [5889, 'Simptomele asociate răspunsului inflamator în sepsis', /sepsis|inflamat/],
+  [6312, 'Lipopeptidul cu timp de eliminare prelungit', /daptomicin|lipopeptid|antibiotic|sepsis/],
 ];
 
 const offline: AgentAsk = async () => { throw new Error('fără AI'); };

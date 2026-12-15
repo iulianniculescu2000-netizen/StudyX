@@ -675,9 +675,23 @@ export const useAIStore = create<AIState & AIActions>()(
           }
           try {
             const result = await bridge(options);
+            const rawState = String(result.state ?? '');
+            const isAuth = Boolean(result.isAuthenticated);
+            const normalizedState: CopilotStatusInfo['state'] =
+              rawState === 'connected' || rawState === 'authenticated'
+                ? 'connected'
+                : rawState === 'quota_exhausted'
+                  ? 'quota_exhausted'
+                  : rawState === 'error'
+                    ? 'error'
+                    : rawState === 'disconnected' || rawState === 'unauthenticated'
+                      ? 'disconnected'
+                      : isAuth
+                        ? 'connected'
+                        : 'disconnected';
             const info: CopilotStatusInfo = {
-              state: result.state,
-              isAuthenticated: Boolean(result.isAuthenticated),
+              state: normalizedState,
+              isAuthenticated: isAuth,
               login: result.login ?? null,
               authType: result.authType ?? null,
               host: result.host ?? null,

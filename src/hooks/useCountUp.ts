@@ -10,7 +10,6 @@ export function useCountUp(target: number, duration = 600, from?: number) {
   useEffect(() => {
     if (calmMotion) {
       currentValueRef.current = target;
-      setValue(target);
       return;
     }
 

@@ -1,7 +1,8 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import kumarDeck from '../data/rezidentiat/kumar_flashcards.json';
 import { useFolderStore } from '../store/folderStore';
 import { useQuizStore } from '../store/quizStore';
+import { useRezidentiatStore } from '../store/rezidentiatStore';
 import { useStatsStore } from '../store/statsStore';
 import { buildDueItems } from './dueItems';
 import {
@@ -296,6 +297,14 @@ describe('findSplittableDecks / summarizeChapterDecks', () => {
 });
 
 describe('startKumarDeck', () => {
+  beforeEach(() => {
+    vi.spyOn(useRezidentiatStore.getState(), 'loadKumarFlashcards').mockResolvedValue(kumarDeck as unknown as Quiz);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('utilizator nou: cardurile intră direct pe capitole, fără pachetul unic', async () => {
     const id = await startKumarDeck();
     const quizzes = useQuizStore.getState().quizzes;

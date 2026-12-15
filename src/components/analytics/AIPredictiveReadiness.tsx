@@ -89,25 +89,33 @@ function ExamCard({ exam, index }: { exam: AIPredictiveReadinessProps['exam']; i
           <CalendarClock size={18} />
         </div>
         {primary ? (
-          <div className="min-w-[12rem] flex-1">
-            <div className="text-[11.5px] font-[500]" style={{ color: theme.text3 }}>{primary.label}</div>
-            <div className="text-[15px] font-semibold" style={{ color: theme.text }}>
-              {primary.passed ? `A fost pe ${formatDay(primary.date)}` : formatDay(primary.date)}
-            </div>
-            <div className="text-[12.5px]" style={{ color: primary.passed ? theme.warning : theme.text2 }}>
-              {primary.passed
-                ? 'Examenul a trecut. Setează o dată nouă în Organizare.'
-                : primary.daysLeft === 0 ? 'Examenul este azi' : `${plural(primary.daysLeft, 'zi rămasă', 'zile rămase')}`}
+          <>
+            <div className="min-w-[12rem] flex-1">
+              <div className="text-[11.5px] font-[500]" style={{ color: theme.text3 }}>{primary.label}</div>
+              <div className="text-[15px] font-semibold" style={{ color: theme.text }}>
+                {primary.passed ? `A fost pe ${formatDay(primary.date)}` : formatDay(primary.date)}
+              </div>
+              <div className="text-[12.5px]" style={{ color: primary.passed ? theme.warning : theme.text2 }}>
+                {primary.passed
+                  ? 'Examenul a trecut. Setează o dată nouă în Organizare.'
+                  : primary.daysLeft === 0 ? 'Examenul este azi' : `${plural(primary.daysLeft, 'zi rămasă', 'zile rămase')}`}
+              </div>
+              {primary.estimate && !primary.passed && (
+                <div className="mt-0.5 text-[12px]" style={{ color: theme.text3 }}>Încă nu ai ales tu data: e cea din planul de bază.</div>
+              )}
             </div>
             {primary.estimate && !primary.passed && (
-              <div className="mt-0.5 text-[12px]" style={{ color: theme.text3 }}>Încă nu ai ales tu data: e cea din planul de bază.</div>
+              <ActionLink to="/rezidentiat/organizare">Confirmă în Organizare</ActionLink>
             )}
-          </div>
+          </>
         ) : (
-          <div className="min-w-[12rem] flex-1">
-            <div className="text-[15px] font-semibold" style={{ color: theme.text }}>Nu ai setat data examenului</div>
-            <div className="text-[12.5px]" style={{ color: theme.text3 }}>Fără ea nu pot calcula ritmul necesar.</div>
-          </div>
+          <>
+            <div className="min-w-[12rem] flex-1">
+              <div className="text-[15px] font-semibold" style={{ color: theme.text }}>Nu ai setat data examenului</div>
+              <div className="text-[12.5px]" style={{ color: theme.text3 }}>Fără ea nu pot calcula ritmul necesar.</div>
+            </div>
+            <ActionLink to="/rezidentiat/organizare">Setează data examenului</ActionLink>
+          </>
         )}
       </div>
       {others.length > 0 && (

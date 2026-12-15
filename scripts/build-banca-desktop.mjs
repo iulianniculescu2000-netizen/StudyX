@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PDFParse } from 'pdf-parse';
+import { execFileSync } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -76,6 +76,118 @@ const TITLE_REPLACEMENTS = [
   ['Insuficienta respiratorie', 'Insuficiența respiratorie'],
   ['Oxigenoterapia si suportul respirator (ventilatia mecanica)', 'Oxigenoterapia și suportul respirator (ventilația mecanică)'],
   ['Sindromul de detresa respiratorie acuta (ARDS)', 'Sindromul de detresă respiratorie acută (ARDS)'],
+  ['Angina pectorala', 'Angina pectorală'],
+  ['Antiaritmicele, ablatia si defibrilatorul implantabil (ICD)', 'Antiaritmicele, ablația și defibrilatorul implantabil (ICD)'],
+  ['Aritmii - aritmia sinusala si mecanismele aritmiilor', 'Aritmii — aritmia sinusală și mecanismele aritmiilor'],
+  ['Blocul de ramura si hemiblocurile', 'Blocul de ramură și hemiblocurile'],
+  ['Boala coronariana - ateroscleroza', 'Boala coronariană - ateroscleroza'],
+  ['Bradicardii si tulburari de conducere (BAV)', 'Bradicardii și tulburări de conducere (BAV)'],
+  ['Fibrilatia atriala', 'Fibrilația atrială'],
+  ['Flutterul atrial si tahicardia atriala', 'Flutterul atrial și tahicardia atrială'],
+  ['Resuscitarea cardiaca si defibrilarea', 'Resuscitarea cardiacă și defibrilarea'],
+  ['Sindroamele coronariene acute (NSTEMI, STEMI)', 'Sindroamele coronariene acute (NSTEMI, STEMI)'],
+  ['Valva tricuspida, valva pulmonara si protezele valvulare', 'Valva tricuspidă, valva pulmonară și protezele valvulare'],
+  ['Valvulopatii - valva mitrala', 'Valvulopatii — valva mitrală'],
+  ['Abilitati clinice pentru gestionarea diabetului zaharat', 'Abilități clinice pentru gestionarea diabetului zaharat'],
+  ['Boala cardiovasculara si alte complicatii ale diabetului', 'Boala cardiovasculară și alte complicații ale diabetului'],
+  ['Clasificarea diabetului si diabetul zaharat tip 1', 'Clasificarea diabetului și diabetul zaharat tip 1'],
+  ['Diabetul zaharat tip 2 si diabetul monogenic', 'Diabetul zaharat tip 2 și diabetul monogenic'],
+  ['Fiziologia insulinei', 'Fiziologia insulinei'],
+  ['Nefropatia diabetica', 'Nefropatia diabetică'],
+  ['Neuropatia diabetica', 'Neuropatia diabetică'],
+  ['Retinopatia diabetica', 'Retinopatia diabetică'],
+  ['Starea hiperosmolara hiperglicemica si acidoza lactica', 'Starea hiperosmolară hiperglicemică și acidoza lactică'],
+  ['Apa si electrolitii - echilibrul de baza', 'Apa și electroliții - echilibrul de bază'],
+  ['Cresterea volumului extracelular (edemele)', 'Creșterea volumului extracelular (edemele)'],
+  ['Scaderea volumului extracelular', 'Scăderea volumului extracelular'],
+  ['Etiologia hipertensiunii arteriale', 'Etiologia hipertensiunii arteriale'],
+  ['Hipertensiunea in spital si urgentele hipertensive', 'Hipertensiunea în spital și urgențele hipertensive'],
+  ['Introducere si abordarea clinica a pacientului hipertensiv', 'Introducere și abordarea clinică a pacientului hipertensiv'],
+  ['Masurarea tensiunii arteriale', 'Măsurarea tensiunii arteriale'],
+  ['Tipurile de hipertensiune arteriala', 'Tipurile de hipertensiune arterială'],
+  ['Tratamentul hipertensiunii (stil de viata, medicatie)', 'Tratamentul hipertensiunii (stil de viață, medicație)'],
+  ['Valori de referinta, tinte si leziunile organelor tinta', 'Valori de referință, ținte și leziunile organelor țintă'],
+  ['Glomerulonefrita mezangiocapilara', 'Glomerulonefrita mezangiocapilară'],
+  ['Coma si tulburarile de constienta', 'Coma și tulburările de conștiență'],
+  ['Artrita psoriazica, reactiva si enteropatica', 'Artrita psoriazică, reactivă și enteropatică'],
+  ['Artrita reumatoida', 'Artrita reumatoidă'],
+  ['Spondilartritele (spondilita anchilozanta)', 'Spondilartritele (spondilita anchilozantă)'],
+  ['Boala vasculara periferica', 'Boala vasculară periferică'],
+  ['Bolile cardiace congenitale - Tetralogia Fallot', 'Bolile cardiace congenitale — Tetralogia Fallot'],
+  ['Cardiomiopatia aritmogena', 'Cardiomiopatia aritmogenă'],
+  ['Cardiomiopatia dilatativa', 'Cardiomiopatia dilatativă'],
+  ['Cardiomiopatia hipertrofica', 'Cardiomiopatia hipertrofică'],
+  ['Cardiomiopatia restrictiva si noncompactarea ventriculara', 'Cardiomiopatia restrictivă și noncompactarea ventriculară'],
+  ['Cardiomiopatiile dobandite', 'Cardiomiopatiile dobândite'],
+  ['Endocardita infectioasa', 'Endocardita infecțioasă'],
+  ['Pericardita acuta si cronica', 'Pericardita acută și cronică'],
+  ['Pericardita constrictiva', 'Pericardita constrictivă'],
+  ['Revarsatul pericardic si tamponada cardiaca', 'Revărsatul pericardic și tamponada cardiacă'],
+  ['Sindroamele aritmice ereditare (Brugada, QT lung, QT scurt)', 'Sindroamele aritmice ereditare (Brugada, QT lung, QT scurt)'],
+  ['TV pe cord normal, extrasistolele ventriculare', 'TV pe cord normal, extrasistolele ventriculare'],
+  ['Tahicardiile supraventriculare (TRNAV, AVRT)', 'Tahicardiile supraventriculare (TRNAV, AVRT)'],
+  ['Valva aortica', 'Valva aortică'],
+  ['Guta si artropatiile microcristaline', 'Guta și artropatiile microcristaline'],
+  ['Infectiile articulatiilor (artrita septica)', 'Infecțiile articulațiilor (artrita septică)'],
+  ['Lupusul eritematos sistemic', 'Lupusul eritematos sistemic'],
+  ['Sindromul antifosfolipidic', 'Sindromul antifosfolipidic'],
+  ['Hemoragia intracraniana', 'Hemoragia intracraniană'],
+  ['Accidentul vascular cerebral', 'Accidentul vascular cerebral'],
+  ['Administrarea tratamentului antimicrobian', 'Administrarea tratamentului antimicrobian'],
+  ['Organisme multirezistente', 'Organisme multirezistente'],
+  ['Terapiile antibiotice', 'Terapiile antibiotice'],
+  ['Tratamentul sepsisului', 'Tratamentul sepsisului'],
+  ['Dializa', 'Dializa'],
+  ['Nefropatia cu IgA', 'Nefropatia cu IgA'],
+  ['Nefropatia cu leziuni minime', 'Nefropatia cu leziuni minime'],
+  ['Sindromul nefrotic', 'Sindromul nefrotic'],
+  ['Transplantul renal', 'Transplantul renal'],
+  ['Policitemia', 'Policitemia'],
+  ['Anemia - introducere', 'Anemia - introducere'],
+  ['Astm', 'Astm'],
+  ['Hepatitele virale acute si cronice', 'Hepatitele virale acute și cronice'],
+  ['Bolile inflamatorii intestinale - generalitati', 'Bolile inflamatorii intestinale - generalități'],
+  ['Colita ulcerativa si colita microscopica', 'Colita ulcerativă și colita microscopică'],
+  ['Colonul si rectul (constipatia, C. difficile)', 'Colonul și rectul (constipația, C. difficile)'],
+  ['Complicatiile BRGE (esofagul Barrett, stricturi)', 'Complicațiile BRGE (esofagul Barrett, stricturi)'],
+  ['Gastrita, ulcerul gastric si duodenal, H. pylori', 'Gastrita, ulcerul gastric și duodenal, H. pylori'],
+  ['Gastropareza si tumorile gastrice', 'Gastropareza și tumorile gastrice'],
+  ['Bolile renale chistice (boala polichistica)', 'Bolile renale chistice (boala polichistică)'],
+  ['Apneea in somn si ventilatia non-invaziva la domiciliu', 'Apneea în somn și ventilația non-invazivă la domiciliu'],
+  ['BPOC (bronsita cronica, emfizemul)', 'BPOC (bronșita cronică, emfizemul)'],
+  ['Bronsita acuta', 'Bronșita acută'],
+  // Boli hepatice (noi)
+  ['Ascita si peritonita bacteriana spontana', 'Ascita și peritonita bacteriană spontană'],
+  ['Boala hepatica alcoolica', 'Boala hepatică alcoolică'],
+  ['Ciroza hepatica', 'Ciroza hepatică'],
+  ['Colangita biliara primitiva', 'Colangita biliară primitivă'],
+  ['Colangita sclerozanta primitiva', 'Colangita sclerozantă primitivă'],
+  ['Deficitul de alfa-1 antitripsina', 'Deficitul de alfa-1 antitripsină'],
+  ['Encefalopatia portosistemica, sindromul hepatorenal si hepatopulmonar', 'Encefalopatia portosistemică, sindromul hepatorenal și hepatopulmonar'],
+  ['Hemocromatoza ereditara', 'Hemocromatoza ereditară'],
+  ['Hipertensiunea portala si hemoragia variceala', 'Hipertensiunea portală și hemoragia variceală'],
+  // Pneumologie (noi)
+  ['Afectiunile pleurale', 'Afecțiunile pleurale'],
+  ['Bronsiectaziile', 'Bronșiectaziile'],
+  ['Mezoteliomul si tumorile secundare', 'Mezoteliomul și tumorile secundare'],
+  ['Tumorile carcinoide si benigne', 'Tumorile carcinoide și benigne'],
+  // Aliniere diacritice cu Mobil
+  ['Antidiabetice non-insulinice (orale si injectabile)', 'Antidiabetice non-insulinice (orale și injectabile)'],
+  ['Anemia microcitara (deficit de fier)', 'Anemia microcitară (deficit de fier)'],
+  ['Cetoacidoza diabetica', 'Cetoacidoza diabetică'],
+  ['Diagnosticul si obiectivele terapeutice', 'Diagnosticul și obiectivele terapeutice'],
+  ['Transplantul de pancreas si de insule pancreatice', 'Transplantul de pancreas și de insule pancreatice'],
+  // ITS și HIV (noi)
+  ['Abordarea clinica, testarea si monitorizarea pacientului HIV', 'Abordarea clinică, testarea și monitorizarea pacientului HIV'],
+  ['Afectiuni asociate HIV - infectii fungice si protozoare', 'Afecțiuni asociate HIV - infecții fungice și protozoare'],
+  ['Alte ITS (sancroid, pediculoza pubiana, scabie, donovanoza)', 'Alte ITS (șancroid, pediculoză pubiană, scabie, donovanoză)'],
+  ['Controlul infectiei HIV', 'Controlul infecției HIV'],
+  ['Infectia HIV - epidemiologie si transmitere', 'Infecția HIV - epidemiologie și transmitere'],
+  ['Infectii virale asociate HIV (CMV, VZV, HPV, EBV)', 'Infecții virale asociate HIV (CMV, VZV, HPV, EBV)'],
+  ['Patogeneza infectiei HIV', 'Patogeneza infecției HIV'],
+  ['Tabloul clinic in infectia HIV netratata', 'Tabloul clinic în infecția HIV netratată'],
+  ['Terapia antiretrovirala (ARV)', 'Terapia antiretrovirală (ARV)'],
+  ['Tuberculoza si MAC in infectia HIV', 'Tuberculoza și MAC în infecția HIV'],
 ];
 
 function prettifyTitle(rawTitle) {
@@ -123,11 +235,25 @@ function convertJsonQuestion(entry) {
   };
 }
 
-async function parsePdfSet(pdfPath) {
-  const parser = new PDFParse({ data: fs.readFileSync(pdfPath) });
+async function extractPdfText(pdfPath) {
   try {
-    const res = await parser.getText();
-    const rawLines = res.text
+    const { PDFParse } = await import('pdf-parse');
+    const parser = new PDFParse({ data: fs.readFileSync(pdfPath) });
+    try {
+      const res = await parser.getText();
+      return res.text;
+    } finally {
+      await parser.destroy();
+    }
+  } catch {
+    return execFileSync('python', ['-c', 'import fitz, sys; doc=fitz.open(sys.argv[1]); print("\\n".join(p.get_text() for p in doc))', pdfPath], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  }
+}
+
+async function parsePdfSet(pdfPath) {
+  const fullText = await extractPdfText(pdfPath);
+  {
+    const rawLines = fullText
       .split(/\r?\n/)
       .map((l) => l.trimEnd())
       // Elimină marcajele de pagină „-- 1 of 12 --” sau „pagina N”
@@ -201,8 +327,6 @@ async function parsePdfSet(pdfPath) {
       });
     }
     return questions;
-  } finally {
-    await parser.destroy();
   }
 }
 
@@ -229,49 +353,59 @@ async function main() {
   const jsonKeys = new Set(allJson.map((p) => path.relative(SRC_DIR, p).slice(0, -5)));
   const pdfOnly = allPdf.filter((p) => !jsonKeys.has(path.relative(SRC_DIR, p).slice(0, -4)));
 
-  const bySpecialty = new Map();
-  const addQuiz = (rawSpec, title, questions) => {
+  const bySubchapter = new Map();
+  const addQuestions = (rawSpec, subName, questions) => {
     const specName = SPECIALTY_NAMES[rawSpec] || rawSpec;
+    const key = `${specName}\0${subName}`;
+    if (!bySubchapter.has(key)) {
+      bySubchapter.set(key, { specName, subName, questions: [] });
+    }
+    bySubchapter.get(key).questions.push(...questions);
+  };
+
+  let totalQuestions = 0;
+
+  for (const jsonPath of allJson) {
+    const rel = path.relative(SRC_DIR, jsonPath);
+    const parts = rel.split(path.sep);
+    const rawSpec = parts[0];
+    const subName = parts.length > 2 ? parts[1] : path.basename(jsonPath, '.json');
+    const parsed = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+    const entries = Array.isArray(parsed) ? parsed : (parsed.grile || parsed.questions || []);
+    const questions = entries.map(convertJsonQuestion).filter((q) => q.text && q.options.length >= 2);
+    if (questions.length === 0) continue;
+    addQuestions(rawSpec, subName, questions);
+    totalQuestions += questions.length;
+  }
+
+  for (const pdfPath of pdfOnly) {
+    const rel = path.relative(SRC_DIR, pdfPath);
+    const parts = rel.split(path.sep);
+    const rawSpec = parts[0];
+    const subName = parts.length > 2 ? parts[1] : path.basename(pdfPath, '.pdf');
+    const questions = await parsePdfSet(pdfPath);
+    if (questions.length === 0) {
+      console.warn(`ATENȚIE: 0 grile extrase din PDF: ${rel}`);
+      continue;
+    }
+    addQuestions(rawSpec, subName, questions);
+    totalQuestions += questions.length;
+    console.log(`PDF-only inclus: ${rel} (${questions.length} grile)`);
+  }
+
+  const bySpecialty = new Map();
+  let totalSets = 0;
+  for (const { specName, subName, questions } of bySubchapter.values()) {
     if (!bySpecialty.has(specName)) bySpecialty.set(specName, []);
     bySpecialty.get(specName).push({
-      title: prettifyTitle(title),
+      title: prettifyTitle(subName),
       category: specName,
       shuffleQuestions: false,
       shuffleAnswers: true,
       penaltyMode: true,
       questions,
     });
-  };
-
-  let totalQuestions = 0;
-  let totalSets = 0;
-
-  for (const jsonPath of allJson) {
-    const rel = path.relative(SRC_DIR, jsonPath);
-    const rawSpec = rel.split(path.sep)[0];
-    const title = path.basename(jsonPath, '.json');
-    const parsed = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
-    const entries = Array.isArray(parsed) ? parsed : (parsed.grile || parsed.questions || []);
-    const questions = entries.map(convertJsonQuestion).filter((q) => q.text && q.options.length >= 2);
-    if (questions.length === 0) continue;
-    addQuiz(rawSpec, title, questions);
-    totalQuestions += questions.length;
     totalSets += 1;
-  }
-
-  for (const pdfPath of pdfOnly) {
-    const rel = path.relative(SRC_DIR, pdfPath);
-    const rawSpec = rel.split(path.sep)[0];
-    const title = path.basename(pdfPath, '.pdf');
-    const questions = await parsePdfSet(pdfPath);
-    if (questions.length === 0) {
-      console.warn(`ATENȚIE: 0 grile extrase din PDF: ${rel}`);
-      continue;
-    }
-    addQuiz(rawSpec, title, questions);
-    totalQuestions += questions.length;
-    totalSets += 1;
-    console.log(`PDF-only inclus: ${rel} (${questions.length} grile)`);
   }
 
   const specialties = [...bySpecialty.entries()]

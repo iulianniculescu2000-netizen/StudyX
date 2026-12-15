@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Folder, FolderOpen, Library, Play, Plus, Search, Shuffle, X } from 'lucide-react';
+import { Award, ChevronLeft, ChevronRight, Library, Play, Plus, Search, Shuffle, X } from 'lucide-react';
 import { useTheme } from '../theme/ThemeContext';
 import FxPage from '../components/fx/FxPage';
 import PageHeader from '../components/ui/PageHeader';
@@ -8,14 +8,19 @@ import PageSkeleton from '../components/ui/PageSkeleton';
 import EmptyState from '../components/ui/EmptyState';
 import SectionLabel from '../components/ui/SectionLabel';
 import ProgressRing from '../components/residency/ProgressRing';
+import SpecialtyIcon from '../components/residency/SpecialtyIcon';
 import { Chevron, Collapse } from '../components/organizare/ui';
 import ImportQuizButton from '../components/ImportQuizButton';
+import ThemedSelect from '../components/ThemedSelect';
 import { ImportQuizFolderDialog } from '../components/residency/RezidentiatFlashcardDialogs';
 import { useQuizStore } from '../store/quizStore';
+import { useStatsStore } from '../store/statsStore';
 import { useRezidentiatOverview } from '../components/residency/useResidencyData';
 import { buildBankTree, type BankChapter } from '../lib/rezidentiatBankTree';
-import { startQuizMix } from '../lib/quizMixSession';
+import { startQuizMix, startSubchapterSession } from '../lib/quizMixSession';
+import { computeQuizProgress, groupChapterQuizzes, type QuizProgressSummary } from '../lib/residencyQuizStats';
 import { plural } from '../lib/plural';
+import type { QuestionStat, Quiz } from '../types';
 import type { SpecialtyOverview } from '../lib/rezidentiatOverview';
 
 const CHAPTER_COLORS = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#6366f1', '#14b8a6'];
@@ -110,6 +115,111 @@ function ChapterRow({ node, open, mounted, onToggle, first }: { node: BankChapte
   );
 }
 
+type SubFilter = 'all' | 'new' | 'wrong' | 'done';
+type SubSort = 'default' | 'accuracy' | 'count';
+
+function SubchapterCard({
+  quiz,
+  displayTitle,
+  stat,
+  color,
+  questionStats,
+}: {
+  quiz: Quiz;
+  displayTitle: string;
+  stat: QuizProgressSummary;
+  color: string;
+  questionStats: Record<string, QuestionStat>;
+}) {
+  const theme = useTheme();
+  const navigate = useNavigate();
+
+  const statusMeta =
+    stat.status === 'done'
+      ? { label: 'Complet', bg: '#10b9811f', fg: '#10b981' }
+      : stat.status === 'needs_review'
+        ? { label: `${plural(stat.wrong, 'greșeală', 'greșeli')}`, bg: '#ef44441f', fg: '#ef4444' }
+        : stat.status === 'in_progress'
+          ? { label: 'În lucru', bg: `${color}1f`, fg: color }
+          : { label: 'Nou', bg: 'var(--fill-subtle)', fg: theme.text3 };
+
+  const launchMode = (mode: 'random25' | 'unseen' | 'wrong') => {
+    const id = startSubchapterSession(quiz, mode, questionStats);
+    if (id) navigate(`/play/${id}`);
+  };
+
+  return (
+    <div className="glass-panel fx-lift fx-spot flex flex-col justify-between gap-3 rounded-2xl p-4">
+      <Link to={`/quiz/${quiz.id}`} className="focus-ring flex items-start justify-between gap-3 rounded-[10px]">
+        <div className="min-w-0 flex-1">
+          <div className="line-clamp-2 text-[14px] font-semibold leading-snug" style={{ color: theme.text }}>
+            {displayTitle}
+          </div>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px]" style={{ color: theme.text3 }}>
+            <span>{plural(stat.total, 'grilă', 'grile')}</span>
+            {stat.answered > 0 && <span>· {stat.accuracy}% acuratețe</span>}
+            <span
+              className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+              style={{ background: statusMeta.bg, color: statusMeta.fg }}
+            >
+              {statusMeta.label}
+            </span>
+          </div>
+        </div>
+        <ProgressRing size="sm" percent={stat.progress} label={`${stat.progress}% parcurs din ${displayTitle}`} />
+      </Link>
+
+      <div className="space-y-2.5">
+        <div className="h-1 w-full overflow-hidden rounded-full" style={{ background: 'var(--fill-subtle)' }}>
+          <div
+            className="h-full rounded-full"
+            style={{
+              width: `${stat.progress}%`,
+              background: stat.status === 'done' ? '#10b981' : theme.accent,
+              transition: 'width var(--dur-slow) var(--ease-standard)',
+            }}
+          />
+        </div>
+
+        {(stat.total > 30 || (stat.unseen > 0 && stat.answered > 0) || stat.wrong > 0) && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {stat.total > 30 && (
+              <button
+                type="button"
+                onClick={() => launchMode('random25')}
+                className="fine-chip press-feedback focus-ring rounded-full px-2.5 py-1 text-[11.5px] font-medium"
+                style={{ color: theme.text2 }}
+              >
+                25 aleatorii
+              </button>
+            )}
+            {stat.unseen > 0 && stat.answered > 0 && (
+              <button
+                type="button"
+                onClick={() => launchMode('unseen')}
+                className="fine-chip press-feedback focus-ring rounded-full px-2.5 py-1 text-[11.5px] font-medium"
+                style={{ color: theme.accentText }}
+              >
+                Neparcurse ({stat.unseen})
+              </button>
+            )}
+            {stat.wrong > 0 && (
+              <button
+                type="button"
+                onClick={() => launchMode('wrong')}
+                className="fine-chip press-feedback focus-ring rounded-full px-2.5 py-1 text-[11.5px] font-medium"
+                style={{ color: '#ef4444' }}
+              >
+                Greșite ({stat.wrong})
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function otherHref(specialty: SpecialtyOverview): string {
   return specialty.loose ? `/rezidentiat/${specialty.folder.id}` : `/rezidentiat/${specialty.folder.parentId}?s=${specialty.folder.id}`;
 }
@@ -142,6 +252,9 @@ export default function ResidencyBank() {
   const [choosingFolder, setChoosingFolder] = useState(false);
   const [importFolder, setImportFolder] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [subFilter, setSubFilter] = useState<SubFilter>('all');
+  const [subSort, setSubSort] = useState<SubSort>('default');
+  const questionStats = useStatsStore((state) => state.questionStats);
 
   const needle = fold(query);
   const filteredBooks = useMemo(() => {
@@ -175,14 +288,16 @@ export default function ResidencyBank() {
   }, [tree.other, needle]);
 
   const singleBook = bookFilter && tree.books.length === 1 ? tree.books[0] : null;
-  const selectedMatch = useMemo(() => {
-    if (selectedChapterIdx === null || needle) return null;
+  let selectedMatch: { book: (typeof tree.books)[number]; node: BankChapter; color: string } | null = null;
+  if (selectedChapterIdx !== null && !needle) {
     for (const book of tree.books) {
       const idx = book.chapters.findIndex((c) => c.chapter.index === selectedChapterIdx);
-      if (idx >= 0) return { book, node: book.chapters[idx], color: CHAPTER_COLORS[idx % CHAPTER_COLORS.length] };
+      if (idx >= 0) {
+        selectedMatch = { book, node: book.chapters[idx], color: CHAPTER_COLORS[idx % CHAPTER_COLORS.length] };
+        break;
+      }
     }
-    return null;
-  }, [selectedChapterIdx, needle, tree.books]);
+  }
 
   if (!hydrated) return <PageSkeleton />;
 
@@ -251,6 +366,34 @@ export default function ResidencyBank() {
           const { book, node, color } = selectedMatch;
           const next = node.quizzes[0];
           const single = node.specialties.length === 1 ? node.specialties[0] : null;
+          const statsById = new Map(node.quizzes.map((q) => [q.id, computeQuizProgress(q, questionStats)]));
+          const counts = {
+            all: node.quizzes.length,
+            new: node.quizzes.filter((q) => statsById.get(q.id)!.status === 'new').length,
+            wrong: node.quizzes.filter((q) => statsById.get(q.id)!.wrong > 0).length,
+            done: node.quizzes.filter((q) => statsById.get(q.id)!.status === 'done').length,
+          };
+          const filteredList = node.quizzes.filter((q) => {
+            const st = statsById.get(q.id)!;
+            if (subFilter === 'new') return st.status === 'new';
+            if (subFilter === 'wrong') return st.wrong > 0;
+            if (subFilter === 'done') return st.status === 'done';
+            return true;
+          });
+          const sortedList =
+            subSort === 'default'
+              ? filteredList
+              : [...filteredList].sort((a, b) => {
+                  const sa = statsById.get(a.id)!;
+                  const sb = statsById.get(b.id)!;
+                  if (subSort === 'accuracy') return sa.accuracy - sb.accuracy;
+                  return sb.total - sa.total;
+                });
+          const groups =
+            subFilter === 'all' && subSort === 'default'
+              ? groupChapterQuizzes(node.chapter.title, sortedList)
+              : [{ label: null, quizzes: sortedList }];
+
           return (
             <section aria-label={node.chapter.title} className="space-y-4">
               <button
@@ -269,20 +412,30 @@ export default function ResidencyBank() {
                       className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
                       style={{ background: `${color}22`, color }}
                     >
-                      <FolderOpen size={24} strokeWidth={2} aria-hidden />
+                      <SpecialtyIcon name={node.chapter.title} size={24} />
                     </div>
                     <div className="min-w-0">
-                      <span
-                        className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider"
-                        style={{ background: `${color}18`, color }}
-                      >
-                        Cap. {node.chapter.number}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider"
+                          style={{ background: `${color}18`, color }}
+                        >
+                          Cap. {node.chapter.number}
+                        </span>
+                        {node.progress === 100 && (
+                          <span
+                            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                            style={{ background: '#10b9811f', color: '#10b981' }}
+                          >
+                            <Award size={12} aria-hidden /> Parcurs 100%
+                          </span>
+                        )}
+                      </div>
                       <h2 className="mt-1.5 text-[18px] font-bold leading-snug" style={{ color: theme.text }}>
                         {node.chapter.title}
                       </h2>
                       <div className="mt-1 text-[12.5px]" style={{ color: theme.text3 }}>
-                        {plural(node.quizzes.length, 'set', 'seturi')} · {plural(node.questionCount, 'grilă', 'grile')}
+                        {plural(node.quizzes.length, 'subcapitol', 'subcapitole')} · {plural(node.questionCount, 'grilă', 'grile')}
                       </div>
                     </div>
                   </div>
@@ -317,25 +470,75 @@ export default function ResidencyBank() {
                 )}
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                {node.quizzes.map((quiz) => (
-                  <Link
-                    key={quiz.id}
-                    to={`/quiz/${quiz.id}`}
-                    className="glass-panel fx-lift fx-spot press-feedback flex items-center justify-between gap-3 rounded-2xl p-4"
-                  >
-                    <div className="min-w-0">
-                      <div className="truncate text-[14px] font-semibold" style={{ color: theme.text }}>
-                        {shortTitle(quiz.title, node.specialties.find((s) => s.quizzes.includes(quiz))?.name ?? node.chapter.title)}
-                      </div>
-                      <div className="mt-0.5 text-[12px]" style={{ color: theme.text3 }}>
-                        {plural(quiz.questions.length, 'grilă', 'grile')}
+              {node.quizzes.length > 1 && (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrează subcapitolele">
+                    {(
+                      [
+                        ['all', `Toate (${counts.all})`],
+                        ['new', `Neîncepute (${counts.new})`],
+                        ['wrong', `Cu greșeli (${counts.wrong})`],
+                        ['done', `Terminate (${counts.done})`],
+                      ] as const
+                    ).map(([key, label]) => {
+                      const active = subFilter === key;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setSubFilter(key)}
+                          aria-pressed={active}
+                          className="fine-chip press-feedback focus-ring rounded-full px-3 py-1 text-[12px] font-semibold"
+                          style={{
+                            background: active ? theme.accent : undefined,
+                            color: active ? '#fff' : theme.text2,
+                          }}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <ThemedSelect
+                    size="sm"
+                    value={subSort}
+                    onChange={(value) => setSubSort(value as SubSort)}
+                    options={[
+                      { value: 'default', label: 'Ordine implicită' },
+                      { value: 'accuracy', label: 'Acuratețe crescătoare' },
+                      { value: 'count', label: 'Cele mai multe grile' },
+                    ]}
+                  />
+                </div>
+              )}
+
+              {sortedList.length === 0 ? (
+                <EmptyState
+                  icon={Search}
+                  title="Niciun subcapitol pentru filtrul ales."
+                  secondary={{ label: 'Arată toate', onClick: () => setSubFilter('all') }}
+                />
+              ) : (
+                <div className="space-y-5">
+                  {groups.map((group, gi) => (
+                    <div key={group.label ?? `g-${gi}`} className="space-y-2.5">
+                      {group.label && <SectionLabel className="mb-1">{group.label}</SectionLabel>}
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        {group.quizzes.map((quiz) => (
+                          <SubchapterCard
+                            key={quiz.id}
+                            quiz={quiz}
+                            displayTitle={shortTitle(quiz.title, node.specialties.find((s) => s.quizzes.includes(quiz))?.name ?? node.chapter.title)}
+                            stat={statsById.get(quiz.id)!}
+                            color={color}
+                            questionStats={questionStats}
+                          />
+                        ))}
                       </div>
                     </div>
-                    <ChevronRight size={16} aria-hidden style={{ color: theme.text3, flexShrink: 0 }} />
-                  </Link>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </section>
           );
         })() : filteredBooks.map((book) => (
@@ -381,7 +584,7 @@ export default function ResidencyBank() {
                           className="flex h-11 w-11 items-center justify-center rounded-2xl"
                           style={{ background: `${color}22`, color }}
                         >
-                          <Folder size={22} strokeWidth={2} aria-hidden />
+                          <SpecialtyIcon name={node.chapter.title} size={22} />
                         </div>
                         <ProgressRing percent={node.progress} label={`${node.progress}% parcurs din ${node.chapter.title}`} />
                       </div>
@@ -392,7 +595,7 @@ export default function ResidencyBank() {
                         {node.chapter.title}
                       </div>
                       <div className="mt-3 flex items-center justify-between text-[12.5px] font-semibold" style={{ color: theme.text3 }}>
-                        <span>{plural(node.quizzes.length, 'set', 'seturi')} · {plural(node.questionCount, 'grilă', 'grile')}</span>
+                        <span>{plural(node.quizzes.length, 'subcapitol', 'subcapitole')} · {plural(node.questionCount, 'grilă', 'grile')}</span>
                         <ChevronRight size={15} aria-hidden style={{ color }} />
                       </div>
                     </button>
